@@ -1,0 +1,36 @@
+name: Diagnose deploy update
+on:
+  push:
+    branches: [pr0xy/deploy-update-check]
+permissions:
+  contents: read
+jobs:
+  deploy-loop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright && python -m playwright install --with-deps chromium
+      - name: Observe the two navigations and cache revalidation
+        shell: python
+        run: |
+          from pathlib import Path
+          p = Path("tests/deploy.py")
+          s = p.read_text()
+          marker = '            page = await ctx.new_page(); errs = []'
+          assert s.count(marker) == 1
+          p.write_text(s.replace(marker, '''            ctx.on("requestfailed", lambda req: print("requestfailed", req.url, req.failure, flush=True))
+                      ctx.on("response", lambda res: print("response", res.status, res.url, flush=True) if res.status >= 400 else None)
+                      ctx.on("console", lambda msg: print("browser", msg.type, msg.text, flush=True) if msg.type == "error" else None)
+          '''.replace("                      ", "            ") + marker))
+      - name: Repeat original assertions and stop on first failure
+        run: |
+          for i in $(seq 1 50); do
+            echo "Deploy test iteration $i"
+            python3 tests/deploy.py || exit 1
+          done
