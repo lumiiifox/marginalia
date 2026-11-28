@@ -28,9 +28,22 @@ jobs:
                       ctx.on("response", lambda res: print("response", res.status, res.url, flush=True) if res.status >= 400 else None)
                       ctx.on("console", lambda msg: print("browser", msg.type, msg.text, flush=True) if msg.type == "error" else None)
           '''.replace("                      ", "            ") + marker))
-      - name: Repeat original assertions and stop on first failure
+      - name: Repeat deploy test under the suite's usual four-way concurrency
         run: |
-          for i in $(seq 1 50); do
-            echo "Deploy test iteration $i"
-            python3 tests/deploy.py || exit 1
-          done
+          run_lane() {
+            port=$1
+            for i in $(seq 1 30); do
+              if ! MG_PORT=$port python3 -u tests/deploy.py > "$port.log" 2>&1; then
+                echo "Failure in lane $port, iteration $i"
+                cat "$port.log"
+                touch STOP
+                return 1
+              fi
+              test ! -f STOP || return 0
+            done
+          }
+          status=0
+          pids=()
+          for port in 9201 9202 9203 9204; do run_lane "$port" & pids+=($!); done
+          for pid in "${pids[@]}"; do wait "$pid" || status=1; done
+          exit "$status"
