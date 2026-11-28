@@ -111,12 +111,8 @@ async def cloud_backups(browser):
     check(await page.evaluate('cloudConfig() === null') and not state['writes'], 'public repository rejected before upload')
     await page.evaluate('closeOverlay()'); state['private'] = True
     await page.evaluate('(c) => cloudSave(c)',config)
-    check(not await page.evaluate('cloudUpload()') and not state['writes'], 'a private book prevents every GitHub write')
-    await page.evaluate("""async () => {
-        await del('content','remote-book'); await del('covers','remote-book');
-        await put('texts','remote-book',{...S.texts.get('remote-book'),hasContent:false});
-    }""")
-    check(await page.evaluate('cloudUpload()'), 'a study-only snapshot succeeds')
+    check(await page.evaluate('cloudUpload()'), 'a library with an imported book still backs up its study records')
+    check(len(state['writes'])==1 and not any('Imported text' in raw or 'test cover' in raw for _,raw in state['writes']), 'the imported book\'s text and cover never leave the device')
     data = json.loads(state['files'][path]['raw'])
     check(data['layout']=='split-1' and 'content' not in data and 'covers' not in data, 'small manifest contains references instead of text and cover payloads')
     check('classic-spinoza-ethics' not in data['assets']['content'] and 'classic-spinoza-ethics' not in data['assets']['covers'] and len(state['writes'])==1, 'bundled classic text and cover produce zero asset uploads')
@@ -149,13 +145,12 @@ async def cloud_backups(browser):
     check(await page.locator('#cloud-warning-slot [role=alert]').count()==0 and len(state['writes'])==before, 'verified unchanged backup clears stale warning without a needless commit')
     before = len(state['writes'])
     await page.evaluate("put('content','remote-book',[{k:'p',x:'Private test text'}])")
-    check(not await page.evaluate('cloudUpload()') and len(state['writes']) == before, 'even orphaned private content stops uploads')
-    await page.evaluate("del('content','remote-book')")
+    check(await page.evaluate('cloudUpload()') and len(state['writes']) == before, 'changing an imported book\'s text uploads nothing')
     await page.evaluate("async () => { window.uneditedClassic = await idbGet('content','classic-spinoza-ethics'); const c = structuredClone(uneditedClassic); c[7].st='heading'; await put('content','classic-spinoza-ethics',c); }")
-    check(not await page.evaluate('cloudUpload()') and len(state['writes']) == before, 'a modified classic stops uploads')
+    check(await page.evaluate('cloudUpload()') and len(state['writes']) == before, 'an edited classic\'s text stays on the device')
     await page.evaluate("put('content','classic-spinoza-ethics',uneditedClassic)")
     await page.evaluate("async () => { window.bundledCover = await idbGet('covers','classic-spinoza-ethics'); await put('covers','classic-spinoza-ethics',new Blob(['custom test image'])); }")
-    check(not await page.evaluate('cloudUpload()') and len(state['writes']) == before, 'a custom classic cover stops uploads')
+    check(await page.evaluate('cloudUpload()') and len(state['writes']) == before, 'a custom cover stays on the device')
     await page.evaluate("put('covers','classic-spinoza-ethics',bundledCover)")
     state['conflict']=True
     await page.evaluate("put('notes','other-tab',{...S.notes.get('other-tab'),gloss:'Conflict test',updatedAt:4})")
@@ -190,6 +185,13 @@ async def cloud_backups(browser):
     old=state['files'][asset]['raw']; state['files'][asset]['raw']='{}'
     check(await laptop.evaluate("async name=>{try{await cloudReview(cloudConfig(),name);return false}catch{return true}}",device+'.json'), 'asset checksum mismatch refuses restore')
     state['files'][asset]['raw']=old
+    # Current manifests list no book text: this device's copy is kept, and without one the book comes back without text.
+    data=json.loads(state['files'][path]['raw']); data['assets']['content']={}; state['files'][path]['raw']=json.dumps(data)
+    kept=await laptop.evaluate("async name=>{await cloudReview(cloudConfig(),name); const t=document.querySelector('.sheet, .panel')?.innerText||''; closeOverlay(); return t.includes('without text')}",device+'.json')
+    check(not kept, 'a book whose text this device has restores with it')
+    await laptop.evaluate("async()=>{await put('texts','remote-book',{...S.texts.get('remote-book'),hasContent:false}); await del('content','remote-book'); S.content.delete('remote-book')}")
+    gone=await laptop.evaluate("async name=>{await cloudReview(cloudConfig(),name); const t=document.querySelector('.sheet, .panel')?.innerText||''; closeOverlay(); return t}",device+'.json')
+    check('1 imported book will come back without text' in gone, f'the review says which books need their text from Save backup ({gone[:200]!r})')
     await page.evaluate('cloudBackupPanel()'); await page.click('#cloud-disconnect')
     check(await page.evaluate('cloudConfig()===null') and path in state['files'], 'disconnect removes credentials and retains remote files')
     check(not errors, f'no script errors in split backups ({errors})')
