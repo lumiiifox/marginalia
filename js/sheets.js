@@ -20,6 +20,7 @@ function showView(view, fresh) {
   if (view.textId) S.textId = view.textId;
   if (view.screen === "tag") S.tag = view.tag || "";
   if (view.draftId) S.draftId = view.draftId;
+  if (view.checkTid) S.checkTid = view.checkTid;
   if (view.cmpId) { if (fresh && view.cmpId !== S.cmpId) S.cmpGaps = false; S.cmpId = view.cmpId; }
   let rerun = false;
   if (view.screen === "concord" && typeof view.q === "string" && fresh) { rerun = view.q !== CONC.q || !CONC.results.length; CONC.q = view.q; }
@@ -53,7 +54,7 @@ function go(view) {
 /* The tab bar (#tabbar): Home (the library screen), Library (shelf), Study and Reference. A tab already in the history is stepped
    back to, as the phone's Back would (Home is always the first step, so Home then Back leaves the app); any other is a step forward. */
 const TAB_OF = { library: "library", shelf: "shelf", text: "shelf", tag: "shelf", questions: "shelf", drafts: "shelf", draft: "shelf", compares: "shelf", compare: "shelf",
-  concord: "shelf", trash: "shelf", wishlist: "shelf", recommendations: "shelf", study: "study", course: "study", learning: "study", paths: "study", disputes: "study", mastery: "study", plates: "study", lessonnotes: "study",
+  concord: "shelf", check: "shelf", checks: "shelf", trash: "shelf", wishlist: "shelf", recommendations: "shelf", study: "study", course: "study", learning: "study", paths: "study", disputes: "study", mastery: "study", plates: "study", lessonnotes: "study",
   reference: "reference", glossary: "reference", branches: "reference", thinkers: "reference" };
 function drawTabs() {
   const bar = $("#tabbar"); if (!bar) return;
@@ -159,6 +160,7 @@ const fileField = () => `<div class="field">
       <span class="drop-sub">PDF, EPUB, Word (.docx), .txt or .md. On a computer you can also drag the file here.</span>
     </div>
     <p class="hint" id="f-prog">The text is extracted and stored on this device only. Scanned PDFs need OCR first.</p>
+    <p class="hint checkline" id="f-check" hidden></p>
     <label class="chkrow" id="f-keepwrap" hidden><input type="checkbox" name="keeppdf" id="f-keep" checked> <span id="f-keeplab">Keep the PDF on this device, to see its printed pages</span></label>
     <button type="button" class="linkbtn" id="f-pastebtn">Or paste the text instead</button>
     <button type="button" class="linkbtn" id="f-wsbtn">Or find a public-domain text on Wikisource</button>

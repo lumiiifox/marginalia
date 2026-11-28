@@ -175,11 +175,13 @@ function bookMenu(id) {
       ${t.hasContent ? `<button class="menuitem" id="bm-read">${t.pos > 0 ? "Continue reading" : "Start reading"}</button>` : ""}
       <button class="menuitem" id="bm-open">Open the book's page</button>
       <button class="menuitem" id="bm-edit">Edit details and cover</button>
+      ${t.hasContent ? '<button class="menuitem" id="bm-check">Check the text</button>' : ""}
       ${Object.entries(STATUS).filter(([k]) => k !== cur).map(([k, v]) => `<button class="menuitem" data-move="${k}">Move to ${esc(v)}</button>`).join("")}
       <button class="menuitem danger" id="bm-delete">Delete this text</button>
     </div>`, (b) => {
     if (b.id === "bm-read") go({ screen: "reader", textId: id });
     else if (b.id === "bm-open") go({ screen: "text", textId: id });
+    else if (b.id === "bm-check") go({ screen: "check", checkTid: id });
     else if (b.id === "bm-edit") textSheet(id);
     else if (b.dataset.move) moveBook(id, b.dataset.move);
     else if (b.id === "bm-delete") confirmDelete(id);

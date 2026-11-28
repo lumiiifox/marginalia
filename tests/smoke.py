@@ -45,7 +45,7 @@ SEED = """async () => {
 DUMP = "async (st) => { const o = {}; for (const s of st) o[s] = Object.fromEntries(await idbAll(s)); return o; }"
 READY = "typeof idb !== 'undefined' && idb && S.mode === 'ready'"  # the library read in, not only storage open: the notes load after idb is set
 SCREENS = [("library", {}), ("shelf", {}), ("study", {}), ("text", {"textId": "t1"}), ("glossary", {}), ("branches", {}), ("thinkers", {}), ("reference", {}), ("tag", {"tag": "tag"}),
-           ("questions", {}), ("drafts", {}), ("draft", {"draftId": "d1"}), ("concord", {}), ("compares", {}), ("compare", {"cmpId": "c1"}), ("paths", {"pathFocus": None}), ("paths", {"pathFocus": "path-test"}), ("plates", {}), ("lessonnotes", {}), ("mastery", {}), ("disputes", {}), ("wishlist", {}), ("recommendations", {"recBook": None, "recAll": True})]
+           ("questions", {}), ("drafts", {}), ("draft", {"draftId": "d1"}), ("concord", {}), ("compares", {}), ("compare", {"cmpId": "c1"}), ("paths", {"pathFocus": None}), ("paths", {"pathFocus": "path-test"}), ("plates", {}), ("lessonnotes", {}), ("checks", {}), ("mastery", {}), ("disputes", {}), ("wishlist", {}), ("recommendations", {"recBook": None, "recAll": True})]
 
 failures = []
 def check(ok, what):
@@ -522,8 +522,8 @@ async def main():
             await page.wait_for_timeout(500)
         await touch(".shelfbook[data-open='t1']", 750)
         menu = await page.evaluate("[S.screen, [...document.querySelectorAll('.sheet .menuitem')].map((b) => b.textContent.trim()), document.querySelector('.sheet .hint')?.textContent]")
-        check(menu[0] == "shelf" and menu[1] == ["Start reading", "Open the book's page", "Edit details and cover", "Move to Queued", "Move to Finished", "Delete this text"] and "Reading shelf" in (menu[2] or ""),
-              f"holding a book opens its menu: read, open, edit, move to another shelf, delete; letting go doesn't open the book ({menu})")
+        check(menu[0] == "shelf" and menu[1] == ["Start reading", "Open the book's page", "Edit details and cover", "Check the text", "Move to Queued", "Move to Finished", "Delete this text"] and "Reading shelf" in (menu[2] or ""),
+              f"holding a book opens its menu: read, open, edit, check the text, move to another shelf, delete; letting go doesn't open the book ({menu})")
         await page.click(".sheet [data-move='finished']"); await page.wait_for_timeout(400)
         moved = await page.evaluate("[S.texts.get('t1').status, document.querySelector('#toast').textContent, [...document.querySelectorAll('.shelf')].map((s) => s.querySelector('.label').textContent + ':' + [...s.querySelectorAll('.shelfbook')].map((b) => b.dataset.open).join(','))]")
         check(moved[0] == "finished" and moved[1].startswith("Moved to Finished.") and any(s.startswith("Finished") and "t1" in s for s in moved[2]), f"Move to Finished puts it on that shelf ({moved})")
