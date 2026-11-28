@@ -77,34 +77,6 @@ async function cloudWrite(c, path, text, branch, sha) {
   if (!result.content?.sha || !result.commit?.sha) throw new UErr('GitHub did not confirm the backup.');
   return result;
 }
-// If a bundled hash cannot be checked, cloud uploads pause.
-const PRIVATE_BOOK_NOTICE = 'GitHub backup paused to keep imported books and custom artwork on this device. Use Save backup for a local copy.';
-const CLOUD_BUNDLED = new Map();
-async function cloudBundledHash(id, kind) {
-  const key = kind + ':' + id;
-  if (!CLOUD_BUNDLED.has(key)) {
-    let hash = null;
-    try {
-      if (kind === 'content') {
-        const r = await fetch(`data/books/${id}.json`);
-        if (r.ok) { const book = await r.json(); if (VALID.content(book.content)) hash = await cloudHash(JSON.stringify(book.content)); }
-      } else {
-        const r = await fetch(`data/books/${id}.jpg`);
-        if (r.ok) hash = await cloudHash(await blobToDataURL(await r.blob()));
-      }
-    } catch {}
-    if (hash === null) return null; // not cached: tried again next time
-    CLOUD_BUNDLED.set(key, hash);
-  }
-  return CLOUD_BUNDLED.get(key);
-}
-async function cloudDropBundled(data) {
-  for (const id of CLASSICS) for (const kind of ['content', 'covers']) {
-    if (!Object.hasOwn(data[kind], id)) continue;
-    const mine = await cloudHash(kind === 'content' ? JSON.stringify(data[kind][id]) : data[kind][id]);
-    if (mine === await cloudBundledHash(id, kind)) delete data[kind][id];
-  }
-}
 // Serializes tabs. Include reading only at a session boundary or an explicit Back up now.
 async function cloudUpload(includeReading = S.screen !== 'reader') {
   if (navigator.locks) return navigator.locks.request('marginalia-cloud-upload', { ifAvailable: true }, (lock) => lock ? cloudUploadLocked(includeReading) : false);
@@ -117,9 +89,8 @@ async function cloudUploadLocked(includeReading) {
   if (!navigator.onLine) { cloudError = 'Offline; waiting to retry'; cloudDrawStatus(); return false; }
   cloudBusy = true; cloudError = ''; cloudDrawStatus();
   try {
+    // study records only (backupData(true)): book texts and covers never leave the device
     const data = await backupData(true), assets = { content: {}, covers: {} }, reading = {};
-    await cloudDropBundled(data);
-    if (Object.keys(data.content).length || Object.keys(data.covers).length) throw new UErr(PRIVATE_BOOK_NOTICE);
     const repo = await cloudPrivate(c), branch = repo.default_branch, path = cloudPath(c);
     const meta = await cloudMeta(c, path, branch);
     // The write lease uses the metadata SHA: a concurrent manifest change rejects our write.
@@ -163,7 +134,7 @@ function cloudSetup() {
   const old = cloudConfig();
   openSheet(`<h2>Automatic private backups</h2>
     <p class="hint">Create a dedicated private GitHub repository with a README. Create a fine-grained personal access token restricted to that repository, with Contents: read and write. Paste it here, never in a chat or the app's source code.</p>
-    <p class="hint">GitHub backups pause when a snapshot contains an imported book, a custom cover, or edits to a bundled book. Save backup keeps that complete snapshot in a local file. For eligible libraries, the private repository receives study records, including any quotations you saved in notes, and reading progress. Original PDFs stay on the device. GitHub retains previous uploads in its history.</p>
+    <p class="hint">The private repository receives your study records: notes (including any quotations you saved in them), drafts, terms, paths, wishlist, mastery, daily answers, each book's details and your place in it. Book texts and covers stay on this device: imported books, custom covers, title-page artwork and edits to a bundled book travel only in Save backup, so keep one now and then. GitHub retains previous uploads in its history.</p>
     <p class="hint">Each device has its own file. GitHub's file history keeps older copies. To move work between devices, choose Review remote backup. Restoring always asks before changing your library.</p>
     <div class="field"><label for="cloud-repo">Private repository (owner/name)</label><input id="cloud-repo" autocomplete="off" autocapitalize="none" spellcheck="false" value="${esc(old?.repo || '')}" maxlength="180"></div>
     <div class="field"><label for="cloud-token">Fine-grained token</label><input id="cloud-token" type="password" autocomplete="off" maxlength="300"></div>
@@ -186,7 +157,7 @@ function cloudBackupPanel() {
   if (!c) return cloudSetup();
   openPanel(`<h2>Automatic backups</h2><p class="hint">Private repository: ${esc(c.repo)}. This device: ${esc(c.device.slice(0, 8))}.</p>
     <p class="hint">Last successful upload: ${c.last ? esc(new Date(c.last).toLocaleString()) : 'none'}. ${esc(cloudError)}</p>
-    <p class="hint">Checks every five minutes while open, on returning and reconnecting. Libraries containing private book files use local backup. Eligible libraries upload changed study records; reading position is saved at session end; closed apps cannot run backups. Original PDFs and Recently deleted are excluded. Older copies remain in GitHub's file history.</p>
+    <p class="hint">Checks every five minutes while open, on returning and reconnecting. Changed study records are uploaded; book texts and covers stay on this device (Save backup has them); reading position is saved at session end; closed apps cannot run backups. Original PDFs and Recently deleted are excluded. Older copies remain in GitHub's file history.</p>
     <div class="menu"><button class="menuitem" id="cloud-now">Back up now</button><button class="menuitem" id="cloud-list">Review remote backup</button><button class="menuitem" id="cloud-setup">Change repository or token</button><button class="menuitem" id="cloud-disconnect">Disconnect this device</button></div>`, (b) => {
       if (b.id === 'cloud-now') cloudUpload(true).then((ok) => toast(ok ? 'Private backup saved.' : cloudError || 'A backup is already running.'));
       if (b.id === 'cloud-setup') cloudSetup();
@@ -212,6 +183,7 @@ async function cloudReview(c, name) {
   if (!/^[a-f0-9-]{36}\.json$/.test(name)) throw new Error('Invalid backup name');
   const repo = await cloudPrivate(c);
   const data = JSON.parse(await cloudRead(c, `marginalia-backups/${name}`, repo.default_branch));
+  let textless = 0;
   if (data.app !== 'marginalia' || data.version !== 7 || !isObj(data.texts)) throw new Error('Unsupported backup');
   if (data.layout !== undefined && data.layout !== 'split-1') throw new Error('Unsupported layout');
   if (data.layout === 'split-1') {
@@ -245,8 +217,13 @@ async function cloudReview(c, name) {
           const cover = await fetch(`data/books/${id}.jpg`);
           if (cover.ok) data.covers[id] = await blobToDataURL(await cover.blob());
         }
-      } else if (t.hasContent && !Object.hasOwn(data.content, id)) throw new Error('Missing book asset');
+      } else if (t.hasContent && !Object.hasOwn(data.content, id)) {
+        // An imported book's text stays on its device. This device's own copy is kept; without one, the book comes back as
+        // its record, notes and place, and its text from Save backup or the file.
+        const mine = S.texts.get(id)?.hasContent ? await loadContent(id) : null;
+        if (mine) data.content[id] = mine; else { delete t.hasContent; textless++; }
+      }
     }
   }
-  await showRestore(name, data, 'Private repository backup. Review before restoring.');
+  await showRestore(name, data, `Private repository backup. Review before restoring.${textless ? ` ${textless} imported book${textless === 1 ? "" : "s"} will come back without text: book files stay on the device they were imported on, so restore those from Save backup or import the file again.` : ""}`);
 }

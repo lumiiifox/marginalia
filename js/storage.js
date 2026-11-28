@@ -245,32 +245,21 @@ async function saveFile(name, text, type) {
 const blobToDataURL = (b) => new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.onerror = () => rej(fr.error); fr.readAsDataURL(b); });
 // One readonly transaction captures all exported stores together, including edits from other tabs.
 const BACKUP_STORES = ["texts", "notes", "content", "covers", "terms", "drafts", "compares", "paths", "wishlist", "mastery", "daily"];
+// forCloud: the study records only. Book texts and covers (imported books, custom covers, title-page artwork, edited classics)
+// stay on this device and travel in Save backup; the snapshot never reads them, so a large library costs no memory here.
 async function backupData(forCloud = false) {
+  const stores = forCloud ? BACKUP_STORES.filter((n) => n !== "content" && n !== "covers") : BACKUP_STORES;
   const records = idb ? await new Promise((resolve, reject) => {
-    const tx = idb.transaction(BACKUP_STORES, "readonly"), out = {};
+    const tx = idb.transaction(stores, "readonly"), out = {};
     tx.oncomplete = () => resolve(out);
     tx.onerror = tx.onabort = () => reject(tx.error || new Error("Backup snapshot failed."));
-    function readRecords() {
-      for (const name of BACKUP_STORES) {
-        out[name] = {};
-        const r = tx.objectStore(name).openCursor();
-        r.onsuccess = () => { const c = r.result; if (c) { Object.defineProperty(out[name], c.key, { value: c.value, enumerable: true, writable: true, configurable: true }); c.continue(); } };
-      }
+    for (const name of stores) {
+      out[name] = {};
+      const r = tx.objectStore(name).openCursor();
+      r.onsuccess = () => { const c = r.result; if (c) { Object.defineProperty(out[name], c.key, { value: c.value, enumerable: true, writable: true, configurable: true }); c.continue(); } };
     }
-    if (forCloud) {
-      // Check keys first, in the snapshot transaction, before loading an imported library into memory.
-      const content = tx.objectStore("content").getAllKeys(), covers = tx.objectStore("covers").getAllKeys();
-      covers.onsuccess = () => {
-        if ([...content.result, ...covers.result].some(id => !CLASSICS.includes(id))) {
-          reject(new UErr(PRIVATE_BOOK_NOTICE)); return;
-        }
-        readRecords();
-      };
-    } else readRecords();
-  }) : Object.fromEntries(BACKUP_STORES.map((name) => [name, Object.fromEntries(mapFor(name))]));
-  if (forCloud && (Object.keys(records.content).some(id => !CLASSICS.includes(id)) ||
-      Object.keys(records.covers).some(id => !CLASSICS.includes(id)) ||
-      Object.entries(records.texts).some(([id, t]) => t.openingRevision || (t.hasContent && !CLASSICS.includes(id))))) throw new UErr(PRIVATE_BOOK_NOTICE);
+  }) : Object.fromEntries(stores.map((name) => [name, Object.fromEntries(mapFor(name))]));
+  if (forCloud) { records.content = {}; records.covers = {}; }
   for (const [id, blocks] of Object.entries(records.content)) {
     if (!blocks.some(b => b.openingArt)) continue;
     records.content[id] = await Promise.all(blocks.map(async b => {

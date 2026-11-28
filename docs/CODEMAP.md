@@ -458,8 +458,10 @@ Each entry below names its functions; `grep -n` over `js/` finds them.
 - Automatic private backups (`js/cloud-backup.js`): opt-in fine-grained GitHub token, scoped to a dedicated private repository,
   stored in `mg-cloud-backup` after explicit consent. All Pages projects on the same origin can read it; setup explains this and
   which study records leave the device. Each device writes one manifest with a reading map. The snapshot is checked before any GitHub
-  upload. Imported content, custom covers, illustrated openings and changes to bundled books pause backups. Only bundled content
-  and covers that match the distributed hashes can be omitted safely. Full manual backups remain available on the device.
+  upload. The upload carries study records only (`backupData(true)` skips the content and covers stores): imported texts, custom
+  covers, title-page artwork and edits to bundled books stay on the device and travel in Save backup. On restore (`cloudReview`) a
+  bundled classic is rebuilt from the app; an imported book keeps this device's text if it has one, and otherwise comes back without
+  text (`hasContent` dropped, counted in the review's note). Older manifests that list content objects still restore them.
   During reading, periodic note backups retain the previous session's position, readAt and days. Leaving the reader, switching books
   or hiding the app queues a session-end upload after local position writes. If hidden execution is suspended, the next opening
   retries the durable local state. Explicit Back up now includes current progress. Background checks never force unchanged commits.
