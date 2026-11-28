@@ -29,7 +29,7 @@ function render(keep) {
   if (reading) { refreshMarks(); return; }
   wakeOff();
   $("#selbar").hidden = true;
-  const views = { wishlist: wishlistView, recommendations: recommendationsView, text: textView, glossary: glossaryView, branches: branchesView, thinkers: thinkersView, reference: referenceView, tag: tagView, questions: questionsView, drafts: draftsView, draft: draftView, trash: trashView, paths: pathsView, plates: platesView, mastery: masteryView, shelf: shelfView, study: studyView, course: courseView, lessonnotes: lessonNotesView, learning: learningView, daily: dailyView, disputes: disputesView, concord: concordView, compares: comparesView, compare: compareView };
+  const views = { wishlist: wishlistView, recommendations: recommendationsView, text: textView, glossary: glossaryView, branches: branchesView, thinkers: thinkersView, reference: referenceView, tag: tagView, questions: questionsView, drafts: draftsView, draft: draftView, trash: trashView, paths: pathsView, plates: platesView, mastery: masteryView, shelf: shelfView, study: studyView, course: courseView, check: checkView, checks: checksView, lessonnotes: lessonNotesView, learning: learningView, daily: dailyView, disputes: disputesView, concord: concordView, compares: comparesView, compare: compareView };
   drawMain((views[S.screen] || libraryView)(), keep);
 }
 /* Draws the screen. With `keep`, the search box being typed in, everything around the box is replaced and the box itself stays the
@@ -719,7 +719,7 @@ function writingHTML() {
   const link = (id, name, n) => `<button class="linkbtn wlink" id="${id}">${name}${n != null ? ` <span class="cnt">${n}</span>` : ""}</button>`;
   return `<section class="home-sec writing"><h2>Your writing</h2><div class="wlinks">
     ${link("opendrafts", "Drafts", S.drafts.size)}${link("opencompares", "Comparisons", S.compares.size)}${link("openquestions", "Open questions", open)}
-    ${loaded ? link("searchall", "Search inside all books") : ""}</div>
+    ${loaded ? link("searchall", "Search inside all books") + link("checktexts", "Check the texts") : ""}</div>
     ${tags.length ? `<div class="label">Tags</div><div class="chips">${tags.slice(0, 8).map(([tg, c]) => `<button class="chip tagchip" data-tag="${esc(tg)}">#${esc(tg)}<span class="cnt">${c}</span></button>`).join("")}${tags.length > 8 ? `<button class="chip" data-tag="">All ${tags.length} tags</button>` : ""}</div>` : ""}
   </section>`;
 }

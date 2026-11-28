@@ -197,6 +197,10 @@ document.addEventListener("click", (e) => {
   if (b.id === "exportbtn") return exportPanel();
   // comparisons
   if (b.id === "opencompares") return go({ screen: "compares" });
+  if (b.id === "checktexts") return go({ screen: "checks" });
+  if (b.dataset.checkbook) return go({ screen: "check", checkTid: b.dataset.checkbook });
+  if (b.dataset.checkgo) return go({ screen: "reader", textId: S.checkTid, at: +b.dataset.checkgo, flash: true });
+  if (b.dataset.checkfix) return applyCheckFix(S.checkTid, b.dataset.checkfix).catch((e) => toast(e instanceof UErr ? e.message : failMsg(e)));
   if (b.id === "newcmp") return cmpNewSheet();
   if (b.dataset.cmp) return go({ screen: "compare", cmpId: b.dataset.cmp });
   if (b.dataset.cell) return cellSheet(S.cmpId, b.dataset.cell);

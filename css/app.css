@@ -1440,3 +1440,9 @@ button.src::after { content: ""; position: absolute; inset: -8px -2px; }
 .book .opening-wide.opening-author { font-size: 1.36em; margin-bottom: .65em; }
 .book .opening-wide .opening-rule { margin-bottom: .8em; }
 #reader.paged-reader :is(#book, #flipbook) .opening-wide + :not(.opening) { break-before: column; }
+/* Check the text (js/audit.js): one group per kind of defect, its places, and its fix */
+.checkgroup { display: grid; gap: 6px; margin: 18px 0; }
+.checkgroup > h2 { margin: 0; font: 700 1.15rem/1.25 var(--f-text); }
+.checkgroup > .hint { margin: 0 0 4px; }
+.checkgroup > .btn { justify-self: start; margin-top: 4px; }
+.checkline:empty { display: none; }

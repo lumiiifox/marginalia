@@ -203,7 +203,9 @@ function textSheet(id) {
     wireCover(root, cover, getT);
     if (id) return;
     wireFile(root, (r) => {
-      parsed = r; dup.r = r; dup.of = undefined; if (!r) return;
+      parsed = r; dup.r = r; dup.of = undefined;
+      const ck = $("#f-check", root); if (ck) { ck.hidden = !r; if (r) { const f = checkBlocks(r.blocks, { title: r.title, sections: r.sections }); ck.textContent = `Checked before saving: ${checkSummary(f)}${f.some((x) => FIXABLE.has(x.kind)) ? " Once saved, Check the text in the book's menu fixes the page headers, broken words and cut paragraphs." : ""}`; } }
+      if (!r) return;
       sameText(r.blocks).then((of) => {
         if (dup.r !== r) return; dup.of = of;
         const p = $("#f-prog", root); if (of && p) p.textContent += ` You already have this file, as “${S.texts.get(of).title}”.`;
