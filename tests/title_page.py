@@ -13,8 +13,8 @@ class Quiet(SimpleHTTPRequestHandler):
         pass
 
 
-def switch_layout(page, label):
-    page.evaluate("go({screen:'text',textId:'test-edition'})")
+def switch_layout(page, label, tid="test-edition"):
+    page.evaluate("id => go({screen:'text',textId:id})", tid)
     page.click("#more")
     page.get_by_role("button", name=label, exact=True).click()
 
@@ -46,8 +46,8 @@ with sync_playwright() as pw:
       const g = c.getContext('2d'); g.fillStyle = '#837454'; g.fillRect(10,10,100,200);
       return c.toDataURL('image/png');
     }""")
-    # Only the two identifying metadata fields name the pilot. All displayed text is invented.
-    html = f"""<title>Hyperpolitics</title><meta name="author" content="Anton Jäger">
+    # Generic marked edition and invented passages.
+    html = f"""<title>Example Edition</title><meta name="author" content="Example Writer">
     <section data-marginalia="title-page"><header><h1 data-role="book-title">Test Opening</h1>
     <p data-role="subtitle">An invented subtitle for a narrow screen</p></header>
     <figure data-role="title-artwork"><img alt="Test rectangle" src="{raster}"></figure>
@@ -58,11 +58,11 @@ with sync_playwright() as pw:
     parse = "s => parseFile(new File([s],'test.html',{type:'text/html'}),()=>{})"
     page.evaluate(f"async src => {{ window.parsed = await ({parse})(src); }}", html)
     assert page.evaluate("parsed.sections.length === 3 && parsed.pages === 3 && parsed.blocks[2].openingArt.blob instanceof Blob")
-    assert page.evaluate(f"async src => !(await ({parse})(src)).blocks.some(b=>b.openingRole)", html.replace("<title>Hyperpolitics", "<title>Other"))
+    assert page.evaluate(f"async src => (await ({parse})(src)).blocks.some(b=>b.openingRole)", html.replace("<title>Example Edition", "<title>Other"))
     assert page.evaluate(f"async src => !(await ({parse})(src)).blocks.some(b=>b.openingArt)", html.replace(raster, "https://unused.invalid/picture"))
-    second = html.replace("<title>Hyperpolitics", "<title>Zeros + Ones").replace('content="Anton Jäger"', 'content="Sadie Plant"')
+    second = html.replace("<title>Example Edition", "<title>Second Example").replace('content="Example Writer"', 'content="Another Writer"')
     assert page.evaluate(f"async src => (await ({parse})(src)).blocks[2].openingArt.blob instanceof Blob", second)
-    assert page.evaluate(f"async src => !(await ({parse})(src)).blocks.some(b=>b.openingRole)", second.replace('content="Sadie Plant"', 'content="Different author"'))
+    assert page.evaluate(f"async src => (await ({parse})(src)).blocks.some(b=>b.openingRole)", second.replace('content="Another Writer"', 'content="Different author"'))
     assert all("unused.invalid" not in url for url in requests)
     assert page.evaluate(f"async src => (await ({parse})(src)).blocks[0].openingRole === 'book-title'", html.replace('<p data-role="subtitle">An invented subtitle for a narrow screen</p>', '').replace(f'<img alt="Test rectangle" src="{raster}">', ''))
     assert page.evaluate(f"""async src => {{
@@ -85,7 +85,7 @@ with sync_playwright() as pw:
       go({screen:'text',textId:'test-edition'});
     }""")
     page.click("#more")
-    page.click("#m-opening")
+    page.click("#m-title-page"); page.click("#m-opening")
     page.set_input_files("#opening-file", file)
     page.click("button[type=submit]")
     page.locator("#book .opening-art").wait_for()
@@ -128,7 +128,7 @@ with sync_playwright() as pw:
             && get('art').getBoundingClientRect().width<b.clientWidth && !!get('rule');
         }""")
     page.evaluate("go({screen:'text',textId:'test-edition'})")
-    page.click("#more"); page.click("#m-art")
+    page.click("#more"); page.click("#m-title-page")
     page.fill("input[name=left]", "20"); page.fill("#art-credit", "Invented art credit")
     page.click("button[type=submit]")
     page.locator("#book svg.opening-art").wait_for()
@@ -136,7 +136,7 @@ with sync_playwright() as pw:
     art = backup["content"]["test-edition"][2]["openingArt"]
     assert art["src"] == raster and art["crop"] == [20, 0, 0, 0]
     page.evaluate("go({screen:'text',textId:'test-edition'})")
-    page.click("#more"); page.click("#m-art"); page.check("input[name=remove]"); page.click("button[type=submit]")
+    page.click("#more"); page.click("#m-title-page"); page.check("input[name=remove]"); page.click("button[type=submit]")
     page.locator("#book .opening-author").wait_for()
     assert page.locator("#book .opening-art").count() == 0
     fresh = browser.new_context()
@@ -200,6 +200,79 @@ with sync_playwright() as pw:
             font:getComputedStyle(credits).fontFamily};
         }""")
         assert not geometry["issues"] and geometry["center"] < 2 and geometry["reachesEnd"] and geometry["pages"] > 1 and geometry["font"] == font, geometry
+    # An unmarked chapter-first book with a note. Saving a display page leaves every source address intact.
+    page.evaluate("""async () => {
+      const b = [{k:'h', l:2, s:'alpha', x:'First section'}, {k:'pg', x:'27'}, {k:'p',x:'A quiet synthetic passage.'}];
+      await saveNewText('chapter-first', {title:'Field Work: An invented subtitle',author:'J. Example',publisher:'Test Press',year:'2004',
+        pos:2,hasContent:true,bookmarks:[{at:2,page:'27'}],sections:[{id:'alpha',label:'First section'}]}, b, null, null);
+      await put('notes','first-note',{textId:'chapter-first',kind:'passage',passage:'quiet',at:2,page:'27',anchor:{a:2,ao:2,b:2,bo:7}});
+      go({screen:'text',textId:'chapter-first'});
+    }""")
+    page.click("#more"); page.click("#m-title-page")
+    assert page.input_value("#op-book-title") == "Field Work" and page.input_value("#op-subtitle") == "An invented subtitle"
+    assert page.input_value("#op-author") == "J. Example" and page.input_value("#op-publication") == "Test Press · 2004"
+    page.fill("#op-book-title", "Private display title")
+    page.fill("#op-editor", "Edited by Example")
+    page.fill("#op-publication", "A private publication line\n© Test Press")
+    page.fill("#art-credit", "Generated test plate")
+    import base64
+    landscape = page.evaluate("() => { const c = document.createElement('canvas'); c.width=240; c.height=120; return c.toDataURL(); }")
+    page.set_input_files("#art-file", {"name":"plate.png","mimeType":"image/png","buffer":base64.b64decode(landscape.split(",")[1])})
+    page.click("button[type=submit]")
+    page.wait_for_selector("#book .opening-wide.opening-book-title")
+    assert page.locator("#book .opening-book-title").inner_text() == "Private display title"
+    assert page.locator("#book .opening-editor").inner_text() == "Edited by Example"
+    assert page.evaluate("""() => R.blocks.length===3 && R.blocks[0].s==='alpha' && R.blocks[0].x==='First section' &&
+      R.pageAt[2]==='27' && R.secAt[2]==='alpha' && S.texts.get(R.tid).pos===2 &&
+      S.texts.get(R.tid).bookmarks[0].at===2 && !document.querySelector('#book .opening[data-i]')""")
+    assert page.locator("#book mark[data-note=first-note]").inner_text() == "quiet"
+    assert page.evaluate("""async () => {const cloud=await backupData(true), str=JSON.stringify(cloud);
+        return !Object.keys(cloud.content).length && !str.includes('Private display title') &&
+        !str.includes('Generated test plate') && !str.includes('A private publication line') && !str.includes('data:image');}""")
+    local = page.evaluate("backupData()")
+    fresh2 = browser.new_context()
+    other = fresh2.new_page(); other.goto(origin); wait_ready(other); fresh2.set_offline(True)
+    other.evaluate("""async d=>{const p=planRestore(d); if(p.skipped) throw Error('Invalid local backup'); await applyRestore(p,false);
+      await openReader('chapter-first',0,{opening:true});}""", local)
+    assert other.locator("#book img.opening-art").evaluate("async e=>{await e.decode();return e.naturalWidth===240}")
+    assert other.locator("#book .opening-copyright").inner_text() == "© Test Press"
+    switch_layout(other, "Use plain title page", "chapter-first")
+    other.wait_for_function("S.texts.get('chapter-first').openingPlain && R.tid==='chapter-first' && !document.querySelector('#book .opening')")
+    restored_mark = other.locator("#book mark[data-note=first-note]")
+    assert restored_mark.text_content() == "quiet", restored_mark.evaluate("e => e.outerHTML")
+    switch_layout(other, "Restore illustrated title page", "chapter-first"); other.wait_for_selector("#book .opening-wide")
+    # Both legacy layouts migrate from their stored roles even if someone renamed their catalogue records.
+    other.evaluate("""async () => {
+      for (const [id,w,h,plainMode] of [['old-tall',20,40,true],['old-wide',40,20,false]]) {
+        const c=document.createElement('canvas');c.width=w;c.height=h;
+        const art=await openingImage(c.toDataURL());
+        const b=[{k:'front',x:'A renamed pilot',openingRole:'book-title',openingKind:'p'},
+          {k:'front',x:'Invented Author',openingRole:'author',openingKind:'p',openingArt:{...art,alt:'Invented art'}}];
+        await saveNewText(id,{title:'Owner’s catalogue name',author:'Changed',hasContent:true,openingRevision:'prior',openingPlain:plainMode},b,null,null);
+        await openReader(id,0);
+        const t=await idbGet('texts',id);
+        if(t.openingVersion!==1 || t.openingPlain!==plainMode || t.openingRevision!=='prior' || R.openingWide!==(w>h))
+          throw Error('Legacy presentation changed during migration');
+      }
+    }""")
+    # A study backup restores reading data while keeping this device’s edited classic and bitmap.
+    other.evaluate("""async () => {
+      const id = CLASSICS[0], b = await loadContent('chapter-first');
+      await saveNewText(id, {title:'Invented classic',hasContent:true,openingVersion:1,openingRevision:'local'}, b, b[0].openingPicture.blob, null);
+      const remote = {app:'marginalia',version:7,layout:'split-1',texts:{[id]:{title:'Invented classic',hasContent:true}},
+        reading:{[id]:{pos:2}},assets:{covers:{},content:{}}};
+      const original = {cloudRead,cloudPrivate,showRestore};
+      try {
+        cloudPrivate = async () => ({default_branch:'main'});
+        cloudRead = async () => JSON.stringify(remote);
+        showRestore = async (_, data) => {
+          if(data.texts[id].openingRevision!=='local' || data.texts[id].pos!==2 || Object.hasOwn(data.content,id))
+            throw Error('Study backup overwrote the local opening');
+        };
+        await cloudReview({}, 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa.json');
+      } finally { ({cloudRead,cloudPrivate,showRestore}=original); }
+    }""")
+    fresh2.close()
     browser.close()
 server.shutdown()
 print("all passed")

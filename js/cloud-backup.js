@@ -207,17 +207,26 @@ async function cloudReview(c, name) {
       Object.assign(t, reading || {});
       if (!VALID.texts(t)) throw new Error('Invalid reading record');
       // A classic backed up with its own text or cover (edited) keeps it; otherwise the bundled copy fills in.
+      const local = S.texts.get(id);
+      const keepOpening = local?.hasContent && local.openingRevision && !Object.hasOwn(data.content, id) && await loadContent(id);
+      if (keepOpening) {
+        // A study-only snapshot cannot replace this device's own title page or artwork.
+        t.hasContent = true;
+        t.openingRevision = local.openingRevision;
+        t.openingVersion = 1;
+        if (local.openingPlain) t.openingPlain = true; else delete t.openingPlain;
+      }
       if (CLASSICS.includes(id)) {
-        if (!Object.hasOwn(data.content, id)) {
+        if (!keepOpening && !Object.hasOwn(data.content, id)) {
           const r = await fetch(`data/books/${id}.json`); if (!r.ok) throw new Error('Bundled classic unavailable');
           const book = await r.json(); if (!VALID.content(book.content)) throw new Error('Invalid classic');
           data.content[id] = book.content;
         }
-        if (!Object.hasOwn(data.covers, id)) {
+        if (!Object.hasOwn(data.covers, id) && !S.covers.has(id)) {
           const cover = await fetch(`data/books/${id}.jpg`);
           if (cover.ok) data.covers[id] = await blobToDataURL(await cover.blob());
         }
-      } else if (t.hasContent && !Object.hasOwn(data.content, id)) {
+      } else if (!keepOpening && t.hasContent && !Object.hasOwn(data.content, id)) {
         // An imported book's text stays on its device. This device's own copy is kept; without one, the book comes back as
         // its record, notes and place, and its text from Save backup or the file.
         const mine = S.texts.get(id)?.hasContent ? await loadContent(id) : null;

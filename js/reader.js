@@ -261,7 +261,7 @@ function rerenderBlock(i, marks) {
 // One section of the book as Swipe pages draws it.
 function pagedHTML(a, b, marks) {
   const plan = pagedPlan(a, b);
-  return { plan, html: plan.units.map((i) => (plan.grp.has(i) ? groupHTML(i, marks, plan.grp) : blockHTML(R.blocks[i], i, marks))).join("") };
+  return { plan, html: customOpeningHTML(a) + plan.units.map((i) => (plan.grp.has(i) ? groupHTML(i, marks, plan.grp) : blockHTML(R.blocks[i], i, marks))).join("") };
 }
 function renderBook(center) {
   const book = $("#book"), marks = marksByBlock(R.tid), n = R.blocks.length;
@@ -274,7 +274,7 @@ function renderBook(center) {
     markChapters(a, b);
   } else {
     R.grp = new Map(); R.lead = new Map(); R.order = null;
-    let html = "";
+    let html = customOpeningHTML(a);
     for (let i = a; i < b; i++) { html += blockHTML(R.blocks[i], i, marks); i += titleTail(R.blocks, i).length; }
     book.innerHTML = html;
     book.querySelectorAll("[data-i]").forEach((el) => { R.els[+el.dataset.i] = el; });
@@ -466,8 +466,8 @@ function blockHTML(b, i, marks) {
   if (isHidden(b)) return `<div class="bhid" data-i="${i}"></div>`;
   if (b.k === "front" && b.openingRole && OPENING_ROLES.has(b.openingRole) && (!b.st || b.st === "title")) {
     const t = S.texts.get(R.tid);
-    if (hasIllustratedEdition(t)) {
-      if (!t.openingPlain) return openingHTML(b, i, m);
+    if (t?.openingVersion === 1) {
+      if (!t.openingPlain && !R.blocks[0]?.openingPage) return openingHTML(b, i, m);
       const kind = b.openingKind || "p";
       b = /^h[1-6]$/.test(kind) ? { ...b, k: "h", l: +kind[1] } : { ...b, k: kind };
     }
@@ -584,6 +584,9 @@ async function openReader(tid, at, opts) {
   catch (e) { book.innerHTML = `<p class="rload">${esc(e instanceof UErr ? e.message : "Couldn't load this text. Check your connection and try again.")}</p>`; return; }
   if (S.screen !== "reader" || S.textId !== tid) return;
   if (!blocks) { book.innerHTML = `<p class="rload">This text isn't loaded yet. Go back and use Load file.</p>`; return; }
+  const artwork = openingPicture(blocks);
+  const [left, top, right, bottom] = artwork?.crop || [0, 0, 0, 0];
+  R.openingWide = !!artwork && artwork.width * (100 - left - right) > artwork.height * (100 - top - bottom);
   R.tid = tid; R.blocks = blocks; wakeOn(); R.beat = Date.now(); R.paceMs = 0; R.paceW = 0;
   const lang = (t && t.lang) || guessLang(blocks); book.lang = lang; $("#flipbook").lang = lang;
   Object.assign(R, sectionIndex(blocks));
@@ -599,7 +602,9 @@ async function openReader(tid, at, opts) {
   }
   if (opts && opts.find) findQ = opts.find;
   // Back from another screen: the exact spot. Continue reading: your saved spot. A passage: centred, so it can be seen.
-  const place = () => (sess && opts.spot ? goToSpot(opts.spot) : Number.isInteger(at) ? goTo(target, true) : goToSpot({ i: target, f: t?.posF || 0 }));
+  const showOpening = !t?.openingPlain && blocks[0]?.openingPage && !sess &&
+    (opts?.opening || (!Number.isInteger(at) && !t?.pos && !t?.posF));
+  const place = () => showOpening ? (isPaged() ? setPage(0) : window.scrollTo(0, 0)) : (sess && opts.spot ? goToSpot(opts.spot) : Number.isInteger(at) ? goTo(target, true) : goToSpot({ i: target, f: t?.posF || 0 }));
   let placed = null;
   requestAnimationFrame(() => { layoutPages(); place(); placed = { spot: R.pagedSpot, y: window.scrollY }; R.landedY = readY(); updatePg(); drawTrail(); if (opts && opts.flash && Number.isInteger(at) && !sess) flash(at); });
   // continuing to read (not a jump, not coming back from another screen): the line you left yourself
@@ -1493,6 +1498,8 @@ function checkSel() {
   if (!sel || sel.isCollapsed || !sel.rangeCount) { bar.hidden = true; drawTrail(); drawCarry(); return; }
   const r = sel.getRangeAt(0), book = $("#book");
   if (!book.contains(r.commonAncestorContainer)) { bar.hidden = true; drawTrail(); return; }
+  const leaf = node => (node.nodeType === 1 ? node : node.parentElement)?.closest(".opening:not([data-i])");
+  if (leaf(r.startContainer) || leaf(r.endContainer)) { R.sel = null; bar.hidden = true; return; }
   const text = selectionText(r);
   if (text.length < 2) { bar.hidden = true; drawTrail(); return; }
   const idxOf = (node) => { const el = (node.nodeType === 1 ? node : node.parentElement)?.closest("[data-i]"); return el ? +el.dataset.i : null; };

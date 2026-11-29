@@ -110,9 +110,8 @@ function moreMenu() {
   openPanel(`<h2>${esc(t.title)}</h2>
     <div class="menu">
       <button class="menuitem" id="m-file">${t.hasContent ? "Replace the book's file" : "Load the book's file"}</button>
-      ${t.openingRevision && hasIllustratedEdition(t) ? `<button class="menuitem" id="m-opening-mode">${t.openingPlain ? "Restore illustrated title page" : "Use plain title page"}</button>` : ""}
-      ${t.openingRevision && hasIllustratedEdition(t) ? '<button class="menuitem" id="m-art">Edit title-page artwork</button>' : ""}
-      ${t.hasContent && hasIllustratedEdition(t) ? '<button class="menuitem" id="m-opening">Apply illustrated title page</button>' : ""}
+      ${t.hasContent ? '<button class="menuitem" id="m-title-page">Title page</button>' : ""}
+      ${t.openingRevision ? `<button class="menuitem" id="m-opening-mode">${t.openingPlain ? "Restore illustrated title page" : "Use plain title page"}</button>` : ""}
       <button class="menuitem" id="m-edit">Edit details and cover</button>
       ${t.source && t.source.kind === "PDF" ? `<button class="menuitem" id="m-pdf">${t.pdfLabels ? "The kept PDF" : "Keep the original PDF"}</button>` : ""}
       ${t.hasContent ? `<button class="menuitem" id="m-marks">Bring in highlights from a PDF</button>` : ""}
@@ -125,8 +124,7 @@ function moreMenu() {
     </div>`, (b) => {
     if (b.id === "m-file") fileSheet(S.textId);
     else if (b.id === "m-opening-mode") setOpeningPlain(S.textId, !t.openingPlain).catch(saveFailed);
-    else if (b.id === "m-art") artworkSheet(S.textId).catch(saveFailed);
-    else if (b.id === "m-opening") openingSheet(S.textId);
+    else if (b.id === "m-title-page") titlePageSheet(S.textId).catch(saveFailed);
     else if (b.id === "m-edit") textSheet(S.textId);
     else if (b.id === "m-pdf") keepPdfSheet(S.textId);
     else if (b.id === "m-marks") marksSheet(S.textId);
