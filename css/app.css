@@ -1446,3 +1446,5 @@ button.src::after { content: ""; position: absolute; inset: -8px -2px; }
 .checkgroup > .hint { margin: 0 0 4px; }
 .checkgroup > .btn { justify-self: start; margin-top: 4px; }
 .checkline:empty { display: none; }
+/* A composed opening precedes the source blocks without taking a passage index. */
+#reader.paged-reader :is(#book,#flipbook) .opening:not([data-i]) + [data-i] { break-before: column; }

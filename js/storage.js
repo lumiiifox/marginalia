@@ -163,9 +163,11 @@ async function loadContent(tid) {
   let blocks = S.content.get(tid);
   if (!blocks && idb) blocks = await idbGet("content", tid);
   // An earlier app can restore version-7 blocks while retaining the portable image field.
-  if (blocks && hasIllustratedEdition(S.texts.get(tid)) && blocks.some(b => b.openingArt?.src)) {
+  if (blocks && blocks.some(b => b.openingArt?.src || b.openingPicture?.src)) {
     blocks = await decodeOpeningArt(blocks);
   }
+  if (blocks?.length && (blocks[0].openingRole || blocks[0].openingPage) && !S.texts.get(tid)?.openingVersion)
+    await migrateOpening(tid);
   if (blocks) S.content.set(tid, blocks);
   return blocks || null;
 }
@@ -259,13 +261,20 @@ async function backupData(forCloud = false) {
       r.onsuccess = () => { const c = r.result; if (c) { Object.defineProperty(out[name], c.key, { value: c.value, enumerable: true, writable: true, configurable: true }); c.continue(); } };
     }
   }) : Object.fromEntries(stores.map((name) => [name, Object.fromEntries(mapFor(name))]));
-  if (forCloud) { records.content = {}; records.covers = {}; }
+  if (forCloud) {
+    records.content = {}; records.covers = {};
+    for (const [id, t] of Object.entries(records.texts)) {
+      const { openingVersion, openingRevision, openingPlain, ...studyRecord } = t;
+      records.texts[id] = studyRecord;
+    }
+  }
   for (const [id, blocks] of Object.entries(records.content)) {
-    if (!blocks.some(b => b.openingArt)) continue;
+    if (!blocks.some(b => b.openingArt || b.openingPicture)) continue;
     records.content[id] = await Promise.all(blocks.map(async b => {
-      if (!b.openingArt || localArtSource(b.openingArt.src)) return b;
-      const { blob, alt, crop } = b.openingArt;
-      return { ...b, openingArt: { src: await blobToDataURL(blob), alt, ...(crop ? { crop } : {}) } };
+      const key = b.openingPicture ? "openingPicture" : "openingArt";
+      if (!b[key] || localArtSource(b[key].src)) return b;
+      const { blob, alt, crop } = b[key];
+      return { ...b, [key]: { src: await blobToDataURL(blob), alt, ...(crop ? { crop } : {}) } };
     }));
   }
   for (const [key, blob] of Object.entries(records.covers)) records.covers[key] = await blobToDataURL(blob);
@@ -303,7 +312,7 @@ const VALID = {
   wishlist: (v) => validWish(v),
   daily: (v) => validDaily(v),
   paths: (v) => validCustomPath(v),
-  texts: (v) => isObj(v) && isS(v.title) && (v.openingPlain === undefined || typeof v.openingPlain === "boolean") && optStr(v.author) && optStr(v.edition) && optStr(v.lang) && optStr(v.next) && (v.rank === undefined || Number.isFinite(v.rank)) && optArr(v.pdfLabels, isS) && optArr(v.sections, (x) => isObj(x) && isS(x.id) && isS(x.label))
+  texts: (v) => isObj(v) && isS(v.title) && (v.openingVersion === undefined || v.openingVersion === 1) && (v.openingPlain === undefined || typeof v.openingPlain === "boolean") && optStr(v.author) && optStr(v.edition) && optStr(v.lang) && optStr(v.next) && (v.rank === undefined || Number.isFinite(v.rank)) && optArr(v.pdfLabels, isS) && optArr(v.sections, (x) => isObj(x) && isS(x.id) && isS(x.label))
     && optArr(v.bookmarks, (x) => isObj(x) && Number.isInteger(x.at)) && (v.summaries === undefined || isObj(v.summaries)) && (v.pos === undefined || Number.isInteger(v.pos))
     && (v.source === undefined || v.source === null || (isObj(v.source) && optStr(v.source.name) && optStr(v.source.kind) && optNum(v.source.pages)))
     && (v.pair === undefined || (typeof v.pair === "string" && v.pair.length > 0 && v.pair.length < 200))
@@ -323,10 +332,12 @@ const VALID = {
   compares: (v) => isObj(v) && optStr(v.title) && optStr(v.q) && optStr(v.verdict) && Array.isArray(v.cols) && v.cols.every((x) => isObj(x) && isS(x.id) && isS(x.label) && optStr(x.src))
     && Array.isArray(v.rows) && v.rows.every((x) => isObj(x) && isS(x.id) && isS(x.q)) && (v.cells === undefined || (isObj(v.cells) && Object.values(v.cells).every((c) => isObj(c) && optStr(c.x) && optArr(c.notes, isS)))),
   terms: (v) => isObj(v) && ((isS(v.t) && isS(v.d)) || (isObj(v.map) && Object.values(v.map).every((a) => Array.isArray(a) && a.every(isS)))),
-  content: (v) => Array.isArray(v) && v.every((b) => isObj(b) && isS(b.k) && optStr(b.x) && optStr(b.s) && optStr(b.st) && optInt(b.sth) && optInt(b.l)
+  content: (v) => Array.isArray(v) && v.every((b, i) => isObj(b) && isS(b.k) && optStr(b.x) && optStr(b.s) && optStr(b.st) && optInt(b.sth) && optInt(b.l)
     && (b.openingRole === undefined || (b.k === "front" && OPENING_ROLES.has(b.openingRole)))
+    && (b.openingPage === undefined || (i === 0 && validOpeningPage(b.openingPage)))
     && (b.openingKind === undefined || (b.openingRole && ["p","front","h1","h2","h3","h4","h5","h6"].includes(b.openingKind)))
-    && (b.openingArt === undefined || (b.openingRole === "author" && localArtSource(b.openingArt?.src) && isS(b.openingArt.alt) && b.openingArt.alt.length <= 1000 && (b.openingArt.crop === undefined || validCrop(b.openingArt.crop))))
+    && (b.openingArt === undefined || (b.openingRole === "author" && validPortablePicture(b.openingArt)))
+    && (b.openingPicture === undefined || (i === 0 && b.openingPage && !b.openingArt && validPortablePicture(b.openingPicture)))
     && (b.stj === undefined || typeof b.stj === "boolean") && optNum(b.size) && optNum(b.space)),
   covers: (v) => typeof v === "string" && v.startsWith("data:image/"),
 };
