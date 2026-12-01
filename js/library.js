@@ -370,7 +370,21 @@ function resurfHTML() {
     </div>
   </div></section>`;
 }
+// Which version of the app this phone runs (the saved copy's number, marginalia-vN), and whether a newer one has downloaded and
+// waits for the app to be closed fully: the way to tell that an update has taken over.
+const APPVER = { text: "" };
+async function appVersion() {
+  let text = "";
+  try {
+    const ns = (await caches.keys()).map((k) => /^marginalia-v(\d+)$/.exec(k)).filter(Boolean).map((m) => +m[1]);
+    const reg = "serviceWorker" in navigator ? await navigator.serviceWorker.getRegistration() : null;
+    if (ns.length) text = `App version ${Math.min(...ns)}.`;
+    if (reg && reg.waiting && ns.length > 1) text += ` Version ${Math.max(...ns)} has downloaded: close the app fully and open it again to finish the update.`;
+  } catch {}
+  if (text !== APPVER.text) { APPVER.text = text; const el = $("#appver"); if (el) el.textContent = text; }
+}
 function backupView() {
+  setTimeout(appVersion, 0);
   let last = 0; try { last = +localStorage.getItem("mg-backup") || 0; } catch {}
   const when = last ? new Date(last).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }) : "never";
   return `<footer class="backup">
@@ -383,6 +397,7 @@ function backupView() {
       <button class="btn" id="exportbtn">Export</button>
     </div>
     ${cloudBackupStatusHTML()}
+    <p class="hint appver" id="appver">${esc(APPVER.text)}</p>
     ${S.trash.size ? `<button class="btn ghost" id="opentrash" style="padding-left:0">Recently deleted (${S.trash.size})</button>` : ""}
   </footer>`;
 }

@@ -351,6 +351,8 @@ async def main():
         await page.click("#tabbar [data-tab=shelf]"); await page.wait_for_timeout(200)
         ways = await page.evaluate("[S.screen, ['#addtext', '.shelf', '#openwishlist', '#openrecommendations', '#opendrafts', '#opencompares', '#openquestions', '#backup', '#cloudbackup', '#restore', '#exportbtn'].filter((x) => !document.querySelector('#main ' + x))]")
         check(ways == ["shelf", []], f"Library has the shelf, Add text, wishlist, recommendations, your writing and the backup tools ({ways})")
+        ver = await page.evaluate("(async () => { await caches.open('marginalia-v41'); await caches.open('marginalia-v42'); await caches.open('marginalia-v42-opening-ab'); await appVersion(); const t = document.querySelector('#appver').textContent; for (const k of ['marginalia-v41', 'marginalia-v42', 'marginalia-v42-opening-ab']) await caches.delete(k); return t; })()")
+        check(ver == "App version 41.", f"Library shows which version of the app this phone runs ({ver!r})")
         check(await page.evaluate("document.querySelector('#tabbar [aria-current=page]').dataset.tab") == "shelf", "the tab you're on is marked")
         await page.go_back(); await page.wait_for_timeout(300)
         check(await page.evaluate("[S.screen, NAV.stack.length]") == ["library", 1], "the phone's Back from a tab returns Home")
