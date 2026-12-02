@@ -118,6 +118,13 @@ BOOKS = [
     dict(id="classic-spinoza-ethics", text_source=dict(repo="https://github.com/GITenberg/Ethics_3800", file="3800.txt", convert="spinoza_ethics"),
          cover=dict(title="Ethics", size=40, art_repo="william-james_pragmatism", credit="Johannes Vermeer, Woman Holding a Balance (1664)"),
          text=dict(title="Ethics", author="Benedict de Spinoza", edition="trans. R. H. M. Elwes", orig="1677")),
+    # Spinoza (died 1677): the Theologico-Political Treatise in R. H. M. Elwes's translation (1883; Elwes 1853–1892), Project Gutenberg
+    # 989–992, one file per part. Public domain in the US (published before 1931) and in Canada (author and translator died before 1972).
+    dict(id="classic-spinoza-ttp", text_source=dict(repo="https://github.com/GITenberg/Theologico-Political-Treatise-Part-1_989", file="989-h/989-h.htm",
+         more=[dict(repo=f"https://github.com/GITenberg/Theologico-Political-Treatise-Part-{k}_{n}", file=f"{n}-h/{n}-h.htm") for k, n in ((2, 990), (3, 991), (4, 992))],
+         source_name="Project Gutenberg", convert="spinoza_ttp"),
+         cover=dict(title="Theologico-Political Treatise", size=30, art_repo="john-locke_two-treatises-of-government", credit="Gerrit van Vucht, Vanitas Still Life (c. 1697)"),
+         text=dict(title="A Theologico-Political Treatise", author="Benedict de Spinoza", edition="trans. R. H. M. Elwes", publisher="Project Gutenberg", orig="1670")),
     dict(id="classic-hume-treatise", repo="david-hume_a-treatise-of-human-nature", files=None,
          text=dict(title="A Treatise of Human Nature", author="David Hume", edition="", publisher="Standard Ebooks", year="2026", orig="1739–40")),
     dict(id="classic-hume-enquiry", repo="david-hume_an-enquiry-concerning-human-understanding", files=None,
@@ -1000,6 +1007,85 @@ def schopenhauer_pessimism(raw):
     return '<html xmlns="http://www.w3.org/1999/xhtml"><head/><body>' + "\n".join(out) + '</body></html>'
 
 
+def spinoza_ttp(raw):
+    """Elwes's translation of the Theologico-Political Treatise (1883), from Project Gutenberg's four HTML files (989–992), which
+    the build joins in order with a NUL between them. The Preface and the twenty chapters are the book's chapters; the author's
+    endnotes, printed at the end of each file, become footnotes after the paragraph citing them. Left out: Gutenberg's headers and
+    licences, each file's table of contents (the chapter summaries; the app draws its own contents), and what the transcription
+    added to Elwes: its volunteer's sentence numbers "(1)", "(16:4)" (its own note says it added them), part IV's search strings
+    "[16:1]", the Strong's concordance numbers after four transliterated Hebrew words, and its braced glosses "{insights}" (two
+    braces that stand for Elwes's Greek words read "Greek word"). A number in brackets that doesn't follow the running sentence
+    count is Spinoza's own list and stays (two, in chapter IV). Three note marks the transcription gives as bare numbers become
+    notes, and two misprinted sentence numbers go. The chronology in chapter IX keeps one row a line. " - " is a dash."""
+    from lxml import html
+    notes, note_chapter, chapters, kept = {}, {}, [], []
+
+    def clean(x, state):
+        x = " ".join(x.split())
+        x = re.sub(r"\[\d+:[0-9A-Z]+\]\s*", "", x)
+        x = re.sub(r",? Strong:\d+,?", "", x)
+        x = x.replace("{Greek} word", "Greek word").replace("{a Greek word}", "a Greek word")
+        x = re.sub(r"\s*\{[^}]*\}", "", x)
+        for a, b in (("constancy(3)", "constancy [Endnote 3]"), ("self-evident (6)", "self-evident [Endnote 6]"),
+                     ("writings (17).", "writings [Endnote 17]."), ("(891) ", ""), ("recorded. (119) For", "recorded. For")):
+            x = x.replace(a, b)
+        def num(m):
+            n = int(m.group(2))
+            if m.group(1) or state["next"] - 3 <= n <= state["next"] + 5:
+                state["next"] = n + 1 if m.group(1) else max(state["next"], n + 1); return ""
+            kept.append(m.group(0)); return m.group(0)
+        x = re.sub(r"\((\d+:)?(\d+)\)\s?", num, x)
+        x = re.sub(r"\s+-\s+", "—", x)
+        x = re.sub(r"\s+([,.;:])", r"\1", x)
+        return typo(x.strip())
+
+    def marks(x):
+        found = [int(n) for n in re.findall(r"\[Endnote (\d+)\]", x)]
+        return re.sub(r"\s*\[Endnote (\d+)\]", lambda m: f"<sup>{m.group(1)}</sup>", x), found
+
+    for part in raw.split("\x00"):
+        els = list(html.fromstring(part).find("body"))
+        heads = [k for k, el in enumerate(els) if el.tag == "h3"]
+        end = next(k for k in heads if "ENDNOTES" in els[k].text_content())
+        ch = None
+        for el in els[end + 1:]:
+            t = " ".join(el.text_content().split())
+            mc = re.fullmatch(r"Chapter ([IVXL]+)\.?", t, re.I)
+            if mc: ch = mc.group(1).upper()
+            m = re.match(r"\[?Endnote (\d+)\]?\.?\s*(.*)", t)
+            if m: notes[int(m.group(1))] = clean(m.group(2), {"next": 1}); note_chapter[int(m.group(1))] = ch
+        starts = [k for k in heads if k < end]
+        for h, nxt in zip(starts, starts[1:] + [end]):
+            title = re.sub(r"^\[\d+:0\]\s*", "", " ".join(els[h].text_content().split()))
+            m = re.match(r"CHAPTER ([IVXL]+)\.?\s*-?\s*(.*)", title)
+            heading = f"Chapter {m.group(1)}: " + re.sub(r"\. (\w)", lambda w: ". " + w.group(1).upper(), title_case(m.group(2).rstrip("."))) if m else "Preface"
+            state, blocks, cited = {"next": 1}, [], []
+            for el in els[h + 1:nxt]:
+                if el.tag == "pre":  # the chronology: a row the edition breaks over two lines is one row
+                    rows = []
+                    for line in el.text_content().splitlines():
+                        if not line.strip(): continue
+                        if rows and not re.search(r"\d\s*$", rows[-1]) and rows[-1].strip() != "Years.": rows[-1] += " " + line.strip()
+                        else: rows.append(line)
+                    for line in rows:
+                        line = " ".join(re.sub(r"(\s*\.){3,}\s*", " … ", line).split())
+                        x, f = marks(esc(typo(line))); cited += f
+                        blocks.append(f"<p>{x}</p>"); blocks += [("note", n) for n in f]
+                    continue
+                if not el.text_content().strip() or el.get("class") in ("t3", "t3b"): continue
+                x, f = marks(esc(clean(el.text_content(), state))); cited += f
+                blocks.append(f"<p>{x}</p>"); blocks += [("note", n) for n in f]
+            chapters.append([heading, blocks, cited])
+    cited = [n for c in chapters for n in c[2]]
+    assert sorted(cited) == sorted(notes) == list(range(1, 34)), (cited, sorted(notes))
+    assert len(chapters) == 21 and kept == ["(1)", "(2)"], (len(chapters), kept)
+    out = []
+    for heading, blocks, _ in chapters:
+        out.append(f"<h2>{esc(heading)}</h2>")
+        out += [f'<aside epub:type="footnote"><p>{b[1]}. {esc(notes[b[1]])}</p></aside>' if isinstance(b, tuple) else b for b in blocks]
+    return f'<?xml version="1.0" encoding="utf-8"?><html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops"><head><title>Theologico-Political Treatise</title></head><body>{"".join(out)}</body></html>'
+
+
 def typo_dashes(x):
     """A plain transcription's "--" as an em dash and straight quotes as curly ones."""
     x = x.replace("--", "\u2014")
@@ -1009,7 +1095,7 @@ def typo_dashes(x):
     return x
 
 
-CONVERT = {"burke_sublime": burke_sublime, "schopenhauer_pessimism": schopenhauer_pessimism, "dawn_of_day": dawn_of_day, "harlem_shadows": harlem_shadows, "sacred_wood": sacred_wood, "gilman-wallpaper": gilman_wallpaper, "burnet-early": burnet_early, "lucretius-nature": lucretius_nature, "augustine_confessions": augustine_confessions, "bergson_time": bergson_time, "berkeley_dialogues": berkeley_dialogues, "kant_groundwork": kant_groundwork, "spinoza_ethics": spinoza_ethics, "kant_critique": kant_critique, "aristotle_metaphysics": aristotle_metaphysics, "aristotle_physics": aristotle_physics, "xenophon_memorabilia": xenophon_memorabilia}
+CONVERT = {"burke_sublime": burke_sublime, "schopenhauer_pessimism": schopenhauer_pessimism, "dawn_of_day": dawn_of_day, "harlem_shadows": harlem_shadows, "sacred_wood": sacred_wood, "gilman-wallpaper": gilman_wallpaper, "burnet-early": burnet_early, "lucretius-nature": lucretius_nature, "augustine_confessions": augustine_confessions, "bergson_time": bergson_time, "berkeley_dialogues": berkeley_dialogues, "kant_groundwork": kant_groundwork, "spinoza_ethics": spinoza_ethics, "kant_critique": kant_critique, "aristotle_metaphysics": aristotle_metaphysics, "aristotle_physics": aristotle_physics, "xenophon_memorabilia": xenophon_memorabilia, "spinoza_ttp": spinoza_ttp}
 
 def clone(url, dest):
     if not dest.exists():
@@ -1084,7 +1170,9 @@ async def main(only):
         elif bk["text_source"].get("commit"):
             dest = TEXTS / bk["id"]
             if not dest.exists(): dest.parent.mkdir(parents=True, exist_ok=True); subprocess.run(["git", "clone", "-q", bk["text_source"]["repo"], str(dest)], check=True)
-        else: clone(bk["text_source"]["repo"], TEXTS / bk["id"])
+        else:
+            clone(bk["text_source"]["repo"], TEXTS / bk["id"])
+            for k, more in enumerate(bk["text_source"].get("more", []), 2): clone(more["repo"], TEXTS / f'{bk["id"]}-{k}')
     for bk in books:
         if bk.get("cover", {}).get("art_repo"): art_clone(bk["cover"]["art_repo"])
     if any(b.get("cover") for b in books): clone("https://github.com/theleagueof/league-spartan", FONT.parent.parent)
@@ -1118,8 +1206,10 @@ async def main(only):
                         names_v = subprocess.run(["git", "-C", str(TEXTS / bk["id"]), "ls-tree", "--name-only", ts["verse_commit"], ts["verse_dir"]], capture_output=True, text=True, check=True).stdout.split() if ts.get("verse_commit") else []
                         verse = [l[2:] for f in names_v if f.endswith(".md") for l in show(ts["verse_commit"], f).split("\n") if l.startswith("> ")]
                         files, endnotes = [CONVERT[ts["convert"]](raw, verse)], None
-                    else:
-                        files, endnotes = [CONVERT[ts["convert"]]((TEXTS / bk["id"] / ts["file"]).read_text(encoding=ts.get("encoding", "latin-1")))], None
+                    else:  # one file, or (more) several, read in order and joined with a NUL
+                        srcs = [(TEXTS / bk["id"], ts)] + [(TEXTS / f'{bk["id"]}-{k}', m) for k, m in enumerate(ts.get("more", []), 2)]
+                        raw = "\x00".join((d / m["file"]).read_text(encoding=m.get("encoding", ts.get("encoding", "latin-1"))) for d, m in srcs)
+                        files, endnotes = [CONVERT[ts["convert"]](raw)], None
                 r = await page.evaluate(BUILD, {"id": bk["id"], "flatten": bool(bk.get("flatten")), "files": files, "endnotes": endnotes, "unwrap": bk.get("unwrap"), "drop": bk.get("drop") or [],
                                                 "parts": [n.startswith("part-") for n in names] if bk.get("parts") else None})
                 for s in r["sections"]:
