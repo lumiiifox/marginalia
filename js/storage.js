@@ -326,7 +326,8 @@ const VALID = {
     && (v.page === undefined || isS(v.page) || typeof v.page === "number") && optArr(v.links, isS) && optArr(v.premises, isS) && (v.at === undefined || Number.isInteger(v.at))
     && (v.anchor === undefined || (isObj(v.anchor) && ["a", "ao", "b", "bo"].every((k) => Number.isInteger(v.anchor[k])) && optStr(v.anchor.pre) && optStr(v.anchor.suf)))
     && optArr(v.followups, (x) => isObj(x) && isS(x.id) && Number.isFinite(x.at) && isS(x.x)) && optNum(v.wordAt)
-    && optArr(v.was, (x) => isObj(x) && Number.isFinite(x.at) && optStr(x.gloss) && optArr(x.premises, isS) && optStr(x.conclusion)),
+    && optArr(v.was, (x) => isObj(x) && Number.isFinite(x.at) && optStr(x.gloss) && optArr(x.premises, isS) && optStr(x.conclusion))
+    && validLogic(v.logic), // an Argument note's formal version in the Logic Lab (js/logic.js)
   drafts: (v) => isObj(v) && optStr(v.title) && Array.isArray(v.items) && v.items.every((x) => isObj(x) && (x.t === "note" ? isS(x.id) : (x.t === "h" || x.t === "p") && isS(x.x)))
     && (v.critiques === undefined || (Array.isArray(v.critiques) && v.critiques.every((c) => isObj(c) && isS(c.id) && Number.isFinite(c.at) && optStr(c.by) && isS(c.x)))),
   compares: (v) => isObj(v) && optStr(v.title) && optStr(v.q) && optStr(v.verdict) && Array.isArray(v.cols) && v.cols.every((x) => isObj(x) && isS(x.id) && isS(x.label) && optStr(x.src))

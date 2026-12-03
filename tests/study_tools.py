@@ -718,7 +718,7 @@ async def plates(browser):
     page, errs = await fresh(browser)
     await page.evaluate("go({ screen: 'plates' })"); await page.wait_for_timeout(150)
     e = await page.evaluate("[bookplates().count, bookplates().todo.length, !!document.querySelector('.empty')]")
-    check(e == [0, 10, True], f"an empty library has no plates, and everything still to come ({e})")
+    check(e == [0, 11, True], f"an empty library has no plates, and everything still to come (eleven, First argument in symbols among them) ({e})")
     await page.evaluate(PLSEED)
     await page.evaluate("put('texts', 'ex', { title: 'Example', example: true, status: 'finished', sections: [{ id: 'a', label: 'A', done: true }, { id: 'b', label: 'B', done: true }], createdAt: 1, updatedAt: 1 }).then(() => put('notes', 'ex1', { textId: 'ex', kind: 'objection', gloss: 'not mine', links: [], createdAt: 1, updatedAt: 1 }))")
     P = await page.evaluate("(() => { const P = bookplates(); return { firsts: P.firsts.map((x) => [x.id, x.sub]), books: P.books.map((x) => x.id), paths: P.paths.length, todo: P.todo.map((x) => x[0]), count: P.count }; })()")

@@ -18,7 +18,7 @@ GROUPS = {
     "reader": ["reader_details", "paged_reader", "structure", "comfort", "navigate", "highlights", "notes_lookup", "quotes_language", "pin",
                "followups", "classics", "printed_page", "editions", "density", "verse_lists"],
     "import": ["title_page", "text_check", "pdf_import", "pdf_highlights", "pdf_book", "wikisource", "text_import", "integrity", "csp", "import_failures"],
-    "reference": ["study_tools", "links", "in_your_books", "page_links", "density", "mastery", "discovery"],
+    "reference": ["study_tools", "logic_lab", "links", "in_your_books", "page_links", "density", "mastery", "discovery"],
     "look": ["contrast", "smoke", "search_box", "tap_targets", "csp"],
     # a change to reference content only (data/, tests/audit/): what it can break, in about two minutes
     "content": ["study_tools", "links", "in_your_books", "page_links", "mastery", "density", "daily"],

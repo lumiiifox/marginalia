@@ -831,6 +831,37 @@ body.typing .tabbar { display: none; }
 .falgroup { display: grid; gap: 6px; }
 .falgroup .hint { margin: 0; }
 .tt-err { margin: 0; font: 400 15px/1.45 var(--f-ui); color: var(--warn); }
+/* the Logic Lab (js/logic.js): prose and formula one above the other, the symbol keys under the formula field you're in */
+.lgf, .argf, .lgok, .lgformal, .lgkey { font-family: "STIX Two Math", "Cambria Math", "Noto Sans Math", var(--f-text); font-variant-ligatures: none; }
+.lgprem { display: grid; gap: 6px; padding: 10px 12px; margin: 0 0 10px; background: var(--mk-argument); border-radius: 6px; }
+.lgprem.mine { box-shadow: inset 3px 0 0 var(--link); }
+.lghead { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.lghead .lgdel { margin-left: auto; }
+.lgn { font: 600 14px/1 var(--f-ui); color: var(--muted); min-width: 1.8em; }
+.lgmine { font: 400 14px/1.3 var(--f-ui); display: flex; gap: 6px; align-items: center; }
+.lgx { width: 100%; font: 400 16px/1.45 var(--f-text); }
+.lgf { width: 100%; font-size: 18px; padding: 8px 10px; border: 1px solid var(--rule); border-radius: 6px; background: var(--field); color: var(--ink); }
+.lgread { margin: 0; min-height: 0; font-size: 15px; }
+.lgread:empty { display: none; }
+.lgok { color: var(--muted); }
+.lgkeys { display: flex; flex-wrap: wrap; gap: 6px; padding: 6px 0; }
+.lgkeys[hidden] { display: none; }
+.lgkey { min-width: 44px; min-height: 44px; font-size: 19px; padding: 8px 10px; }
+.lgdict { display: grid; grid-template-columns: 5.5em 1fr auto; gap: 6px; margin: 0 0 6px; align-items: center; }
+.lgdict input { min-width: 0; padding: 8px; border: 1px solid var(--rule); border-radius: 6px; background: var(--field); color: var(--ink); font: 400 16px/1.3 var(--f-ui); }
+.lgds { font-family: "STIX Two Math", "Cambria Math", "Noto Sans Math", var(--f-text) !important; font-size: 18px !important; text-align: center; }
+.lgformal { display: grid; gap: 4px; padding: 10px 12px; border: 1px solid var(--rule); border-radius: 6px; background: var(--field); margin: 0 0 10px; font-size: 18px; }
+.lgformal p { margin: 0; overflow-wrap: anywhere; }
+.lgthen { border-top: 1.5px solid color-mix(in srgb, var(--ink) 70%, transparent); padding-top: 4px !important; }
+.lgminechip { font-size: 12px; vertical-align: middle; }
+.lgcx { margin: 6px 0 10px; padding-left: 1.2em; font: 400 15px/1.45 var(--f-text); }
+.lgneed { margin: 8px 0; }
+.lgneed p { margin: 0; font: 400 15px/1.45 var(--f-text); }
+.lgneed.mine { padding-left: 10px; box-shadow: inset 3px 0 0 var(--link); }
+.argf { display: block; color: var(--muted); font-size: 16px; overflow-wrap: anywhere; }
+.lgst.lg-ok { color: var(--link); }
+.lgst.lg-bad, .lgst.lg-err { color: var(--warn); }
+.lgpass { margin: 0; }
 .tt-wrap { overflow-x: auto; border: 1px solid var(--rule); border-radius: 6px; background: var(--field); max-width: 100%; }
 .tt { border-collapse: collapse; width: 100%; font: 500 14px/1.2 var(--f-ui); font-variant-numeric: tabular-nums; }
 .tt th, .tt td { padding: 6px 8px; text-align: center; border-bottom: 1px solid var(--rule); white-space: nowrap; }

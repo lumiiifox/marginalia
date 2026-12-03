@@ -418,7 +418,7 @@ async function studyMarkdown(tid, secIds, from) {
   const qs = notes.filter((n) => OPENABLE.has(n.kind) && !n.resolved);
   const answer = [];
   for (const x of sums) answer.push(`### My summary of ${x.label}, written from memory`, "", t.summaries[x.id].trim(), "");
-  for (const n of args) answer.push(`### An argument I set out${n.page ? ` (${loc(n.page)})` : ""}`, "", ...n.premises.map((x, j) => `${j + 1}. ${x}`), `Therefore: ${n.conclusion || ""}`, ...(n.gloss ? ["", n.gloss] : []), "");
+  for (const n of args) answer.push(`### An argument I set out${n.page ? ` (${loc(n.page)})` : ""}`, "", ...n.premises.map((x, j) => `${j + 1}. ${x}`), `Therefore: ${n.conclusion || ""}`, ...(logicMd(n).length ? ["", ...logicMd(n)] : []), ...(n.gloss ? ["", n.gloss] : []), "");
   const evidence = [], eOf = new Map(); let k = 0;
   for (const n of notes.filter((x) => (x.passage || "").trim())) { const e = `E${++k}`; eOf.set(n, e); evidence.push(...evidenceLines(n, bk, e, who)); }
   const out = [`# For Claude: ${t.title}${whole ? "" : `, ${secs.map((x) => x.label).join("; ")}`}`, "",

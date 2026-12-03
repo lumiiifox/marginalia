@@ -255,6 +255,18 @@ function fileSheet(tid) {
 
 // Your note's earlier wording is kept when you change it, unless you wrote it within the last half hour (fixing what you just wrote).
 const REWORD_GRACE = 30 * 60 * 1000;
+// When a note's words (its gloss, premises or conclusion) change more than REWORD_GRACE after they were written, the old ones go
+// on data.was, and the new wording is dated now. Used by Edit note and the Logic Lab.
+function keepWas(n, data, now) {
+  const words = (x) => JSON.stringify([x.gloss || "", x.premises || [], x.conclusion || ""]);
+  const wrote = n.wordAt || n.createdAt || 0;
+  if (words(data) === words(n) || now - wrote <= REWORD_GRACE) return;
+  if (n.gloss || n.conclusion || (n.premises || []).length) {
+    const w = { at: wrote }; if (n.gloss) w.gloss = n.gloss; if ((n.premises || []).length) { w.premises = n.premises; w.conclusion = n.conclusion || ""; }
+    data.was = [...(data.was || []), w];
+  }
+  data.wordAt = now; // the new wording's date, and the start of its own half hour
+}
 function noteSheet(nid, preset, focus) {
   const n0 = nid ? S.notes.get(nid) : null, tid = n0 ? n0.textId : (preset && preset.textId) || S.textId;
   const t = S.texts.get(tid);
@@ -298,19 +310,14 @@ function noteSheet(nid, preset, focus) {
     if (Number.isInteger(n.at)) data.at = n.at;
     if (n.anchor && !nid) data.anchor = n.anchor;
     // what your note said before, when you change it later
+    // an argument's formulas in the Logic Lab follow its premises' words (js/logic.js)
+    if (kind === "argument" && n.logic) data.logic = lgRealign(n.premises || [], premises, n.logic); else delete data.logic;
     if (nid) {
-      const words = (x) => JSON.stringify([x.gloss || "", x.premises || [], x.conclusion || ""]);
-      const now = Date.now(), wrote = n.wordAt || n.createdAt || 0;
-      if (words(data) !== words(n) && now - wrote > REWORD_GRACE) {
-        if (n.gloss || n.conclusion || (n.premises || []).length) {
-          const w = { at: wrote }; if (n.gloss) w.gloss = n.gloss; if ((n.premises || []).length) { w.premises = n.premises; w.conclusion = n.conclusion || ""; }
-          was.push(w);
-        }
-        data.wordAt = now; // the new wording's date, and the start of its own half hour
-      }
+      const now = Date.now();
+      data.was = was; keepWas(n, data, now);
       if (fu) fus.push({ id: gid(), at: now, x: fu });
       if (fus.length) data.followups = fus; else delete data.followups;
-      if (was.length) data.was = was; else delete data.was;
+      if (!data.was.length) delete data.was;
     }
     delete data.example;
     await put("notes", nid || gid(), data);
