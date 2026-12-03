@@ -337,7 +337,20 @@ Each entry below names its functions; `grep -n` over `js/` finds them.
   `lgType`) and the verdict (`lgOutHTML`, `lgCxHTML`). It saves as you type without redrawing (`labChanged` → `labSave`, flushed on
   leaving the screen or hiding the app, `labFlush`), keeping earlier wording like Edit note (`keepWas`, wikisource.js). Stored on the
   note as `logic: { f: [formula per premise], c, d: [[symbol, meaning]], s: [supplied premises], at }` (`validLogic` in `VALID.notes`);
-  Edit note keeps each formula with its premise's words (`lgRealign`). Shown under the premises on the note's card, in the notes'
+  Edit note keeps each formula with its premise's words (`lgRealign`).
+  Formulas from the words: `lgwS` reads a sentence by textbook translation patterns (all/every/no/some/not all/only, who/that,
+  everything/something/nothing, there is, a name with is/is a/is not/identity/a relation/a verb; not, and, but, or, either … or,
+  neither … nor, if … then, only if, if and only if, unless; necessarily, possibly; "if something is F, it is G") into concepts
+  (S sentence, P predicate, R relation, N name; `lgwC`, `lgwKey` reduces a meaning so "… is a man" and "men" match); anything else is
+  one sentence letter (`fb`). `lgwAll` reads every sentence of the argument at once, takes each concept's symbol from the dictionary
+  (`lgwEntryKeys`) or picks a new letter (`lgwPick`), adds the new ones as entries marked `auto` (and `kind`, this visit only) and
+  drops `auto` entries nothing uses. In the Lab each premise and the conclusion carries `auto` (its formula follows its words: empty
+  on opening, or equal to what the words give, `lgSame`), `sug` and `fb`: `labStart` on opening (formulas filled then are saved),
+  `labRead` after every edit, `labSync` updates fields, `lgFromHTML` lines ("Written from the words…", or "From the words: … Use
+  this", `data-lguse`) and the dictionary (`lgDictHTML`, never redrawn while you type in it; `labSettle` tidies it once you leave a
+  formula or the dictionary). Typing a formula makes it yours; a dictionary letter changed renames it in formulas that follow the
+  words; a meaning reworded keeps answering to its old wording this visit (`k0`). `lgFromWords(texts, d)` for tests. The symbol guide
+  (`LG_GUIDE`, `lgGuideHTML`, `#lgguide`) is on the Logic Lab and Lab screens; the keys' ? (`data-lgguide`) opens it. Shown under the premises on the note's card, in the notes'
   Markdown and Copy for Claude (`logicMd`), and earns the bookplate First argument in symbols. `LG_EXAMPLES` open unsaved. Tested
   by `tests/logic_lab.py`.
 - Thinkers' timeline (Thinkers → Timeline, `S.tl`; a period in Reference opens it there): `lifeSpan` reads a thinker's dates line (BCE, centuries, "b. 1929"),

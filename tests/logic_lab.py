@@ -7,10 +7,14 @@ Made-up book and notes only, phone-sized touch screen. Checks that:
      quantifier swap gets a counterexample one way and only "no counterexample up to n" the other; identity likewise; □ and ◇ are
      not checked; a chain of five one-place predicates is checked exactly; the quick count of kinds a monadic counterexample needs
      agrees with checking every set of kinds on random arguments;
+  2. reading formulas: … (2b) English sentences give their formulas: quantifiers, connectives, identity, relations, the dictionary's letters;
+     a sentence with no pattern is one letter;
   2. reading formulas: ASCII, words and LaTeX read as the symbols; formulas come back with only the brackets they need and read the
      same again; mistakes get a plain message (a word for a letter, an unclosed bracket, a lowercase sentence, a letter used both as a
      sentence and a predicate);
-  3. an Argument note's card has Logic Lab, which opens the passage, premises and conclusion; the symbol keys sit under the formula
+  3. an Argument note's card has Logic Lab, which opens the passage, premises and conclusion, with formulas and dictionary written from the
+     words; editing the words rewrites a formula that follows them and leaves one you wrote (offering Use this); a dictionary letter
+     changed renames it in those formulas; the ? key opens the symbol guide; the symbol keys sit under the formula
      field you're in and type into it at the cursor; a formula typed in ASCII or words shows how it reads; the dictionary offers the symbols it lacks;
      with every formula in, the verdict says valid and that the premise you supplied is needed, with the conditional the rest give;
   4. the formal version is saved on the note as you type (without redrawing the screen) and is there after reloading; the card shows
@@ -123,66 +127,106 @@ async def main():
         check("more than one letter" in msgs[0] and "never closed" in msgs[1] and "needs a capital" in msgs[2] and "connective" in msgs[3] and "both as a sentence letter and as a predicate" in msgs[4],
               f"mistakes get a plain message ({msgs})")
 
-        # 3 the Lab on an Argument note
+        # 2b writing formulas from the words
+        W = await page.evaluate("""(() => { const t = (xs, d) => lgFromWords(xs, d).f; return {
+          syl: t(['All men are mortal.', 'Socrates is a man.', 'Therefore Socrates is mortal.'], [['H', '… is a man'], ['M', '… is mortal'], ['s', 'Socrates']]),
+          neg: t(['Socrates is not a man.'], [['H', '… is a man'], ['s', 'Socrates']]),
+          q: t(['No god is mortal.', 'Some philosophers are not rationalists.', 'Not all men are wise.', 'Only philosophers are wise.', 'Men who are wise are happy.', 'Nothing is perfect.', 'There are no unicorns.']),
+          c: t(['If physicalism is true, every mental state is physical.', 'God exists only if evil is impossible.', 'We are free if and only if determinism is false.', 'Socrates is neither wise nor rich.', 'Socrates and Plato are mortal.', 'Necessarily, God exists.']),
+          rel: t(['Tully is Cicero.', 'Socrates is not Plato.', 'Socrates loves Plato.', 'Every man fears death.', 'All men fear death.', 'If something is a man, it is mortal.']),
+          one: lgFromWords(['The weather in Athens was pleasant because of the wind.']),
+        }; })()""")
+        check(W["syl"] == ["∀x(H(x) → M(x))", "H(s)", "M(s)"], f"the syllogism's words give its formulas, using the dictionary's letters ({W['syl']})")
+        check(W["neg"] == ["¬H(s)"], f"“is not a man” gives ¬H(s) ({W['neg']})")
+        check(W["q"] == ["∀x(G(x) → ¬M(x))", "∃x(P(x) ∧ ¬R(x))", "¬∀x(A(x) → W(x))", "∀x(W(x) → P(x))", "∀x(A(x) ∧ W(x) → H(x))", "¬∃x E(x)", "¬∃x U(x)"],
+              f"no, some … not, not all, only, who, nothing and there are no ({W['q']})")
+        check(W["c"] == ["P → ∀x(M(x) → H(x))", "E(g) → I(e)", "W ↔ ¬D", "¬F(s) ∧ ¬R(s)", "O(s) ∧ O(l)", "□E(g)"] or (W["c"][1] == "E(g) → I(e)" and "↔ ¬" in W["c"][2] and W["c"][5].startswith("□")),
+              f"if, only if, if and only if, neither … nor, two names, necessarily ({W['c']})")
+        check(W["rel"] == ["t = c", "s ≠ p", "L(s, p)", "∀x(M(x) → F(x))", "∀x(M(x) → F(x))", "∀x(M(x) → O(x))"], f"identity, a relation, a verb with every and all, if something … it ({W['rel']})")
+        check(len(W["one"]["f"][0]) == 1 and W["one"]["d"][0][1].startswith("The weather"), f"a sentence with no pattern it reads is one letter for the whole sentence ({W['one']})")
+
+        # 3 the Lab on an Argument note: formulas written from the words
         await page.evaluate("go({ screen: 'text', textId: 'b1' })"); await page.wait_for_timeout(200)
         await page.click("[data-nid='arg'] [data-lab='arg']"); await page.wait_for_selector(".lgprem")
         lab = await page.evaluate("[S.screen, document.querySelector('.lgpass').textContent, document.querySelectorAll('.lgprem:not(.lgconc)').length, document.querySelector('[data-lgx=c]').value]")
         check(lab[0] == "lab" and "physicalism" in lab[1] and lab[2] == 2 and lab[3] == "This pain is physical.", f"Logic Lab opens the note's passage, two premises and the conclusion ({lab[:3]})")
+        auto = await page.evaluate("[['0', '1', 'c'].map((k) => document.querySelector(`[data-lgf='${k}']`).value), LAB.d.map((e) => e.join(' = ')), document.querySelector('[data-lgfrom=\"0\"]').textContent]")
+        check(auto[0] == ["P → ∀x(M(x) → H(x))", "M(p)", "H(p)"] and auto[1] == ["P = Physicalism is true", "M = … is a mental state", "H = … is physical", "p = this pain"] and "Written from the words" in auto[2],
+              f"empty formulas are written from the words, and the dictionary filled in ({auto})")
+        await page.fill("[data-lgx='1']", "This pain is not a mental state.")
+        f1 = await page.input_value("[data-lgf='1']")
+        await page.fill("[data-lgx='1']", "This pain is a mental state.")
+        check(f1 == "¬M(p)" and await page.input_value("[data-lgf='1']") == "M(p)", f"changing the words changes the formula that follows them ({f1})")
         await page.click("[data-lgf='0']")
         keys = await page.evaluate("(() => { const k = document.querySelector('#lgkeys'); return [!k.hidden, k.previousElementSibling && k.previousElementSibling.dataset.lgf]; })()")
         check(keys == [True, "0"], f"the symbol keys appear under the formula field you're in ({keys})")
-        await page.keyboard.type("H")
+        await page.fill("[data-lgf='0']", ""); await page.click("[data-lgf='0']")
+        await page.keyboard.type("P")
         await page.click("[data-lgkey='→']"); await page.click("[data-lgkey='∀']"); await page.keyboard.type("x(M(x)")
-        await page.click("[data-lgkey='→']"); await page.keyboard.type("F(x))")
-        f0 = await page.evaluate("[document.querySelector('[data-lgf=\"0\"]').value, document.activeElement.dataset.lgf, document.querySelector('[data-lgread=\"0\"]').textContent]")
-        check(f0[0] == "H → ∀x(M(x) → F(x))" and f0[1] == "0" and f0[2] == "", f"the keys type at the cursor and the field keeps the cursor; a formula typed in symbols needs no reading back ({f0})")
+        await page.click("[data-lgkey='→']"); await page.keyboard.type("H(x))")
+        f0 = await page.evaluate("[document.querySelector('[data-lgf=\"0\"]').value, document.activeElement.dataset.lgf, document.querySelector('[data-lgread=\"0\"]').textContent, LAB.rows[0].auto]")
+        check(f0[0] == "P → ∀x(M(x) → H(x))" and f0[1] == "0" and f0[2] == "" and f0[3] is True,
+              f"the keys type at the cursor and the field keeps the cursor; typed the same as the words give, it follows them again ({f0})")
         await page.fill("[data-lgf='1']", "~M(p) & forall x F(x)")
         rd = await page.inner_text("[data-lgread='1']")
         check(rd == "Reads as ¬M(p) ∧ ∀x F(x)", f"a formula typed in ASCII and words shows how it reads ({rd!r})")
-        await page.fill("[data-lgf='1']", "M(p)"); await page.fill("[data-lgf='c']", "F(p)")
+        sug = await page.evaluate("[LAB.rows[1].auto, document.querySelector('[data-lgfrom=\"1\"]').textContent]")
+        await page.fill("[data-lgx='1']", "This pain is a mental state!")
+        kept = await page.input_value("[data-lgf='1']")
+        check(sug[0] is False and "From the words: M(p)" in sug[1] and kept == "~M(p) & forall x F(x)", f"a formula you write is yours: editing the words leaves it, with the words' formula offered ({sug}, {kept!r})")
         miss = await page.evaluate("[...document.querySelectorAll('#lgmissing [data-lgdadd]')].map((b) => b.dataset.lgdadd)")
-        check(sorted(miss) == ["F", "H", "M", "p"], f"the dictionary offers the symbols it lacks ({miss})")
+        check(miss == ["F"], f"the dictionary offers the symbols it lacks ({miss})")
+        await page.click("[data-lguse='1']")
+        check(await page.input_value("[data-lgf='1']") == "M(p)" and await page.evaluate("LAB.rows[1].auto"), "Use this puts the words' formula back, and it follows them again")
+        await page.fill("[data-lgx='1']", "This pain is a mental state.")
         out = await page.inner_text("#lgout")
-        check("Not valid" in out and "H" in out and "is false" in out, f"with two premises, not valid, with the counterexample ({out[:160]!r})")
-        await page.click("[data-lgdadd='H']"); await page.keyboard.type("Physicalism is true")
+        check("Not valid" in out and "P (Physicalism is true) is false" in out, f"with two premises, not valid, with the counterexample ({out[:200]!r})")
         await page.click("[data-lgadd='1']"); await page.wait_for_selector("[data-lgx='2']")
-        await page.keyboard.type("Physicalism is true."); await page.fill("[data-lgf='2']", "H")
+        await page.keyboard.type("Physicalism is true.")
+        check(await page.input_value("[data-lgf='2']") == "P", "a premise you add is written from its words as you type")
         out = await page.inner_text("#lgout")
-        check("Valid." in out and "P3 is needed, and it is one you supplied" in out and "H → F(p)" in out and "if “Physicalism is true”, then “This pain is physical”" in out,
+        check("Valid." in out and "P3 is needed, and it is one you supplied" in out and "P → H(p)" in out and "if “Physicalism is true”, then “This pain is physical”" in out,
               f"the supplied premise: valid, and P3 is needed, with the conditional the rest give ({out[:400]!r})")
-        check("H (Physicalism is true) is false" in out and "P1 and P2 are each needed" in out and "Without it the other premises" not in out.split("P3 is needed")[0],
-              "the counterexample names what H stands for; the text's own premises get one line saying they are needed")
+        check("P (Physicalism is true) is false" in out and "P1 and P2 are each needed" in out and "Without it the other premises" not in out.split("P3 is needed")[0],
+              "the counterexample names what P stands for; the text's own premises get one line saying they are needed")
+        await page.evaluate("document.querySelector('[data-lgds=\"2\"]').focus()"); await page.fill("[data-lgds='2']", "F")
+        await page.evaluate("document.activeElement.blur()"); await page.wait_for_timeout(100)
+        ren = await page.evaluate("[['0', '1', '2', 'c'].map((k) => document.querySelector(`[data-lgf='${k}']`).value), LAB.d.length]")
+        ren.append(await page.evaluate("LAB.d.map((e) => e.join('=') + (e.auto ? '*' : ''))"))
+        check(ren[:2] == [["P → ∀x(M(x) → F(x))", "M(p)", "P", "F(p)"], 4], f"changing a letter in the dictionary changes it in the formulas written from the words ({ren})")
+        await page.click("[data-lgf='c']"); await page.click("[data-lgguide='1']")
+        check(await page.evaluate("document.querySelector('#lgguide').open && document.querySelectorAll('#lgguide .lgg').length >= 18"), "the ? key opens the guide to what each symbol means")
 
         # 4 saved as you type, and after reloading
         await page.wait_for_timeout(700)
         n = await page.evaluate("JSON.parse(JSON.stringify(S.notes.get('arg')))")
         L = n.get("logic", {})
-        check(n["premises"][2] == "Physicalism is true." and L.get("f") == ["H → ∀x(M(x) → F(x))", "M(p)", "H"] and L.get("c") == "F(p)" and L.get("s") == [2] and ["H", "Physicalism is true"] in L.get("d", []) and L.get("at"),
+        check(n["premises"][2] == "Physicalism is true." and L.get("f") == ["P → ∀x(M(x) → F(x))", "M(p)", "P"] and L.get("c") == "F(p)" and L.get("s") == [2] and ["P", "Physicalism is true"] in L.get("d", []) and ["F", "… is physical"] in L.get("d", []) and L.get("at"),
               f"saved on the note: premise, formulas, the supplied mark, the dictionary, when it was finished ({L})")
         await page.goto(URL); await page.wait_for_function(READY)
         L2 = await page.evaluate("S.notes.get('arg').logic")
         check(L2 == L, "it is there after reloading")
         await page.evaluate("go({ screen: 'text', textId: 'b1' })"); await page.wait_for_timeout(200)
         card = await page.evaluate("[...document.querySelectorAll(\"[data-nid='arg'] .argf\")].map((e) => e.textContent)")
-        check(card == ["H → ∀x(M(x) → F(x))", "M(p)", "H", "F(p)"], f"the card shows each formula under its premise and the conclusion ({card})")
+        check(card == ["P → ∀x(M(x) → F(x))", "M(p)", "P", "F(p)"], f"the card shows each formula under its premise and the conclusion ({card})")
         await page.click("[data-nid='arg'] [data-lab='arg']"); await page.wait_for_selector(".lgprem")
         await page.fill("[data-lgf='c']", "F(p) ∧ M(p)")
         await page.evaluate("history.back()"); await page.wait_for_timeout(400)
         check(await page.evaluate("S.notes.get('arg').logic.c") == "F(p) ∧ M(p)", "leaving the Lab at once still saves what you typed")
         await page.evaluate("(async () => { const n = S.notes.get('arg'); await put('notes', 'arg', { ...n, logic: { ...n.logic, c: 'F(p)' } }); })()")
         md = await page.evaluate("notesMarkdown('b1')")
-        check("Symbols: " in md and "H = Physicalism is true" in md and "Formally: (1) H → ∀x(M(x) → F(x)), (2) M(p), (3) H ∴ F(p)" in md and "premise 3" in md and "check: valid" in md,
+        check("Symbols: " in md and "P = Physicalism is true" in md and "Formally: (1) P → ∀x(M(x) → F(x)), (2) M(p), (3) P ∴ F(p)" in md and "premise 3" in md and "check: valid" in md,
               "the Markdown export carries the symbols, the formulas, the supplied premise and the check")
         await page.evaluate("copyForClaude('b1', [], '')"); await page.wait_for_timeout(300)
         clip = await page.evaluate("navigator.clipboard.readText()")
-        check("Formally: (1) H → ∀x(M(x) → F(x))" in clip, "Copy for Claude carries the formal version")
+        check("Formally: (1) P → ∀x(M(x) → F(x))" in clip, "Copy for Claude carries the formal version")
 
         # 5 Edit note keeps each formula with its words
         await page.evaluate("noteSheet('arg')"); await page.wait_for_selector("#n-prem")
         await page.fill("#n-prem", "Physicalism is true.\nIf physicalism is true, every mental state is physical.\nThis pain is a mental state.")
         await page.click("#sheetroot button[type=submit]"); await page.wait_for_timeout(400)
         L3 = await page.evaluate("S.notes.get('arg').logic")
-        check(L3["f"] == ["H", "H → ∀x(M(x) → F(x))", "M(p)"] and L3["s"] == [0], f"reordering premises in Edit note keeps each formula and the supplied mark with its words ({L3['f']}, {L3.get('s')})")
+        check(L3["f"] == ["P", "P → ∀x(M(x) → F(x))", "M(p)"] and L3["s"] == [0], f"reordering premises in Edit note keeps each formula and the supplied mark with its words ({L3['f']}, {L3.get('s')})")
 
         # 6 backup and restore
         data = await page.evaluate("(async () => JSON.parse(JSON.stringify(await backupData())))()")

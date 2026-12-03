@@ -283,6 +283,330 @@ function lgStatus(n) {
   return LG_STATUS_CACHE.get(key);
 }
 
+/* ---------- from words to a formula ----------
+   lgwS reads an English sentence by the patterns introductory textbooks teach for translation (e.g. Magnus and Button, forall x:
+   Calgary): all / every / no / some / not all / only F are G, F who are H, everything / something / nothing, there is an F, a name
+   with is (not) G, is an F, is t (identity), is taller than t, a verb, a verb with a named object; not, it is not the case that,
+   and, but, or, either … or, neither … nor, if … then, only if, if and only if, unless; necessarily, possibly; and "if something
+   is F, it is G". It reads patterns, never meaning: anything else becomes a sentence letter standing for the whole sentence (a
+   concept marked fb). It returns a formula built of concepts ({ kind: S sentence, P one-place predicate, R relation, N name,
+   meaning, key }); lgwAll gives each concept a symbol, from the dictionary where an entry says the same thing (lgwKey), else a new
+   letter (lgwPick). */
+const LGW_IRREG = { men: "man", women: "woman", people: "person", children: "child", mice: "mouse", feet: "foot", teeth: "tooth", geese: "goose", gentlemen: "gentleman" };
+const LGW_FN = new Set(["if", "then", "is", "are", "was", "were", "am", "not", "and", "or", "nor", "all", "every", "each", "any", "some", "no", "none", "only", "either", "neither",
+  "both", "therefore", "unless", "but", "that", "who", "which", "there", "because", "since", "does", "do", "doesn't", "don't", "isn't", "aren't", "iff"]);
+const LGW_COP = new Set(["is", "are", "was", "were", "am", "isn't", "aren't", "wasn't", "weren't"]);
+const LGW_PRON = /^(?:i|we|you|he|she|it|they|one|this|that)$/i;
+const LGW_MODAL = /^(?:can|could|must|may|might|will|would|shall|should)$/i;
+const lgwSing = (w) => { const l = w.toLowerCase(); if (LGW_IRREG[l]) return LGW_IRREG[l]; if (l.length < 4 || /(?:ss|us|is)$/.test(l)) return l;
+  if (/[^aeiou]ies$/.test(l)) return l.slice(0, -3) + "y"; if (/(?:ches|shes|xes|sses|zes)$/.test(l)) return l.slice(0, -2); return l.endsWith("s") ? l.slice(0, -1) : l; };
+const lgwPlural = (w) => lgwSing(w) !== w.toLowerCase();
+const lgwLemma = (w) => { const l = w.toLowerCase(), irr = { has: "have", does: "do", goes: "go" }; if (irr[l]) return irr[l]; if (/(?:ss|us|is)$/.test(l)) return l;
+  if (/[^aeiou]ies$/.test(l)) return l.slice(0, -3) + "y"; if (/(?:sses|shes|ches|xes|zes|oes)$/.test(l)) return l.slice(0, -2); return l.endsWith("s") ? l.slice(0, -1) : l; };
+const lgw3sg = (w) => { const l = w.toLowerCase(); if (l === "have") return "has"; if (LGW_MODAL.test(l)) return l; if (/[^aeiou]y$/.test(l)) return l.slice(0, -1) + "ies";
+  return /(?:s|x|z|ch|sh|o)$/.test(l) ? l + "es" : l + "s"; };
+const lgwA = (w) => (/^(?:hour|honest|honou?r|heir)/i.test(w) || (/^[aeiou]/i.test(w) && !/^(?:uni|use|usu|eu|one|once|u[bcfhjkqrstvz][aeiou])/i.test(w)) ? "an" : "a");
+const lgwCap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const lgwNeg = (a) => ({ op: "¬", a });
+const lgwBin = (op, a, b) => ({ op, a, b });
+// What a meaning says, reduced so that "… is a man", "… are men" and "man" match, and "… fears death" matches "fear death".
+function lgwKey(kind, m) {
+  let s = String(m || "").toLowerCase().replace(/\.\.\./g, "…").replace(/[.,;:!?"“”()]+/g, " ").replace(/\s+/g, " ").trim();
+  if (kind === "N") return s.replace(/^(?:the|this|that|a|an)\s+/, "");
+  if (kind === "S") return s;
+  let w = s.replace(/…/g, " … ").replace(/\s+/g, " ").trim().replace(/^…\s*/, "").replace(/\s*…$/, "").split(" ").filter(Boolean);
+  if (/^(?:is|are|am|be)$/.test(w[0] || "")) {
+    const pl = w[0] === "are"; w = w.slice(1); if (/^(?:a|an)$/.test(w[0] || "")) w = w.slice(1);
+    if (pl && w.length) w[w.length - 1] = lgwSing(w[w.length - 1]);
+    return w.join(" ");
+  }
+  if (w.length) w[0] = lgwLemma(w[0]);
+  return w.join(" ");
+}
+const lgwC = (kind, meaning, fb) => ({ kind, meaning, key: lgwKey(kind, meaning), fb: !!fb });
+const lgwName = (t) => lgwC("N", t.replace(/^(The|This|That|These|Those|My|His|Her|Its|Their|Our|Your)\s/, (d) => d.toLowerCase()));
+function lgwClean(s) {
+  s = String(s || "").replace(/\(mine\)/gi, "").replace(/[‘’]/g, "'").replace(/[“”"]/g, "").replace(/\s+/g, " ").trim().replace(/[.!?;:]+$/, "").trim();
+  let was;
+  do { was = s; s = s.replace(/^(?:therefore|thus|hence|so|consequently|accordingly|and so|it follows that|we can conclude that|this means that)\b,?\s*/i, "").replace(/^∴\s*/, ""); } while (s && s !== was);
+  return s.trim();
+}
+// A noun phrase as a restriction on x: "man" → H(x), "men who are wise" → H(x) ∧ W(x); "thing that is F" → F(x). Null if it isn't one.
+function lgwNP(np, atStart = false) {
+  np = np.trim().replace(/^(?:a|an|the)\s+/i, "");
+  let rel = null; const m = np.match(/^(.+?)\s+(?:who|that|which)\s+(.+)$/i);
+  if (m) { np = m[1]; rel = m[2]; }
+  const w = np.split(" ").filter(Boolean);
+  if (!w.length || w.length > 4 || w.some((x) => LGW_FN.has(x.toLowerCase()) || !/^[\p{L}'-]+$/u.test(x))) return null;
+  const relF = rel ? lgwRel(rel) : null; if (rel && !relF) return null;
+  let head = null;
+  if (!/^(?:things?|ones?)$/i.test(np)) {
+    const ws = w.map((x, j) => (j === 0 && atStart ? x.toLowerCase() : x)), last = ws[ws.length - 1], sg = lgwSing(last);
+    const noun = [...ws.slice(0, -1), /^\p{Lu}/u.test(last) ? lgwCap(sg) : sg].join(" ");
+    head = lgwC("P", `… is ${lgwA(noun)} ${noun}`);
+  }
+  if (!head && !relF) return null;
+  return (t) => { const a = head ? { p: head, args: [t] } : null, b = relF ? relF(t) : null; return a && b ? lgwBin("∧", a, b) : a || b; };
+}
+// a relative clause: "are wise", "is not a god", "fear death"
+function lgwRel(t) {
+  const w = t.trim().split(" ");
+  if (LGW_COP.has((w[0] || "").toLowerCase())) {
+    const cop = w[0].toLowerCase(); let rest = w.slice(1), neg = /n't$/.test(cop);
+    if (/^not$/i.test(rest[0] || "")) { neg = true; rest = rest.slice(1); }
+    return lgwPred(rest.join(" "), /^(?:are|were|aren't|weren't)$/.test(cop) ? "are" : "is", neg);
+  }
+  return lgwVP(t, true);
+}
+// what comes after "is": "mortal", "a man", "not wise and not rich", "neither wise nor rich", "Plato", "taller than Plato"
+function lgwPred(t, cop, neg = false) {
+  t = t.trim();
+  if (/^not\s/i.test(t)) { neg = !neg; t = t.slice(4).trim(); }
+  let m, op = null, parts;
+  if ((m = t.match(/^neither\s+(.+?)\s+nor\s+(.+)$/i))) { op = "nor"; parts = [m[1], m[2]]; }
+  else if ((m = t.match(/^either\s+(.+?)\s+or\s+(.+)$/i))) { op = "∨"; parts = [m[1], m[2]]; }
+  else if ((m = t.match(/^both\s+(.+?)\s+and\s+(.+)$/i))) { op = "∧"; parts = [m[1], m[2]]; }
+  else if ((m = t.match(/^(.+?),?\s+or\s+(.+)$/i))) { op = "∨"; parts = [m[1], m[2]]; }
+  else if ((m = t.match(/^(.+?),?\s+(?:and|but)\s+(.+)$/i))) { op = "∧"; parts = [m[1], m[2]]; }
+  if (op) {
+    const A = lgwPred(parts[0], cop), B = lgwPred(parts[1], cop); if (!A || !B) return null;
+    if (op === "nor") return (x) => lgwBin("∧", lgwNeg(A(x)), lgwNeg(B(x)));
+    if (neg) return op === "∨" ? (x) => lgwNeg(lgwBin("∨", A(x), B(x))) : (x) => lgwBin("∧", lgwNeg(A(x)), B(x)); // "is not wise or rich" denies both; "is not wise and rich" the first
+    return (x) => lgwBin(op, A(x), B(x));
+  }
+  const a = lgwPredAtom(t, cop); if (!a) return null;
+  return neg ? (x) => lgwNeg(a(x)) : a;
+}
+function lgwPredAtom(t, cop) {
+  let w = t.split(" ").filter(Boolean);
+  if (!w.length || w.length > 6 || w.some((x) => /^(?:if|then|is|are|was|were|am|unless|because|since|that|who|which|not|iff)$/i.test(x) || !/^[\p{L}'’-]+$/u.test(x))) return null;
+  // a capitalized word at the end is a name (not straight after a/an, and not a word like Athenian): identity or a relation
+  let k = w.length; while (k > 0 && /^\p{Lu}/u.test(w[k - 1])) k--;
+  const adjLike = k === w.length - 1 && k === 0 && (/(?:ian|ean|an|ese|ish|ic|ist|ite)$/.test(w[k]) || (cop === "are" && lgwPlural(w[k])));
+  if (k < w.length && !(k > 0 && /^(?:a|an)$/i.test(w[k - 1])) && !adjLike) {
+    const n = lgwName(w.slice(k).join(" ")), pre = w.slice(0, k);
+    if (!pre.length || /^(?:the same (?:thing |person )?as|identical (?:to|with))$/i.test(pre.join(" "))) return (x) => ({ eq: [x, { n }] });
+    let mid = pre.map((x) => x.toLowerCase());
+    if (cop === "are") { const j = mid.findIndex(lgwPlural); if (j >= 0) { mid[j] = lgwSing(mid[j]); if (j === 0) mid.unshift(lgwA(mid[0])); } }
+    const c = lgwC("R", `… is ${mid.join(" ")} …`);
+    return (x) => ({ p: c, args: [x, { n }] });
+  }
+  let noun = false;
+  if (/^(?:a|an)$/i.test(w[0])) { noun = true; w = w.slice(1); }
+  if (!w.length) return null;
+  if (cop === "are") { const l = w[w.length - 1], s = lgwSing(l); if (s !== l.toLowerCase()) { w = [...w.slice(0, -1), /^\p{Lu}/u.test(l) ? lgwCap(s) : s]; noun = true; } }
+  const pt = w.join(" "), c = lgwC("P", noun ? `… is ${lgwA(pt)} ${pt}` : `… is ${pt}`);
+  return (x) => ({ p: c, args: [x] });
+}
+// a verb phrase: "fears death", "does not fear death", "cannot think", "loves Plato"
+function lgwVP(t, plural) {
+  t = t.trim(); let m;
+  if ((m = t.match(/^(.+?),?\s+(and|or|but)\s+(.+)$/i))) {
+    const A = lgwVP(m[1], plural), B = lgwVP(m[3], plural); if (!A || !B) return null;
+    const op = /^or$/i.test(m[2]) ? "∨" : "∧"; return (x) => lgwBin(op, A(x), B(x));
+  }
+  let neg = false, w = t.split(" ").filter(Boolean), base = plural;
+  const l0 = (w[0] || "").toLowerCase();
+  if (/^(?:does|do|did)$/.test(l0) && /^not$/i.test(w[1] || "")) { neg = true; w = w.slice(2); base = true; }
+  else if (/^(?:doesn't|don't|didn't)$/.test(l0)) { neg = true; w = w.slice(1); base = true; }
+  else if (/^(?:cannot|can't)$/.test(l0)) { neg = true; w = ["can", ...w.slice(1)]; }
+  else if (l0 === "won't") { neg = true; w = ["will", ...w.slice(1)]; }
+  else if (/^(?:shouldn't|couldn't|wouldn't|mustn't)$/.test(l0)) { neg = true; w = [l0.replace("n't", ""), ...w.slice(1)]; }
+  else if (LGW_MODAL.test(l0) && /^not$/i.test(w[1] || "")) { neg = true; w = [l0, ...w.slice(2)]; }
+  else if (l0 === "never") { neg = true; w = w.slice(1); }
+  if (!w.length || w.length > 7 || LGW_COP.has(w[0].toLowerCase()) || w.some((x) => /^(?:if|then|unless|because|since|not|that|who|which|iff)$/i.test(x) || !/^[\p{L}'’-]+$/u.test(x))) return null;
+  let k = w.length; while (k > 1 && /^\p{Lu}/u.test(w[k - 1])) k--;
+  const verb = w[0].toLowerCase(), words = [base && !LGW_MODAL.test(verb) ? lgw3sg(verb) : verb, ...w.slice(1, k).map((x) => x.toLowerCase())];
+  let f;
+  if (k < w.length) { const c = lgwC("R", `… ${words.join(" ")} …`), n = lgwName(w.slice(k).join(" ")); f = (x) => ({ p: c, args: [x, { n }] }); }
+  else { const c = lgwC("P", `… ${words.join(" ")}`); f = (x) => ({ p: c, args: [x] }); }
+  return neg ? (x) => lgwNeg(f(x)) : f;
+}
+// A name the subject can be: one to four words with no logical words in them.
+function lgwNameOk(t) {
+  const w = t.trim().split(" ").filter(Boolean);
+  if (!w.length || w.length > 4 || w.some((x) => LGW_FN.has(x.toLowerCase()) || !/^[\p{L}'’-]+$/u.test(x))) return null;
+  if (w.length === 1 && LGW_PRON.test(w[0])) return null;
+  return lgwName(w.join(" "));
+}
+// The subject with what is said of it (P: term → formula). In "if something is F, it is G" (ctx.donkey) the subject's x stays free.
+function lgwSubj(subj, P, plural, ctx) {
+  const s = subj.trim(); let m;
+  const all = (r) => { const R = r("x"); return { q: "∀", x: "x", a: R ? lgwBin("→", R, P("x")) : P("x") }; };
+  if (ctx.donkey) {
+    if (/^(?:something|anything|someone|anyone|somebody|anybody|it|he|she|they|whatever|whoever)$/i.test(s)) return { open: P("x") };
+    if ((m = s.match(/^(?:a|an|any)\s+(.+)$/i))) { const r = lgwNP(m[1]); if (!r) return null; return { open: lgwBin("∧", r("x"), P("x")) }; }
+    return null;
+  }
+  if ((m = s.match(/^(every|any|some|no)(?:thing|one|body)\s+(?:who|that|which)\s+(.+)$/i))) {
+    const r = lgwNP(`thing that ${m[2]}`); if (!r) return null; const q = m[1].toLowerCase();
+    return q === "some" ? { q: "∃", x: "x", a: lgwBin("∧", r("x"), P("x")) } : q === "no" ? { q: "∀", x: "x", a: lgwBin("→", r("x"), lgwNeg(P("x"))) } : all(r);
+  }
+  if (/^(?:everything|everyone|everybody|all things|anything|anyone|anybody)$/i.test(s)) return { q: "∀", x: "x", a: P("x") };
+  if (/^(?:something|someone|somebody)$/i.test(s)) return { q: "∃", x: "x", a: P("x") };
+  if (/^(?:nothing|no one|no-one|nobody)$/i.test(s)) return lgwNeg({ q: "∃", x: "x", a: P("x") });
+  if ((m = s.match(/^not (?:all|every|each)\s+(?:of the\s+|the\s+)?(.+)$/i))) { const r = lgwNP(m[1]); return r && lgwNeg(all(r)); }
+  if ((m = s.match(/^(?:all|every|each|any)\s+(?:of the\s+|the\s+)?(.+)$/i))) { const r = lgwNP(m[1]); return r && all(r); }
+  if ((m = s.match(/^(?:no|none of the)\s+(.+)$/i))) { const r = lgwNP(m[1]); return r && { q: "∀", x: "x", a: lgwBin("→", r("x"), lgwNeg(P("x"))) }; }
+  if ((m = s.match(/^(?:some|at least one|a few|several)\s+(?:of the\s+)?(.+)$/i))) { const r = lgwNP(m[1]); return r && { q: "∃", x: "x", a: lgwBin("∧", r("x"), P("x")) }; }
+  if ((m = s.match(/^only\s+(?:the\s+)?(.+)$/i))) { const r = lgwNP(m[1]); return r && { q: "∀", x: "x", a: lgwBin("→", P("x"), r("x")) }; }
+  // names, joined by and / or / nor; or a bare plural, "men are mortal", read as all
+  let t = s.replace(/^both\s+/i, ""), conj = "∧", items;
+  if ((m = t.match(/^neither\s+(.+?)\s+nor\s+(.+)$/i))) { items = [m[1], m[2]]; conj = "nor"; }
+  else if ((m = t.match(/^either\s+(.+?)\s+or\s+(.+)$/i))) { items = [m[1], m[2]]; conj = "∨"; }
+  else if (/\s(?:and|or)\s/i.test(t)) { conj = /\sor\s/i.test(t) ? "∨" : "∧"; items = t.split(/,?\s+(?:and|or)\s+|,\s*/i); }
+  else items = [t];
+  if (items.length === 1 && plural && !/^(?:the|these|those|my|his|her|its|their|our|your)\s/i.test(t) && lgwPlural(t.replace(/\s+(?:who|that|which)\s.*$/i, "").split(" ").pop())) { const r = lgwNP(t, true); if (r) return all(r); }
+  const names = items.map(lgwNameOk); if (names.some((x) => !x)) return null;
+  const parts = names.map((n) => P({ n }));
+  return conj === "nor" ? parts.map(lgwNeg).reduce((a, b) => lgwBin("∧", a, b)) : parts.reduce((a, b) => lgwBin(conj, a, b));
+}
+// One clause: a subject, then "is …" or a verb. Null when it isn't one.
+function lgwClause(s, ctx) {
+  let m;
+  if (!ctx.donkey && (m = s.match(/^there (?:is|are|exists?)\s+(.+)$/i))) {
+    let np = m[1], neg = false;
+    if (/^(?:no|not any|not an?)\s/i.test(np)) { neg = true; np = np.replace(/^(?:no|not any|not an?)\s+/i, ""); }
+    else np = np.replace(/^(?:an?|some|at least one)\s+/i, "");
+    np = np.replace(/^(?:something|someone|somebody)\s+(that|who|which)\s/i, "thing $1 ");
+    const r = lgwNP(np); if (!r) return null;
+    const e = { q: "∃", x: "x", a: r("x") }; return neg ? lgwNeg(e) : e;
+  }
+  const w = s.split(" ").filter(Boolean);
+  // the main "is": in "men who are wise are happy" it is the second one
+  let ci = w.findIndex((x) => LGW_COP.has(x.toLowerCase()));
+  const ri = w.findIndex((x) => /^(?:who|that|which)$/i.test(x));
+  if (ci > 0 && ri >= 0 && ri < ci && ri === ci - 1) ci = w.findIndex((x, j) => j > ci && LGW_COP.has(x.toLowerCase()));
+  if (ci > 0) {
+    const cop = w[ci].toLowerCase(); let rest = w.slice(ci + 1), neg = /n't$/.test(cop);
+    if (/^not$/i.test(rest[0] || "")) { neg = true; rest = rest.slice(1); }
+    else if (/^no$/i.test(rest[0] || "") && rest.length > 1) { neg = true; rest = [lgwA(rest[1]), ...rest.slice(1)]; }
+    const plural = /^(?:are|were|aren't|weren't)$/.test(cop), subj = w.slice(0, ci).join(" "), restS = rest.join(" ");
+    if (!restS) return null;
+    // "physicalism is true": a sentence letter for the claim
+    if (!ctx.donkey && /^(?:true|false|the case)$/i.test(restS) && lgwNameOk(subj)) {
+      const a = { v: lgwC("S", lgwCap(`${subj} is true`)) }; return /^false$/i.test(restS) !== neg ? lgwNeg(a) : a;
+    }
+    const P = lgwPred(restS, plural ? "are" : "is", neg); if (!P) return null;
+    return lgwSubj(subj, P, plural, ctx);
+  }
+  if (ci === 0) return null;
+  // no "is": a verb phrase after the subject
+  const isV = (x) => /^(?:does|do|did|doesn't|don't|didn't|cannot|can't|won't|never|shouldn't|couldn't|wouldn't|mustn't)$/i.test(x) || LGW_MODAL.test(x)
+    || (/[^s]s$/i.test(x) && lgwLemma(x) !== x.toLowerCase());
+  let q = s.match(/^(not all|not every|all|every|each|any|no|some|at least one|only|everything|everyone|everybody|something|someone|somebody|nothing|nobody|no one|anything|anyone)\s+(.+)$/i), k, subj, plural = false;
+  if (q) {
+    const qw = q[1].toLowerCase(), tail = q[2].split(" ");
+    if (/(?:thing|one|body)$/.test(qw)) { subj = q[1]; k = 0; }
+    else {
+      const singular = /^(?:every|each|any|at least one)$/.test(qw) || (qw === "no" && tail.length > 1 && isV(tail[1]) && !lgwPlural(tail[0]));
+      if (singular) { k = tail.findIndex((x, j) => j > 0 && isV(x)); }
+      else { const j = tail.findIndex(lgwPlural); k = j >= 0 ? j + 1 : -1; plural = true; }
+      if (k <= 0 || k >= tail.length) return null;
+      subj = `${q[1]} ${tail.slice(0, k).join(" ")}`;
+    }
+    const vp = lgwVP(tail.slice(k).join(" "), plural); if (!vp) return null;
+    return lgwSubj(subj, vp, plural, ctx);
+  }
+  if (/^(?:the|this|that|these|those|my|his|her|its|their|our|your)$/i.test(w[0]) || (ctx.donkey && /^(?:an?|any)$/i.test(w[0]))) { k = w.findIndex((x, j) => j > 1 && isV(x)); plural = /^(?:these|those)$/i.test(w[0]); }
+  else if (ctx.donkey && LGW_PRON.test(w[0])) { k = 1; plural = /^they$/i.test(w[0]); }
+  else { k = 1; while (k < w.length && /^\p{Lu}/u.test(w[k])) k++; }
+  if (k <= 0 || k >= w.length || /^(?:and|or|nor)$/i.test(w[k])) return null;
+  const vp = lgwVP(w.slice(k).join(" "), plural); if (!vp) return null;
+  return lgwSubj(w.slice(0, k).join(" "), vp, plural, ctx);
+}
+// "if something is a man, it is mortal": ∀x(H(x) → M(x))
+function lgwDonkey(ant, cons) {
+  if (!/^(?:something|anything|someone|anyone|somebody|anybody|an?|any|whatever|whoever)\s/i.test(ant) || !/^(?:it|he|she|they)\s/i.test(cons)) return null;
+  const A = lgwClause(ant, { donkey: true }), B = lgwClause(cons, { donkey: true });
+  return A && B && A.open && B.open ? { q: "∀", x: "x", a: lgwBin("→", A.open, B.open) } : null;
+}
+// A whole sentence: connectives first, then a clause, else one letter for all of it.
+function lgwS(src, ctx = {}) {
+  const s = lgwClean(src); if (!s) return null;
+  const S = (t) => lgwS(t, ctx);
+  let m;
+  if ((m = s.match(/^(?:it is not the case that|it isn't the case that|it is false that|it is not true that|it isn't true that)\s+(.+)$/i))) return lgwNeg(S(m[1]));
+  if ((m = s.match(/^it is (?:true|the case) that\s+(.+)$/i))) return S(m[1]);
+  if ((m = s.match(/^(?:necessarily|it is necessary that|it is necessarily (?:true|the case) that|it must be (?:true|the case) that),?\s+(.+)$/i))) return { op: "□", a: S(m[1]) };
+  if ((m = s.match(/^(?:possibly|it is possible that),?\s+(.+)$/i))) return { op: "◇", a: S(m[1]) };
+  if ((m = s.match(/^if\s+(.+)$/i))) {
+    const body = m[1]; let ant, cons;
+    const t = body.match(/,?\s+then\s+/i);
+    if (t) { ant = body.slice(0, t.index); cons = body.slice(t.index + t[0].length); }
+    else { const k = body.indexOf(","); if (k > 0) { ant = body.slice(0, k); cons = body.slice(k + 1); } }
+    if (ant && cons && ant.trim() && cons.trim()) return lgwDonkey(lgwClean(ant), lgwClean(cons)) || lgwBin("→", S(ant), S(cons));
+  }
+  if ((m = s.match(/^unless\s+(.+?),\s*(.+)$/i))) return lgwBin("∨", S(m[2]), S(m[1]));
+  if ((m = s.match(/^(?:although|though)\s+(.+?),\s*(.+)$/i))) return lgwBin("∧", S(m[1]), S(m[2]));
+  const c = lgwClause(s, ctx); if (c) return c;
+  const split = (re) => { const x = s.match(re); return x && x.index > 0 ? [s.slice(0, x.index), s.slice(x.index + x[0].length)] : null; };
+  let p;
+  if ((p = split(/,?\s+(?:if and only if|iff|just in case|exactly when)\s+/i))) return lgwBin("↔", S(p[0]), S(p[1]));
+  if ((p = split(/,?\s+only if\s+/i))) return lgwBin("→", S(p[0]), S(p[1]));
+  if ((p = split(/,?\s+(?:if|provided that|given that|whenever)\s+/i))) return lgwBin("→", S(p[1]), S(p[0]));
+  if ((p = split(/,?\s+unless\s+/i))) return lgwBin("∨", S(p[0]), S(p[1]));
+  if (/^neither\s/i.test(s) && (p = split(/,?\s+nor\s+/i))) return lgwBin("∧", lgwNeg(S(p[0].replace(/^neither\s+/i, ""))), lgwNeg(S(p[1])));
+  if ((p = split(/,?\s+or\s+/i))) return lgwBin("∨", S(p[0].replace(/^either\s+/i, "")), S(p[1]));
+  if ((p = split(/,?\s+(?:and|but|yet|whereas)\s+|;\s+/i))) return lgwBin("∧", S(p[0].replace(/^both\s+/i, "")), S(p[1]));
+  return { v: lgwC("S", lgwCap(s), true) };
+}
+// The kinds and keys a dictionary entry answers to: a lowercase symbol is a name; a capital with one … a predicate, with two a
+// relation; a capital with no … a sentence (or, leniently, a predicate). e.k0: the keys it had before you reworded it this visit.
+function lgwEntryKeys(e) {
+  const sym = String(e[0] || "").trim(), m = String(e[1] || "");
+  if (!m.trim() || !/^\p{L}[0-9′']*$/u.test(sym)) return [];
+  const out = [...(e.k0 || [])];
+  if (e.kind) return [...out, `${e.kind}:${lgwKey(e.kind, m)}`]; // one the Lab added this visit answers only to what it was made for
+  if (/^\p{Ll}/u.test(sym)) { if (!/^[xyz]$/.test(sym)) out.push("N:" + lgwKey("N", m)); return out; }
+  const dots = (m.match(/…|\.\.\./g) || []).length;
+  if (!dots) out.push("S:" + lgwKey("S", m), "P:" + lgwKey("P", m)); else out.push(dots === 1 ? "P:" + lgwKey("P", m) : "R:" + lgwKey("R", m));
+  return out;
+}
+// A fresh letter for a concept: the first letter of its words where free, then their other letters, then the alphabet.
+function lgwPick(c, taken) {
+  const low = c.kind === "N", words = c.meaning.replace(/…|\.\.\./g, " ").split(/[^\p{L}]+/u).filter((w) => w && !/^(?:is|are|a|an|the|this|that|these|those|of|to|in|and|or|not|be|true)$/i.test(w));
+  const ok = (s) => /^\p{L}$/u.test(s) && !taken.has(s) && !(low && /^[xyz]$/.test(s));
+  for (const ch of [...words.map((w) => w[0]), ...words.join("").split(""), ..."ABCDEFGHIJKLMNOPQRSTUVW"]) { const s = low ? ch.toLowerCase() : ch.toUpperCase(); if (ok(s)) return s; }
+  const first = (words.join("")[0] || "a")[low ? "toLowerCase" : "toUpperCase"]();
+  for (let i = 2; ; i++) if (!taken.has(first + i)) return first + i;
+}
+const lgwKc = (c) => `${c.kind}:${c.key}`;
+// Every sentence of an argument at once, so a word means one symbol throughout. auto[j]: sentence j's formula follows its words, so
+// the dictionary gets the symbols it uses; the others only get a suggestion. manual: the formulas you wrote (their letters stay
+// yours). With keepD the dictionary is left as it is (you are typing in it); else entries the Lab added and nothing uses go.
+function lgwAll(texts, auto, d, manual, keepD) {
+  const trees = texts.map((t) => { try { return lgwS(t); } catch { return null; } });
+  const seen = new Map(), autoKeys = new Set();
+  const walk = (n, j) => {
+    if (!n) return;
+    const add = (c) => { const k = lgwKc(c); if (!seen.has(k)) seen.set(k, c); if (auto[j]) autoKeys.add(k); };
+    if (n.v) add(n.v); else if (n.p) { add(n.p); n.args.forEach((t) => t.n && add(t.n)); } else if (n.eq) n.eq.forEach((t) => t.n && add(t.n));
+    else if (n.q) walk(n.a, j); else { walk(n.a, j); if (n.b) walk(n.b, j); }
+  };
+  trees.forEach(walk);
+  const mine = new Set();
+  manual.forEach((f) => { try { if (String(f || "").trim()) { const g = lgSig([lgParse(f)]); [...g.letters, ...g.preds.keys(), ...g.names].forEach((x) => mine.add(x)); } } catch {} });
+  const D = keepD ? d : d.filter((e) => !e.auto || lgwEntryKeys(e).some((k) => autoKeys.has(k)) || mine.has(String(e[0]).trim()));
+  const ix = new Map();
+  for (const e of [...D.filter((e) => !e.auto), ...D.filter((e) => e.auto)]) for (const k of lgwEntryKeys(e)) if (!ix.has(k)) ix.set(k, e);
+  const taken = new Set([...D.map((e) => String(e[0]).trim()), ...mine, "x", "y", "z"]), sym = new Map(), added = [];
+  for (const [k, c] of seen) {
+    const e = ix.get(k); if (e) { sym.set(k, String(e[0]).trim()); continue; }
+    const s = lgwPick(c, taken); taken.add(s); sym.set(k, s);
+    if (!keepD && autoKeys.has(k)) { const ne = [s, c.meaning]; ne.auto = true; ne.kind = c.kind; added.push(ne); }
+  }
+  const T = (t) => (typeof t === "string" ? t : sym.get(lgwKc(t.n)));
+  const conv = (n) => (n.v ? { v: sym.get(lgwKc(n.v)) } : n.p ? { p: sym.get(lgwKc(n.p)), args: n.args.map(T) } : n.eq ? { eq: n.eq.map(T) }
+    : n.q ? { q: n.q, x: n.x, a: conv(n.a) } : n.b ? { op: n.op, a: conv(n.a), b: conv(n.b) } : { op: n.op, a: conv(n.a) });
+  const f = trees.map((n) => { if (!n) return ""; try { const s = lgShow(conv(n)); lgParse(s); return s; } catch { return ""; } });
+  const fb = trees.map((n) => { const out = new Set(), w = (m) => { if (!m) return; if (m.v && m.v.fb) out.add(sym.get(lgwKc(m.v))); if (m.op) { w(m.a); w(m.b); } if (m.q) w(m.a); }; w(n); return [...out]; });
+  return { f, fb, d: keepD ? d : [...D, ...added] };
+}
+// For the tests and the console: sentences to formulas with a fresh dictionary.
+function lgFromWords(texts, d = []) { const r = lgwAll(texts, texts.map(() => true), d.map((e) => e.slice()), [], false); return { f: r.f, d: r.d.map((e) => e.slice()) }; }
+const lgSame = (a, b) => { try { return lgShow(lgParse(a)) === lgShow(lgParse(b)); } catch { return false; } };
+
 /* ---------- the Logic Lab's screens ----------
    `logic` lists your Argument notes with their state; `lab` is one of them (S.labId: a note's id, or "ex:<k>" for an example,
    which is never saved). The Lab saves as you type, quietly, without drawing the screen again. */
@@ -290,18 +614,46 @@ const LG_EXAMPLES = [
   { n: "Physicalism and pain", from: "An invented example, from the proposal for the Logic Lab",
     passage: "If physicalism is true, every mental state is physical. Pain is a mental state. Therefore, pain is physical.",
     rows: [{ x: "If physicalism is true, every mental state is physical.", f: "H → ∀x(M(x) → F(x))" }, { x: "This pain is a mental state.", f: "M(p)" }, { x: "Physicalism is true.", f: "H", s: true }],
-    c: { x: "This pain is physical.", f: "F(p)" }, d: [["H", "Physicalism is true"], ["M", "… is a mental state"], ["F", "… is physical"], ["p", "a particular pain"]] },
+    c: { x: "This pain is physical.", f: "F(p)" }, d: [["H", "Physicalism is true"], ["M", "… is a mental state"], ["F", "… is physical"], ["p", "this pain"]] },
   { n: "Socrates is mortal", from: "The traditional textbook syllogism, in no text of Plato's or Aristotle's",
     passage: "All men are mortal. Socrates is a man. Therefore Socrates is mortal.",
     rows: [{ x: "All men are mortal.", f: "∀x(H(x) → M(x))" }, { x: "Socrates is a man.", f: "H(s)" }],
-    c: { x: "Socrates is mortal.", f: "M(s)" }, d: [["H", "… is a human being"], ["M", "… is mortal"], ["s", "Socrates"]] },
+    c: { x: "Socrates is mortal.", f: "M(s)" }, d: [["H", "… is a man"], ["M", "… is mortal"], ["s", "Socrates"]] },
   { n: "Some, therefore all?", from: "An invented example of an invalid quantifier step",
     passage: "Some philosophers are rationalists. Spinoza is a philosopher. So Spinoza is a rationalist.",
     rows: [{ x: "Some philosophers are rationalists.", f: "∃x(P(x) ∧ R(x))" }, { x: "Spinoza is a philosopher.", f: "P(s)" }],
     c: { x: "Spinoza is a rationalist.", f: "R(s)" }, d: [["P", "… is a philosopher"], ["R", "… is a rationalist"], ["s", "Spinoza"]] },
 ];
 const LG_KEYS = ["¬", "∧", "∨", "→", "↔", "∀", "∃", "(", ")", ",", "x", "y", "=", "≠", "⊕", "⊥", "⊤", "□", "◇"];
-let LAB = null; // the argument on the Lab's screen: { id, rows: [{ x, f, s }], c: { x, f }, d: [[symbol, meaning]], field }
+// What each symbol means, for the guide (Logic Lab and the Lab's ? key): symbol, its reading, English that it renders, how it works.
+const LG_GUIDE = [
+  ["¬", "not", "Socrates is not wise: ¬W(s). It is not the case that P: ¬P.", "True when what follows it is false."],
+  ["∧", "and", "P and Q; P but Q; although P, Q: P ∧ Q.", "True when both sides are true."],
+  ["∨", "or", "P or Q; either P or Q; P unless Q: P ∨ Q.", "True when at least one side is true, both included."],
+  ["⊕", "exclusive or", "P or Q, but not both: P ⊕ Q.", "True when exactly one side is true."],
+  ["→", "if … then", "If P, then Q; Q if P; P only if Q: P → Q.", "False only when the left side is true and the right side false. Watch the direction: “P only if Q” is P → Q, while “P if Q” is Q → P."],
+  ["↔", "if and only if", "P if and only if Q; P just in case Q: P ↔ Q.", "True when both sides are true or both are false."],
+  ["∀x", "for every x", "All men are mortal: ∀x(H(x) → M(x)). No man is a god: ∀x(H(x) → ¬G(x)).", "Goes with →. ∀x(H(x) ∧ M(x)) would say that everything is a mortal man."],
+  ["∃x", "there is at least one x", "Some philosophers are rationalists: ∃x(P(x) ∧ R(x)).", "Goes with ∧. ∃x(P(x) → R(x)) is true as soon as one thing isn't a philosopher."],
+  ["P", "a capital alone: a sentence", "H: Physicalism is true.", "Stands for a whole statement, true or false."],
+  ["F(x)", "a capital with brackets: a predicate", "M(s): Socrates is mortal. L(s, p): Socrates loves Plato.", "Says something of what is in the brackets: one place for a property, two or more for a relation."],
+  ["s", "a lowercase letter: a name", "s for Socrates, p for this pain.", "Picks out one particular thing."],
+  ["x, y", "variables", "∀x …, ∃y …", "Stand for anything at all; they only mean something under ∀ or ∃."],
+  ["=", "is the same thing as", "Tully is Cicero: t = c.", "Identity: two names for one thing."],
+  ["≠", "is not the same thing as", "Socrates is not Plato: s ≠ p.", "Short for ¬(s = p)."],
+  ["⊥", "contradiction", "", "A sentence false in every case (the falsum)."],
+  ["⊤", "always true", "", "A sentence true in every case (the verum)."],
+  ["□", "necessarily", "Necessarily, P: □P.", "Modal logic: true if P could not have been false. The Lab reads □ and ◇ but doesn't check them."],
+  ["◇", "possibly", "Possibly, P: ◇P.", "True if P could have been true."],
+  ["( )", "brackets", "¬(P ∧ Q) denies that both hold; ¬P ∧ Q says P is false and Q true.", "Without brackets, ¬ binds tightest, then ∧, then ∨ and ⊕, then →, then ↔; P → Q → R groups as P → (Q → R)."],
+  ["∴", "therefore", "", "Marks the conclusion."],
+];
+function lgGuideHTML(open) {
+  return `<details class="lgguide" id="lgguide"${open ? " open" : ""}><summary>What the symbols mean</summary>
+    <dl class="lgglist">${LG_GUIDE.map(([s, r, e, h]) => `<div class="lgg"><dt>${esc(s)}</dt><dd><b>${esc(r)}</b>${e ? `<span class="lgge">${esc(e)}</span>` : ""}<span>${esc(h)}</span></dd></div>`).join("")}</dl>
+    <p class="lggnote"><b>Writing formulas from the words.</b> The Lab reads the sentence patterns logic textbooks teach: all, every, no, some, not all and only; who and that; everything, something, nothing, there is; a name with is, is a, is not, is the same as or a verb; not, and, but, or, either … or, neither … nor, if … then, only if, if and only if, unless; necessarily and possibly. It reads patterns, never meaning, so a sentence it can't break down becomes one letter for the whole sentence. The same word means the same symbol in every premise. Check each formula against what the author meant, and write your own in its place when the words mislead.</p></details>`;
+}
+let LAB = null; // the argument on the Lab's screen: { id, rows: [{ x, f, s, auto, sug, fb }], c: { x, f, auto, sug, fb }, d: [[symbol, meaning]], field }
 function labLoad(id) {
   if (String(id).startsWith("ex:")) {
     const e = LG_EXAMPLES[+id.slice(3)]; if (!e) return null;
@@ -310,6 +662,48 @@ function labLoad(id) {
   const n = S.notes.get(id); if (!n || n.kind !== "argument") return null;
   const L = n.logic || { f: [], c: "" };
   return { id, rows: (n.premises || []).map((x, j) => ({ x, f: L.f[j] || "", s: L.s ? L.s.includes(j) : /\(mine\)/i.test(x) })), c: { x: n.conclusion || "", f: L.c || "" }, d: (L.d || []).map((x) => x.slice()) };
+}
+// Which formulas follow their words: an empty one, or one the same as what the words give. The others are yours, with a suggestion.
+function labStart() {
+  const items = [...LAB.rows, LAB.c], was = items.map((i) => i.f);
+  items.forEach((i) => { i.auto = !String(i.f || "").trim(); });
+  labRead(true);
+  items.forEach((i) => { if (!i.auto && i.sug && lgSame(i.f, i.sug)) i.auto = true; });
+  labRead(false);
+  return items.some((i, j) => i.f !== was[j]);
+}
+// Read every sentence again; a formula that follows its words changes with them. keepD: leave the dictionary as it is.
+function labRead(keepD) {
+  const items = [...LAB.rows, LAB.c];
+  const r = lgwAll(items.map((i) => i.x), items.map((i) => !!i.auto), LAB.d, items.filter((i) => !i.auto).map((i) => i.f), keepD);
+  items.forEach((i, j) => { i.sug = r.f[j]; i.fb = r.fb[j]; if (i.auto) i.f = r.f[j]; });
+  if (!keepD) LAB.d = r.d;
+}
+const labKey = (j) => (j === LAB.rows.length ? "c" : String(j));
+const labItem = (k) => (k === "c" ? LAB.c : LAB.rows[+k]);
+// Under each formula: that it follows the words, or what the words give when you've written your own.
+function lgFromHTML(it, key) {
+  if (!String(it.x || "").trim()) return "";
+  const fb = it.fb || [], one = fb.length ? ` ${fb.length === 1 ? `${esc(fb[0])} stands for a whole sentence` : `${esc(fb.join(", "))} stand for whole sentences`} the Lab can't break down.` : "";
+  if (it.auto) return `<span class="lgauto">Written from the words, and changes as you edit them.${one}</span>`;
+  if (!it.sug || lgSame(it.f, it.sug)) return "";
+  return `<span class="lgsug">From the words: <b class="lgsugf">${esc(it.sug)}</b></span> <button type="button" class="btn ghost lguse" data-lguse="${key}">Use this</button>`;
+}
+function lgDictHTML() {
+  return LAB.d.map(([s, m], j) => `<div class="lgdict" data-drow="${j}"><input class="lgds" data-lgds="${j}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" value="${esc(s)}" aria-label="Symbol" maxlength="20"><input class="lgdm" data-lgdm="${j}" value="${esc(m)}" aria-label="What ${esc(s || "it")} stands for" placeholder="What it stands for"><button type="button" class="btn ghost lgdel" data-lgddel="${j}" aria-label="Remove ${esc(s || "this symbol")}">×</button></div>`).join("");
+}
+// Bring the screen up to date without drawing it again: formulas that follow the words, the lines under them, the dictionary
+// (only when you aren't typing in it, so nothing moves under your finger).
+function labSync() {
+  const items = [...LAB.rows, LAB.c], act = document.activeElement;
+  items.forEach((it, j) => {
+    const k = labKey(j), f = document.querySelector(`[data-lgf="${k}"]`);
+    if (f && it.auto && f !== act && f.value !== it.f) f.value = it.f;
+    const rd = document.querySelector(`[data-lgread="${k}"]`); if (rd) rd.innerHTML = lgReadHTML(it.f);
+    const fr = document.querySelector(`[data-lgfrom="${k}"]`); if (fr) fr.innerHTML = lgFromHTML(it, k);
+  });
+  const box = $("#lgdicts"), sig = JSON.stringify(LAB.d);
+  if (box && sig !== LAB.dShown && !(act && act.closest && act.closest("#lgdicts"))) { box.innerHTML = lgDictHTML(); LAB.dShown = sig; }
 }
 function openLab(id) { go({ screen: "lab", labId: id }); }
 function logicView() {
@@ -323,10 +717,15 @@ function logicView() {
       <div class="reflist">${args.map(row).join("") || `<p class="empty">No Argument notes yet.</p>`}</div></section>
     <section class="group"><div class="label">Practise on an example</div><div class="reflist">
       ${LG_EXAMPLES.map((e, k) => `<button class="refrow" data-lab="ex:${k}"><span class="rr-n">${esc(e.n)}</span><span class="rr-t">Example</span><span class="rr-d">${esc(e.from)}</span></button>`).join("")}</div></section>
+    <section class="group">${lgGuideHTML(false)}</section>
     <div class="noteacts"><button class="btn" data-truth="-1">Truth table</button><button class="btn ghost" data-recon="1">How to reconstruct an argument</button></div>`;
 }
 function labView() {
-  if (!LAB || LAB.id !== S.labId) LAB = labLoad(S.labId);
+  if (!LAB || LAB.id !== S.labId) {
+    LAB = labLoad(S.labId);
+    // formulas written from the words on opening are saved, like anything typed
+    if (LAB && labStart() && !LAB.ex) { const snap = LAB; clearTimeout(LAB_SAVE.t); LAB_SAVE = { snap, t: setTimeout(() => labFlush(), 400) }; }
+  }
   if (!LAB) return `<header class="gl-head"><div><h1>Logic Lab</h1></div></header><p class="empty">This argument isn't in your notes any more.</p>`;
   const n = LAB.ex ? null : S.notes.get(LAB.id), t = n && S.texts.get(n.textId);
   const passage = LAB.ex ? LAB.ex.passage : n.passage;
@@ -336,23 +735,24 @@ function labView() {
       <div class="lghead"><span class="lgn">P${j + 1}</span><label class="lgmine"><input type="checkbox" data-lgmine="${j}" ${r.s ? "checked" : ""}> I supplied this: it isn't stated in the text</label><button type="button" class="btn ghost lgdel" data-lgdel="${j}" aria-label="Remove premise ${j + 1}">Remove</button></div>
       <textarea class="lgx" data-lgx="${j}" rows="2" aria-label="Premise ${j + 1} in words">${esc(r.x)}</textarea>
       <input class="lgf" data-lgf="${j}" ${inAttrs} value="${esc(r.f)}" placeholder="Its formula, e.g. H → ∀x(M(x) → F(x))" aria-label="Premise ${j + 1} as a formula">
-      <p class="lgread" data-lgread="${j}">${lgReadHTML(r.f)}</p></div>`).join("");
-  const dict = LAB.d.map(([s, m], j) => `<div class="lgdict" data-drow="${j}"><input class="lgds" data-lgds="${j}" ${inAttrs} value="${esc(s)}" aria-label="Symbol" maxlength="20"><input class="lgdm" data-lgdm="${j}" value="${esc(m)}" aria-label="What ${esc(s || "it")} stands for" placeholder="What it stands for"><button type="button" class="btn ghost lgdel" data-lgddel="${j}" aria-label="Remove ${esc(s || "this symbol")}">×</button></div>`).join("");
+      <p class="lgread" data-lgread="${j}">${lgReadHTML(r.f)}</p><p class="lgfrom" data-lgfrom="${j}">${lgFromHTML(r, String(j))}</p></div>`).join("");
+  const dict = lgDictHTML(); LAB.dShown = JSON.stringify(LAB.d);
   return `<header class="gl-head"><div><h1>Logic Lab</h1><div class="sub">${esc(where)}</div></div>
       <div class="gl-acts">${n && t && t.hasContent && Number.isInteger(n.at) ? `<button class="btn" data-goto-note="${n.at}" data-tid="${esc(n.textId)}">Show in text</button>` : ""}</div></header>
     ${LAB.ex ? `<p class="hint">An example to practise on. Change anything; nothing here is saved. Your own arguments are saved as you type.</p>` : ""}
     <section class="group"><div class="label">The passage</div>${passage ? `<p class="passage lgpass"><span>${esc(passage)}</span></p>` : `<p class="hint">This Argument note has no passage saved with it. Edit the note to add the words it comes from.</p>`}</section>
-    <section class="group"><div class="label">Symbols</div><p class="hint">Say what each letter stands for: a capital for a sentence (H) or a predicate (M, as in M(x)), a lowercase letter for a name (p).</p>
+    <section class="group"><div class="label">Symbols</div><p class="hint">What each letter stands for: a capital for a sentence (H) or a predicate (M, as in M(x)), a lowercase letter for a name (p). The Lab fills this in from the words; change a letter here and the formulas written from the words follow it.</p>
       <div id="lgdicts">${dict}</div><div id="lgmissing">${lgMissingHTML()}</div><div class="noteacts"><button type="button" class="btn ghost" data-lgdadd="">Add a symbol</button></div></section>
     <section class="group"><div class="label">Premises</div><div id="lgprems">${prem}</div>
       <div class="noteacts"><button type="button" class="btn ghost" data-lgadd="1">Add a premise you supplied</button><button type="button" class="btn ghost" data-lgadd="0">Add a premise from the text</button></div></section>
     <section class="group"><div class="label">Conclusion</div><div class="lgprem lgconc">
       <textarea class="lgx" data-lgx="c" rows="2" aria-label="The conclusion in words">${esc(LAB.c.x)}</textarea>
       <input class="lgf" data-lgf="c" ${inAttrs} value="${esc(LAB.c.f)}" placeholder="Its formula, e.g. F(p)" aria-label="The conclusion as a formula">
-      <p class="lgread" data-lgread="c">${lgReadHTML(LAB.c.f)}</p></div></section>
-    <div class="lgkeys" id="lgkeys" hidden>${LG_KEYS.map((s) => `<button type="button" class="segb lgkey" data-lgkey="${s}" aria-label="Type ${s}">${s}</button>`).join("")}<button type="button" class="segb lgkey" data-lgkey="⌫" aria-label="Delete">⌫</button></div>
+      <p class="lgread" data-lgread="c">${lgReadHTML(LAB.c.f)}</p><p class="lgfrom" data-lgfrom="c">${lgFromHTML(LAB.c, "c")}</p></div></section>
+    <div class="lgkeys" id="lgkeys" hidden>${LG_KEYS.map((s) => `<button type="button" class="segb lgkey" data-lgkey="${s}" aria-label="Type ${s}">${s}</button>`).join("")}<button type="button" class="segb lgkey" data-lgkey="⌫" aria-label="Delete">⌫</button><button type="button" class="segb lgkey" data-lgguide="1" aria-label="What the symbols mean">?</button></div>
     <section class="group"><div class="label">Does it follow?</div><div id="lgout" aria-live="polite">${lgOutHTML()}</div></section>
-    <p class="hint lgtype">You can also type -> &lt;-> &amp; | ~ for the connectives, the words forall and exists, or LaTeX such as \\forall and \\to.</p>`;
+    <p class="hint lgtype">You can also type -> &lt;-> &amp; | ~ for the connectives, the words forall and exists, or LaTeX such as \\forall and \\to.</p>
+    <section class="group">${lgGuideHTML(false)}</section>`;
 }
 // One formula as the Lab reads it, or what stops it reading.
 function lgReadHTML(f) {
@@ -467,10 +867,17 @@ function labClick(b) {
   if (b.dataset.lab !== undefined) return openLab(b.dataset.lab), true;
   if (S.screen !== "lab" || !LAB) return false;
   if (b.dataset.lgkey) { lgType(b.dataset.lgkey); return true; }
-  if (b.dataset.lgadd !== undefined) { LAB.rows.push({ x: "", f: "", s: b.dataset.lgadd === "1" }); labRedraw(); labChanged(); const box = document.querySelector(`[data-lgx="${LAB.rows.length - 1}"]`); if (box) box.focus(); return true; }
-  if (b.dataset.lgdel !== undefined) { arm(b, () => { LAB.rows.splice(+b.dataset.lgdel, 1); labRedraw(); labChanged(); }); return true; }
+  if (b.dataset.lgguide) { const g = $("#lgguide"); if (g) { g.open = true; g.scrollIntoView({ block: "start" }); } return true; }
+  if (b.dataset.lguse !== undefined) {
+    const it = labItem(b.dataset.lguse); if (!it || !it.sug) return true;
+    it.f = it.sug; it.auto = true; labRead(false);
+    const f = document.querySelector(`[data-lgf="${b.dataset.lguse}"]`); if (f) f.value = it.f;
+    labSync(); labChanged(); return true;
+  }
+  if (b.dataset.lgadd !== undefined) { LAB.rows.push({ x: "", f: "", s: b.dataset.lgadd === "1", auto: true }); labRedraw(); labChanged(); const box = document.querySelector(`[data-lgx="${LAB.rows.length - 1}"]`); if (box) box.focus(); return true; }
+  if (b.dataset.lgdel !== undefined) { arm(b, () => { LAB.rows.splice(+b.dataset.lgdel, 1); labRead(false); labRedraw(); labChanged(); }); return true; }
   if (b.dataset.lgdadd !== undefined) { LAB.d.push([b.dataset.lgdadd, ""]); labRedraw(); labChanged(); const box = document.querySelector(`[data-lgdm="${LAB.d.length - 1}"]`) || document.querySelector(`[data-lgds="${LAB.d.length - 1}"]`); if (box) (b.dataset.lgdadd ? box : document.querySelector(`[data-lgds="${LAB.d.length - 1}"]`)).focus(); return true; }
-  if (b.dataset.lgddel !== undefined) { LAB.d.splice(+b.dataset.lgddel, 1); labRedraw(); labChanged(); return true; }
+  if (b.dataset.lgddel !== undefined) { LAB.d.splice(+b.dataset.lgddel, 1); labRead(false); labRedraw(); labChanged(); return true; }
   if (b.dataset.lgtt) { truthPanel({ prem: LAB.rows.map((r) => r.f).join("\n"), concl: LAB.c.f }); return true; }
   return false;
 }
@@ -478,12 +885,34 @@ function labClick(b) {
 document.addEventListener("input", (e) => {
   if (S.screen !== "lab" || !LAB) return;
   const el = e.target, d = el.dataset;
-  if (d.lgx !== undefined) { if (d.lgx === "c") LAB.c.x = el.value; else LAB.rows[+d.lgx].x = el.value; }
-  else if (d.lgf !== undefined) { if (d.lgf === "c") LAB.c.f = el.value; else LAB.rows[+d.lgf].f = el.value; const rd = document.querySelector(`[data-lgread="${d.lgf}"]`); if (rd) rd.innerHTML = lgReadHTML(el.value); }
-  else if (d.lgds !== undefined) LAB.d[+d.lgds][0] = el.value;
-  else if (d.lgdm !== undefined) LAB.d[+d.lgdm][1] = el.value;
-  else return;
+  if (d.lgx !== undefined) {
+    // the words changed: a formula that follows them (or an empty one) is written again
+    const it = labItem(d.lgx); it.x = el.value; if (!it.f.trim()) it.auto = true;
+    labRead(false); labSync();
+  } else if (d.lgf !== undefined) {
+    // typing a formula makes it yours, unless it comes out the same as the words give
+    const it = labItem(d.lgf); it.f = el.value; it.auto = !!el.value.trim() && !!it.sug && lgSame(el.value, it.sug);
+    labRead(true); labSync();
+  } else if (d.lgds !== undefined || d.lgdm !== undefined) {
+    // an entry you change is yours; reworded, it still answers to what it said before, this visit
+    const e = LAB.d[+(d.lgds ?? d.lgdm)]; if (!e) return;
+    if (d.lgdm !== undefined && !e.k0) e.k0 = lgwEntryKeys(e);
+    e[d.lgds !== undefined ? 0 : 1] = el.value; delete e.auto; if (d.lgdm !== undefined) delete e.kind;
+    labRead(true); labSync();
+  } else return;
   labChanged();
+});
+// leaving a formula or the dictionary: tidy the dictionary (symbols the Lab added and nothing uses go) once you're out of it
+function labSettle() {
+  setTimeout(() => {
+    if (S.screen !== "lab" || !LAB) return;
+    const a = document.activeElement; if (a && a.closest && a.closest("#lgdicts")) return;
+    labRead(false); labSync(); labChanged();
+  }, 0);
+}
+document.addEventListener("focusout", (e) => {
+  if (S.screen !== "lab" || !LAB || !e.target.dataset) return;
+  const d = e.target.dataset; if (d.lgf !== undefined || d.lgds !== undefined || d.lgdm !== undefined) labSettle();
 });
 document.addEventListener("change", (e) => {
   if (S.screen !== "lab" || !LAB || e.target.dataset.lgmine === undefined) return;

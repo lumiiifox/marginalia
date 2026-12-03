@@ -844,6 +844,19 @@ body.typing .tabbar { display: none; }
 .lgread { margin: 0; min-height: 0; font-size: 15px; }
 .lgread:empty { display: none; }
 .lgok { color: var(--muted); }
+.lgfrom { margin: 0; font: 400 14px/1.45 var(--f-ui); color: var(--ink); display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.lgfrom:empty { display: none; }
+.lgauto { color: var(--ink); }
+.lgsugf { font: 500 17px/1.3 "STIX Two Math", "Cambria Math", "Noto Sans Math", var(--f-text); font-variant-ligatures: none; overflow-wrap: anywhere; }
+.lguse { min-height: 44px; }
+.lgguide > summary { font: 600 16px/1.4 var(--f-ui); color: var(--ink); cursor: pointer; min-height: 44px; display: flex; align-items: center; }
+.lgglist { margin: 6px 0 0; display: grid; gap: 10px; }
+.lgg { display: grid; grid-template-columns: 3.2em 1fr; gap: 10px; align-items: start; }
+.lgg dt { font: 500 22px/1.2 "STIX Two Math", "Cambria Math", "Noto Sans Math", var(--f-text); font-variant-ligatures: none; color: var(--ink); text-align: center; }
+.lgg dd { margin: 0; display: grid; gap: 2px; font: 400 15px/1.45 var(--f-text); color: var(--ink); }
+.lgg dd b { font: 600 15px/1.4 var(--f-ui); }
+.lgge { font-family: "STIX Two Math", "Cambria Math", "Noto Sans Math", var(--f-text); font-variant-ligatures: none; }
+.lggnote { font: 400 15px/1.5 var(--f-text); color: var(--ink); margin: 12px 0 0; }
 .lgkeys { display: flex; flex-wrap: wrap; gap: 6px; padding: 6px 0; }
 .lgkeys[hidden] { display: none; }
 .lgkey { min-width: 44px; min-height: 44px; font-size: 19px; padding: 8px 10px; }
