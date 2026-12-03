@@ -399,7 +399,8 @@ function lgwRel(t) {
     if (/^not$/i.test(rest[0] || "")) { neg = true; rest = rest.slice(1); }
     return lgwPred(rest.join(" "), /^(?:are|were|aren't|weren't)$/.test(cop) ? "are" : "is", neg);
   }
-  return lgwVP(t, true);
+  const v = (w[0] || "").toLowerCase(); // "who has been", "who gets up": the verb's own form says whether it is singular
+  return lgwVP(t, !(v === "has" || v === "does" || (/[^s]s$/.test(v) && lgwLemma(v) !== v)));
 }
 // what comes after "is": "mortal", "a man", "not wise and not rich", "neither wise nor rich", "Plato", "taller than Plato"
 function lgwPred(t, cop, neg = false) {
@@ -667,6 +668,60 @@ const LG_EXAMPLES = [
     rows: [{ x: "Some philosophers are rationalists.", f: "∃x(P(x) ∧ R(x))" }, { x: "Spinoza is a philosopher.", f: "P(s)" }],
     c: { x: "Spinoza is a rationalist.", f: "R(s)" }, d: [["P", "… is a philosopher"], ["R", "… is a rationalist"], ["s", "Spinoza"]] },
 ];
+// Everyday arguments that go wrong, each reconstructed as a practice example (opened as "ev:k"). k "invalid": a formal fallacy, so
+// the Lab finds a counterexample. k "unsound": an informal fallacy reconstructed in the usual textbook way, with the premise it
+// needs spelled out (often one you supply, s): the form is valid and the fault is a false premise, which the reader judges.
+// term: its glossary entry, where there is one. said: how it sounds in conversation (invented). why: what goes wrong.
+const LG_EVERYDAY = [
+  { k: "invalid", term: "affirming-consequent", n: "Affirming the consequent", said: "If he liked me, he'd text back. He did text back, so he must like me.",
+    rows: [{ x: "If Sam likes me, Sam texts back.", f: "L(s) → T(s)" }, { x: "Sam texts back.", f: "T(s)" }],
+    c: { x: "Sam likes me.", f: "L(s)" }, d: [["L","… likes me"],["s","Sam"],["T","… texts back"]],
+    why: "A text back fits his liking you, and it fits plenty else too: politeness, boredom, a question he wants answered. The counterexample is the case where the “if” part is false and the “then” part true." },
+  { k: "invalid", term: "denying-antecedent", n: "Denying the antecedent", said: "If it was on the news, it's real. It wasn't on the news, so it isn't real.",
+    rows: [{ x: "If the story is on the news, the story is real.", f: "O(s) → R(s)" }, { x: "The story is not on the news.", f: "¬O(s)" }],
+    c: { x: "The story is not real.", f: "¬R(s)" }, d: [["O","… is on the news"],["s","the story"],["R","… is real"]],
+    why: "A story can be real without reaching the news. Denying the “if” part of a conditional says nothing about the “then” part." },
+  { k: "invalid", term: "", n: "Undistributed middle", said: "Liars avoid eye contact. Shy people avoid eye contact too, so shy people are basically liars.",
+    rows: [{ x: "All liars avoid eye contact.", f: "∀x(L(x) → A(x))" }, { x: "All shy people avoid eye contact.", f: "∀x(S(x) → A(x))" }],
+    c: { x: "All shy people are liars.", f: "∀x(S(x) → L(x))" }, d: [["L","… is a liar"],["A","… avoids eye contact"],["S","… is a shy person"]],
+    why: "Two groups can share a habit without overlapping at all. Each premise puts one group inside the eye-contact avoiders; neither puts shy people inside the liars." },
+  { k: "invalid", term: "", n: "Turning “all” around", said: "Every successful person I know gets up early, so if you get up early you'll be successful.",
+    rows: [{ x: "All successful people are early risers.", f: "∀x(S(x) → E(x))" }],
+    c: { x: "All early risers are successful people.", f: "∀x(E(x) → S(x))" }, d: [["S","… is a successful person"],["E","… is an early riser"]],
+    why: "“All A are B” doesn't turn around: every successful person could rise early while most early risers are not successful." },
+  { k: "invalid", term: "hasty-generalization", n: "Hasty generalization", said: "Two delivery drivers have been rude to me, so delivery drivers are rude.",
+    rows: [{ x: "Some delivery drivers are rude.", f: "∃x(D(x) ∧ R(x))" }],
+    c: { x: "All delivery drivers are rude.", f: "∀x(D(x) → R(x))" }, d: [["D","… is a delivery driver"],["R","… is rude"]],
+    why: "A few cases show that some drivers are rude and say nothing about the rest. The counterexample has a rude driver and a polite one." },
+  { k: "invalid", term: "", n: "Affirming a disjunct", said: "It's either the battery or the starter. The battery's dead, so the starter's fine.",
+    rows: [{ x: "Either the battery is dead or the starter is broken.", f: "D(b) ∨ B(s)" }, { x: "The battery is dead.", f: "D(b)" }],
+    c: { x: "The starter is not broken.", f: "¬B(s)" }, d: [["D","… is dead"],["b","the battery"],["B","… is broken"],["s","the starter"]],
+    why: "Logic's “or” allows both, and both can be faulty. Only “one or the other, but not both” (⊕) would make this follow." },
+  { k: "unsound", term: "false-dilemma", n: "False dilemma", said: "You're either with us or against us. You're not with us, so you're against us.",
+    rows: [{ x: "Either Maya is with us or Maya is against us.", f: "W(m) ∨ A(m)" }, { x: "Maya is not with us.", f: "¬W(m)" }],
+    c: { x: "Maya is against us.", f: "A(m)" }, d: [["W","… is with us"],["m","Maya"],["A","… is against us"]],
+    why: "The form is valid (disjunctive syllogism), so everything rests on P1, and P1 leaves out every position between the two: undecided, partly agreeing, not involved." },
+  { k: "unsound", term: "ad-hominem", n: "Ad hominem", said: "Why would I take money advice from Jess? She's been broke before.",
+    rows: [{ x: "Anyone who has been broke is a bad source of money advice.", f: "∀x(H(x) → B(x))", s: true }, { x: "Jess has been broke.", f: "H(j)" }],
+    c: { x: "Jess is a bad source of money advice.", f: "B(j)" }, d: [["H","… has been broke"],["B","… is a bad source of money advice"],["j","Jess"]],
+    why: "Spell out what the attack assumes (P1, supplied) and the argument is valid. The assumption is false: past money trouble doesn't make someone's advice wrong. Judge the advice on its merits." },
+  { k: "unsound", term: "slippery-slope", n: "Slippery slope", said: "If you let yourself skip one class, you'll end up skipping all of them, and then you'll fail.",
+    rows: [{ x: "If Leo skips one class, Leo skips every class.", f: "S(l) → E(l)" }, { x: "If Leo skips every class, Leo fails the course.", f: "E(l) → F(l)" }],
+    c: { x: "If Leo skips one class, Leo fails the course.", f: "S(l) → F(l)" }, d: [["S","… skips one class"],["l","Leo"],["E","… skips every class"],["F","… fails the course"]],
+    why: "Valid: if each step held, the chain would carry through. P1 is the weak link, since one missed class rarely leads to missing them all. A slope argument is only as strong as the evidence for each step." },
+  { k: "unsound", term: "appeal-authority", n: "Appeal to authority", said: "Kai's a famous footballer and he says this coin will go up, so it will.",
+    rows: [{ x: "If Kai says this coin will go up, this coin will go up.", f: "S(k) → W(c)", s: true }, { x: "Kai says this coin will go up.", f: "S(k)" }],
+    c: { x: "This coin will go up.", f: "W(c)" }, d: [["S","… says this coin will go up"],["k","Kai"],["W","… will go up"],["c","this coin"]],
+    why: "Valid once its assumption (P1, supplied) is spelled out, and that assumption is false: fame in football is no expertise in where a coin's price is going. An expert speaking within their own field is a different case." },
+  { k: "unsound", term: "ad-populum", n: "Appeal to popularity", said: "Everybody's on this app, so it must be safe.",
+    rows: [{ x: "If everyone uses this app, this app is safe.", f: "∀x U(x) → S(a)", s: true }, { x: "Everyone uses this app.", f: "∀x U(x)" }],
+    c: { x: "This app is safe.", f: "S(a)" }, d: [["U","… uses this app"],["S","… is safe"],["a","this app"]],
+    why: "Valid as reconstructed, but P1 is false: many people using something is no evidence that it is safe. (P2 is an exaggeration too.)" },
+  { k: "unsound", term: "post-hoc", n: "False cause (post hoc)", said: "I wore my lucky socks and we won, so the socks did it.",
+    rows: [{ x: "If we won after I wore these socks, these socks made us win.", f: "W → S", s: true }, { x: "We won after I wore these socks.", f: "W" }],
+    c: { x: "These socks made us win.", f: "S" }, d: [["W","We won after I wore these socks"],["S","These socks made us win"]],
+    why: "Valid as reconstructed; P1 is where it fails. One thing following another doesn't show that the first caused the second." },
+];
 const LG_KEYS = ["¬", "∧", "∨", "→", "↔", "∀", "∃", "(", ")", ",", "x", "y", "=", "≠", "⊕", "⊥", "⊤", "□", "◇"];
 // What each symbol means, for the guide (Logic Lab and the Lab's ? key): symbol, its reading, English that it renders, how it works.
 const LG_GUIDE = [
@@ -700,8 +755,8 @@ function lgGuideHTML(open) {
 }
 let LAB = null; // the argument on the Lab's screen: { id, rows: [{ x, f, s, auto, sug, fb }], c: { x, f, auto, sug, fb }, d: [[symbol, meaning]], field }
 function labLoad(id) {
-  if (String(id).startsWith("ex:")) {
-    const e = LG_EXAMPLES[+id.slice(3)]; if (!e) return null;
+  if (/^(?:ex|ev):/.test(String(id))) {
+    const e = (id.startsWith("ev:") ? LG_EVERYDAY : LG_EXAMPLES)[+id.slice(3)]; if (!e) return null;
     return { id, ex: e, rows: e.rows.map((r) => ({ s: false, ...r })), c: { ...e.c }, d: e.d.map((x) => x.slice()) };
   }
   const n = S.notes.get(id); if (!n || n.kind !== "argument") return null;
@@ -770,6 +825,12 @@ function logicView() {
       <div class="reflist">${args.map(row).join("") || `<p class="empty">No Argument notes yet.</p>`}</div></section>
     <section class="group"><div class="label">Practise on an example</div><div class="reflist">
       ${LG_EXAMPLES.map((e, k) => `<button class="refrow" data-lab="ex:${k}"><span class="rr-n">${esc(e.n)}</span><span class="rr-t">Example</span><span class="rr-d">${esc(e.from)}</span></button>`).join("")}</div></section>
+    <section class="group"><div class="label">Everyday arguments that go wrong</div>
+      <p class="hint lgevhint">The kind of thing people say every day, set out step by step. Open one and see where it fails.</p>
+      ${[["invalid", "Doesn't follow", "The conclusion doesn't follow from the premises, whatever they're about. The Lab shows a counterexample."],
+         ["unsound", "Valid, but built on a false premise", "These informal fallacies become valid once the premise they rely on is spelled out; that premise is where they go wrong. Judge it and see whether the argument is sound."]]
+        .map(([k, title, hint]) => `<div class="lgevgroup"><div class="crow"><span class="clabel">${title}</span></div><p class="hint">${hint}</p><div class="reflist">${LG_EVERYDAY.map((e, j) => (e.k === k
+          ? `<button class="refrow lgev" data-lab="ev:${j}"><span class="rr-n">“${esc(e.said)}”</span><span class="rr-t lgst lg-${k === "invalid" ? "bad" : "maybe"}">${esc(e.n)}</span></button>` : "")).join("")}</div></div>`).join("")}</section>
     <section class="group">${lgGuideHTML(false)}</section>
     <div class="noteacts"><button class="btn" data-truth="-1">Truth table</button><button class="btn ghost" data-recon="1">How to reconstruct an argument</button></div>`;
 }
@@ -781,8 +842,9 @@ function labView() {
   }
   if (!LAB) return `<header class="gl-head"><div><h1>Logic Lab</h1></div></header><p class="empty">This argument isn't in your notes any more.</p>`;
   const n = LAB.ex ? null : S.notes.get(LAB.id), t = n && S.texts.get(n.textId);
-  const passage = LAB.ex ? LAB.ex.passage : n.passage;
-  const where = LAB.ex ? LAB.ex.from : [t ? t.title : "", n.page ? loc(n.page) : ""].filter(Boolean).join(", ");
+  const ev = LAB.ex && LAB.ex.said ? LAB.ex : null;
+  const passage = ev ? ev.said : LAB.ex ? LAB.ex.passage : n.passage;
+  const where = ev ? `An everyday ${ev.k === "invalid" ? "argument that doesn't follow" : "argument with a false premise"}: ${ev.n}` : LAB.ex ? LAB.ex.from : [t ? t.title : "", n.page ? loc(n.page) : ""].filter(Boolean).join(", ");
   const inAttrs = `autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"`;
   const prem = LAB.rows.map((r, j) => `<div class="lgprem${r.s ? " mine" : ""}" data-row="${j}">
       <div class="lghead"><span class="lgn">P${j + 1}</span><button type="button" class="lgmine" data-lgmine="${j}" aria-pressed="${!!r.s}" aria-label="Premise ${j + 1}: ${r.s ? "supplied by me" : "from the text"}. Tap to change.">${r.s ? "Supplied by me" : "From the text"}</button><button type="button" class="lgdel" data-lgdel="${j}" aria-label="Remove premise ${j + 1}">×</button></div>
@@ -794,7 +856,9 @@ function labView() {
   return `<div class="labscr"><header class="gl-head"><div><h1>Logic Lab</h1><div class="sub">${esc(where)}</div></div>
       <div class="gl-acts">${n && t && t.hasContent && Number.isInteger(n.at) ? `<button class="btn" data-goto-note="${n.at}" data-tid="${esc(n.textId)}">Show in text</button>` : ""}</div></header>
     ${LAB.ex ? `<p class="hint">A practice example: change anything, nothing here is saved.</p>` : ""}
-    <section class="group"><div class="label">The passage</div>${passage ? `<p class="passage lgpass"><span>${esc(passage)}</span></p>` : `<p class="hint">This Argument note has no passage saved with it. Edit the note to add the words it comes from.</p>`}</section>
+    <section class="group"><div class="label">${ev ? "What you might hear" : "The passage"}</div>${passage ? `<p class="passage lgpass"><span>${esc(passage)}</span></p>` : `<p class="hint">This Argument note has no passage saved with it. Edit the note to add the words it comes from.</p>`}
+      ${ev ? `<p class="hint">${ev.k === "invalid" ? "Set out below in plain steps. See what the Lab finds, then open What goes wrong." : "Set out below with the premise it relies on. Judge each premise true or false and watch the Sound verdict, then open What goes wrong."}</p>
+      <details class="lgmore lgwhy"><summary>What goes wrong</summary><p>${esc(ev.why)}</p>${ev.term ? `<div class="noteacts"><button type="button" class="btn ghost" data-term="${esc(ev.term)}">${esc(ev.n)} in the glossary</button></div>` : ""}</details>` : ""}</section>
     <section class="group"><div class="label">The argument</div><p class="hint">Write each step in words and the Lab writes its formula. Type in a formula to write your own.</p>
       <div id="lgprems">${prem}</div>
       <div class="lgadds"><button type="button" class="lgadd" data-lgadd="0">+ Premise from the text</button><button type="button" class="lgadd" data-lgadd="1">+ Premise I supplied</button></div>

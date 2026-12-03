@@ -13,7 +13,8 @@ Made-up book and notes only, phone-sized touch screen. Checks that:
      same again; mistakes get a plain message (a word for a letter, an unclosed bracket, a lowercase sentence, a letter used both as a
      sentence and a predicate);
   3. an Argument note's card has Logic Lab, which opens the passage, premises and conclusion, with formulas and dictionary written from the
-     words; editing the words rewrites a formula that follows them and leaves one you wrote (offering Use this); a dictionary letter
+     words (2c: the twelve everyday arguments that go wrong each give the verdict their group says, and link to real glossary entries);
+     editing the words rewrites a formula that follows them and leaves one you wrote (offering Use this); a dictionary letter
      changed renames it in those formulas; the ? key opens the symbol guide; each premise can be judged true or false (logic settles
      the ones true or false on every reading), and the check ends with valid and sound, each with its reason; the symbol keys sit under the formula
      field you're in and type into it at the cursor; a formula typed in ASCII or words shows how it reads; the dictionary offers the symbols it lacks;
@@ -145,6 +146,24 @@ async def main():
               f"if, only if, if and only if, neither … nor, two names, necessarily ({W['c']})")
         check(W["rel"] == ["t = c", "s ≠ p", "L(s, p)", "∀x(M(x) → F(x))", "∀x(M(x) → F(x))", "∀x(M(x) → O(x))"], f"identity, a relation, a verb with every and all, if something … it ({W['rel']})")
         check(len(W["one"]["f"][0]) == 1 and W["one"]["d"][0][1].startswith("The weather"), f"a sentence with no pattern it reads is one letter for the whole sentence ({W['one']})")
+
+        # 2c everyday arguments that go wrong
+        await page.evaluate("go({ screen: 'logic' })"); await page.wait_for_timeout(200)
+        evl = await page.evaluate("[...document.querySelectorAll('.lgev')].map((b) => b.dataset.lab)")
+        check(len(evl) == 12 and evl[0] == "ev:0", f"the Logic Lab lists everyday arguments that go wrong ({len(evl)})")
+        EV = await page.evaluate("""LG_EVERYDAY.map((e, j) => { LAB = labLoad('ev:' + j); labStart(); const r = lgCheck(LAB.rows.map((x) => x.f), LAB.c.f);
+          return [e.n, e.k, r.err ? 'err' : r.ok ? (r.exact ? 'valid' : 'maybe') : 'invalid', LAB.rows.every((x) => x.auto) && LAB.c.auto, !e.term || GLOSSARY.some((g) => g.id === e.term && g.fal), r.live !== false]; })""")
+        bad = [e for e in EV if e[2] != ("invalid" if e[1] == "invalid" else "valid") or not e[3] or not e[4] or not e[5]]
+        check(not bad, f"each everyday example: the ones that don't follow are invalid, the others valid with consistent premises; formulas follow the words; glossary links are fallacy entries ({bad})")
+        await page.evaluate("LAB = null"); await page.click("[data-lab='ev:7']"); await page.wait_for_selector(".lgprem")
+        top = await page.evaluate("[document.querySelector('.labscr .group .label').textContent, !!document.querySelector('.lgwhy:not([open])'), document.querySelector('.lgprem').classList.contains('mine')]")
+        check(top == ["What you might hear", True, True], f"an everyday example opens with what you might hear, What goes wrong folded, and its supplied premise marked ({top})")
+        await page.click("[data-lgtv='0'][data-v='f']")
+        vd = await page.inner_text(".lgverdict")
+        check("No" in vd.split("Sound")[1] and "judged P1 false" in vd, f"judging the supplied premise false makes it unsound ({vd[:160]!r})")
+        await page.click(".lgwhy summary"); await page.click(".lgwhy [data-term='ad-hominem']"); await page.wait_for_timeout(200)
+        check(await page.evaluate("S.screen") != "lab", "What goes wrong links to the glossary entry")
+        await page.evaluate("LAB = null")
 
         # 3 the Lab on an Argument note: formulas written from the words
         await page.evaluate("go({ screen: 'text', textId: 'b1' })"); await page.wait_for_timeout(200)

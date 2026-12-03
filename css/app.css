@@ -917,6 +917,13 @@ body.typing .tabbar { display: none; }
 .lgst.lg-ok { color: var(--link); }
 .lgst.lg-bad, .lgst.lg-err { color: var(--warn); }
 .lgpass { margin: 0; }
+.lgevgroup { display: grid; gap: 8px; margin: 0 0 14px; }
+.lgevgroup .clabel { color: var(--ink); font-size: 13px; font-weight: 700; }
+.lgevgroup .hint, .lgevhint { color: var(--ink); margin: 0; }
+.lgev .rr-n { color: var(--ink); font-style: italic; flex-basis: 100%; }
+.lgev .rr-t { font: 600 14px/1.3 var(--f-ui); white-space: normal; }
+.lgev .lgst.lg-maybe { color: var(--ink); }
+.lgwhy p { font: 400 16px/1.5 var(--f-text); color: var(--ink); margin: 4px 0 8px; }
 .tt-wrap { overflow-x: auto; border: 1px solid var(--rule); border-radius: 6px; background: var(--field); max-width: 100%; }
 .tt { border-collapse: collapse; width: 100%; font: 500 14px/1.2 var(--f-ui); font-variant-numeric: tabular-nums; }
 .tt th, .tt td { padding: 6px 8px; text-align: center; border-bottom: 1px solid var(--rule); white-space: nowrap; }

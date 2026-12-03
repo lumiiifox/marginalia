@@ -351,6 +351,11 @@ Each entry below names its functions; `grep -n` over `js/` finds them.
   formula or the dictionary). Typing a formula makes it yours; a dictionary letter changed renames it in formulas that follow the
   words; a meaning reworded keeps answering to its old wording this visit (`k0`). `lgFromWords(texts, d)` for tests. The symbol guide
   (`LG_GUIDE`, `lgGuideHTML`, `#lgguide`) is on the Logic Lab and Lab screens; the keys' ? (`data-lgguide`) opens it.
+  Everyday arguments that go wrong (`LG_EVERYDAY`, opened as `ev:k` by `labLoad`, listed on the Logic Lab in two groups,
+  `.lgevgroup`): k "invalid" are formal fallacies in everyday words (the Lab finds a counterexample); k "unsound" are informal
+  fallacies reconstructed with the premise they rely on (often supplied, `s`), valid in form so the verdict on that premise decides
+  soundness. Each has `said` (shown as What you might hear), `why` (folded What goes wrong, `.lgwhy`) and `term` (its glossary
+  fallacy entry, a `data-term` button). Their formulas are what the words give (tests check every one, and its verdict).
   Layout (2026-12-03): the screen sits in `.labscr`, which sets the Lab's colours (`--lg-acc` purple for the text's premises,
   `--lg-sup` gold for yours, `--lg-yes`/`--lg-no` for verdicts, per theme) and draws hints in full ink. Order: passage, the
   argument (premise cards: badge, From the text / Supplied by me toggle `data-lgmine` (a button), × remove; sentence; formula
