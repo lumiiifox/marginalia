@@ -351,6 +351,12 @@ Each entry below names its functions; `grep -n` over `js/` finds them.
   formula or the dictionary). Typing a formula makes it yours; a dictionary letter changed renames it in formulas that follow the
   words; a meaning reworded keeps answering to its old wording this visit (`k0`). `lgFromWords(texts, d)` for tests. The symbol guide
   (`LG_GUIDE`, `lgGuideHTML`, `#lgguide`) is on the Logic Lab and Lab screens; the keys' ? (`data-lgguide`) opens it.
+  Layout (2026-12-03): the screen sits in `.labscr`, which sets the Lab's colours (`--lg-acc` purple for the text's premises,
+  `--lg-sup` gold for yours, `--lg-yes`/`--lg-no` for verdicts, per theme) and draws hints in full ink. Order: passage, the
+  argument (premise cards: badge, From the text / Supplied by me toggle `data-lgmine` (a button), × remove; sentence; formula
+  underlined; truth switch; then the add buttons and the conclusion card), Does it follow? (verdict box first, then the explanation,
+  the argument in symbols folded in `.lgmore`), Symbols folded (`#lgsyms`, summary `lgSymSummary` with the count and missing
+  ones; open state kept in `LAB.symOpen`), the guide (which also holds valid/sound and the typing shortcuts).
   Valid and sound: each premise has Is it true? True / False / Not sure (`lgTvHTML`, `data-lgtv`, stored as `v`, kept with its words by
   `lgRealign`), unless logic alone settles it (`lgByLogic`: true or false on every reading, letters and one-place predicates only).
   `lgVerdicts` combines the two, `lgSound(check, verdicts)` gives valid (yes / no / not proved / not checked) and sound (yes / no /

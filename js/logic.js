@@ -694,6 +694,8 @@ const LG_GUIDE = [
 function lgGuideHTML(open) {
   return `<details class="lgguide" id="lgguide"${open ? " open" : ""}><summary>What the symbols mean</summary>
     <dl class="lgglist">${LG_GUIDE.map(([s, r, e, h]) => `<div class="lgg"><dt>${esc(s)}</dt><dd><b>${esc(r)}</b>${e ? `<span class="lgge">${esc(e)}</span>` : ""}<span>${esc(h)}</span></dd></div>`).join("")}</dl>
+    <p class="lggnote"><b>Valid and sound.</b> An argument is valid when its conclusion can't be false while every premise is true; the Lab checks that. It is sound when it is valid and every premise is actually true; whether a premise is true is your judgement, so the Lab asks you.</p>
+    <p class="lggnote"><b>Typing.</b> Besides the keys you can type -&gt; &lt;-&gt; &amp; | ~ for the connectives, the words forall and exists, or LaTeX such as \\forall and \\to.</p>
     <p class="lggnote"><b>Writing formulas from the words.</b> The Lab reads the sentence patterns logic textbooks teach: all, every, no, some, not all and only; who and that; everything, something, nothing, there is; a name with is, is a, is not, is the same as or a verb; not, and, but, or, either … or, neither … nor, if … then, only if, if and only if, unless; necessarily and possibly. It reads patterns, never meaning, so a sentence it can't break down becomes one letter for the whole sentence. The same word means the same symbol in every premise. Check each formula against what the author meant, and write your own in its place when the words mislead.</p></details>`;
 }
 let LAB = null; // the argument on the Lab's screen: { id, rows: [{ x, f, s, auto, sug, fb }], c: { x, f, auto, sug, fb }, d: [[symbol, meaning]], field }
@@ -728,14 +730,14 @@ const labItem = (k) => (k === "c" ? LAB.c : LAB.rows[+k]);
 function lgTvHTML(r, j) {
   const by = lgByLogic(r.f);
   if (by) return `<span class="lgtvq">${by === "t" ? "True by logic alone: no reading of its letters makes it false." : "False by logic alone: no reading of its letters makes it true."}</span>`;
-  return `<span class="lgtvq">Is it true?</span><span class="seg lgtvseg" role="group" aria-label="Is premise ${j + 1} true?">${[["t", "True"], ["f", "False"], ["", "Not sure"]]
-    .map(([v, l]) => `<button type="button" class="segb${(r.tv || "") === v ? " on" : ""}" data-lgtv="${j}" data-v="${v}" aria-pressed="${(r.tv || "") === v}">${l}</button>`).join("")}</span>`;
+  return `<span class="lgtvq">Is it true?</span><span class="lgtvseg" role="group" aria-label="Is premise ${j + 1} true?">${[["t", "✓ True", "yes"], ["f", "✗ False", "no"], ["", "? Unsure", "open"]]
+    .map(([v, l, k]) => `<button type="button" class="lgtvb lgtv-${k}${(r.tv || "") === v ? " on" : ""}" data-lgtv="${j}" data-v="${v}" aria-pressed="${(r.tv || "") === v}">${l}</button>`).join("")}</span>`;
 }
 // Under each formula: that it follows the words, or what the words give when you've written your own.
 function lgFromHTML(it, key) {
   if (!String(it.x || "").trim()) return "";
   const fb = it.fb || [], one = fb.length ? ` ${fb.length === 1 ? `${esc(fb[0])} stands for a whole sentence` : `${esc(fb.join(", "))} stand for whole sentences`} the Lab can't break down.` : "";
-  if (it.auto) return `<span class="lgauto">Written from the words, and changes as you edit them.${one}</span>`;
+  if (it.auto) return one ? `<span class="lgauto">${one.trim()}</span>` : "";
   if (!it.sug || lgSame(it.f, it.sug)) return "";
   return `<span class="lgsug">From the words: <b class="lgsugf">${esc(it.sug)}</b></span> <button type="button" class="btn ghost lguse" data-lguse="${key}">Use this</button>`;
 }
@@ -783,28 +785,36 @@ function labView() {
   const where = LAB.ex ? LAB.ex.from : [t ? t.title : "", n.page ? loc(n.page) : ""].filter(Boolean).join(", ");
   const inAttrs = `autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"`;
   const prem = LAB.rows.map((r, j) => `<div class="lgprem${r.s ? " mine" : ""}" data-row="${j}">
-      <div class="lghead"><span class="lgn">P${j + 1}</span><label class="lgmine"><input type="checkbox" data-lgmine="${j}" ${r.s ? "checked" : ""}> I supplied this: it isn't stated in the text</label><button type="button" class="btn ghost lgdel" data-lgdel="${j}" aria-label="Remove premise ${j + 1}">Remove</button></div>
-      <textarea class="lgx" data-lgx="${j}" rows="2" aria-label="Premise ${j + 1} in words">${esc(r.x)}</textarea>
-      <input class="lgf" data-lgf="${j}" ${inAttrs} value="${esc(r.f)}" placeholder="Its formula, e.g. H → ∀x(M(x) → F(x))" aria-label="Premise ${j + 1} as a formula">
+      <div class="lghead"><span class="lgn">P${j + 1}</span><button type="button" class="lgmine" data-lgmine="${j}" aria-pressed="${!!r.s}" aria-label="Premise ${j + 1}: ${r.s ? "supplied by me" : "from the text"}. Tap to change.">${r.s ? "Supplied by me" : "From the text"}</button><button type="button" class="lgdel" data-lgdel="${j}" aria-label="Remove premise ${j + 1}">×</button></div>
+      <textarea class="lgx" data-lgx="${j}" rows="1" aria-label="Premise ${j + 1} in words" placeholder="The premise in words">${esc(r.x)}</textarea>
+      <input class="lgf" data-lgf="${j}" ${inAttrs} value="${esc(r.f)}" placeholder="Formula" aria-label="Premise ${j + 1} as a formula">
       <p class="lgread" data-lgread="${j}">${lgReadHTML(r.f)}</p><p class="lgfrom" data-lgfrom="${j}">${lgFromHTML(r, String(j))}</p>
       <div class="lgtv" data-lgtvrow="${j}">${lgTvHTML(r, j)}</div></div>`).join("");
   const dict = lgDictHTML(); LAB.dShown = JSON.stringify(LAB.d);
-  return `<header class="gl-head"><div><h1>Logic Lab</h1><div class="sub">${esc(where)}</div></div>
+  return `<div class="labscr"><header class="gl-head"><div><h1>Logic Lab</h1><div class="sub">${esc(where)}</div></div>
       <div class="gl-acts">${n && t && t.hasContent && Number.isInteger(n.at) ? `<button class="btn" data-goto-note="${n.at}" data-tid="${esc(n.textId)}">Show in text</button>` : ""}</div></header>
-    ${LAB.ex ? `<p class="hint">An example to practise on. Change anything; nothing here is saved. Your own arguments are saved as you type.</p>` : ""}
+    ${LAB.ex ? `<p class="hint">A practice example: change anything, nothing here is saved.</p>` : ""}
     <section class="group"><div class="label">The passage</div>${passage ? `<p class="passage lgpass"><span>${esc(passage)}</span></p>` : `<p class="hint">This Argument note has no passage saved with it. Edit the note to add the words it comes from.</p>`}</section>
-    <section class="group"><div class="label">Symbols</div><p class="hint">What each letter stands for: a capital for a sentence (H) or a predicate (M, as in M(x)), a lowercase letter for a name (p). The Lab fills this in from the words; change a letter here and the formulas written from the words follow it.</p>
-      <div id="lgdicts">${dict}</div><div id="lgmissing">${lgMissingHTML()}</div><div class="noteacts"><button type="button" class="btn ghost" data-lgdadd="">Add a symbol</button></div></section>
-    <section class="group"><div class="label">Premises</div><div id="lgprems">${prem}</div>
-      <div class="noteacts"><button type="button" class="btn ghost" data-lgadd="1">Add a premise you supplied</button><button type="button" class="btn ghost" data-lgadd="0">Add a premise from the text</button></div></section>
-    <section class="group"><div class="label">Conclusion</div><div class="lgprem lgconc">
-      <textarea class="lgx" data-lgx="c" rows="2" aria-label="The conclusion in words">${esc(LAB.c.x)}</textarea>
-      <input class="lgf" data-lgf="c" ${inAttrs} value="${esc(LAB.c.f)}" placeholder="Its formula, e.g. F(p)" aria-label="The conclusion as a formula">
+    <section class="group"><div class="label">The argument</div><p class="hint">Write each step in words and the Lab writes its formula. Type in a formula to write your own.</p>
+      <div id="lgprems">${prem}</div>
+      <div class="lgadds"><button type="button" class="lgadd" data-lgadd="0">+ Premise from the text</button><button type="button" class="lgadd" data-lgadd="1">+ Premise I supplied</button></div>
+      <div class="lgprem lgconc"><div class="lghead"><span class="lgn">∴</span><span class="lgclabel">Conclusion</span></div>
+      <textarea class="lgx" data-lgx="c" rows="1" aria-label="The conclusion in words" placeholder="The conclusion in words">${esc(LAB.c.x)}</textarea>
+      <input class="lgf" data-lgf="c" ${inAttrs} value="${esc(LAB.c.f)}" placeholder="Formula" aria-label="The conclusion as a formula">
       <p class="lgread" data-lgread="c">${lgReadHTML(LAB.c.f)}</p><p class="lgfrom" data-lgfrom="c">${lgFromHTML(LAB.c, "c")}</p></div></section>
     <div class="lgkeys" id="lgkeys" hidden>${LG_KEYS.map((s) => `<button type="button" class="segb lgkey" data-lgkey="${s}" aria-label="Type ${s}">${s}</button>`).join("")}<button type="button" class="segb lgkey" data-lgkey="⌫" aria-label="Delete">⌫</button><button type="button" class="segb lgkey" data-lgguide="1" aria-label="What the symbols mean">?</button></div>
     <section class="group"><div class="label">Does it follow?</div><div id="lgout" aria-live="polite">${lgOutHTML()}</div></section>
-    <p class="hint lgtype">You can also type -> &lt;-> &amp; | ~ for the connectives, the words forall and exists, or LaTeX such as \\forall and \\to.</p>
-    <section class="group">${lgGuideHTML(false)}</section>`;
+    <section class="group"><details class="lgsyms" id="lgsyms"${LAB.symOpen ? " open" : ""}><summary id="lgsymsum">${lgSymSummary()}</summary>
+      <p class="hint">What each letter stands for: a capital for a sentence (H) or a predicate (M, as in M(x)), a lowercase letter for a name (s). Change a letter here and the formulas written from the words follow it.</p>
+      <div id="lgdicts">${dict}</div><div id="lgmissing">${lgMissingHTML()}</div><div class="lgadds"><button type="button" class="lgadd" data-lgdadd="">+ Add a symbol</button></div></details></section>
+    <section class="group">${lgGuideHTML(false)}</section></div>`;
+}
+// The symbols' fold: how many, and how many the formulas use without saying what they stand for.
+function lgSymSummary() {
+  const nodes = []; for (const f of [...LAB.rows.map((r) => r.f), LAB.c.f]) { try { if (f.trim()) nodes.push(lgParse(f)); } catch {} }
+  const sig = lgSig(nodes), have = new Set(LAB.d.map(([x]) => x.trim()));
+  const miss = [...sig.letters, ...sig.preds.keys(), ...sig.names].filter((x) => !have.has(x)).length, k = LAB.d.filter(([x]) => x.trim()).length;
+  return `Symbols <span class="lgcount">${k}</span>${miss ? ` <span class="lgmiss">${miss} without a meaning</span>` : ""}`;
 }
 // One formula as the Lab reads it, or what stops it reading.
 function lgReadHTML(f) {
@@ -841,14 +851,14 @@ function lgCxHTML(cx) {
   return `<ul class="lgcx">${lines.join("")}</ul>`;
 }
 const lgClip = (x) => String(x || "").trim().replace(/[.;:!?]+$/, "");
-function lgOutHTML() { LAB.r = null; return lgOutBody() + lgVerdictHTML(); }
+function lgOutHTML() { LAB.r = null; const body = lgOutBody(); return lgVerdictHTML() + body; }
 // The last word: valid or not, sound or not, each in one line with its reason.
 function lgVerdictHTML() {
   if (!LAB.rows.length) return "";
   const { valid, sound } = lgSound(LAB.r, lgVerdicts(LAB.rows.map((r) => r.f), LAB.rows.map((r) => r.tv || "")));
-  return `<div class="lgverdict" role="status"><p><span class="lgvl">Valid</span><b class="lgv lgv-${valid[0]}">${valid[1]}</b></p>
-    <p><span class="lgvl">Sound</span><b class="lgv lgv-${sound[0]}">${sound[1]}</b></p><p class="lgvwhy">${esc(sound[2])}</p>
-    <p class="lgvdef">Valid: the conclusion can't be false while every premise is true. Sound: valid, and every premise actually true. The Lab checks validity; whether a premise is true is your judgement.</p></div>`;
+  const mark = { yes: "✓", no: "✗", maybe: "?", open: "?", none: "–" };
+  return `<div class="lgverdict" role="status"><p><span class="lgvl">Valid</span><b class="lgv lgv-${valid[0]}">${mark[valid[0]]} ${valid[1]}</b></p>
+    <p><span class="lgvl">Sound</span><b class="lgv lgv-${sound[0]}">${mark[sound[0]]} ${sound[1]}</b></p><p class="lgvwhy">${esc(sound[2])}</p></div>`;
 }
 function lgOutBody() {
   const empty = LAB.rows.map((r, j) => (r.f.trim() ? 0 : j + 1)).filter(Boolean);
@@ -862,9 +872,10 @@ function lgOutBody() {
   const formal = `<div class="lgformal">${r.prem.map((p, j) => `<p><span class="lgn">P${j + 1}</span> ${esc(lgShow(p))}${LAB.rows[j].s ? ` <span class="chip lgminechip">yours</span>` : ""}</p>`).join("")}<p class="lgthen"><span class="lgn">∴</span> ${esc(lgShow(r.concl))}</p></div>`;
   const tt = r.mode === "table" && LAB.rows.every((x) => { try { ttParse(x.f); return true; } catch { return false; } }) && (() => { try { ttParse(LAB.c.f); return true; } catch { return false; } })()
     ? `<div class="noteacts"><button type="button" class="btn ghost" data-lgtt="1">See its truth table</button></div>` : "";
-  if (!r.ok) return `${formal}<p class="qz-say" role="status"><b class="bad">Not valid.</b> Here is a counterexample: a way for every premise to be true and the conclusion false.</p>${lgCxHTML(r.cx)}${tt}`;
-  if (!r.exact) return `${formal}<p class="qz-say" role="status"><b>No counterexample with up to ${r.upTo} ${r.upTo === 1 ? "thing" : "things"}.</b> ${r.sig.eq || [...r.sig.preds.values()].some((k) => k > 1) ? `With ${r.sig.eq ? "identity" : "relations"} in it, no search of small domains can prove validity` : "Checking every case would take longer than a phone should spend"}, so this is evidence and no proof. A proof, or a counterexample with more things, would settle it.</p>`;
-  if (!r.live) return `${formal}<p class="qz-say" role="status"><b>Valid, but only because the premises can never all be true together.</b> They are inconsistent, so nothing can be a counterexample. An argument like this can never be sound.</p>${tt}`;
+  const fold = `<details class="lgmore"><summary>The argument in symbols</summary>${formal}${tt}</details>`;
+  if (!r.ok) return `<p class="qz-say" role="status"><b class="bad">Not valid.</b> Here is a counterexample: a way for every premise to be true and the conclusion false.</p>${lgCxHTML(r.cx)}${fold}`;
+  if (!r.exact) return `<p class="qz-say" role="status"><b>No counterexample with up to ${r.upTo} ${r.upTo === 1 ? "thing" : "things"}.</b> ${r.sig.eq || [...r.sig.preds.values()].some((k) => k > 1) ? `With ${r.sig.eq ? "identity" : "relations"} in it, no search of small domains can prove validity` : "Checking every case would take longer than a phone should spend"}, so this is evidence and no proof. A proof, or a counterexample with more things, would settle it.</p>${fold}`;
+  if (!r.live) return `<p class="qz-say" role="status"><b>Valid, but only because the premises can never all be true together.</b> They are inconsistent, so nothing can be a counterexample. An argument like this can never be sound.</p>${fold}`;
   const mine = LAB.rows.map((x, j) => (x.s ? j : -1)).filter((j) => j >= 0);
   let need = "";
   if (r.need) {
@@ -879,13 +890,14 @@ function lgOutBody() {
     if (stated.length) need += `<p class="hint">${stated.length === 1 ? `${stated[0]} is needed too: without it` : `${list(stated)} are each needed: without any one of them`} the conclusion no longer follows.</p>`;
     if (spare.length) need += `<p class="hint">${spare.length === 1 ? `Premise ${spare[0]} isn't needed` : `Premises ${list(spare.map(String))} aren't each needed`}: the others give the conclusion without ${spare.length === 1 ? "it" : "each one"}.</p>`;
   }
-  return `${formal}<p class="qz-say" role="status"><b>Valid.</b> No interpretation makes every premise true and the conclusion false (checked over ${how}).${mine.length ? "" : " If the text leaves a premise unstated, add it and mark it as yours."}</p>${need}${tt}`;
+  return `<p class="qz-say" role="status"><b>Valid.</b> No interpretation makes every premise true and the conclusion false (checked over ${how}).${mine.length ? "" : " If the text leaves a premise unstated, add it and mark it as yours."}</p>${need}${fold}`;
 }
 // Saving as you type: the note changes in memory and in storage without drawing the screen again, so the cursor stays put.
 let LAB_SAVE = {};
 function labChanged() {
   const out = $("#lgout"); if (out) out.innerHTML = lgOutHTML();
   const miss = $("#lgmissing"); if (miss) miss.innerHTML = lgMissingHTML();
+  const sum = $("#lgsymsum"); if (sum) sum.innerHTML = lgSymSummary();
   if (LAB.ex) return;
   const snap = LAB; clearTimeout(LAB_SAVE.t); LAB_SAVE = { snap, t: setTimeout(() => labFlush(), 400) };
 }
@@ -929,6 +941,13 @@ function labClick(b) {
   if (b.dataset.lab !== undefined) return openLab(b.dataset.lab), true;
   if (S.screen !== "lab" || !LAB) return false;
   if (b.dataset.lgkey) { lgType(b.dataset.lgkey); return true; }
+  if (b.dataset.lgmine !== undefined) {
+    const j = +b.dataset.lgmine, it = LAB.rows[j]; if (!it) return true;
+    it.s = !it.s; b.setAttribute("aria-pressed", String(it.s)); b.textContent = it.s ? "Supplied by me" : "From the text";
+    b.setAttribute("aria-label", `Premise ${j + 1}: ${it.s ? "supplied by me" : "from the text"}. Tap to change.`);
+    const card = b.closest(".lgprem"); if (card) card.classList.toggle("mine", it.s);
+    labChanged(); return true;
+  }
   if (b.dataset.lgtv !== undefined) {
     const it = LAB.rows[+b.dataset.lgtv]; if (!it) return true;
     it.tv = b.dataset.v || "";
@@ -982,11 +1001,8 @@ document.addEventListener("focusout", (e) => {
   if (S.screen !== "lab" || !LAB || !e.target.dataset) return;
   const d = e.target.dataset; if (d.lgf !== undefined || d.lgds !== undefined || d.lgdm !== undefined) labSettle();
 });
-document.addEventListener("change", (e) => {
-  if (S.screen !== "lab" || !LAB || e.target.dataset.lgmine === undefined) return;
-  const j = +e.target.dataset.lgmine; LAB.rows[j].s = e.target.checked;
-  e.target.closest(".lgprem").classList.toggle("mine", e.target.checked); labChanged();
-});
+// the symbols' fold stays as you left it while the screen is drawn again
+document.addEventListener("toggle", (e) => { if (S.screen === "lab" && LAB && e.target.id === "lgsyms") LAB.symOpen = e.target.open; }, true);
 // the symbol keys sit under the formula field you're in, and type into it without taking the phone's keyboard away
 document.addEventListener("focusin", (e) => {
   if (S.screen !== "lab" || !LAB) return;

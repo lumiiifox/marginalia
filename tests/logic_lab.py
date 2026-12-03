@@ -152,7 +152,7 @@ async def main():
         lab = await page.evaluate("[S.screen, document.querySelector('.lgpass').textContent, document.querySelectorAll('.lgprem:not(.lgconc)').length, document.querySelector('[data-lgx=c]').value]")
         check(lab[0] == "lab" and "physicalism" in lab[1] and lab[2] == 2 and lab[3] == "This pain is physical.", f"Logic Lab opens the note's passage, two premises and the conclusion ({lab[:3]})")
         auto = await page.evaluate("[['0', '1', 'c'].map((k) => document.querySelector(`[data-lgf='${k}']`).value), LAB.d.map((e) => e.join(' = ')), document.querySelector('[data-lgfrom=\"0\"]').textContent]")
-        check(auto[0] == ["P → ∀x(M(x) → H(x))", "M(p)", "H(p)"] and auto[1] == ["P = Physicalism is true", "M = … is a mental state", "H = … is physical", "p = this pain"] and "Written from the words" in auto[2],
+        check(auto[0] == ["P → ∀x(M(x) → H(x))", "M(p)", "H(p)"] and auto[1] == ["P = Physicalism is true", "M = … is a mental state", "H = … is physical", "p = this pain"] and auto[2] == "" and await page.evaluate("LAB.rows.every((r) => r.auto) && LAB.c.auto"),
               f"empty formulas are written from the words, and the dictionary filled in ({auto})")
         await page.fill("[data-lgx='1']", "This pain is not a mental state.")
         f1 = await page.input_value("[data-lgf='1']")
@@ -190,6 +190,9 @@ async def main():
               f"the supplied premise: valid, and P3 is needed, with the conditional the rest give ({out[:400]!r})")
         check("P (Physicalism is true) is false" in out and "P1 and P2 are each needed" in out and "Without it the other premises" not in out.split("P3 is needed")[0],
               "the counterexample names what P stands for; the text's own premises get one line saying they are needed")
+        sym = await page.evaluate("[document.querySelector('#lgsyms').open, document.querySelector('#lgsymsum').textContent]")
+        check(sym[0] is False and sym[1].startswith("Symbols 4"), f"the symbols are folded away, with their count ({sym})")
+        await page.click("#lgsymsum")
         await page.evaluate("document.querySelector('[data-lgds=\"2\"]').focus()"); await page.fill("[data-lgds='2']", "F")
         await page.evaluate("document.activeElement.blur()"); await page.wait_for_timeout(100)
         ren = await page.evaluate("[['0', '1', '2', 'c'].map((k) => document.querySelector(`[data-lgf='${k}']`).value), LAB.d.length]")
