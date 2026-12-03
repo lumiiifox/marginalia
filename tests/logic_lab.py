@@ -14,7 +14,8 @@ Made-up book and notes only, phone-sized touch screen. Checks that:
      sentence and a predicate);
   3. an Argument note's card has Logic Lab, which opens the passage, premises and conclusion, with formulas and dictionary written from the
      words; editing the words rewrites a formula that follows them and leaves one you wrote (offering Use this); a dictionary letter
-     changed renames it in those formulas; the ? key opens the symbol guide; the symbol keys sit under the formula
+     changed renames it in those formulas; the ? key opens the symbol guide; each premise can be judged true or false (logic settles
+     the ones true or false on every reading), and the check ends with valid and sound, each with its reason; the symbol keys sit under the formula
      field you're in and type into it at the cursor; a formula typed in ASCII or words shows how it reads; the dictionary offers the symbols it lacks;
      with every formula in, the verdict says valid and that the premise you supplied is needed, with the conditional the rest give;
   4. the formal version is saved on the note as you type (without redrawing the screen) and is there after reloading; the card shows
@@ -194,6 +195,21 @@ async def main():
         ren = await page.evaluate("[['0', '1', '2', 'c'].map((k) => document.querySelector(`[data-lgf='${k}']`).value), LAB.d.length]")
         ren.append(await page.evaluate("LAB.d.map((e) => e.join('=') + (e.auto ? '*' : ''))"))
         check(ren[:2] == [["P → ∀x(M(x) → F(x))", "M(p)", "P", "F(p)"], 4], f"changing a letter in the dictionary changes it in the formulas written from the words ({ren})")
+        # valid and sound, at the bottom
+        vd = await page.inner_text(".lgverdict")
+        check("Valid\nYes" in vd.replace("\t", "\n") or ("Valid" in vd and "Yes" in vd.split("Sound")[0]), f"the end of the check says valid ({vd[:120]!r})")
+        check("Not decided" in vd and "P1, P2 and P3 are true" in vd, f"sound is not decided until each premise is judged ({vd!r})")
+        for j in ["0", "1", "2"]: await page.click(f"[data-lgtv='{j}'][data-v='t']")
+        vd = await page.inner_text(".lgverdict")
+        check("Sound" in vd and "Yes" in vd.split("Sound")[1] and "every premise is true by your judgement" in vd, f"every premise judged true: sound ({vd[:200]!r})")
+        await page.click("[data-lgtv='1'][data-v='f']")
+        vd = await page.inner_text(".lgverdict")
+        check("No" in vd.split("Sound")[1] and "judged P2 false" in vd and await page.evaluate("document.querySelector(\"[data-lgtv='1'][data-v='f']\").getAttribute('aria-pressed')") == "true",
+              f"a premise judged false: not sound, and the button shows it ({vd[:200]!r})")
+        await page.click("[data-lgtv='1'][data-v='t']")
+        tvl = await page.evaluate("""(() => { const f = (fs, c, v) => { const r = lgCheck(fs, c); return lgSound(r, lgVerdicts(fs, v)).sound[0] + ':' + lgSound(r, lgVerdicts(fs, v)).valid[0]; };
+          return [lgByLogic('P ∨ ¬P'), lgByLogic('P ∧ ¬P'), lgByLogic('∀x(F(x) → F(x))'), lgByLogic('P'), f(['P → Q', 'Q'], 'P', ['t', 't']), f(['P', '¬P'], 'Q', ['t', 't']), f(['P ∧ ¬P'], 'Q', [''])]; })()""")
+        check(tvl == ["t", "f", "t", "", "no:no", "no:yes", "no:yes"], f"logic settles only premises true or false on every reading; invalid or inconsistent is never sound ({tvl})")
         await page.click("[data-lgf='c']"); await page.click("[data-lgguide='1']")
         check(await page.evaluate("document.querySelector('#lgguide').open && document.querySelectorAll('#lgguide .lgg').length >= 18"), "the ? key opens the guide to what each symbol means")
 
@@ -201,6 +217,7 @@ async def main():
         await page.wait_for_timeout(700)
         n = await page.evaluate("JSON.parse(JSON.stringify(S.notes.get('arg')))")
         L = n.get("logic", {})
+        check(L.get("v") == ["t", "t", "t"], f"your verdict on each premise is saved ({L.get('v')})")
         check(n["premises"][2] == "Physicalism is true." and L.get("f") == ["P → ∀x(M(x) → F(x))", "M(p)", "P"] and L.get("c") == "F(p)" and L.get("s") == [2] and ["P", "Physicalism is true"] in L.get("d", []) and ["F", "… is physical"] in L.get("d", []) and L.get("at"),
               f"saved on the note: premise, formulas, the supplied mark, the dictionary, when it was finished ({L})")
         await page.goto(URL); await page.wait_for_function(READY)
@@ -215,7 +232,7 @@ async def main():
         check(await page.evaluate("S.notes.get('arg').logic.c") == "F(p) ∧ M(p)", "leaving the Lab at once still saves what you typed")
         await page.evaluate("(async () => { const n = S.notes.get('arg'); await put('notes', 'arg', { ...n, logic: { ...n.logic, c: 'F(p)' } }); })()")
         md = await page.evaluate("notesMarkdown('b1')")
-        check("Symbols: " in md and "P = Physicalism is true" in md and "Formally: (1) P → ∀x(M(x) → F(x)), (2) M(p), (3) P ∴ F(p)" in md and "premise 3" in md and "check: valid" in md,
+        check("Symbols: " in md and "P = Physicalism is true" in md and "Formally: (1) P → ∀x(M(x) → F(x)), (2) M(p), (3) P ∴ F(p)" in md and "premise 3" in md and "check: valid" in md and "My verdict on the premises: (1) true, (2) true, (3) true" in md and "Sound: yes" in md,
               "the Markdown export carries the symbols, the formulas, the supplied premise and the check")
         await page.evaluate("copyForClaude('b1', [], '')"); await page.wait_for_timeout(300)
         clip = await page.evaluate("navigator.clipboard.readText()")
@@ -226,7 +243,7 @@ async def main():
         await page.fill("#n-prem", "Physicalism is true.\nIf physicalism is true, every mental state is physical.\nThis pain is a mental state.")
         await page.click("#sheetroot button[type=submit]"); await page.wait_for_timeout(400)
         L3 = await page.evaluate("S.notes.get('arg').logic")
-        check(L3["f"] == ["P", "P → ∀x(M(x) → F(x))", "M(p)"] and L3["s"] == [0], f"reordering premises in Edit note keeps each formula and the supplied mark with its words ({L3['f']}, {L3.get('s')})")
+        check(L3["f"] == ["P", "P → ∀x(M(x) → F(x))", "M(p)"] and L3["s"] == [0] and L3.get("v") == ["t", "t", "t"], f"reordering premises in Edit note keeps each formula and the supplied mark with its words ({L3['f']}, {L3.get('s')})")
 
         # 6 backup and restore
         data = await page.evaluate("(async () => JSON.parse(JSON.stringify(await backupData())))()")
@@ -234,9 +251,9 @@ async def main():
         await page.evaluate("(async () => { const n = { ...S.notes.get('arg') }; delete n.logic; n.updatedAt = 1; await put('notes', 'arg', n); })()")
         await page.evaluate("(d) => applyRestore(planRestore(d), false)", data); await page.wait_for_timeout(300)
         check(await page.evaluate("(S.notes.get('arg').logic || {}).c") == "F(p)", "restoring it brings the formal version back")
-        bad = await page.evaluate("""[{ f: 'H', c: 'F(p)' }, { f: ['H'], c: 3 }, { f: ['H'], c: '', d: [['H']] }, { f: ['H'], c: '', s: [-1] }]
+        bad = await page.evaluate("""[{ f: 'H', c: 'F(p)' }, { f: ['H'], c: 3 }, { f: ['H'], c: '', d: [['H']] }, { f: ['H'], c: '', s: [-1] }, { f: ['H'], c: '', v: ['yes'] }]
           .map((logic) => planRestore({ app: 'marginalia', version: 5, texts: {}, notes: { z: { textId: 'b1', kind: 'argument', premises: ['x'], conclusion: 'y', logic } } }).skipped)""")
-        check(bad == [1, 1, 1, 1], f"a backup with a malformed formal version is refused ({bad})")
+        check(bad == [1, 1, 1, 1, 1], f"a backup with a malformed formal version is refused ({bad})")
 
         # 7 examples, the list, the Study card
         before = await page.evaluate("S.notes.size")
@@ -245,7 +262,7 @@ async def main():
         check("1 argument from your notes, 1 set out in symbols" in sub, f"the Study card says how many arguments are set out ({sub!r})")
         await page.click("#openlogic"); await page.wait_for_selector(".lgrow")
         rows = await page.evaluate("[...document.querySelectorAll('.lgrow')].map((r) => r.textContent)")
-        check(len(rows) == 1 and "Valid" in rows[0] and "A made-up book" in rows[0], f"the Logic Lab lists your argument with its state ({rows})")
+        check(len(rows) == 1 and "Valid and sound" in rows[0] and "A made-up book" in rows[0], f"the Logic Lab lists your argument with its state ({rows})")
         await page.click("[data-lab='ex:2']"); await page.wait_for_selector(".lgprem")
         out = await page.inner_text("#lgout")
         await page.fill("[data-lgf='c']", "P(s)"); await page.wait_for_timeout(600)

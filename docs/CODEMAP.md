@@ -336,7 +336,7 @@ Each entry below names its functions; `grep -n` over `js/` finds them.
   "I supplied this", the conclusion, the symbol keys (`LG_KEYS`, moved under the formula field in use, typing at the cursor,
   `lgType`) and the verdict (`lgOutHTML`, `lgCxHTML`). It saves as you type without redrawing (`labChanged` → `labSave`, flushed on
   leaving the screen or hiding the app, `labFlush`), keeping earlier wording like Edit note (`keepWas`, wikisource.js). Stored on the
-  note as `logic: { f: [formula per premise], c, d: [[symbol, meaning]], s: [supplied premises], at }` (`validLogic` in `VALID.notes`);
+  note as `logic: { f: [formula per premise], c, d: [[symbol, meaning]], s: [supplied premises], at, v: [your verdict per premise: "t", "f", ""] }` (`validLogic` in `VALID.notes`);
   Edit note keeps each formula with its premise's words (`lgRealign`).
   Formulas from the words: `lgwS` reads a sentence by textbook translation patterns (all/every/no/some/not all/only, who/that,
   everything/something/nothing, there is, a name with is/is a/is not/identity/a relation/a verb; not, and, but, or, either … or,
@@ -350,7 +350,13 @@ Each entry below names its functions; `grep -n` over `js/` finds them.
   this", `data-lguse`) and the dictionary (`lgDictHTML`, never redrawn while you type in it; `labSettle` tidies it once you leave a
   formula or the dictionary). Typing a formula makes it yours; a dictionary letter changed renames it in formulas that follow the
   words; a meaning reworded keeps answering to its old wording this visit (`k0`). `lgFromWords(texts, d)` for tests. The symbol guide
-  (`LG_GUIDE`, `lgGuideHTML`, `#lgguide`) is on the Logic Lab and Lab screens; the keys' ? (`data-lgguide`) opens it. Shown under the premises on the note's card, in the notes'
+  (`LG_GUIDE`, `lgGuideHTML`, `#lgguide`) is on the Logic Lab and Lab screens; the keys' ? (`data-lgguide`) opens it.
+  Valid and sound: each premise has Is it true? True / False / Not sure (`lgTvHTML`, `data-lgtv`, stored as `v`, kept with its words by
+  `lgRealign`), unless logic alone settles it (`lgByLogic`: true or false on every reading, letters and one-place predicates only).
+  `lgVerdicts` combines the two, `lgSound(check, verdicts)` gives valid (yes / no / not proved / not checked) and sound (yes / no /
+  not decided, with the reason: invalid, a false premise, inconsistent premises, validity unproved, premises not judged). The check
+  ends with that box (`lgVerdictHTML`, `.lgverdict`); `logicMd` adds "My verdict on the premises" and "Sound: …"; the list says
+  Valid and sound or Valid, not sound (`lgStatus`). Shown under the premises on the note's card, in the notes'
   Markdown and Copy for Claude (`logicMd`), and earns the bookplate First argument in symbols. `LG_EXAMPLES` open unsaved. Tested
   by `tests/logic_lab.py`.
 - Thinkers' timeline (Thinkers → Timeline, `S.tl`; a period in Reference opens it there): `lifeSpan` reads a thinker's dates line (BCE, centuries, "b. 1929"),

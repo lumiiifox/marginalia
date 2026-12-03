@@ -849,6 +849,20 @@ body.typing .tabbar { display: none; }
 .lgauto { color: var(--ink); }
 .lgsugf { font: 500 17px/1.3 "STIX Two Math", "Cambria Math", "Noto Sans Math", var(--f-text); font-variant-ligatures: none; overflow-wrap: anywhere; }
 .lguse { min-height: 44px; }
+.lgtv { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.lgtvq { font: 500 14px/1.4 var(--f-ui); color: var(--ink); }
+.lgtvseg { display: flex; gap: 6px; flex-wrap: wrap; }
+.lgtvseg .segb { min-height: 44px; }
+.lgverdict { margin: 12px 0 0; padding: 12px 14px; border: 2px solid var(--ink); border-radius: 8px; background: var(--field); display: grid; gap: 6px; }
+.lgverdict p { margin: 0; }
+.lgverdict p:has(.lgv) { display: flex; align-items: baseline; gap: 12px; }
+.lgvl { font: 600 15px/1.3 var(--f-ui); color: var(--ink); min-width: 4.5em; }
+.lgv { font: 700 19px/1.3 var(--f-ui); }
+.lgv-yes { color: var(--link); }
+.lgv-no { color: var(--warn); }
+.lgv-maybe, .lgv-open, .lgv-none { color: var(--ink); }
+.lgvwhy { font: 400 15px/1.45 var(--f-text); color: var(--ink); }
+.lgvdef { font: 400 13px/1.45 var(--f-ui); color: var(--ink); border-top: 1px solid var(--rule); padding-top: 6px !important; }
 .lgguide > summary { font: 600 16px/1.4 var(--f-ui); color: var(--ink); cursor: pointer; min-height: 44px; display: flex; align-items: center; }
 .lgglist { margin: 6px 0 0; display: grid; gap: 10px; }
 .lgg { display: grid; grid-template-columns: 3.2em 1fr; gap: 10px; align-items: start; }
