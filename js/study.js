@@ -528,6 +528,7 @@ function studyView() {
     ${typeof PATHS !== "undefined" && PATHS.length ? card("openpaths", "Reading paths", `${PATHS.length} routes through the classics on your shelf, chapter by chapter`) : ""}
     ${typeof DAILY_QUESTIONS !== "undefined" && DAILY_QUESTIONS.length ? card("opendaily", "Daily questions", (() => { const n = S.daily.size, a = [...S.daily.values()].filter((r) => r.answer).length; return n ? `${n} seen, ${a} answered. Each one you have seen on the home screen, dated` : "The question on your home screen each day, dated, answered or not"; })()) : ""}
     ${typeof DISPUTES !== "undefined" && DISPUTES.length ? card("opendisputes", "Disputations", `${DISPUTES.length} arguments to answer, then compare with the classic objection`) : ""}
+    ${card("openlogic", "Logic Lab", (() => { const a = [...S.notes.values()].filter((n) => n.kind === "argument" && (n.premises || []).length), f = a.filter(lgFull).length; return a.length ? `${a.length} ${a.length === 1 ? "argument" : "arguments"} from your notes, ${f} set out in symbols and checked` : "Set out arguments from your reading in symbols, and check whether they follow"; })())}
     ${card("puzzles", "Puzzles", "Guess the thinker, connect two thinkers, order of birth")}
     ${card("quiz", "Quiz yourself", "Ten questions from the checked glossary entries and thinkers")}
     ${card("openplates", "Bookplates", plates ? `${plates} earned from your reading and notes` : "Marks of reading and argument, earned from your notes")}</div></section>`;

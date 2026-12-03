@@ -29,7 +29,7 @@ function render(keep) {
   if (reading) { refreshMarks(); return; }
   wakeOff();
   $("#selbar").hidden = true;
-  const views = { wishlist: wishlistView, recommendations: recommendationsView, text: textView, glossary: glossaryView, branches: branchesView, thinkers: thinkersView, reference: referenceView, tag: tagView, questions: questionsView, drafts: draftsView, draft: draftView, trash: trashView, paths: pathsView, plates: platesView, mastery: masteryView, shelf: shelfView, study: studyView, course: courseView, check: checkView, checks: checksView, lessonnotes: lessonNotesView, learning: learningView, daily: dailyView, disputes: disputesView, concord: concordView, compares: comparesView, compare: compareView };
+  const views = { wishlist: wishlistView, recommendations: recommendationsView, text: textView, glossary: glossaryView, branches: branchesView, thinkers: thinkersView, reference: referenceView, tag: tagView, questions: questionsView, drafts: draftsView, draft: draftView, trash: trashView, paths: pathsView, plates: platesView, mastery: masteryView, shelf: shelfView, study: studyView, course: courseView, check: checkView, checks: checksView, lessonnotes: lessonNotesView, learning: learningView, daily: dailyView, disputes: disputesView, concord: concordView, compares: comparesView, compare: compareView, logic: logicView, lab: labView };
   drawMain((views[S.screen] || libraryView)(), keep);
 }
 /* Draws the screen. With `keep`, the search box being typed in, everything around the box is replaced and the box itself stays the
@@ -101,7 +101,7 @@ function noteHTML(id, n, t, showSrc) {
     ${showSrc && t ? `<button class="src" data-open="${esc(n.textId)}">${esc(t.title)}</button>` : ""}
     ${n.passage ? `<p class="passage"><span>${esc(n.passage)}</span></p>` : ""}
     ${n.original ? `<p class="orig"><span class="olabel">Original</span> ${esc(n.original)}</p>` : ""}
-    ${arg ? `<div class="argbox"><ol class="arg">${n.premises.map((p) => `<li>${withTags(esc(p))}</li>`).join("")}</ol><p class="argc"><span aria-hidden="true">∴</span><span class="sr">Therefore:</span> ${withTags(esc(n.conclusion))}</p></div>` : ""}
+    ${arg ? `<div class="argbox"><ol class="arg">${n.premises.map((p, j) => `<li>${withTags(esc(p))}${n.logic && n.logic.f[j] ? `<span class="argf">${esc(n.logic.f[j])}</span>` : ""}</li>`).join("")}</ol><p class="argc"><span aria-hidden="true">∴</span><span class="sr">Therefore:</span> ${withTags(esc(n.conclusion))}${n.logic && n.logic.c ? `<span class="argf">${esc(n.logic.c)}</span>` : ""}</p></div>` : ""}
     ${n.gloss ? `<p class="gloss ${n.passage || arg ? "after" : ""}">${withTags(esc(n.gloss))}</p>` : ""}
     ${laterHTML(n)}
     ${links.length ? `<div class="links"><span class="clabel">Linked notes</span>${links.map((x) => { const m = S.notes.get(x); return `<button class="lrow" data-jump="${esc(x)}"><b>${esc(noteWhere(m, m.textId === n.textId))}</b><span>${esc(noteSnippet(m, 80))}</span></button>`; }).join("")}</div>` : ""}
@@ -109,6 +109,7 @@ function noteHTML(id, n, t, showSrc) {
       ${t?.hasContent && Number.isInteger(n.at) ? `<button class="btn ghost" data-goto-note="${n.at}" data-tid="${esc(n.textId)}">Show in text</button>` : ""}
       ${resolveBtn(true)}
       <button class="btn ghost" data-editnote="${esc(id)}">Edit</button>
+      ${arg ? `<button class="btn ghost" data-lab="${esc(id)}">Logic Lab</button>` : ""}
       <button class="btn ghost" data-noteacts aria-expanded="false">More</button>
       <span class="more-acts">
         <button class="btn ghost" data-cite="${esc(id)}">Cite</button>
@@ -306,6 +307,8 @@ function bookplates() {
   const where = (n) => S.texts.get(n.textId)?.title || "";
   for (const [id, name, how, test] of FIRSTS) { const n = notes.find(test); if (n) earned.push({ id, n: name, sub: where(n), at: n.createdAt, tid: n.textId, first: true }); else todo.push([name, how]); }
   let fu = null; for (const n of notes) for (const f of n.followups || []) if (!fu || f.at < fu.f.at) fu = { n, f };
+  const formal = notes.filter((n) => lgFull(n)).sort((a, b) => (a.logic.at || a.updatedAt || 0) - (b.logic.at || b.updatedAt || 0))[0];
+  if (formal) earned.push({ id: "formal", n: "First argument in symbols", sub: where(formal), at: formal.logic.at || formal.updatedAt, tid: formal.textId, first: true }); else todo.push(["First argument in symbols", "Give an Argument note a formula for every premise and its conclusion in the Logic Lab."]);
   if (fu) earned.push({ id: "followup", n: "First return to a note", sub: where(fu.n), at: fu.f.at, tid: fu.n.textId, first: true }); else todo.push(["First return to a note", "Add a follow-up to a note you made earlier."]);
   const summed = [...S.texts.entries()].find(([, t]) => !t.example && Object.values(t.summaries || {}).some((x) => String(x).trim()));
   if (summed) earned.push({ id: "summary", n: "First chapter summed up", sub: summed[1].title, tid: summed[0], first: true }); else todo.push(["First chapter summed up", "Write a summary when a chapter ends, or from its name on the book's page."]);

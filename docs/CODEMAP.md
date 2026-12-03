@@ -27,6 +27,7 @@ can break that order: keep new code in the file of its area, and check with a te
 | `js/mastery.js` | mastery: the collection earned by reading checked material, its toasts and screen |
 | `js/daily.js` | Today's question on the home screen, the Daily questions screen, and your answers to them |
 | `js/discovery.js` | wishlist records and forms, sourced reading recommendations, and companion books |
+| `js/logic.js` | the Logic Lab: reading formulas (`lgParse`, `lgShow`), checking arguments (`lgCheck`, `lgValid`, `lgModels`), an Argument note's formal version (`n.logic`, `validLogic`, `lgRealign`, `logicMd`), and the `logic` and `lab` screens |
 | `js/learning.js` | Optional research track and previous response portfolio. Each response is an ordinary draft keyed by the stable lesson id. |
 | `data/course.js`, `js/course.js` | Chronological lessons and question pools, exact passage anchors, test and period gates, and assignment export. Overview rows come from `courseRow` (open, passed or locked, each with a small brass mark drawn in SVG); styles under "The course" in css/app.css use the app's paper, ink, leather and brass colours. A lesson ends in Write lesson notes (`courseNotes`, step `notes`): the lesson's section headings as an outline, a prompt for your own words under each, and the second question of each pair in `COURSE_BANK` (`notesQs`) under its section (`q.s`); a right answer is recorded as mastery `course:<id>:n<q>` and added to the notes, a wrong one set aside with the section to reread (`NOTES_WRONG`, this sitting); then Fill in the blanks: two of the lesson's own paragraphs per module (`COURSE_CLOZE` in data/course.js: section, paragraph, the exact words left out) with a gap for each (`clozeHTML`, `clozeInput`); a word matching the lesson's (case, accents, punctuation and a leading article aside, `foldAns`) turns into text, a wrong one is marked on Enter or leaving it, the words can be shown shuffled, and a finished paragraph is recorded (`course:<id>:c<k>`) and added whole to the notes under its section. Every question and paragraph done (`notesDone`) opens Finish notes and continue. The notes are a draft, `course-notes-<id>` (`saveNotes`; typing saves quietly, `quiet`, so the screen isn't redrawn under the cursor). A first test then asks the other question of each pair. Study's Lesson notes card (`opennotes`, subtitle `lessonNotesSub`) opens `lessonNotesView` (screen `lessonnotes`): each module's notes draft in course order, marked Finished once the lesson is done, each row opening the draft. |
 | `js/boot.js` | events for the whole app, the classics (`CLASSICS`) and starting up |
@@ -323,6 +324,22 @@ Each entry below names its functions; `grep -n` over `js/` finds them.
 - Truth table (`truthPanel`, from the Logic branch and the glossary's `TT_TERMS`): `ttLex`/`ttParse` read premises and a conclusion
   (¬ ∧ ∨ → ↔, ASCII or words; → groups right), `ttCheck` builds every row (up to `TT_MAX` letters) and finds counterexamples, `ttShow` writes a
   formula back with only the brackets it needs. Nothing is stored. Tested by `tests/study_tools.py`.
+- Logic Lab (js/logic.js; Study → Logic Lab, screen `logic`, and Logic Lab on an Argument note's card, screen `lab` with `S.labId`):
+  `lgLex`/`lgParse` read a formula: capitals are sentence letters or, with brackets, predicates (M(x), R(x, y)); lowercase letters are
+  names, or variables under ∀/∃; ¬ ∧ ∨ ⊕ → ↔, = ≠, ⊥ ⊤, □ ◇; ASCII, the words and LaTeX (`LG_LATEX`) are shortcuts. `lgShow` writes it
+  back with only the brackets needed. `lgCheck(premises, conclusion)` looks for a counterexample through `lgModels`: letters only, every
+  row (`table`); one-place predicates without =, every set of kinds of thing up to the number a counterexample can need (2^k, or
+  names + quantifiers when no quantifier's scope has another variable free, `sig.unnested`), exact (`monadic`); relations or =, every
+  model up to the domain size `LG_BUDGET` allows (`bounded`: a counterexample settles it, none found is reported as no proof); □ ◇
+  not checked (`modal`). For a valid argument `need` says which premises it needs, each with the counterexample without it. The
+  Lab shows the passage, a symbol dictionary (`lgMissingHTML` offers the symbols it lacks), each premise's words and formula with
+  "I supplied this", the conclusion, the symbol keys (`LG_KEYS`, moved under the formula field in use, typing at the cursor,
+  `lgType`) and the verdict (`lgOutHTML`, `lgCxHTML`). It saves as you type without redrawing (`labChanged` → `labSave`, flushed on
+  leaving the screen or hiding the app, `labFlush`), keeping earlier wording like Edit note (`keepWas`, wikisource.js). Stored on the
+  note as `logic: { f: [formula per premise], c, d: [[symbol, meaning]], s: [supplied premises], at }` (`validLogic` in `VALID.notes`);
+  Edit note keeps each formula with its premise's words (`lgRealign`). Shown under the premises on the note's card, in the notes'
+  Markdown and Copy for Claude (`logicMd`), and earns the bookplate First argument in symbols. `LG_EXAMPLES` open unsaved. Tested
+  by `tests/logic_lab.py`.
 - Thinkers' timeline (Thinkers → Timeline, `S.tl`; a period in Reference opens it there): `lifeSpan` reads a thinker's dates line (BCE, centuries, "b. 1929"),
   `timelineHTML` draws each period in `TL_ERAS` on its own scale; `contemporariesOf` (lives overlapping 20+ years) is on the thinker card.
 - A chapter's end (`chapterEndCheck`, from `updatePg`): reading on from within about a page of a chapter's end into the next asks

@@ -1,0 +1,226 @@
+"""The Logic Lab (js/logic.js). Run after changes to it, to Argument notes or to the truth table:  python3 tests/logic_lab.py
+
+Made-up book and notes only, phone-sized touch screen. Checks that:
+  1. the checker: the physicalism argument from the proposal is valid with "physicalism is true" and has a counterexample without it
+     (H false, the pain mental and not physical); every premise of it is needed; affirming the consequent is invalid with its one
+     counterexample; inconsistent premises are valid and said to be; "some P are R, s is P, so s is R" is invalid; with relations a
+     quantifier swap gets a counterexample one way and only "no counterexample up to n" the other; identity likewise; □ and ◇ are
+     not checked; a chain of five one-place predicates is checked exactly; the quick count of kinds a monadic counterexample needs
+     agrees with checking every set of kinds on random arguments;
+  2. reading formulas: ASCII, words and LaTeX read as the symbols; formulas come back with only the brackets they need and read the
+     same again; mistakes get a plain message (a word for a letter, an unclosed bracket, a lowercase sentence, a letter used both as a
+     sentence and a predicate);
+  3. an Argument note's card has Logic Lab, which opens the passage, premises and conclusion; the symbol keys sit under the formula
+     field you're in and type into it at the cursor; a formula typed in ASCII or words shows how it reads; the dictionary offers the symbols it lacks;
+     with every formula in, the verdict says valid and that the premise you supplied is needed, with the conditional the rest give;
+  4. the formal version is saved on the note as you type (without redrawing the screen) and is there after reloading; the card shows
+     each formula under its premise; leaving at once still saves; the Markdown export and Copy for Claude carry it;
+  5. rewording premises in Edit note keeps each formula with its premise's words;
+  6. a backup with a formal version restores it; a malformed one is refused;
+  7. the examples open and change nothing stored; the Logic Lab screen lists your arguments with their state, the Study card opens it;
+  8. a formalized argument earns the bookplate First argument in symbols; screens fit 320px; no script errors.
+"""
+import asyncio, os, subprocess, sys, time
+from pathlib import Path
+from playwright.async_api import async_playwright
+
+ROOT = Path(__file__).resolve().parent.parent
+PORT = int(os.environ.get("MG_PORT", 8841))
+URL = f"http://localhost:{PORT}/index.html"
+READY = "typeof idb !== 'undefined' && idb && S.mode === 'ready'"
+failures = []
+def check(ok, what):
+    print(("ok   " if ok else "FAIL ") + what)
+    if not ok: failures.append(what)
+
+SEED = """(async () => {
+  const now = Date.now(), DAY = 86400000;
+  const B = [{ k: 'pg', x: '1' }, { k: 'h', l: 1, x: 'Chapter 1', s: 'c1' },
+    { k: 'p', x: 'If physicalism is true, every mental state is physical. Pain is a mental state. Therefore, pain is physical.' }];
+  for (let n = 0; n < 10; n++) B.push({ k: 'p', x: 'Paragraph ' + n + ' of a made-up book about minds.' });
+  await put('content', 'b1', B);
+  await put('texts', 'b1', { title: 'A made-up book', author: 'Nobody', hasContent: true, total: B.length, pos: 0, sections: [{ id: 'c1', label: 'Chapter 1' }], createdAt: now - 9 * DAY, updatedAt: now - 9 * DAY });
+  await put('notes', 'arg', { textId: 'b1', kind: 'argument', passage: 'If physicalism is true, every mental state is physical. Pain is a mental state. Therefore, pain is physical.',
+    premises: ['If physicalism is true, every mental state is physical.', 'This pain is a mental state.'], conclusion: 'This pain is physical.', gloss: '', page: '1', sectionId: 'c1', at: 2,
+    createdAt: now - 3 * DAY, updatedAt: now - 3 * DAY });
+})()"""
+
+ENGINE = """(() => {
+  const c = (p, q) => { const r = lgCheck(p, q); return { err: r.err || '', mode: r.mode, ok: r.ok, exact: r.exact, live: r.live, upTo: r.upTo, need: r.need ? r.need.map(Boolean) : null,
+    cx: r.cx ? { L: r.cx.L, n: r.cx.D.length, C: r.cx.C, pred: r.cx.preds ? Object.fromEntries(r.cx.preds.filter(([, a]) => a === 1).map(([p]) => [p, Object.fromEntries(Object.entries(r.cx.C).map(([x, d]) => [x, r.cx.has(p, [d])]))])) : {} } : null }; };
+  return {
+    phys: c(['H → ∀x(M(x) → F(x))', 'M(p)', 'H'], 'F(p)'),
+    physNoH: c(['H → ∀x(M(x) → F(x))', 'M(p)'], 'F(p)'),
+    ac: c(['P → Q', 'Q'], 'P'),
+    incons: c(['P', '¬P'], 'Q'),
+    some: c(['∃x(P(x) ∧ R(x))', 'P(s)'], 'R(s)'),
+    swapBad: c(['∀x∃y L(x, y)'], '∃y∀x L(x, y)'),
+    swapOk: c(['∃y∀x L(x, y)'], '∀x∃y L(x, y)'),
+    ident: c(['a = b', 'F(a)'], 'F(b)'),
+    modal: c(['□P'], 'P'),
+    chain: c(['∀x(A(x) → B(x))', '∀x(B(x) → C(x))', '∀x(C(x) → D(x))', '∀x(D(x) → E(x))'], '∀x(A(x) → E(x))'),
+    chainBad: c(['∀x(A(x) → B(x))', '∀x(B(x) → C(x))', '∀x(C(x) → D(x))', '∀x(E(x) → D(x))'], '∀x(A(x) → E(x))'),
+  };
+})()"""
+
+# the count of kinds a counterexample needs, checked against every set of kinds on random one-place arguments
+CROSS = """(() => {
+  const P = ['A', 'B', 'C'], N = ['a', 'b']; let seed = 7; const rnd = (n) => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed % n; };
+  const f = (d, v) => { const r = rnd(d <= 0 ? 3 : 8);
+    if (r === 0) return `${P[rnd(3)]}(${v && rnd(2) ? v : N[rnd(2)]})`; if (r === 1) return 'Q'; if (r === 2) return `${P[rnd(3)]}(${v || N[rnd(2)]})`;
+    if (r === 3) return `¬${f(d - 1, v)}`; if (r === 4) return `(${f(d - 1, v)} ∧ ${f(d - 1, v)})`; if (r === 5) return `(${f(d - 1, v)} → ${f(d - 1, v)})`; if (r === 6) return `(${f(d - 1, v)} ∨ ${f(d - 1, v)})`;
+    const x = 'xyz'[rnd(3)]; return `${rnd(2) ? '∀' : '∃'}${x}(${f(d - 1, x)})`; };
+  const own = lgSig; let n = 0, diff = 0, valid = 0;
+  try {
+    for (let i = 0; i < 400; i++) {
+      const prem = [f(3), f(3)].map(lgParse), concl = lgParse(f(3));
+      const a = lgValid(prem, concl); if (a.mode !== 'monadic') continue;
+      lgSig = (x) => ({ ...own(x), unnested: false }); const b = lgValid(prem, concl); lgSig = own;
+      n++; if (a.ok) valid++; if (a.ok !== b.ok) diff++;
+    }
+  } finally { lgSig = own; }
+  return [n, valid, diff];
+})()"""
+
+async def main():
+    async with async_playwright() as p:
+        browser = await p.chromium.launch()
+        ctx = await browser.new_context(bypass_csp=True, viewport={"width": 412, "height": 915}, device_scale_factor=2.625, is_mobile=True, has_touch=True)
+        await ctx.grant_permissions(["clipboard-read", "clipboard-write"], origin=f"http://localhost:{PORT}")
+        page = await ctx.new_page(); errs = []
+        page.on("pageerror", lambda e: errs.append(str(e)))
+        page.on("console", lambda m: m.type == "error" and "Failed to load resource" not in m.text and errs.append(m.text))
+        await page.route("https://**", lambda r: r.abort())
+        await page.goto(URL); await page.wait_for_function(READY)
+        await page.evaluate("localStorage.setItem('mg-classics', '[]')")
+        await page.evaluate(SEED)
+
+        # 1 the checker
+        E = await page.evaluate(ENGINE)
+        ph, no = E["phys"], E["physNoH"]
+        check(ph["ok"] and ph["exact"] and ph["mode"] == "monadic" and ph["live"], f"the physicalism argument is valid, checked exactly ({ph})")
+        check(ph["need"] == [True, True, True], f"each of its three premises is needed ({ph['need']})")
+        cx = no["cx"] or {}
+        check(no["ok"] is False and cx.get("L") == {"H": False} and cx.get("pred", {}).get("M", {}).get("p") is True and cx.get("pred", {}).get("F", {}).get("p") is False,
+              f"without “physicalism is true” it is invalid: H false, the pain mental and not physical ({cx})")
+        check(E["ac"]["ok"] is False and E["ac"]["cx"]["L"] == {"P": False, "Q": True} and E["ac"]["mode"] == "table", f"affirming the consequent: invalid, P false and Q true ({E['ac']})")
+        check(E["incons"]["ok"] and not E["incons"]["live"], "inconsistent premises: valid, and nothing makes them all true")
+        check(E["some"]["ok"] is False and E["some"]["exact"], "some P are R, s is P, so s is R: invalid")
+        check(E["swapBad"]["ok"] is False and E["swapBad"]["exact"], f"∀x∃y L ⊭ ∃y∀x L: a counterexample is found ({E['swapBad']['upTo']} things)")
+        check(E["swapOk"]["ok"] and not E["swapOk"]["exact"] and E["swapOk"]["upTo"] >= 3, f"∃y∀x L ⊨ ∀x∃y L: no counterexample up to {E['swapOk']['upTo']} things, and not called proved")
+        check(E["ident"]["ok"] and not E["ident"]["exact"], "identity: no counterexample found, and not called proved")
+        check(E["modal"]["mode"] == "modal", "□ and ◇ are not checked")
+        check(E["chain"]["ok"] and E["chain"]["exact"] and E["chainBad"]["ok"] is False, f"a chain of five one-place predicates is checked exactly, both ways ({E['chain']['mode']}, {E['chainBad']['mode']})")
+        n, valid, diff = await page.evaluate(CROSS)
+        check(n > 200 and 30 < valid < n - 30 and diff == 0, f"the quick count of kinds agrees with every set of kinds on {n} random arguments, {valid} of them valid ({diff} differ)")
+
+        # 2 reading formulas
+        same = await page.evaluate("""['A x (M(x) -> F(x))'.length && 0, ...[['forall x (M(x) -> F(x))', '∀x(M(x) → F(x))'], ['\\\\forall x (M(x) \\\\to F(x))', '∀x(M(x) → F(x))'], ['~P & (Q | R) <-> S', '¬P ∧ (Q ∨ R) ↔ S'],
+          ['not P implies Q', '¬P → Q'], ['(P → Q) → R', '(P → Q) → R'], ['P → (Q → R)', 'P → Q → R'], ['¬(a = b)', 'a ≠ b'], ['∀x∃y R(x,y)', '∀x∃y R(x, y)'], ['∴ F(p)', 'F(p)']]
+          .map(([a, b]) => { try { const s = lgShow(lgParse(a)); return s === b && lgShow(lgParse(s)) === s; } catch (e) { return e.message; } })]""")
+        check(all(x is True for x in same[1:]), f"ASCII, words and LaTeX read as the symbols, written back with only the brackets needed ({same})")
+        msgs = await page.evaluate("""['pain', 'M(x', 'x', 'P Q'].map((f) => { try { lgParse(f); return ''; } catch (e) { return e.message; } }).concat([lgCheck(['M(x)', 'M'], 'M').err])""")
+        check("more than one letter" in msgs[0] and "never closed" in msgs[1] and "needs a capital" in msgs[2] and "connective" in msgs[3] and "both as a sentence letter and as a predicate" in msgs[4],
+              f"mistakes get a plain message ({msgs})")
+
+        # 3 the Lab on an Argument note
+        await page.evaluate("go({ screen: 'text', textId: 'b1' })"); await page.wait_for_timeout(200)
+        await page.click("[data-nid='arg'] [data-lab='arg']"); await page.wait_for_selector(".lgprem")
+        lab = await page.evaluate("[S.screen, document.querySelector('.lgpass').textContent, document.querySelectorAll('.lgprem:not(.lgconc)').length, document.querySelector('[data-lgx=c]').value]")
+        check(lab[0] == "lab" and "physicalism" in lab[1] and lab[2] == 2 and lab[3] == "This pain is physical.", f"Logic Lab opens the note's passage, two premises and the conclusion ({lab[:3]})")
+        await page.click("[data-lgf='0']")
+        keys = await page.evaluate("(() => { const k = document.querySelector('#lgkeys'); return [!k.hidden, k.previousElementSibling && k.previousElementSibling.dataset.lgf]; })()")
+        check(keys == [True, "0"], f"the symbol keys appear under the formula field you're in ({keys})")
+        await page.keyboard.type("H")
+        await page.click("[data-lgkey='→']"); await page.click("[data-lgkey='∀']"); await page.keyboard.type("x(M(x)")
+        await page.click("[data-lgkey='→']"); await page.keyboard.type("F(x))")
+        f0 = await page.evaluate("[document.querySelector('[data-lgf=\"0\"]').value, document.activeElement.dataset.lgf, document.querySelector('[data-lgread=\"0\"]').textContent]")
+        check(f0[0] == "H → ∀x(M(x) → F(x))" and f0[1] == "0" and f0[2] == "", f"the keys type at the cursor and the field keeps the cursor; a formula typed in symbols needs no reading back ({f0})")
+        await page.fill("[data-lgf='1']", "~M(p) & forall x F(x)")
+        rd = await page.inner_text("[data-lgread='1']")
+        check(rd == "Reads as ¬M(p) ∧ ∀x F(x)", f"a formula typed in ASCII and words shows how it reads ({rd!r})")
+        await page.fill("[data-lgf='1']", "M(p)"); await page.fill("[data-lgf='c']", "F(p)")
+        miss = await page.evaluate("[...document.querySelectorAll('#lgmissing [data-lgdadd]')].map((b) => b.dataset.lgdadd)")
+        check(sorted(miss) == ["F", "H", "M", "p"], f"the dictionary offers the symbols it lacks ({miss})")
+        out = await page.inner_text("#lgout")
+        check("Not valid" in out and "H" in out and "is false" in out, f"with two premises, not valid, with the counterexample ({out[:160]!r})")
+        await page.click("[data-lgdadd='H']"); await page.keyboard.type("Physicalism is true")
+        await page.click("[data-lgadd='1']"); await page.wait_for_selector("[data-lgx='2']")
+        await page.keyboard.type("Physicalism is true."); await page.fill("[data-lgf='2']", "H")
+        out = await page.inner_text("#lgout")
+        check("Valid." in out and "P3 is needed, and it is one you supplied" in out and "H → F(p)" in out and "if “Physicalism is true”, then “This pain is physical”" in out,
+              f"the supplied premise: valid, and P3 is needed, with the conditional the rest give ({out[:400]!r})")
+        check("H (Physicalism is true) is false" in out and "P1 and P2 are each needed" in out and "Without it the other premises" not in out.split("P3 is needed")[0],
+              "the counterexample names what H stands for; the text's own premises get one line saying they are needed")
+
+        # 4 saved as you type, and after reloading
+        await page.wait_for_timeout(700)
+        n = await page.evaluate("JSON.parse(JSON.stringify(S.notes.get('arg')))")
+        L = n.get("logic", {})
+        check(n["premises"][2] == "Physicalism is true." and L.get("f") == ["H → ∀x(M(x) → F(x))", "M(p)", "H"] and L.get("c") == "F(p)" and L.get("s") == [2] and ["H", "Physicalism is true"] in L.get("d", []) and L.get("at"),
+              f"saved on the note: premise, formulas, the supplied mark, the dictionary, when it was finished ({L})")
+        await page.goto(URL); await page.wait_for_function(READY)
+        L2 = await page.evaluate("S.notes.get('arg').logic")
+        check(L2 == L, "it is there after reloading")
+        await page.evaluate("go({ screen: 'text', textId: 'b1' })"); await page.wait_for_timeout(200)
+        card = await page.evaluate("[...document.querySelectorAll(\"[data-nid='arg'] .argf\")].map((e) => e.textContent)")
+        check(card == ["H → ∀x(M(x) → F(x))", "M(p)", "H", "F(p)"], f"the card shows each formula under its premise and the conclusion ({card})")
+        await page.click("[data-nid='arg'] [data-lab='arg']"); await page.wait_for_selector(".lgprem")
+        await page.fill("[data-lgf='c']", "F(p) ∧ M(p)")
+        await page.evaluate("history.back()"); await page.wait_for_timeout(400)
+        check(await page.evaluate("S.notes.get('arg').logic.c") == "F(p) ∧ M(p)", "leaving the Lab at once still saves what you typed")
+        await page.evaluate("(async () => { const n = S.notes.get('arg'); await put('notes', 'arg', { ...n, logic: { ...n.logic, c: 'F(p)' } }); })()")
+        md = await page.evaluate("notesMarkdown('b1')")
+        check("Symbols: " in md and "H = Physicalism is true" in md and "Formally: (1) H → ∀x(M(x) → F(x)), (2) M(p), (3) H ∴ F(p)" in md and "premise 3" in md and "check: valid" in md,
+              "the Markdown export carries the symbols, the formulas, the supplied premise and the check")
+        await page.evaluate("copyForClaude('b1', [], '')"); await page.wait_for_timeout(300)
+        clip = await page.evaluate("navigator.clipboard.readText()")
+        check("Formally: (1) H → ∀x(M(x) → F(x))" in clip, "Copy for Claude carries the formal version")
+
+        # 5 Edit note keeps each formula with its words
+        await page.evaluate("noteSheet('arg')"); await page.wait_for_selector("#n-prem")
+        await page.fill("#n-prem", "Physicalism is true.\nIf physicalism is true, every mental state is physical.\nThis pain is a mental state.")
+        await page.click("#sheetroot button[type=submit]"); await page.wait_for_timeout(400)
+        L3 = await page.evaluate("S.notes.get('arg').logic")
+        check(L3["f"] == ["H", "H → ∀x(M(x) → F(x))", "M(p)"] and L3["s"] == [0], f"reordering premises in Edit note keeps each formula and the supplied mark with its words ({L3['f']}, {L3.get('s')})")
+
+        # 6 backup and restore
+        data = await page.evaluate("(async () => JSON.parse(JSON.stringify(await backupData())))()")
+        check(data["notes"]["arg"].get("logic", {}).get("f") == L3["f"], "a backup holds the formal version")
+        await page.evaluate("(async () => { const n = { ...S.notes.get('arg') }; delete n.logic; n.updatedAt = 1; await put('notes', 'arg', n); })()")
+        await page.evaluate("(d) => applyRestore(planRestore(d), false)", data); await page.wait_for_timeout(300)
+        check(await page.evaluate("(S.notes.get('arg').logic || {}).c") == "F(p)", "restoring it brings the formal version back")
+        bad = await page.evaluate("""[{ f: 'H', c: 'F(p)' }, { f: ['H'], c: 3 }, { f: ['H'], c: '', d: [['H']] }, { f: ['H'], c: '', s: [-1] }]
+          .map((logic) => planRestore({ app: 'marginalia', version: 5, texts: {}, notes: { z: { textId: 'b1', kind: 'argument', premises: ['x'], conclusion: 'y', logic } } }).skipped)""")
+        check(bad == [1, 1, 1, 1], f"a backup with a malformed formal version is refused ({bad})")
+
+        # 7 examples, the list, the Study card
+        before = await page.evaluate("S.notes.size")
+        await page.evaluate("go({ screen: 'study' })"); await page.wait_for_timeout(150)
+        sub = await page.inner_text("#openlogic")
+        check("1 argument from your notes, 1 set out in symbols" in sub, f"the Study card says how many arguments are set out ({sub!r})")
+        await page.click("#openlogic"); await page.wait_for_selector(".lgrow")
+        rows = await page.evaluate("[...document.querySelectorAll('.lgrow')].map((r) => r.textContent)")
+        check(len(rows) == 1 and "Valid" in rows[0] and "A made-up book" in rows[0], f"the Logic Lab lists your argument with its state ({rows})")
+        await page.click("[data-lab='ex:2']"); await page.wait_for_selector(".lgprem")
+        out = await page.inner_text("#lgout")
+        await page.fill("[data-lgf='c']", "P(s)"); await page.wait_for_timeout(600)
+        check("Not valid" in out and await page.evaluate("S.notes.size") == before and await page.evaluate("!S.notes.get('arg').logic.f.includes('P(s)')"), "an example opens, checks, and changes nothing stored")
+
+        # 8 bookplate, widths, errors
+        plates = await page.evaluate("bookplates().firsts.map((x) => x.n)")
+        check("First argument in symbols" in plates, f"a formalized argument earns First argument in symbols ({plates})")
+        await page.set_viewport_size({"width": 320, "height": 700})
+        for scr in ["logic", "lab"]:
+            await page.evaluate("(s) => s === 'lab' ? openLab('arg') : go({ screen: s })", scr); await page.wait_for_timeout(150)
+            if scr == "lab": await page.click("[data-lgf='0']")
+            fit = await page.evaluate("[document.documentElement.scrollWidth <= innerWidth, [...document.querySelectorAll('#main *')].filter((e) => e.getBoundingClientRect().right > innerWidth + 1).slice(0, 5).map((e) => e.tagName + '.' + e.className)]")
+            check(fit[0], f"{scr} fits 320px {fit[1] if not fit[0] else ''}")
+        check(not errs, f"no script errors: {errs}")
+        await ctx.close(); await browser.close()
+
+srv = subprocess.Popen([sys.executable, "-m", "http.server", str(PORT), "-d", str(ROOT)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+try: time.sleep(1); asyncio.run(main())
+finally: srv.terminate()
+print(f"{len(failures)} failed" if failures else "all passed")
+sys.exit(bool(failures))

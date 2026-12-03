@@ -14,6 +14,8 @@ function histBack() {
 function showView(view, fresh) {
   if (view.screen === "reader") { openReader(view.textId, view.at, view); return; }
   if (S.screen === "reader") { savePos(true); cloudSessionEnd(); resetReader(); }
+  if (S.screen === "lab") labFlush(); // a Logic Lab save still waiting is written before the screen changes
+  if (view.screen === "lab") { S.labId = view.labId; LAB = null; } // read again from the note, which may have changed meanwhile
   S.screen = view.screen;
   if (view.screen === "recommendations") { S.recBook = view.recBook || null; if (fresh) S.recAll = false; }
   if (view.screen === "paths") S.pathFocus = view.path || null;
@@ -54,7 +56,7 @@ function go(view) {
 /* The tab bar (#tabbar): Home (the library screen), Library (shelf), Study and Reference. A tab already in the history is stepped
    back to, as the phone's Back would (Home is always the first step, so Home then Back leaves the app); any other is a step forward. */
 const TAB_OF = { library: "library", shelf: "shelf", text: "shelf", tag: "shelf", questions: "shelf", drafts: "shelf", draft: "shelf", compares: "shelf", compare: "shelf",
-  concord: "shelf", check: "shelf", checks: "shelf", trash: "shelf", wishlist: "shelf", recommendations: "shelf", study: "study", course: "study", learning: "study", paths: "study", disputes: "study", mastery: "study", plates: "study", lessonnotes: "study",
+  concord: "shelf", check: "shelf", checks: "shelf", trash: "shelf", wishlist: "shelf", recommendations: "shelf", study: "study", course: "study", logic: "study", lab: "study", learning: "study", paths: "study", disputes: "study", mastery: "study", plates: "study", lessonnotes: "study",
   reference: "reference", glossary: "reference", branches: "reference", thinkers: "reference" };
 function drawTabs() {
   const bar = $("#tabbar"); if (!bar) return;

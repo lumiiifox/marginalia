@@ -207,7 +207,7 @@ function noteMarkdown(n, t, withSource) {
     if (n.original) out.push(">", ...n.original.split(/\n+/).map((l) => `> *${l}*`));
     out.push(">", `> — ${citeAt(t, n.page, citeStyle, "md")}`, "");
   } else if (n.original) out.push(`*${n.original}*`, "");
-  if (n.premises && n.premises.length) { n.premises.forEach((x, k) => out.push(`${k + 1}. ${x}`)); out.push("", `**Therefore:** ${n.conclusion}`, ""); }
+  if (n.premises && n.premises.length) { n.premises.forEach((x, k) => out.push(`${k + 1}. ${x}`)); out.push("", `**Therefore:** ${n.conclusion}`, ""); const lg = logicMd(n); if (lg.length) out.push(...lg.map((x) => `*${x}*`), ""); }
   if (n.gloss) out.push(n.gloss, "");
   for (const f of n.followups || []) out.push(`*Follow-up, ${fmtDate(f.at)}.* ${f.x}`, "");
   return out;
