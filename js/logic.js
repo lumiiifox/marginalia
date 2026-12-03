@@ -237,25 +237,60 @@ function lgCheck(premTexts, conclText) {
 
 /* ---------- an argument's formal version, stored on its Argument note ----------
    n.logic = { f: [formula for each premise, "" where none], c: conclusion's formula, d: [[symbol, meaning], ...],
-               s: [indexes of premises you supplied, not stated in the text], at: when it first had every formula } */
+               s: [indexes of premises you supplied, not stated in the text], at: when it first had every formula,
+               v: [your verdict on each premise: "t" true, "f" false, "" not judged] } */
 const LG_MAX = { rows: 40, chars: 400, dict: 40 };
 const validLogic = (v) => v === undefined || (isObj(v) && Array.isArray(v.f) && v.f.length <= LG_MAX.rows && v.f.every((x) => isS(x) && x.length <= LG_MAX.chars)
   && isS(v.c) && v.c.length <= LG_MAX.chars && optArr(v.d, (x) => Array.isArray(x) && x.length === 2 && x.every(isS) && x[0].length <= 20 && x[1].length <= LG_MAX.chars) && (v.d || []).length <= LG_MAX.dict
-  && optArr(v.s, (x) => Number.isInteger(x) && x >= 0 && x < LG_MAX.rows) && optNum(v.at));
+  && optArr(v.s, (x) => Number.isInteger(x) && x >= 0 && x < LG_MAX.rows) && optNum(v.at)
+  && optArr(v.v, (x) => x === "t" || x === "f" || x === "") && (v.v || []).length <= LG_MAX.rows);
 const lgFull = (n) => !!(n && n.kind === "argument" && n.logic && (n.premises || []).length && n.logic.c.trim() && (n.premises || []).every((_, j) => (n.logic.f[j] || "").trim()));
 // When the premises are reworded in Edit note: a formula stays with its premise's words, else with its place when the count is unchanged.
 function lgRealign(oldPrem, newPrem, logic) {
   if (!logic) return undefined;
-  const used = new Set(), f = [], s = [];
+  const used = new Set(), f = [], s = [], tv = [];
   newPrem.forEach((x, j) => {
     let i = oldPrem.findIndex((y, k) => y === x && !used.has(k));
     if (i < 0 && oldPrem.length === newPrem.length && !used.has(j)) i = j;
     if (i >= 0) used.add(i);
     f.push(i >= 0 ? logic.f[i] || "" : "");
     if (i >= 0 && (logic.s || []).includes(i)) s.push(j);
+    tv.push(i >= 0 ? (logic.v || [])[i] || "" : "");
   });
   const out = { ...logic, f }; if (s.length) out.s = s; else delete out.s;
+  if (tv.some(Boolean)) out.v = tv; else delete out.v;
   return out;
+}
+/* Valid and sound. Valid is the Lab's check. Sound means valid with every premise true, and whether a premise is true is a matter for
+   you, not for logic: the Lab asks your verdict on each one (v). Logic settles it only for a premise that is true, or false, however
+   its letters are read (lgByLogic: checked only where that is exact, letters and one-place predicates). */
+function lgByLogic(f) {
+  let n; try { if (!String(f || "").trim()) return ""; n = lgParse(f); } catch { return ""; }
+  const g = lgSig([n]); if (g.clash || g.modal || g.eq || [...g.preds.values()].some((k) => k > 1)) return "";
+  const t = lgValid([], n); if (t.ok && t.exact) return "t";
+  const u = lgValid([n], { c: false }); if (u.ok && u.exact) return "f";
+  return "";
+}
+// The verdicts as they count: by logic where logic settles it ("T", "F"), else yours ("t", "f", "").
+const lgVerdicts = (fs, vs) => fs.map((f, j) => { const b = lgByLogic(f); return b ? b.toUpperCase() : (vs[j] === "t" || vs[j] === "f" ? vs[j] : ""); });
+// r: the check (lgCheck) or null when it hasn't run; eff: lgVerdicts. { valid: [k, word], sound: [k, word, why] }
+function lgSound(r, eff) {
+  const P = (js) => (js.length < 3 ? js.map((j) => `P${j + 1}`).join(" and ") : `${js.slice(0, -1).map((j) => `P${j + 1}`).join(", ")} and P${js[js.length - 1] + 1}`);
+  const at = (v) => eff.map((x, j) => (x === v ? j : -1)).filter((j) => j >= 0);
+  const judgedF = at("f"), logicF = at("F"), open = at("");
+  const checked = !!(r && !r.err && r.mode !== "modal" && r.mode !== "big");
+  const valid = !checked ? ["none", "Not checked"] : !r.ok ? ["no", "No"] : !r.exact ? ["maybe", "Not proved"] : ["yes", "Yes"];
+  const falseWhy = [logicF.length ? `${P(logicF)} ${logicF.length === 1 ? "is" : "are"} false by logic alone` : "", judgedF.length ? `you judged ${P(judgedF)} false` : ""].filter(Boolean).join(", and ");
+  let sound;
+  if (checked && r.ok && r.exact && !r.live) sound = ["no", "No", "The premises can never all be true together, so no argument with them is sound."];
+  else if (falseWhy && checked && !r.ok) sound = ["no", "No", `It isn't valid, and ${falseWhy}.`];
+  else if (falseWhy) sound = ["no", "No", `${lgwCap(falseWhy)}. A sound argument needs every premise true.`];
+  else if (checked && !r.ok) sound = ["no", "No", "It isn't valid, and only a valid argument can be sound."];
+  else if (!checked) sound = ["open", "Not decided", "Soundness waits on validity, which isn't checked yet."];
+  else if (!r.exact) sound = ["open", "Not decided", "Validity isn't proved, so soundness isn't either."];
+  else if (open.length) sound = ["open", "Not decided", `It is valid. Say whether ${P(open)} ${open.length === 1 ? "is" : "are"} true, above.`];
+  else sound = ["yes", "Yes", "It is valid, and every premise is true by your judgement (or by logic). It is sound if that judgement is right."];
+  return { valid, sound };
 }
 // The formal version as lines of Markdown, for the notes export and Copy for Claude.
 function logicMd(n) {
@@ -266,7 +301,13 @@ function logicMd(n) {
   if (f.some(Boolean) || L.c) out.push(`Formally: ${f.map((x, j) => `(${j + 1}) ${x || "?"}`).join(", ")} ∴ ${L.c || "?"}`);
   const s = (L.s || []).filter((j) => j < (n.premises || []).length);
   if (s.length) out.push(`Supplied by me, not stated in the text: premise ${s.map((j) => j + 1).join(", ")}`);
-  if (lgFull(n)) { const r = lgCheck(f, L.c); if (!r.err && r.mode !== "modal" && r.mode !== "big") out.push(`The Logic Lab's check: ${r.ok ? (r.exact ? "valid" : `no counterexample with up to ${r.upTo} things`) : "not valid"}`); }
+  const v = (n.premises || []).map((_, j) => (L.v || [])[j] || "");
+  if (v.some(Boolean)) out.push(`My verdict on the premises: ${v.map((x, j) => `(${j + 1}) ${x === "t" ? "true" : x === "f" ? "false" : "not judged"}`).join(", ")}`);
+  if (lgFull(n)) {
+    const r = lgCheck(f, L.c);
+    if (!r.err && r.mode !== "modal" && r.mode !== "big") out.push(`The Logic Lab's check: ${r.ok ? (r.exact ? "valid" : `no counterexample with up to ${r.upTo} things`) : "not valid"}`);
+    const so = lgSound(r, lgVerdicts(f, v)).sound; out.push(`Sound: ${so[1].toLowerCase()}. ${so[2]}`);
+  }
   return out;
 }
 // A one-word verdict for lists: its argument's status in the Lab.
@@ -274,11 +315,13 @@ const LG_STATUS_CACHE = new Map();
 function lgStatus(n) {
   if (!n || n.kind !== "argument" || !n.logic) return { k: "none", t: "Not set out in symbols" };
   if (!lgFull(n)) return { k: "part", t: "Formulas unfinished" };
-  const key = JSON.stringify([n.premises.map((_, j) => n.logic.f[j]), n.logic.c]);
+  const fs = n.premises.map((_, j) => n.logic.f[j]), vs = n.premises.map((_, j) => (n.logic.v || [])[j] || "");
+  const key = JSON.stringify([fs, n.logic.c, vs]);
   if (!LG_STATUS_CACHE.has(key)) {
-    const r = lgCheck(n.premises.map((_, j) => n.logic.f[j]), n.logic.c);
+    const r = lgCheck(fs, n.logic.c), so = r.err ? null : lgSound(r, lgVerdicts(fs, vs)).sound;
     LG_STATUS_CACHE.set(key, r.err ? { k: "err", t: "A formula doesn't read" } : r.mode === "modal" ? { k: "modal", t: "Modal: not checked" } : r.mode === "big" ? { k: "big", t: "Too large to check" }
-      : !r.ok ? { k: "bad", t: "Not valid" } : !r.exact ? { k: "maybe", t: `No counterexample up to ${r.upTo}` } : { k: "ok", t: "Valid" });
+      : !r.ok ? { k: "bad", t: "Not valid" } : !r.exact ? { k: "maybe", t: `No counterexample up to ${r.upTo}` }
+      : so[0] === "yes" ? { k: "ok", t: "Valid and sound" } : so[0] === "no" ? { k: "ok", t: "Valid, not sound" } : { k: "ok", t: "Valid" });
   }
   return LG_STATUS_CACHE.get(key);
 }
@@ -661,7 +704,7 @@ function labLoad(id) {
   }
   const n = S.notes.get(id); if (!n || n.kind !== "argument") return null;
   const L = n.logic || { f: [], c: "" };
-  return { id, rows: (n.premises || []).map((x, j) => ({ x, f: L.f[j] || "", s: L.s ? L.s.includes(j) : /\(mine\)/i.test(x) })), c: { x: n.conclusion || "", f: L.c || "" }, d: (L.d || []).map((x) => x.slice()) };
+  return { id, rows: (n.premises || []).map((x, j) => ({ x, f: L.f[j] || "", s: L.s ? L.s.includes(j) : /\(mine\)/i.test(x), tv: (L.v || [])[j] || "" })), c: { x: n.conclusion || "", f: L.c || "" }, d: (L.d || []).map((x) => x.slice()) };
 }
 // Which formulas follow their words: an empty one, or one the same as what the words give. The others are yours, with a suggestion.
 function labStart() {
@@ -681,6 +724,13 @@ function labRead(keepD) {
 }
 const labKey = (j) => (j === LAB.rows.length ? "c" : String(j));
 const labItem = (k) => (k === "c" ? LAB.c : LAB.rows[+k]);
+// Is the premise true? Your verdict, unless logic alone settles it.
+function lgTvHTML(r, j) {
+  const by = lgByLogic(r.f);
+  if (by) return `<span class="lgtvq">${by === "t" ? "True by logic alone: no reading of its letters makes it false." : "False by logic alone: no reading of its letters makes it true."}</span>`;
+  return `<span class="lgtvq">Is it true?</span><span class="seg lgtvseg" role="group" aria-label="Is premise ${j + 1} true?">${[["t", "True"], ["f", "False"], ["", "Not sure"]]
+    .map(([v, l]) => `<button type="button" class="segb${(r.tv || "") === v ? " on" : ""}" data-lgtv="${j}" data-v="${v}" aria-pressed="${(r.tv || "") === v}">${l}</button>`).join("")}</span>`;
+}
 // Under each formula: that it follows the words, or what the words give when you've written your own.
 function lgFromHTML(it, key) {
   if (!String(it.x || "").trim()) return "";
@@ -701,6 +751,7 @@ function labSync() {
     if (f && it.auto && f !== act && f.value !== it.f) f.value = it.f;
     const rd = document.querySelector(`[data-lgread="${k}"]`); if (rd) rd.innerHTML = lgReadHTML(it.f);
     const fr = document.querySelector(`[data-lgfrom="${k}"]`); if (fr) fr.innerHTML = lgFromHTML(it, k);
+    const tv = k !== "c" && document.querySelector(`[data-lgtvrow="${k}"]`); if (tv) { const h = lgTvHTML(it, j); if (tv.innerHTML !== h) tv.innerHTML = h; }
   });
   const box = $("#lgdicts"), sig = JSON.stringify(LAB.d);
   if (box && sig !== LAB.dShown && !(act && act.closest && act.closest("#lgdicts"))) { box.innerHTML = lgDictHTML(); LAB.dShown = sig; }
@@ -735,7 +786,8 @@ function labView() {
       <div class="lghead"><span class="lgn">P${j + 1}</span><label class="lgmine"><input type="checkbox" data-lgmine="${j}" ${r.s ? "checked" : ""}> I supplied this: it isn't stated in the text</label><button type="button" class="btn ghost lgdel" data-lgdel="${j}" aria-label="Remove premise ${j + 1}">Remove</button></div>
       <textarea class="lgx" data-lgx="${j}" rows="2" aria-label="Premise ${j + 1} in words">${esc(r.x)}</textarea>
       <input class="lgf" data-lgf="${j}" ${inAttrs} value="${esc(r.f)}" placeholder="Its formula, e.g. H → ∀x(M(x) → F(x))" aria-label="Premise ${j + 1} as a formula">
-      <p class="lgread" data-lgread="${j}">${lgReadHTML(r.f)}</p><p class="lgfrom" data-lgfrom="${j}">${lgFromHTML(r, String(j))}</p></div>`).join("");
+      <p class="lgread" data-lgread="${j}">${lgReadHTML(r.f)}</p><p class="lgfrom" data-lgfrom="${j}">${lgFromHTML(r, String(j))}</p>
+      <div class="lgtv" data-lgtvrow="${j}">${lgTvHTML(r, j)}</div></div>`).join("");
   const dict = lgDictHTML(); LAB.dShown = JSON.stringify(LAB.d);
   return `<header class="gl-head"><div><h1>Logic Lab</h1><div class="sub">${esc(where)}</div></div>
       <div class="gl-acts">${n && t && t.hasContent && Number.isInteger(n.at) ? `<button class="btn" data-goto-note="${n.at}" data-tid="${esc(n.textId)}">Show in text</button>` : ""}</div></header>
@@ -789,11 +841,20 @@ function lgCxHTML(cx) {
   return `<ul class="lgcx">${lines.join("")}</ul>`;
 }
 const lgClip = (x) => String(x || "").trim().replace(/[.;:!?]+$/, "");
-function lgOutHTML() {
+function lgOutHTML() { LAB.r = null; return lgOutBody() + lgVerdictHTML(); }
+// The last word: valid or not, sound or not, each in one line with its reason.
+function lgVerdictHTML() {
+  if (!LAB.rows.length) return "";
+  const { valid, sound } = lgSound(LAB.r, lgVerdicts(LAB.rows.map((r) => r.f), LAB.rows.map((r) => r.tv || "")));
+  return `<div class="lgverdict" role="status"><p><span class="lgvl">Valid</span><b class="lgv lgv-${valid[0]}">${valid[1]}</b></p>
+    <p><span class="lgvl">Sound</span><b class="lgv lgv-${sound[0]}">${sound[1]}</b></p><p class="lgvwhy">${esc(sound[2])}</p>
+    <p class="lgvdef">Valid: the conclusion can't be false while every premise is true. Sound: valid, and every premise actually true. The Lab checks validity; whether a premise is true is your judgement.</p></div>`;
+}
+function lgOutBody() {
   const empty = LAB.rows.map((r, j) => (r.f.trim() ? 0 : j + 1)).filter(Boolean);
   if (!LAB.rows.length) return `<p class="hint">Add a premise to begin.</p>`;
   if (empty.length || !LAB.c.f.trim()) return `<p class="hint">Give ${[...empty.map((j) => `premise ${j}`), ...(LAB.c.f.trim() ? [] : ["the conclusion"])].join(", ")} a formula, and the Lab checks whether the conclusion follows.</p>`;
-  const r = lgCheck(LAB.rows.map((x) => x.f), LAB.c.f);
+  const r = LAB.r = lgCheck(LAB.rows.map((x) => x.f), LAB.c.f);
   if (r.err) return `<p class="tt-err" role="status">${esc(r.err)}</p>`;
   if (r.mode === "modal") return `<p class="qz-say"><b>Not checked.</b> □ and ◇ need modal logic, which the Lab doesn't check. The formulas are saved as you wrote them.</p>`;
   if (r.mode === "big") return `<p class="qz-say"><b>Not checked.</b> ${esc(r.why)}</p>`;
@@ -839,9 +900,10 @@ async function labSave(LAB) {
   const keep = LAB.rows.filter((r) => r.x.trim() || r.f.trim());
   const logic = { f: keep.map((r) => r.f.trim()), c: LAB.c.f.trim(), d: LAB.d.filter(([s, m]) => s.trim() || m.trim()).map(([s, m]) => [s.trim(), m.trim()]) };
   const s = keep.map((r, j) => (r.s ? j : -1)).filter((j) => j >= 0); if (s.length) logic.s = s;
+  if (keep.some((r) => r.tv)) logic.v = keep.map((r) => r.tv || "");
   if (!logic.d.length) delete logic.d;
   const data = { ...n, premises: keep.map((r) => r.x.trim()), conclusion: LAB.c.x.trim(), updatedAt: Date.now() };
-  const any = logic.c || logic.f.some(Boolean) || logic.d || logic.s;
+  const any = logic.c || logic.f.some(Boolean) || logic.d || logic.s || logic.v;
   if (any) { logic.at = n.logic && n.logic.at; if (!logic.at) delete logic.at; data.logic = logic; if (!logic.at && lgFull(data)) data.logic.at = Date.now(); }
   else delete data.logic;
   keepWas(n, data, Date.now());
@@ -867,6 +929,12 @@ function labClick(b) {
   if (b.dataset.lab !== undefined) return openLab(b.dataset.lab), true;
   if (S.screen !== "lab" || !LAB) return false;
   if (b.dataset.lgkey) { lgType(b.dataset.lgkey); return true; }
+  if (b.dataset.lgtv !== undefined) {
+    const it = LAB.rows[+b.dataset.lgtv]; if (!it) return true;
+    it.tv = b.dataset.v || "";
+    b.parentElement.querySelectorAll("[data-lgtv]").forEach((x) => { const on = x === b; x.classList.toggle("on", on); x.setAttribute("aria-pressed", String(on)); });
+    labChanged(); return true;
+  }
   if (b.dataset.lgguide) { const g = $("#lgguide"); if (g) { g.open = true; g.scrollIntoView({ block: "start" }); } return true; }
   if (b.dataset.lguse !== undefined) {
     const it = labItem(b.dataset.lguse); if (!it || !it.sug) return true;
