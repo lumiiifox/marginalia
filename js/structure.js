@@ -395,7 +395,7 @@ let downSel = false;
 $("#book").addEventListener("pointerdown", () => { downSel = selecting(); }, true);
 $("#book").addEventListener("click", (e) => {
   if (!isPaged() || !R.blocks || downSel || selecting()) return;
-  if (e.target.closest && e.target.closest("mark[data-note], .mnote, a, button, [data-fn], [data-tocpage]")) return;
+  if (e.target.closest && e.target.closest("mark[data-note], .mnote, a, button, [data-fn], [data-tocpage], [data-tocgo]")) return;
   const x = e.clientX / window.innerWidth;
   if (x < 0.28) turnPage(-1); else if (x > 0.72) turnPage(1); else if (immersive()) showBars(!$("#reader").classList.contains("bars-on"));
 });

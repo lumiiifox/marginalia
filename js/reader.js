@@ -358,6 +358,15 @@ function tocRows(b, i) {
   // (each row keeps the text's own spaces: "title " in the title, "page " after the page but the last)
   return e.map((r, k) => `<span class="tocrow" data-tocpage="${esc(r.page.replace(/\s/g, ""))}" role="button" tabindex="0"><span class="toct">${esc(r.title)} </span><span class="tocl"></span><span class="tocn">${esc(r.page).replace(" ", '<span class="tsp"> </span>')}${k < e.length - 1 ? " " : ""}</span></span>`).join("");
 }
+// A contents line that names its chapter: b.go is the heading's block (set when a book's contents are made from its own headings, b.toc),
+// b.tl its level. It is drawn as a row that opens the heading; a printed page ending the line stays on the right. The text is drawn as it
+// stands, so selections and quotations keep the stored text's places.
+function tocGo(b, i) {
+  if (!b.toc || !Number.isInteger(b.go) || !R.blocks[b.go] || R.blocks[b.go].k !== "h") return "";
+  const x = b.x || "", mm = /^(.*\S) (\d{1,4})$/.exec(x), title = mm ? mm[1] : x, lv = Math.max(1, Math.min(3, Number(b.tl) || 2));
+  const tail = mm ? `<span class="tocl"></span><span class="tocn">${esc(mm[2])}</span>` : "";
+  return `<p class="bfront btoc" data-i="${i}"><span class="tocrow tl${lv}" data-tocgo="${b.go}" role="button" tabindex="0"><span class="toct">${esc(title)}${mm ? " " : ""}</span>${tail}</span></p>`;
+}
 // A text set out in the geometric order (Spinoza's Ethics): a proposition, definition, axiom or postulate is set apart, its label in
 // small capitals and its statement in italics, as printed editions set them; a proof's, corollary's or note's label in italics.
 // Only the drawing changes: the label is wrapped as it stands.
@@ -477,6 +486,8 @@ function blockHTML(b, i, marks) {
     const size = Math.max(0.78, Math.min(1.65, Number(b.size) || 1));
     // (the printed page's spacing, kept to a phone's scale: a title page's gaps would otherwise fill screens)
     const space = Math.max(0, Math.min(1, Number(b.space) || 0));
+    const go = !m && tocGo(b, i);
+    if (go) return go;
     const toc = !m && tocRows(b, i);
     if (toc) return `<p class="bfront btoc" data-i="${i}">${toc}</p>`;
     if (/^(contents|table of contents)$/i.test(plain(b.x || "").trim())) return `<p class="bfront fronthead btoch" data-i="${i}">${inlineHTML(b.x || "", m)}</p>`;
@@ -1316,7 +1327,7 @@ async function removeTermMark(k) {
 }
 $("#book").addEventListener("click", (e) => {
   if (!R.termRanges || !R.termRanges.length || selecting()) return;
-  if (e.target.closest && e.target.closest("mark[data-note], .mnote, a, button, [data-fn], [data-tocpage]")) return;
+  if (e.target.closest && e.target.closest("mark[data-note], .mnote, a, button, [data-fn], [data-tocpage], [data-tocgo]")) return;
   const hit = termAt(e.clientX, e.clientY, e.target); if (!hit) return;
   e.stopImmediatePropagation(); e.stopPropagation(); e.preventDefault();
   termPanel(hit[0], hit[1]);

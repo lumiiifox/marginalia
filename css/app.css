@@ -1084,6 +1084,8 @@ body.typing .tabbar { display: none; }
 .btoc .toct { flex: 0 1 auto; }
 .btoc .tocl { flex: 1 1 1em; min-width: 1em; border-bottom: 1px dotted var(--rule); transform: translateY(-0.28em); }
 .btoc .tocn { flex: 0 0 auto; font-variant-numeric: tabular-nums; color: var(--muted); }
+.btoc .tocrow.tl1 { font-weight: 600; }
+.btoc .tocrow.tl3 { padding-left: 1.2em; font-size: 0.95em; }
 .btoc .tsp { font-size: 0; } /* a page number OCR split in two ("25 1") drawn whole, its space kept in the text */
 :is(#book, #flipbook) .bpg:has(+ .bfront), :is(#book, #flipbook) .bfront + .bpg { visibility: hidden; margin: 1.4em 0; }
 /* Optional page-by-page reading: CSS columns paginate reflowed text without duplicating blocks.

@@ -10,7 +10,8 @@ Made-up book only, phone-sized screen, Swipe pages. Checks that:
   6. Justified pages are justified at the usual type size and set ragged right at a large one;
   7. a proposition in the geometric order is set apart, its label in small capitals; a proof's label in italics;
   8. a book's contents, one entry a line or run together, are drawn as rows, title and page;
-  9. a table's rows (cells stored with " · " between them) are drawn as a grid, columns lined up, the text unchanged.
+  9. a table's rows (cells stored with " · " between them) are drawn as a grid, columns lined up, the text unchanged;
+ 10. a contents line naming its chapter (go) is a row opening that chapter's heading, its page on the right when it has one.
 Needs: pip install playwright && playwright install chromium
 """
 import os
@@ -37,7 +38,8 @@ BOOK = """(v) => (async () => {
     { k: 'p', x: 'PROP. XIII. Substance absolutely infinite is indivisible.' }, { k: 'p', x: 'Proof.—If it could be divided, the parts would retain its nature.' },
     { k: 'front', x: 'second sight 18 anna 1 23 gambling on the future 27 nets 46 digits 5 1 holes 55' }, { k: 'front', x: 'silicon 25 1' },
     { k: 'p', x: 'Config 1 · 0: move right, config 1 · 1: move right, config 2' }, { k: 'p', x: 'Config 2 · 0: write 1, move right, config 3 · 1: move right, \u0001config 2\u0002' },
-    { k: 'p', x: 'A sentence with one middle dot · in it stays a paragraph.' }];
+    { k: 'p', x: 'A sentence with one middle dot · in it stays a paragraph.' },
+    { k: 'front', x: 'A Short Title', toc: 1, go: 9, tl: 3 }, { k: 'front', x: 'Of the Interior Beginnings 7', toc: 1, go: 0, tl: 2 }];
   for (let n = 0; n < 30; n++) B.push({ k: 'p', x: P.repeat(3) });
   await put('content', 'v', B);
   await put('texts', 'v', { title: 'Verse', author: 'Test', hasContent: true, total: B.length, pos: 0, status: 'reading', createdAt: 1, updatedAt: 1, sections: [{ id: 'c1', label: 'VI' }] });
@@ -127,6 +129,13 @@ async def main():
               f"a table's rows are drawn as a grid, their columns lined up; a sentence with one middle dot stays a paragraph ({tb['cls']}, {tb['xa']}, {tb['xb']})")
         check(tb["seps"] == 2 and tb["sepShown"] == "none" and tb["em"] and tb["end"] == tb["len"] and tb["sel"] == "Config 1 · 0:",
               f"a row's separators are hidden yet kept: italics stay, places are the stored text's, a passage across cells is quoted as stored ({tb})")
+        # 10 a contents line naming its chapter: a row, the text as stored, a tap opening the heading
+        await page.evaluate("goTo(17)"); await page.wait_for_timeout(300)
+        g = await page.evaluate("[R.els[17].querySelector('.tocrow')?.dataset.tocgo, R.els[17].textContent === R.blocks[17].x, R.els[17].querySelector('.tocrow')?.className, !!R.els[17].querySelector('.tocn'), R.els[18].querySelector('.tocn')?.textContent, R.els[18].textContent === R.blocks[18].x]")
+        check(g[0] == "9" and g[1] and "tl3" in g[2] and not g[3] and g[4] == "7" and g[5], f"a contents line naming its chapter is a row, its text as stored, its page on the right when it has one ({g})")
+        await page.evaluate("R.els[17].querySelector('.tocrow').click()"); await page.wait_for_timeout(500)
+        at = await page.evaluate("(() => { const r = R.els[9].getBoundingClientRect(); return [currentBlock(), r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.bottom <= innerHeight]; })()")
+        check(at[0] <= 9 and at[1], f"tapping it opens the page with the chapter's heading on it ({at})")
         check(not errs, f"no script errors ({errs[:2]})")
         await browser.close()
 
