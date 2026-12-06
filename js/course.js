@@ -11,11 +11,20 @@ const assignmentPrompt = "Choose one Ancient argument. Reconstruct it in 300–5
 const assignmentRubric = "Assess textual accuracy, the link between premises and conclusion, the force of the objection, and the reply. Give 0–2 points for each, cite a sentence from the submission for each judgment, and suggest one specific revision. Flag any source you could not verify.";
 let courseFilter = "";
 const COURSE_ATTEMPTS = new Map();
+/* A test is ten questions, each [module id, index in its COURSE_BANK]: eight from this module, one per concept, and two review
+   questions from earlier modules already passed (Unit 0, with none before it, asks ten of its own). An attempt kept from before
+   review questions held bare indices into this module's bank; those still load. One whose option orders no longer fit its
+   questions (an option was added since) is dropped, so the test starts afresh. */
+const testItem = ([id, i]) => COURSE_BANK[id]?.[i];
 function courseAttempt(m) {
   if (!COURSE_ATTEMPTS.has(m.id)) {
     try {
       const a = JSON.parse(localStorage.getItem("mg-course-v1:" + m.id));
-      if (a && a.order?.length === 10 && new Set(a.order).size === 10 && a.order.every(i => Number.isInteger(i) && COURSE_BANK[m.id][i]) && Array.isArray(a.answers) && a.answers.length <= 10 && a.choices?.length === 10) COURSE_ATTEMPTS.set(m.id, a);
+      if (a && Array.isArray(a.order)) a.order = a.order.map(x => Number.isInteger(x) ? [m.id, x] : x);
+      const ok = a && a.order.length === 10 && new Set(a.order.map(String)).size === 10 && a.order.every(x => Array.isArray(x) && Number.isInteger(x[1]) && testItem(x))
+        && Array.isArray(a.answers) && a.answers.length <= 10 && a.choices?.length === 10
+        && a.choices.every((c, k) => Array.isArray(c) && c.length === testItem(a.order[k]).options.length && new Set(c).size === c.length);
+      if (ok) COURSE_ATTEMPTS.set(m.id, a);
     } catch {}
   }
   return COURSE_ATTEMPTS.get(m.id);
@@ -32,14 +41,20 @@ function courseShuffle(xs) {
   }
   return result;
 }
+const TEST_REVIEW = 2;
+// review questions: from the modules before this one that you have passed, those never yet answered right first
+function reviewPool(m) {
+  const all = COURSE.slice(0, COURSE.indexOf(m)).filter(coursePassed).flatMap(x => COURSE_BANK[x.id].map((_, i) => [x.id, i]));
+  const fresh = all.filter(([id, i]) => !S.mastery.has("course:" + id + ":q" + i));
+  return [...courseShuffle(fresh), ...courseShuffle(all.filter(x => !fresh.includes(x)))];
+}
 function startCourseTest(m) {
-  const bank = COURSE_BANK[m.id], previous = courseAttempt(m);
-  const ids = bank.map((_, i) => i);
-  // Each pair tests a different concept. Draw one question per concept, then its companion on a retake.
-  // The lesson notes ask the second of each pair (notesQs), so a first test asks the other one.
-  const fresh = previous ? ids.filter(i => !previous.order.includes(i)) : Array.from({length: 10}, (_, i) => 2*i);
-  const order = courseShuffle(fresh).slice(0, 10);
-  storeAttempt(m, { order, choices: order.map(i => courseShuffle(bank[i].options.map((_, n) => n))), answers: [] });
+  const bank = COURSE_BANK[m.id], previous = courseAttempt(m), review = reviewPool(m).slice(0, TEST_REVIEW);
+  // Each pair in the bank tests one concept. The lesson notes ask the second of each pair (notesQs), so a first test asks the
+  // first; a retake picks either question of a pair at random, so no set of questions can be learned by heart.
+  const own = Array.from({length: bank.length / 2}, (_, k) => 2*k + (previous && Math.random() < 0.5 ? 1 : 0));
+  const order = courseShuffle([...courseShuffle(own).slice(0, 10 - review.length).map(i => [m.id, i]), ...review]);
+  storeAttempt(m, { order, choices: order.map(x => courseShuffle(testItem(x).options.map((_, n) => n))), answers: [] });
 }
 const courseButton = (act, title, disabled = false) => `<button class="btn" data-course-act="${act}" ${disabled ? "disabled" : ""}>${esc(title)}</button>`;
 function courseCard() {
@@ -187,11 +202,15 @@ function courseNotes(m) {
 }
 function courseTest(m) {
   const a = courseAttempt(m);
-  if (!a) return "<h2>Test your understanding</h2><p>Ten questions. A score of eight passes the module.</p>" + courseButton("start","Start test");
+  if (!a) return `<h2>Test your understanding</h2><p>Ten questions${reviewPool(m).length ? `: ${10 - TEST_REVIEW} on this module and ${TEST_REVIEW} from modules you have passed` : ""}. A score of eight passes the module.</p>` + courseButton("start","Start test");
   const answered = a.answers.length, score = a.answers.filter(x => x === 0).length;
   if (answered === 10 && a.done) return `<h2>${score} of 10 correct</h2><p>${score >= 8 ? "Test passed." : "Review the lesson and take a fresh set of questions."}</p>${courseButton("start","Retake with different questions")}`;
-  const n = a.cursor ?? 0, qid = a.order[n], q = COURSE_BANK[m.id][qid], submitted = answered > n;
-  return `<h2>Question ${n+1} of 10</h2><p>${esc(q.q)}</p>${a.choices[n].map(i => `<button class="course-row" data-course-answer="${i}" ${submitted ? "disabled" : ""}>${esc(q.options[i])}</button>`).join("")}
+  const n = a.cursor ?? 0, [mid] = a.order[n], q = testItem(a.order[n]), submitted = answered > n, picked = a.answers[n];
+  const from = mid !== m.id ? COURSE.find(x => x.id === mid) : null;
+  // once answered, the right option is marked, and so is a wrong one you chose, in words as well as colour
+  const mark = i => !submitted ? "" : i === 0 ? `<span class="ans-mark">✓ ${picked === 0 ? "Your answer, right" : "Right answer"}</span>` : i === picked ? `<span class="ans-mark">✗ Your answer</span>` : "";
+  const cls = i => !submitted ? "" : i === 0 ? " is-right" : i === picked ? " is-wrong" : "";
+  return `<h2>Question ${n+1} of 10</h2>${from ? `<p class="course-review">Review · ${esc(from.title)}</p>` : ""}<p>${esc(q.q)}</p>${a.choices[n].map(i => `<button class="course-row${cls(i)}" data-course-answer="${i}" ${submitted ? "disabled" : ""}>${esc(q.options[i])}${mark(i)}</button>`).join("")}
     ${submitted ? `<div role="status"><h3>${a.answers[n] === 0 ? "Correct" : "Review this answer"}</h3><p>${esc(q.e)}</p></div>${courseButton("evidence","Read the supporting sentence")}${courseButton("advance", n === 9 ? "See result" : "Continue test")}` : ""}`;
 }
 function courseAssignment() {
@@ -273,17 +292,17 @@ async function courseAction(b) {
   }
   if (act === "start") { startCourseTest(m); return render(); }
   const a = courseAttempt(m); if (!a || a.done) return;
-  const i = a.cursor ?? 0, qid = a.order[i];
+  const i = a.cursor ?? 0, [mid, qid] = a.order[i], qkey = "course:" + mid + ":q" + qid;
   if (b.dataset.courseAnswer !== undefined && a.answers.length === i) {
     const ans = Number(b.dataset.courseAnswer);
     a.answers.push(ans);
     try {
-      if (ans === 0 && !courseHas(m,"q"+qid)) await put("mastery",courseKey(m,"q"+qid),{ans:Date.now()});
+      if (ans === 0 && !S.mastery.has(qkey)) await put("mastery",qkey,{ans:Date.now()});
     } catch (err) {
       a.answers.pop(); render(); throw err;
     }
   } else if (act === "evidence" && a.answers.length > i) {
-    go({screen:"course",module:m.id,step:"learn",evidence:qid});
+    go({screen:"course",module:mid,step:"learn",evidence:qid});
     const mark = document.getElementById("course-evidence"); mark?.focus(); mark?.scrollIntoView({block:"center"}); return;
   } else if (act === "advance" && a.answers.length > i) {
     if (i === 9) {

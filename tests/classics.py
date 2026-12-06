@@ -184,10 +184,15 @@ async def main():
         await page.click('[data-course-act="test"]')
         await page.click('[data-course-act="start"]')
         first = await page.evaluate("courseAttempt(COURSE[0]).order.slice()")
-        check(all(i % 2 == 0 for i in first), f"the first test asks the questions the notes didn't ({first})")
+        check(all(x[0] == "foundations" and x[1] % 2 == 0 for x in first) and len({x[1] for x in first}) == 10,
+              f"the first test asks the questions the notes didn't, one per concept, and Unit 0 has nothing earlier to review ({first})")
         for i in range(10):
             await page.click(f'[data-course-answer="{1 if i < 3 else 0}"]')
             if i == 0:
+                marks = await page.evaluate("""[...document.querySelectorAll('[data-course-answer]')].map((b) => [b.dataset.courseAnswer, b.className.includes('is-right'), b.className.includes('is-wrong'), b.querySelector('.ans-mark')?.textContent || ''])""")
+                right = [x for x in marks if x[1]]; wrong = [x for x in marks if x[2]]; plain_ = [x for x in marks if not x[1] and not x[2]]
+                check(len(right) == 1 and right[0][0] == "0" and "Right answer" in right[0][3] and len(wrong) == 1 and wrong[0][0] == "1" and "Your answer" in wrong[0][3] and all(not x[3] for x in plain_),
+                      f"an answered question marks the right option and the wrong one chosen, in words ({marks})")
                 await page.click('[data-course-act="evidence"]')
                 check(await page.locator('#course-evidence').is_visible(), "incorrect answer opens a supporting sentence")
                 await page.evaluate("back()")
@@ -195,13 +200,25 @@ async def main():
         check(await page.locator('[data-course-act="next"]').is_disabled(), "seven correct keeps Next closed")
         await page.click('[data-course-act="start"]')
         second = await page.evaluate("courseAttempt(COURSE[0]).order.slice()")
-        check(not set(first).intersection(second), "retake draws ten different questions")
+        check(len({x[1] // 2 for x in second}) == 10 and all(x[0] == "foundations" for x in second), f"a retake asks one question per concept, either of each pair ({second})")
+        draws = await page.evaluate("Array.from({length: 40}, () => { startCourseTest(COURSE[0]); return courseAttempt(COURSE[0]).order.map((x) => x[1]); }).flat()")
+        check({i % 2 for i in draws} == {0, 1}, "retakes draw from both questions of the pairs, so the notes' questions are not the whole retake")
+        await page.evaluate("startCourseTest(COURSE[0]); render()")
+        got = set(await page.evaluate("COURSE_BANK.foundations.map((_, i) => i).filter((i) => courseHas(COURSE[0], 'q' + i))"))
+        second = await page.evaluate("courseAttempt(COURSE[0]).order.slice()")
         for i in range(10):
             await page.click(f'[data-course-answer="{1 if i < 2 else 0}"]')
             await page.click('[data-course-act="advance"]')
+        got |= {x[1] for x in second[2:]}
         await page.click('[data-course-act="next"]')
         check(await page.locator('h1').inner_text() == 'Where philosophy began', "eight correct opens the Milesians")
-        check(await page.evaluate("COURSE_BANK.foundations.filter((_,i)=>courseHas(COURSE[0],'q'+i)).length") == 15, "Mastery records distinct correct answers")
+        check(set(await page.evaluate("COURSE_BANK.foundations.map((_, i) => i).filter((i) => courseHas(COURSE[0], 'q' + i))")) == got, f"Mastery records each question answered right once ({sorted(got)})")
+        # the next module's test: eight of its own questions, one per concept, and two review questions from Unit 0
+        rv = await page.evaluate("""(async () => { await put('mastery', 'course:milesians:learn', { met: Date.now() }); startCourseTest(COURSE[1]);
+          const o = courseAttempt(COURSE[1]).order; go({ screen: 'course', module: 'milesians', step: 'test' });
+          const k = o.findIndex((x) => x[0] === 'foundations'), a = courseAttempt(COURSE[1]); a.cursor = k; render();
+          return [o.filter((x) => x[0] === 'milesians').length, new Set(o.filter((x) => x[0] === 'milesians').map((x) => x[1] >> 1)).size, o.filter((x) => x[0] === 'foundations').length, document.querySelector('.course-review')?.textContent || '']; })()""")
+        check(rv == [8, 8, 2, "Review · What is philosophy?"], f"a later test asks eight of its own questions and two from passed modules, labelled ({rv})")
         await page.evaluate("go({screen:'course'})")
         await page.click('summary:has-text("Previous learning portfolio")')
         await page.click('#openlearning')
