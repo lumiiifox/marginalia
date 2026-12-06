@@ -1,7 +1,7 @@
 {
  "audit": "Learning: the answer options of every course test question (COURSE_BANK, data/course.js)",
  "audited": "2026-12-06",
- "scope": "All 240 questions in the 12 modules (Unit 0 and the Ancient period). Asked for by the owner after a critique of the Learning modules (2026-12-06): the right answer was the uniquely longest option in 207 of 240 questions and many wrong options were throwaways, so a test could be passed by picking the longest answer. The questions (q), explanations (e), supporting sentences (target) and lessons are unchanged.",
+ "scope": "All 240 questions in the 12 modules (Unit 0 and the Ancient period) as of 2026-12-06 morning; the split of Unit 0 that followed is recorded under split. Asked for by the owner after a critique of the Learning modules (2026-12-06): the right answer was the uniquely longest option in 207 of 240 questions and many wrong options were throwaways, so a test could be passed by picking the longest answer. The questions (q), explanations (e), supporting sentences (target) and lessons are unchanged.",
  "by": {
   "draft": "Claude (thread session, 2026-12-06)",
   "review": "Independent reviewer (a separate Claude agent with no part in the draft), two passes, 2026-12-06"
@@ -89,5 +89,82 @@
   "justice: the right answer is still the longest or joint longest in 10 of 20 questions; its wrong options are sound, and some short ones could be lengthened in a later pass.",
   "Options that are sibling technical terms (the four causes, the parts of the soul, the virtues, the branch names) were kept short on purpose."
  ],
- "unread": []
+ "unread": [],
+ "split": {
+  "audited": "2026-12-06",
+  "what": "Unit 0 split into two Foundations modules: What is philosophy? (foundations: the branches and Russell's table, a new bridge paragraph, six new questions at indices 14–19, a new blank paragraph on speech acts) and How do arguments work? (arguments: the two logic sections and their six questions moved from foundations, four new sections on argument forms, deduction and induction, charity, and Descartes' dream argument, fourteen new questions, a new blank paragraph, and the passage Meditation I in Veitch's translation). Asked for by the owner after the critique of the Learning modules (2026-12-06).",
+  "sources": [
+   {
+    "id": "shanahan",
+    "name": "Timothy Shanahan, 'Deductive and Inductive Arguments', Internet Encyclopedia of Philosophy",
+    "claims": [
+     "strong: premises render the conclusion likely; cogent: a strong argument with true premises",
+     "modus ponens and modus tollens valid; affirming the consequent a formal fallacy; denying the antecedent invalid",
+     "surveys accounts of the deductive/inductive line, finds problems with each, recommends evaluating validity, soundness, strength and cogency instead"
+    ]
+   },
+   {
+    "id": "dowden",
+    "name": "Bradley Dowden, 'Fallacies', Internet Encyclopedia of Philosophy",
+    "claims": [
+     "a formal fallacy can be detected by examining the logical form; affirming the consequent and denying the antecedent defined"
+    ]
+   },
+   {
+    "id": "govier",
+    "name": "Trudy Govier, Problems in Argument Analysis and Evaluation (Windsor Studies in Argumentation, 2018), ch. 7 'A New Approach to Charity'",
+    "claims": [
+     "strong charity licenses too much alteration and can whitewash carelessness",
+     "moderate charity as a tiebreaker when wording, context and logical pattern count equally; softening categorical claims ignores clear textual evidence"
+    ]
+   },
+   {
+    "id": "newman",
+    "name": "Lex Newman, 'Descartes' Epistemology', SEP (substantive revision 27 Nov 2023), §3.1 Dreaming Doubts",
+    "claims": [
+     "the dreaming doubt rests on a similarity thesis: dream experiences can be like waking ones",
+     "objection: comparing dreams with waking presupposes telling them apart; Newman's reply draws on a Sixth Meditation passage phrased in terms of what we think is waking or dreaming",
+     "the First Meditation's dream doubt leaves arithmetic standing"
+    ]
+   },
+   {
+    "id": "forallx",
+    "name": "forall x: Calgary, §4.2",
+    "claims": [
+     "some arguments are valid for reasons unrelated to form, so the lesson says many arguments are valid because of their form"
+    ]
+   }
+  ],
+  "quotations": [
+   {
+    "text": "there exist no certain marks by which the state of waking can ever be distinguished from sleep",
+    "book": "classic-descartes-meditations",
+    "section": 11,
+    "ok": true
+   },
+   {
+    "text": "whether I am awake or dreaming, it remains true that two and three make five",
+    "book": "classic-descartes-meditations",
+    "section": 11,
+    "ok": true
+   }
+  ],
+  "review": {
+   "verdict": "PASS WITH FIXES, fixes applied",
+   "findings": [
+    "validity said to depend on form alone (false; forall x §4.2): reworded",
+    "'the arguments so far aim at certainty' contradicted the forecast example: now 'the forms in the last section'",
+    "Newman 'shows' overstated: 'points out', and his reply located in the Sixth Meditation",
+    "the stronger doubt begins in the next paragraph, not a few later",
+    "premise 1 of the reconstruction now has the same antecedent as premise 2, as modus ponens needs",
+    "reading instruction misdescribed where the paragraph ends: fixed",
+    "an explanation referred to the first option, though options are shuffled: fixed",
+    "a distractor treated tracing the origins of our practices as outside philosophy, though genealogy is a philosophical method: replaced",
+    "antecedent and consequent were used before being defined: defined",
+    "eleven new questions gave the answer away by length: rebalanced (2 of 20 now)",
+    "swan history tightened (Dutch sailors, Western Australia, seventeenth century)"
+   ]
+  },
+  "left": []
+ }
 }

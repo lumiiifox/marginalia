@@ -185,7 +185,7 @@ async def main():
         await page.click('[data-course-act="start"]')
         first = await page.evaluate("courseAttempt(COURSE[0]).order.slice()")
         check(all(x[0] == "foundations" and x[1] % 2 == 0 for x in first) and len({x[1] for x in first}) == 10,
-              f"the first test asks the questions the notes didn't, one per concept, and Unit 0 has nothing earlier to review ({first})")
+              f"the first test asks the questions the notes didn't, one per concept, and the first module has nothing earlier to review ({first})")
         for i in range(10):
             await page.click(f'[data-course-answer="{1 if i < 3 else 0}"]')
             if i == 0:
@@ -197,7 +197,7 @@ async def main():
                 check(await page.locator('#course-evidence').is_visible(), "incorrect answer opens a supporting sentence")
                 await page.evaluate("back()")
             await page.click('[data-course-act="advance"]')
-        check(await page.locator('[data-course-act="next"]').is_disabled(), "seven correct keeps Next closed")
+        check(await page.locator('[data-course-act="next"]').count() == 0 and not await page.evaluate("coursePassed(COURSE[0])"), "seven correct leaves the module unpassed, with no Next button")
         await page.click('[data-course-act="start"]')
         second = await page.evaluate("courseAttempt(COURSE[0]).order.slice()")
         check(len({x[1] // 2 for x in second}) == 10 and all(x[0] == "foundations" for x in second), f"a retake asks one question per concept, either of each pair ({second})")
@@ -211,14 +211,23 @@ async def main():
             await page.click('[data-course-act="advance"]')
         got |= {x[1] for x in second[2:]}
         await page.click('[data-course-act="next"]')
-        check(await page.locator('h1').inner_text() == 'Where philosophy began', "eight correct opens the Milesians")
+        check(await page.locator('h1').inner_text() == 'How do arguments work?', "eight correct opens the second Foundations module, on arguments")
+        steps = await page.evaluate("[[...document.querySelectorAll('nav[aria-label=\"Module steps\"] .btn')].map((b) => [b.textContent, b.disabled]), !!document.querySelector('.course-next'), courseAvailable(COURSE_BY('milesians'))]".replace("COURSE_BY('milesians')", "COURSE.find((m) => m.id === 'milesians')"))
+        check(steps == [[["1 Learn", False], ["2 Notes", False], ["3 Readoptional", True], ["4 Test", True]], False, False],
+              f"the step bar shows Learn, Notes, Read (optional) and Test, the later two closed until the notes are done; no Next before passing; the Milesians still locked ({steps})")
+        kept = await page.evaluate("""(async () => { const ml = COURSE.find((m) => m.id === 'milesians'), ch = COURSE.find((m) => m.id === 'change');
+          await put('mastery', 'course:milesians:pass', { met: Date.now() }); const r = [courseAvailable(ml), courseAvailable(ch), courseNext().id];
+          await del('mastery', 'course:milesians:pass'); return r; })()""")
+        check(kept == [True, False, "arguments"], f"a module already passed stays open when a module before it is added and not yet passed ({kept})")
         check(set(await page.evaluate("COURSE_BANK.foundations.map((_, i) => i).filter((i) => courseHas(COURSE[0], 'q' + i))")) == got, f"Mastery records each question answered right once ({sorted(got)})")
-        # the next module's test: eight of its own questions, one per concept, and two review questions from Unit 0
-        rv = await page.evaluate("""(async () => { await put('mastery', 'course:milesians:learn', { met: Date.now() }); startCourseTest(COURSE[1]);
-          const o = courseAttempt(COURSE[1]).order; go({ screen: 'course', module: 'milesians', step: 'test' });
-          const k = o.findIndex((x) => x[0] === 'foundations'), a = courseAttempt(COURSE[1]); a.cursor = k; render();
-          return [o.filter((x) => x[0] === 'milesians').length, new Set(o.filter((x) => x[0] === 'milesians').map((x) => x[1] >> 1)).size, o.filter((x) => x[0] === 'foundations').length, document.querySelector('.course-review')?.textContent || '']; })()""")
-        check(rv == [8, 8, 2, "Review · What is philosophy?"], f"a later test asks eight of its own questions and two from passed modules, labelled ({rv})")
+        # a later module's test: eight of its own questions, one per concept, and two review questions from passed modules
+        rv = await page.evaluate("""(async () => { await put('mastery', 'course:arguments:pass', { met: Date.now() }); await put('mastery', 'course:milesians:learn', { met: Date.now() });
+          const ml = COURSE.find((m) => m.id === 'milesians'); startCourseTest(ml);
+          const o = courseAttempt(ml).order; go({ screen: 'course', module: 'milesians', step: 'test' });
+          const k = o.findIndex((x) => x[0] !== 'milesians'), a = courseAttempt(ml); a.cursor = k; render();
+          const title = COURSE.find((m) => m.id === o[k][0]).title;
+          return [o.filter((x) => x[0] === 'milesians').length, new Set(o.filter((x) => x[0] === 'milesians').map((x) => x[1] >> 1)).size, o.filter((x) => ['foundations', 'arguments'].includes(x[0])).length, document.querySelector('.course-review')?.textContent === 'Review · ' + title]; })()""")
+        check(rv == [8, 8, 2, True], f"a later test asks eight of its own questions and two from passed modules, labelled ({rv})")
         await page.evaluate("go({screen:'course'})")
         await page.click('summary:has-text("Previous learning portfolio")')
         await page.click('#openlearning')

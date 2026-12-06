@@ -2,7 +2,7 @@
 const COURSE = [
   {
     "id": "foundations",
-    "period": "Unit 0",
+    "period": "Foundations",
     "title": "What is philosophy?",
     "tags": [
       "Metaphysics",
@@ -10,7 +10,6 @@ const COURSE = [
       "Ethics",
       "Politics",
       "Aesthetics",
-      "Logic",
       "Mind",
       "Language"
     ],
@@ -25,14 +24,13 @@ const COURSE = [
         "https://openstax.org/books/introduction-philosophy/pages/1-4-an-overview-of-contemporary-philosophy"
       ],
       [
-        "forall x: Calgary · Arguments and validity",
-        "https://forallx.openlogicproject.org/"
+        "Bertrand Russell · The Problems of Philosophy, chapter I",
+        "https://standardebooks.org/ebooks/bertrand-russell/the-problems-of-philosophy/text/chapter-1"
       ]
     ],
     "terms": [
-      "validity",
-      "soundness",
-      "deduction"
+      "metaphysics",
+      "epistemology"
     ],
     "sections": [
       [
@@ -60,23 +58,11 @@ const COURSE = [
         "Philosophy of language asks how words come to mean anything, and what we do with them. When a judge says “I sentence you to five years,” she is doing something with words: she changes someone’s legal situation by speaking. Philosophers call utterances like this speech acts. The same sentence can be a promise, a warning or a joke depending on who says it and where, and working out what fixes the difference is a philosophical problem in its own right."
       ],
       [
-        "Premises and conclusions",
-        "Every branch runs on argument, and logic is the study of argument itself. In the philosopher’s sense, an argument is a set of claims in which some, the premises, are offered as reasons to accept another, the conclusion. Raised voices are optional.",
-        "Arguments in real writing are rarely laid out neatly, so the first skill is reconstruction: finding the conclusion and listing the reasons in plain words. Take this sentence: “The orchestra should get the room, since it has nowhere else to practise.” The conclusion is that the orchestra should get the room. The stated premise is that it has nowhere else to practise. A link is missing, a premise that connects the two: when other things are equal, a group with no alternative deserves priority. Arguments often leave their most controversial step unstated, and writing it down shows you exactly where to push.",
-        "When you reconstruct an argument, mark any premise you supplied yourself, so you never put words in an author’s mouth. Then check what each sentence is doing. Some sentences explain how a person came to believe something without giving anyone else a reason to believe it, and those do not count as premises."
-      ],
-      [
-        "Valid, true and sound",
-        "An argument is valid when its premises could not all be true while its conclusion is false. Validity concerns the link between premises and conclusion. It says nothing about whether the premises are actually true. An argument that is valid and has true premises is called sound.",
-        "Here is an example. Everything in this room is made of wood. The lamp is in this room. So the lamp is made of wood. That argument is valid: if the first two claims were true, the third would have to be. Now look at the lamp and find that it is steel. The argument is still valid; it is unsound, because the first premise is false. Checking the reasoning and checking the facts are two separate jobs.",
-        "To show that an argument is invalid, describe one possible situation in which the premises are true and the conclusion is false. One counterexample is enough. Consider: every moving performance gets applause; this performance got applause; so it was moving. The inference fails, because an audience can applaud a dull performance out of politeness. Some arguments aim lower than certainty. A forecast built from past weather claims only that rain is likely. Ask first how strong a conclusion the author claims, then whether the reasons deliver that much."
-      ],
-      [
         "Your first close reading",
         "Russell’s book is on your shelf, and its first chapter is the reading for this unit. He begins with the table he is writing at. To the eye it is oblong, brown and shiny; to the touch it is smooth, cool and hard. Then he notices that its colour changes with where he stands. Parts that reflect the light look much brighter than the rest, even white, and if he moves, the bright patches move with him.",
         "So which of these is the table’s real colour? Every observer in the room sees something slightly different, and no position has a better claim than the others. From this Russell draws a distinction that runs through his whole book: between appearance, what things seem to be from a given point of view, and reality, what they are. How we get from the first to the second is where his inquiry begins.",
         "As you read, keep two kinds of sentence apart. Some report how the table looks from somewhere. Others claim what the table is like, whoever is looking. Notice what extra reason you would need to move from the first kind to the second. That gap is Russell’s problem, and it returns, in different words, in almost every period of this course.",
-        "Now the course goes back to the beginning. About 2,600 years ago, in a Greek port on the coast of what is now Turkey, a few people started asking what the world is made of, and answered with reasons that anyone could inspect and attack. That is where the next module begins."
+        "Russell’s question will be settled, if it can be settled at all, by argument. Before the course goes back to the Greeks, the next module gives you the tools: how to find an argument in a passage, how to test it, and how to read it fairly."
       ]
     ],
     "refs": [
@@ -122,20 +108,138 @@ const COURSE = [
       ],
       [
         [
-          "forall x: Calgary · Arguments and validity",
-          "https://forallx.openlogicproject.org/"
-        ]
-      ],
-      [
-        [
-          "forall x: Calgary · Arguments and validity",
-          "https://forallx.openlogicproject.org/"
-        ]
-      ],
-      [
-        [
           "Bertrand Russell · The Problems of Philosophy, chapter I",
           "https://standardebooks.org/ebooks/bertrand-russell/the-problems-of-philosophy/text/chapter-1"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "arguments",
+    "period": "Foundations",
+    "title": "How do arguments work?",
+    "tags": [
+      "Logic",
+      "Argument",
+      "Reading"
+    ],
+    "book": "classic-descartes-meditations",
+    "sec": 11,
+    "anchor": "I am in the habit of sleeping",
+    "citation": "René Descartes, Meditations on First Philosophy, Meditation I, trans. John Veitch",
+    "read": "Read the First Meditation from the paragraph that begins “Though this be true” to the one that says two and three make five. Write the dream argument as numbered steps, mark any premise you supply yourself, and decide which premise you would push on.",
+    "sources": [
+      [
+        "forall x: Calgary · Arguments and validity",
+        "https://forallx.openlogicproject.org/"
+      ],
+      [
+        "Internet Encyclopedia of Philosophy · Timothy Shanahan, Deductive and Inductive Arguments",
+        "https://iep.utm.edu/deductive-inductive-arguments/"
+      ],
+      [
+        "Internet Encyclopedia of Philosophy · Bradley Dowden, Fallacies",
+        "https://iep.utm.edu/fallacy/"
+      ],
+      [
+        "Trudy Govier · Problems in Argument Analysis and Evaluation, chapter 7, A New Approach to Charity",
+        "https://ecampusontario.pressbooks.pub/wsia062018/chapter/7/"
+      ],
+      [
+        "Stanford Encyclopedia of Philosophy · Lex Newman, Descartes’ Epistemology, §3.1",
+        "https://plato.stanford.edu/entries/descartes-epistemology/"
+      ]
+    ],
+    "terms": [
+      "validity",
+      "soundness",
+      "deduction",
+      "induction",
+      "affirming-consequent",
+      "denying-antecedent"
+    ],
+    "sections": [
+      [
+        "Premises and conclusions",
+        "Every branch runs on argument, and logic is the study of argument itself. In the philosopher’s sense, an argument is a set of claims in which some, the premises, are offered as reasons to accept another, the conclusion. Raised voices are optional.",
+        "Arguments in real writing are rarely laid out neatly, so the first skill is reconstruction: finding the conclusion and listing the reasons in plain words. Take this sentence: “The orchestra should get the room, since it has nowhere else to practise.” The conclusion is that the orchestra should get the room. The stated premise is that it has nowhere else to practise. A link is missing, a premise that connects the two: when other things are equal, a group with no alternative deserves priority. Arguments often leave their most controversial step unstated, and writing it down shows you exactly where to push.",
+        "When you reconstruct an argument, mark any premise you supplied yourself, so you never put words in an author’s mouth. Then check what each sentence is doing. Some sentences explain how a person came to believe something without giving anyone else a reason to believe it, and those do not count as premises."
+      ],
+      [
+        "Valid, true and sound",
+        "An argument is valid when its premises could not all be true while its conclusion is false. Validity concerns the link between premises and conclusion. It says nothing about whether the premises are actually true. An argument that is valid and has true premises is called sound.",
+        "Here is an example. Everything in this room is made of wood. The lamp is in this room. So the lamp is made of wood. That argument is valid: if the first two claims were true, the third would have to be. Now look at the lamp and find that it is steel. The argument is still valid; it is unsound, because the first premise is false. Checking the reasoning and checking the facts are two separate jobs.",
+        "To show that an argument is invalid, describe one possible situation in which the premises are true and the conclusion is false. One counterexample is enough. Consider: every moving performance gets applause; this performance got applause; so it was moving. The inference fails, because an audience can applaud a dull performance out of politeness. Some arguments aim lower than certainty. A forecast built from past weather claims only that rain is likely. Ask first how strong a conclusion the author claims, then whether the reasons deliver that much."
+      ],
+      [
+        "Forms that hold and forms that fail",
+        "Many arguments are valid because of their shape, their form, whatever they happen to be about. Take this one: if it rained last night, the street is wet; it rained last night; so the street is wet. Logicians call this pattern modus ponens: if P then Q; P; so Q. In “if P then Q”, P is called the antecedent and Q the consequent. Any argument with that shape is valid, whatever P and Q stand for. A second valid pattern, modus tollens, runs the other way: if P then Q; not Q; so not P. If it rained, the street is wet; the street is dry; so it did not rain.",
+        "Two patterns look almost the same and fail. Affirming the consequent runs: if P then Q; Q; so P. The street is wet, so it rained? A burst water main or a street-cleaning truck would wet it too. Denying the antecedent runs: if P then Q; not P; so not Q. It did not rain, so the street is dry? The street-cleaning truck again. Both are formal fallacies: mistakes you can see from the form alone, before you know anything about streets.",
+        "The applause argument in the last section had the first of these broken shapes: if a performance is moving, it gets applause; this one got applause; so it was moving. Knowing the forms gives you a shortcut. When the only shape you can find in an argument is a broken one, you can usually build a counterexample by imagining another way the second claim could have come true. Here, politeness does it."
+      ],
+      [
+        "Deduction and induction",
+        "The forms in the last section aim at certainty: if the premises are true, the conclusion must be. Many good arguments aim lower. For a long time every swan Europeans had seen was white, and they took it that all swans are white. Then, in the seventeenth century, Dutch sailors saw black swans in Western Australia. The premises were true and the conclusion false, and the reasoning was still reasonable for its time. Such arguments are judged by strength: an argument is strong when its premises make its conclusion likely, and weak when they do not.",
+        "A strong argument with true premises is called cogent, the counterpart of a sound argument. Strength comes in degrees, and new information can weaken an argument without making any premise false: add that the observers had looked only in Europe, and the swan argument looks much weaker. Validity behaves differently. Adding premises never makes a valid argument invalid, because the old premises still guarantee the conclusion.",
+        "Philosophers disagree about where the line between deductive and inductive arguments falls. Some go by what the person arguing intends, others by how much support the premises actually give. Timothy Shanahan, surveying these accounts in the Internet Encyclopedia of Philosophy, finds problems with each and suggests that we do better to drop the classification and simply ask of any argument whether it is valid, and if it is not, how strong it is. For reading, the questions come to the same thing: how much does the author claim, and do the reasons deliver that much?"
+      ],
+      [
+        "Reading charitably",
+        "Real arguments come with gaps, and you will often have a choice about how to fill them. The principle of charity says that when a passage allows several readings, you should choose the one that makes the argument strongest. The reason is practical as well as fair. Refuting a weak version of a view that nobody holds teaches you nothing about the view.",
+        "Charity has limits. The philosopher Trudy Govier, who has written widely on how arguments are analysed, warns that a strong principle of charity gives the reader too much licence to change what was actually said, and can cover up real carelessness. She defends a moderate version: use charity when the wording, the context and the logical pattern leave several readings equally open. If an author says something clearly and without qualification, quietly rewriting it into a safer claim is a misreading.",
+        "In practice, reconstruction runs in four steps. State the conclusion in your own words. List the premises the author states. Add the fewest and most plausible premises that make the argument valid or strong, and mark them as yours. Then test each premise in turn, since that is where a valid argument stands or falls."
+      ],
+      [
+        "A real argument: Descartes’ dream",
+        "René Descartes’ Meditations on First Philosophy, published in 1641, is on your shelf in John Veitch’s translation. In the First Meditation Descartes sets out to doubt every belief he can find any reason to doubt, so that whatever survives can serve as a foundation. Then he thinks of dreams. He has often dreamt that he was dressed and sitting by the fire when he was in fact lying undressed in bed, and he writes that “there exist no certain marks by which the state of waking can ever be distinguished from sleep.”",
+        "Here is one reconstruction. First: if there is no sure mark by which waking can be told from dreaming, I cannot be certain that what my senses show me now is real. Second: there is no sure mark by which waking can be told from dreaming. So I cannot be certain that what my senses show me now is real. Premise 1 is ours: Descartes never states it in these words, but the argument needs it. The argument has the form modus ponens, so it is valid; the work lies in the premises. Lex Newman, in the Stanford Encyclopedia of Philosophy, points out that the second premise rests on the claim that dreams can seem just like waking life. He also discusses an objection: comparing dreams with waking life seems to require telling them apart. Newman argues, from a passage in the Sixth Meditation, that Descartes escapes it by putting the premise in terms of what we think is waking or dreaming.",
+        "Notice what the argument leaves standing. Descartes observes that “whether I am awake or dreaming, it remains true that two and three make five.” The dream doubt reaches beliefs that depend on the senses, and leaves simple arithmetic alone; to doubt arithmetic, Descartes needs a stronger doubt, which begins in the next paragraph.",
+        "With these tools you can go back to the beginning. About 2,600 years ago, in a Greek port on the coast of what is now Turkey, a few people started asking what the world is made of, and answered with reasons that anyone could inspect and attack. That is where the next module begins."
+      ]
+    ],
+    "refs": [
+      [
+        [
+          "forall x: Calgary · Arguments and validity",
+          "https://forallx.openlogicproject.org/"
+        ]
+      ],
+      [
+        [
+          "forall x: Calgary · Arguments and validity",
+          "https://forallx.openlogicproject.org/"
+        ]
+      ],
+      [
+        [
+          "Internet Encyclopedia of Philosophy · Timothy Shanahan, Deductive and Inductive Arguments",
+          "https://iep.utm.edu/deductive-inductive-arguments/"
+        ],
+        [
+          "Internet Encyclopedia of Philosophy · Bradley Dowden, Fallacies",
+          "https://iep.utm.edu/fallacy/"
+        ]
+      ],
+      [
+        [
+          "Internet Encyclopedia of Philosophy · Timothy Shanahan, Deductive and Inductive Arguments",
+          "https://iep.utm.edu/deductive-inductive-arguments/"
+        ]
+      ],
+      [
+        [
+          "Trudy Govier · Problems in Argument Analysis and Evaluation, chapter 7, A New Approach to Charity",
+          "https://ecampusontario.pressbooks.pub/wsia062018/chapter/7/"
+        ]
+      ],
+      [
+        [
+          "René Descartes · Meditations on First Philosophy, Meditation I, trans. John Veitch",
+          "https://standardebooks.org/ebooks/rene-descartes/philosophical-works/john-veitch"
+        ],
+        [
+          "Stanford Encyclopedia of Philosophy · Lex Newman, Descartes’ Epistemology, §3.1",
+          "https://plato.stanford.edu/entries/descartes-epistemology/"
         ]
       ]
     ]
@@ -1522,78 +1626,6 @@ const COURSE_BANK = {
     },
     {
       "s": 4,
-      "q": "“The orchestra should get the room, since it has nowhere else to practise.” What is the conclusion?",
-      "options": [
-        "The orchestra should get the room.",
-        "The orchestra has nowhere else to practise.",
-        "A group with nowhere else to go deserves priority.",
-        "Other groups would also like to use the room."
-      ],
-      "e": "The conclusion is what the argument asks you to accept; “since” introduces the reason offered for it.",
-      "target": "The conclusion is that the orchestra should get the room."
-    },
-    {
-      "s": 4,
-      "q": "Which unstated premise links the orchestra’s situation to the conclusion?",
-      "options": [
-        "Other things equal, a group with no alternative deserves priority.",
-        "The orchestra has nowhere else to practise.",
-        "Rooms should go to whichever group has the most members.",
-        "The orchestra practises every week and needs a regular room."
-      ],
-      "e": "Without some such principle, lacking a room is just a fact; the premise turns it into a reason for priority.",
-      "target": "when other things are equal, a group with no alternative deserves priority"
-    },
-    {
-      "s": 4,
-      "q": "You add a premise the author never wrote. What should your reconstruction do with it?",
-      "options": [
-        "Mark it as your own addition.",
-        "Put it in quotation marks as the author’s words.",
-        "Leave it out, since the author never wrote it.",
-        "Present it as the author’s, since the argument needs it."
-      ],
-      "e": "Marking supplied premises keeps you from putting words in the author’s mouth while still making the argument complete.",
-      "target": "mark any premise you supplied yourself, so you never put words in an author’s mouth"
-    },
-    {
-      "s": 5,
-      "q": "The lamp turns out to be steel. What has gone wrong with the argument that it is wooden?",
-      "options": [
-        "It is valid, but a premise is false, so it is unsound.",
-        "It is invalid, because its conclusion turned out false.",
-        "It is sound, but its conclusion happens to be false.",
-        "It is neither valid nor sound, because a premise is false."
-      ],
-      "e": "The reasoning is fine: if the premises were true, the conclusion would be. The first premise is false.",
-      "target": "The argument is still valid; it is unsound, because the first premise is false."
-    },
-    {
-      "s": 5,
-      "q": "What shows that an argument is invalid?",
-      "options": [
-        "One possible situation with true premises and a false conclusion",
-        "One premise that turns out to be false in the actual world",
-        "A conclusion that most people would find surprising or hard to accept",
-        "A conclusion that turns out to be false"
-      ],
-      "e": "Invalidity means the premises could all be true while the conclusion is false; a single such case proves it.",
-      "target": "To show that an argument is invalid, describe one possible situation in which the premises are true and the conclusion is false."
-    },
-    {
-      "s": 5,
-      "q": "“Every moving performance gets applause; this one got applause; so it was moving.” Which case exposes the flaw?",
-      "options": [
-        "A dull performance applauded out of politeness",
-        "A moving performance that the audience applauded",
-        "A moving performance that nobody came to see",
-        "A dull performance that nobody applauded at all"
-      ],
-      "e": "A dull but applauded performance makes both premises true and the conclusion false.",
-      "target": "an audience can applaud a dull performance out of politeness"
-    },
-    {
-      "s": 6,
       "q": "Why, on Russell’s account, can no single colour simply be called the table’s real colour?",
       "options": [
         "Its colour changes with where you stand, and no viewpoint has the better claim.",
@@ -1605,7 +1637,7 @@ const COURSE_BANK = {
       "target": "no position has a better claim than the others"
     },
     {
-      "s": 6,
+      "s": 4,
       "q": "Which sentence reports an appearance, in Russell’s sense?",
       "options": [
         "From my chair, the left edge looks almost white.",
@@ -1615,6 +1647,320 @@ const COURSE_BANK = {
       ],
       "e": "A report of appearance says how something looks from a particular point of view.",
       "target": "Some report how the table looks from somewhere."
+    },
+    {
+      "s": 0,
+      "q": "Russell asks whether any knowledge is so certain that no reasonable person could doubt it. Why is “I know my own name” a weak reply?",
+      "options": [
+        "Russell asks what makes such knowledge certain.",
+        "Russell counts only scientific knowledge as knowledge.",
+        "Knowing a name is too trivial to count as knowledge.",
+        "Names can change, so such knowledge never lasts."
+      ],
+      "e": "Russell grants that we rely on such knowledge. His question is what makes it certain, and his book shows how hard that is to answer.",
+      "target": "showing how hard it is to say what makes any of that certain"
+    },
+    {
+      "s": 0,
+      "q": "What does philosophy do with things we rely on every day, such as knowledge and fairness?",
+      "options": [
+        "It asks what they are and what entitles us to them.",
+        "It measures how often people rely on them.",
+        "It replaces them with stricter scientific versions.",
+        "It ranks them by how popular they are."
+      ],
+      "e": "Philosophy takes what we rely on and asks what it is and what entitles us to it. Counting and ranking are jobs for other inquiries.",
+      "target": "asks what they are and what entitles us to them"
+    },
+    {
+      "s": 3,
+      "q": "What can make the same sentence a promise, a warning or a joke?",
+      "options": [
+        "Who says it, and where",
+        "The grammar of the sentence itself",
+        "Whether the words in it are true",
+        "The dictionary meanings of its words"
+      ],
+      "e": "The lesson says the difference depends on who says the sentence and where; working out what fixes it is a problem in philosophy of language.",
+      "target": "depending on who says it and where"
+    },
+    {
+      "s": 3,
+      "q": "Which question belongs to philosophy of language?",
+      "options": [
+        "What fixes whether a sentence is a promise, a warning or a joke?",
+        "Which modern languages are descended from the ancient Greek of Plato?",
+        "How many words does a child know at the age of five?",
+        "Which areas of the brain are active during speech?"
+      ],
+      "e": "Philosophy of language asks how words mean and what we do with them. The others are questions for linguistics, psychology and neuroscience.",
+      "target": "working out what fixes the difference is a philosophical problem in its own right"
+    },
+    {
+      "s": 4,
+      "q": "Reading Russell, what do you need to move from “the table looks brown from here” to “the table is brown”?",
+      "options": [
+        "A further reason linking how things look to how they are",
+        "A second observer, standing elsewhere, who agrees that it looks brown",
+        "A better view, with the lights turned up",
+        "Nothing more, since looking brown is being brown"
+      ],
+      "e": "A report of how the table looks, from any position or from many, stays a report of appearance. Getting to reality needs an extra reason; that gap is Russell’s problem.",
+      "target": "Notice what extra reason you would need to move from the first kind to the second"
+    },
+    {
+      "s": 4,
+      "q": "Which sentence makes a claim about reality, in Russell’s sense?",
+      "options": [
+        "The table is smooth, whoever touches it.",
+        "From the doorway, the table looks dark brown.",
+        "To my fingers just now, the table feels cool.",
+        "In this light, the edge looks almost white to me."
+      ],
+      "e": "Russell separates how things seem from a point of view from what they are, whoever is looking. Only “The table is smooth, whoever touches it” claims what the table is like for anyone.",
+      "target": "Others claim what the table is like, whoever is looking"
+    }
+  ],
+  "arguments": [
+    {
+      "s": 0,
+      "q": "“The orchestra should get the room, since it has nowhere else to practise.” What is the conclusion?",
+      "options": [
+        "The orchestra should get the room.",
+        "The orchestra has nowhere else to practise.",
+        "A group with nowhere else to go deserves priority.",
+        "Other groups would also like to use the room."
+      ],
+      "e": "The conclusion is what the argument asks you to accept; “since” introduces the reason offered for it.",
+      "target": "The conclusion is that the orchestra should get the room."
+    },
+    {
+      "s": 0,
+      "q": "Which unstated premise links the orchestra’s situation to the conclusion?",
+      "options": [
+        "Other things equal, a group with no alternative deserves priority.",
+        "The orchestra has nowhere else to practise.",
+        "Rooms should go to whichever group has the most members.",
+        "The orchestra practises every week and needs a regular room."
+      ],
+      "e": "Without some such principle, lacking a room is just a fact; the premise turns it into a reason for priority.",
+      "target": "when other things are equal, a group with no alternative deserves priority"
+    },
+    {
+      "s": 0,
+      "q": "You add a premise the author never wrote. What should your reconstruction do with it?",
+      "options": [
+        "Mark it as your own addition.",
+        "Put it in quotation marks as the author’s words.",
+        "Leave it out, since the author never wrote it.",
+        "Present it as the author’s, since the argument needs it."
+      ],
+      "e": "Marking supplied premises keeps you from putting words in the author’s mouth while still making the argument complete.",
+      "target": "mark any premise you supplied yourself, so you never put words in an author’s mouth"
+    },
+    {
+      "s": 1,
+      "q": "The lamp turns out to be steel. What has gone wrong with the argument that it is wooden?",
+      "options": [
+        "It is valid, but a premise is false, so it is unsound.",
+        "It is invalid, because its conclusion turned out false.",
+        "It is sound, but its conclusion happens to be false.",
+        "It is neither valid nor sound, because a premise is false."
+      ],
+      "e": "The reasoning is fine: if the premises were true, the conclusion would be. The first premise is false.",
+      "target": "The argument is still valid; it is unsound, because the first premise is false."
+    },
+    {
+      "s": 1,
+      "q": "What shows that an argument is invalid?",
+      "options": [
+        "One possible situation with true premises and a false conclusion",
+        "One premise that turns out to be false in the actual world",
+        "A conclusion that most people would find surprising or hard to accept",
+        "A conclusion that turns out to be false"
+      ],
+      "e": "Invalidity means the premises could all be true while the conclusion is false; a single such case proves it.",
+      "target": "To show that an argument is invalid, describe one possible situation in which the premises are true and the conclusion is false."
+    },
+    {
+      "s": 1,
+      "q": "“Every moving performance gets applause; this one got applause; so it was moving.” Which case exposes the flaw?",
+      "options": [
+        "A dull performance applauded out of politeness",
+        "A moving performance that the audience applauded",
+        "A moving performance that nobody came to see",
+        "A dull performance that nobody applauded at all"
+      ],
+      "e": "A dull but applauded performance makes both premises true and the conclusion false.",
+      "target": "an audience can applaud a dull performance out of politeness"
+    },
+    {
+      "s": 2,
+      "q": "“If it rained, the street is wet. The street is dry. So it did not rain.” Which form is this?",
+      "options": [
+        "Modus tollens, a valid form",
+        "Modus ponens, a valid form",
+        "Affirming the consequent, an invalid form",
+        "Denying the antecedent, an invalid form"
+      ],
+      "e": "The second premise denies the consequent (the street is not wet), and the conclusion denies the antecedent. That is modus tollens, which is valid.",
+      "target": "A second valid pattern, modus tollens, runs the other way"
+    },
+    {
+      "s": 2,
+      "q": "“If she is in Paris, she is in France. She is in France. So she is in Paris.” What is wrong with it?",
+      "options": [
+        "It affirms the consequent: she could be in Lyon.",
+        "Nothing: it has the valid form modus ponens.",
+        "Its first premise is false, so it is unsound.",
+        "It denies the antecedent, so its conclusion is false."
+      ],
+      "e": "Being in France fits many cities besides Paris, so the premises can be true while the conclusion is false. That is the gap affirming the consequent leaves open.",
+      "target": "Affirming the consequent runs: if P then Q; Q; so P."
+    },
+    {
+      "s": 2,
+      "q": "What makes a formal fallacy formal?",
+      "options": [
+        "The mistake shows in its shape, whatever it is about.",
+        "It breaks the rules of formal academic writing.",
+        "Its premises are false, whatever the argument is about.",
+        "Its conclusion is false, whatever the argument is about."
+      ],
+      "e": "A formal fallacy can be seen from the form alone, before you know anything about the subject. Its premises and conclusion may happen to be true.",
+      "target": "mistakes you can see from the form alone"
+    },
+    {
+      "s": 2,
+      "q": "An argument has the broken shape of affirming the consequent. What is the quickest way to show its flaw?",
+      "options": [
+        "Imagine another way the second claim could have come true.",
+        "Check whether the conclusion is actually true.",
+        "Show that the first premise is false.",
+        "Rewrite it as modus ponens and then test the new version again."
+      ],
+      "e": "A counterexample needs true premises and a false conclusion. Another route to the second claim, such as politeness producing applause, supplies one.",
+      "target": "imagining another way the second claim could have come true"
+    },
+    {
+      "s": 3,
+      "q": "“Every swan Europeans had seen was white, so all swans are white.” What kind of argument is this?",
+      "options": [
+        "An inductive argument, judged by how strong its support is",
+        "A valid deductive argument that happens to have a false premise",
+        "A formal fallacy, affirming the consequent",
+        "A description of swans that offers no reasons at all"
+      ],
+      "e": "Its premises could be true with its conclusion false, as the black swans showed. Arguments like this are judged by strength.",
+      "target": "Such arguments are judged by strength"
+    },
+    {
+      "s": 3,
+      "q": "What is a cogent argument?",
+      "options": [
+        "A strong argument whose premises are true",
+        "A valid argument whose premises are true",
+        "An argument that persuades most of its listeners",
+        "A strong argument whose conclusion is true"
+      ],
+      "e": "Cogent is the counterpart of sound: strength in place of validity, with true premises. A valid argument with true premises is sound.",
+      "target": "A strong argument with true premises is called cogent"
+    },
+    {
+      "s": 3,
+      "q": "A new premise is added to a valid argument. What happens to its validity?",
+      "options": [
+        "It stays valid, whatever is added.",
+        "It becomes invalid if the new premise is false.",
+        "It may grow weaker, as an inductive argument can.",
+        "It becomes sound, since it now has more support."
+      ],
+      "e": "The old premises still guarantee the conclusion, so the argument stays valid. Only strength, the measure for inductive arguments, can be weakened by new information.",
+      "target": "Adding premises never makes a valid argument invalid"
+    },
+    {
+      "s": 3,
+      "q": "What does Shanahan suggest about the line between deductive and inductive arguments?",
+      "options": [
+        "Drop it, and ask whether an argument is valid or, if not, how strong.",
+        "Classify arguments only by what the people making them intend.",
+        "Treat every argument as deductive, since only valid arguments are good.",
+        "Treat every argument as inductive, since nothing can be certain."
+      ],
+      "e": "Shanahan finds problems with each way of drawing the line and suggests evaluating every argument for validity and, failing that, strength.",
+      "target": "we do better to drop the classification"
+    },
+    {
+      "s": 4,
+      "q": "A passage can be read two ways: one gives a weak argument, the other a strong one, and nothing else decides between them. What does the principle of charity advise?",
+      "options": [
+        "Take the reading that makes the argument strongest.",
+        "Take the weaker reading, since it is easier to test.",
+        "Refuse to reconstruct the argument at all.",
+        "Take whichever reading most other readers have chosen."
+      ],
+      "e": "Charity asks for the strongest reading the passage allows, since refuting a weak version teaches nothing about the view.",
+      "target": "choose the one that makes the argument strongest"
+    },
+    {
+      "s": 4,
+      "q": "An author states a claim clearly and without qualification. Why does Govier warn against softening it in your reconstruction?",
+      "options": [
+        "Rewriting a clear claim into a safer one misreads the author.",
+        "Charity forbids adding any premise the author did not write.",
+        "A softer claim always makes the argument invalid.",
+        "Claims stated clearly are always true, so they need no help."
+      ],
+      "e": "Govier keeps charity for passages whose wording, context and pattern leave several readings open. A clear claim leaves no such room.",
+      "target": "quietly rewriting it into a safer claim is a misreading"
+    },
+    {
+      "s": 5,
+      "q": "In the reconstruction of Descartes’ dream argument, which premise was supplied by us?",
+      "options": [
+        "If there is no sure mark of waking, my senses give me no certainty.",
+        "There is no sure mark by which waking can be told from dreaming.",
+        "I have often dreamt that I was dressed and sitting by the fire.",
+        "Whether I am awake or dreaming, two and three make five."
+      ],
+      "e": "Descartes states that no certain marks distinguish waking from sleep. The conditional linking that to doubt about the senses is ours, and it is marked as ours.",
+      "target": "Premise 1 is ours"
+    },
+    {
+      "s": 5,
+      "q": "The dream argument, as reconstructed, has the form modus ponens. Where should a critic push?",
+      "options": [
+        "On its premises, since the form is valid",
+        "On its form, since modus ponens is invalid",
+        "On its conclusion, by showing that Descartes is in fact awake",
+        "Nowhere, since a valid argument cannot be questioned"
+      ],
+      "e": "A valid form means the conclusion follows if the premises are true, so the argument stands or falls with them.",
+      "target": "the work lies in the premises"
+    },
+    {
+      "s": 5,
+      "q": "Which beliefs does the dream argument leave standing?",
+      "options": [
+        "Simple arithmetic, such as two and three making five",
+        "Beliefs about the fire and the paper in front of him",
+        "Beliefs about his own body and hands",
+        "None at all, since everything could be part of a dream"
+      ],
+      "e": "Descartes notes that two and three make five whether he is awake or dreaming. Doubting arithmetic needs the stronger doubt he raises later.",
+      "target": "The dream doubt reaches beliefs that depend on the senses"
+    },
+    {
+      "s": 5,
+      "q": "Which objection to dreaming arguments does Newman discuss?",
+      "options": [
+        "Comparing dreams with waking life seems to require telling them apart.",
+        "It proves too much, since it would make arithmetic doubtful too.",
+        "Dreams are always less vivid than waking life, so they are easy to spot.",
+        "The argument affirms the consequent, so it is invalid."
+      ],
+      "e": "If we can compare dreams with waking life, it seems we can tell them apart. Newman argues that Descartes avoids this by speaking of what we think is waking or dreaming.",
+      "target": "comparing dreams with waking life seems to require telling them apart"
     }
   ],
   "milesians": [
@@ -4296,13 +4642,33 @@ const COURSE_CLOZE = {
    ]
   },
   {
-   "s": 5,
+   "s": 3,
+   "p": 2,
+   "blanks": [
+    "speech acts",
+    "a promise",
+    "who says it"
+   ]
+  }
+ ],
+ "arguments": [
+  {
+   "s": 1,
    "p": 0,
    "blanks": [
     "Validity",
     "the link",
     "actually true",
     "sound"
+   ]
+  },
+  {
+   "s": 2,
+   "p": 0,
+   "blanks": [
+    "their form",
+    "modus ponens",
+    "modus tollens"
    ]
   }
  ],

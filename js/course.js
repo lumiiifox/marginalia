@@ -1,18 +1,21 @@
 // Chronological course. Completed work travels in the ordinary Mastery and Drafts backup.
-const COURSE_PERIODS = ["Unit 0", "Ancient", "Medieval", "Renaissance", "Early modern", "19th century", "20th century and contemporary"];
+const COURSE_PERIODS = ["Foundations", "Ancient", "Medieval", "Renaissance", "Early modern", "19th century", "20th century and contemporary"];
 const courseRoute = () => NAV.stack[NAV.stack.length - 1];
 const courseKey = (m, item) => "course:" + m.id + ":" + item;
 const courseHas = (m, item) => S.mastery.has(courseKey(m, item));
 const coursePassed = m => courseHas(m, "pass");
 const courseNext = () => COURSE.find(m => !coursePassed(m));
-const courseAvailable = m => COURSE.indexOf(m) <= (courseNext() ? COURSE.indexOf(courseNext()) : COURSE.length);
+// open: every module up to the first one not yet passed, and any module already passed (so a module added earlier in the
+// course never locks one you have passed)
+const courseAvailable = m => coursePassed(m) || COURSE.indexOf(m) <= (courseNext() ? COURSE.indexOf(courseNext()) : COURSE.length);
+const ancientModules = () => COURSE.filter(m => m.period === "Ancient");
 const assignmentID = "course-writing-ancient";
 const assignmentPrompt = "Choose one Ancient argument. Reconstruct it in 300–500 words. Identify the passage, state the conclusion and give the premises in your own words. Mark one assumption you supply. Present a serious objection and a reply that the author could defend.";
 const assignmentRubric = "Assess textual accuracy, the link between premises and conclusion, the force of the objection, and the reply. Give 0–2 points for each, cite a sentence from the submission for each judgment, and suggest one specific revision. Flag any source you could not verify.";
 let courseFilter = "";
 const COURSE_ATTEMPTS = new Map();
 /* A test is ten questions, each [module id, index in its COURSE_BANK]: eight from this module, one per concept, and two review
-   questions from earlier modules already passed (Unit 0, with none before it, asks ten of its own). An attempt kept from before
+   questions from earlier modules already passed (the first module, with none before it, asks ten of its own). An attempt kept from before
    review questions held bare indices into this module's bank; those still load. One whose option orders no longer fit its
    questions (an option was added since) is dropped, so the test starts afresh. */
 const testItem = ([id, i]) => COURSE_BANK[id]?.[i];
@@ -58,8 +61,8 @@ function startCourseTest(m) {
 }
 const courseButton = (act, title, disabled = false) => `<button class="btn" data-course-act="${act}" ${disabled ? "disabled" : ""}>${esc(title)}</button>`;
 function courseCard() {
-  const m = courseNext(), n = COURSE.slice(1).filter(coursePassed).length;
-  return `<button class="refcard pathcard courselead" id="opencourse"><span class="rc-t">Learning</span><span class="rc-s">${m ? esc(m.period + " · " + m.title) : "Ancient period assignment"}</span><span class="rc-s">${m ? (courseHas(m,"learn") ? "Resume at the test" : "Begin the lesson") + " · " : ""}${n} of 11 Ancient modules passed</span></button>`;
+  const m = courseNext(), n = ancientModules().filter(coursePassed).length;
+  return `<button class="refcard pathcard courselead" id="opencourse"><span class="rc-t">Learning</span><span class="rc-s">${m ? esc(m.period + " · " + m.title) : "Ancient period assignment"}</span><span class="rc-s">${m ? (courseHas(m,"learn") ? "Resume at the test" : "Begin the lesson") + " · " : ""}${n} of ${ancientModules().length} Ancient modules passed</span></button>`;
 }
 // One module in the overview: a small brass mark (a padlock, a tick or an open dot) beside its title, its state and its tags.
 const COURSE_ICONS = {
@@ -87,7 +90,7 @@ function courseOverview() {
 }
 function courseTools(m) {
   const terms = m.terms.map(id => GLOSSARY_BY_ID.get(id)).filter(Boolean);
-  const logic = m.id === "foundations" ? '<button class="btn" data-truth="0">Truth table</button> <button class="btn" data-argquiz="valid">Validity practice</button> <button class="btn" data-argquiz="fallacy">Fallacy practice</button>' : "";
+  const logic = m.id === "arguments" ? '<button class="btn" data-truth="0">Truth table</button> <button class="btn" data-argquiz="valid">Validity practice</button> <button class="btn" data-argquiz="fallacy">Fallacy practice</button>' : "";
   if (!terms.length && !logic) return "";
   return `<details><summary>Glossary and practice</summary>${terms.map(t => `<button class="btn" data-term="${esc(t.id)}">${esc(t.t)}</button>`).join(" ")} ${logic}</details>`;
 }
@@ -230,9 +233,9 @@ function courseView() {
     const step = courseHas(m,"learn") ? (v.step || "learn") : v.step === "notes" ? "notes" : "learn";
     const next = COURSE[COURSE.indexOf(m)+1];
     const read = `<h2>Optional primary passage</h2><p>${esc(m.read)}</p>${courseButton("read",m.citation)} ${courseButton("test","Continue to test")}`;
-    body = `<p class="course-kicker">${esc(m.period)} · ${esc(m.tags.join(" · "))}</p><h1>${esc(m.title)}</h1><nav aria-label="Module steps">${["learn","passage","test"].map((s,i) => `<button class="btn" data-course-step="${s}" ${s===step || (s === "learn" && step === "notes") ? 'aria-current="step"' : ""} ${i && !courseHas(m,"learn") ? "disabled" : ""}>${["1 Learn","2 Read (optional)","3 Test"][i]}</button>`).join("")}</nav>
+    body = `<p class="course-kicker">${esc(m.period)} · ${esc(m.tags.join(" · "))}</p><h1>${esc(m.title)}</h1><nav aria-label="Module steps">${[["learn","1 Learn"],["notes","2 Notes"],["passage","3 Read","optional"],["test","4 Test"]].map(([s,label,sub],i) => `<button class="btn" data-course-step="${s}" ${s===step ? 'aria-current="step"' : ""} ${i > 1 && !courseHas(m,"learn") ? "disabled" : ""}>${label}${sub ? `<span class="step-sub">${sub}</span>` : ""}</button>`).join("")}</nav>
       ${step === "test" ? courseTest(m) : step === "passage" ? read : step === "notes" ? courseNotes(m) : courseLesson(m,v.evidence)}
-      <div class="course-next">${courseButton("next",next ? "Next · "+next.title : "Ancient period assignment",!coursePassed(m))}</div>`;
+      ${coursePassed(m) ? `<div class="course-next">${courseButton("next",next ? "Next · "+next.title : "Ancient period assignment")}</div>` : ""}`;
   }
   return `<article class="course-page">${body}</article>`;
 }
@@ -249,7 +252,7 @@ async function courseAction(b) {
   if (v.assignment && !courseNext()) {
     const d = S.drafts.get(assignmentID), draft = d?.items.map(i => i.x).join("\n\n") || "";
     if (act === "copy" && d) {
-      const readings = COURSE.slice(1).map(m => m.title + " · " + m.citation + "\n" + m.sources.map(s => s[1]).join(" ")).join("\n");
+      const readings = ancientModules().map(m => m.title + " · " + m.citation + "\n" + m.sources.map(s => s[1]).join(" ")).join("\n");
       const copied = await copyText([assignmentPrompt,assignmentRubric,"Course readings",readings,"Student submission",draft].join("\n\n"));
       return toast(copied ? "Assignment and rubric copied for Claude." : "Clipboard unavailable. Select and copy your draft.");
     }
@@ -275,7 +278,7 @@ async function courseAction(b) {
     if (!notesDone(m)) return toast("Answer every question and fill every blank in your notes first.");
     await saveNotes(m, notesTyped(m)); await put("mastery",courseKey(m,"learn"),{met:Date.now()}); return route(m,"passage");
   }
-  if (b.dataset.courseStep === "learn") return route(m,"learn");
+  if (b.dataset.courseStep === "learn" || b.dataset.courseStep === "notes") return route(m,b.dataset.courseStep);
   if (!courseHas(m,"learn")) return;
   if (b.dataset.courseStep) return route(m,b.dataset.courseStep);
   if (act === "test") return route(m,"test");
