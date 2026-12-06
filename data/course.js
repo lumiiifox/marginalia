@@ -59,7 +59,7 @@ const COURSE = [
       ],
       [
         "Your first close reading",
-        "Russell’s book is on your shelf, and its first chapter is the reading for this unit. He begins with the table he is writing at. To the eye it is oblong, brown and shiny; to the touch it is smooth, cool and hard. Then he notices that its colour changes with where he stands. Parts that reflect the light look much brighter than the rest, even white, and if he moves, the bright patches move with him.",
+        "Russell’s book is on your shelf, and its first chapter is the reading for this module. He begins with the table he is sitting at. To the eye it is oblong, brown and shiny; to the touch it is smooth, cool and hard. Then he notices that its colour changes with where he stands. Parts that reflect the light look much brighter than the rest, even white, and if he moves, the bright patches move with him.",
         "So which of these is the table’s real colour? Every observer in the room sees something slightly different, and no position has a better claim than the others. From this Russell draws a distinction that runs through his whole book: between appearance, what things seem to be from a given point of view, and reality, what they are. How we get from the first to the second is where his inquiry begins.",
         "As you read, keep two kinds of sentence apart. Some report how the table looks from somewhere. Others claim what the table is like, whoever is looking. Notice what extra reason you would need to move from the first kind to the second. That gap is Russell’s problem, and it returns, in different words, in almost every period of this course.",
         "Russell’s question will be settled, if it can be settled at all, by argument. Before the course goes back to the Greeks, the next module gives you the tools: how to find an argument in a passage, how to test it, and how to read it fairly."
@@ -276,7 +276,7 @@ const COURSE = [
       [
         "The man who predicted an eclipse",
         "Early in the sixth century BCE, in the Greek port city of Miletus on the coast of what is now Turkey, a man named Thales is said to have predicted that the sun would go dark in the middle of the day. Herodotus, writing over a century later, reports that it happened during a battle between the Lydians and the Medes. Day turned to night, the armies stopped fighting, and the two sides made peace. Thales, Herodotus says, had told the Ionians in advance which year it would come. Historians still argue over whether anyone at the time could have made that prediction.",
-        "Either way, Thales became the Greeks’ standard example of a wise man, and a standing joke too. Plato tells of him walking at night with his eyes on the stars and falling into a well, while a servant girl laughed that he was so eager to know the heavens he could not see what lay at his feet. Aristotle tells the opposite kind of story. People mocked Thales for being poor, as if his poverty proved that philosophy was useless. So, reading the stars, he foresaw a large olive harvest, quietly rented every olive press in Miletus and Chios during the winter when they were cheap, and made a fortune when the harvest came. The point, Aristotle says, was to show that philosophers could be rich if they wanted to be.",
+        "Either way, Thales became the Greeks’ standard example of a wise man, and a standing joke too. Plato tells of him gazing up at the stars as he walked and falling into a well, while a servant girl laughed that he was so eager to know the heavens he could not see what lay at his feet. Aristotle tells the opposite kind of story. People mocked Thales for being poor, as if his poverty proved that philosophy was useless. So, reading the stars, he foresaw a large olive harvest, quietly rented every olive press in Miletus and Chios during the winter when they were cheap, and made a fortune when the harvest came. The point, Aristotle says, was to show that philosophers could be rich if they wanted to be.",
         "These stories were told long after Thales died, and nobody can check them. If Thales wrote anything, none of it survives. What made him matter to later philosophers was a single idea, which comes down to us through Aristotle."
       ],
       [
@@ -287,15 +287,15 @@ const COURSE = [
       ],
       [
         "Everything is water",
-        "Aristotle, writing about two centuries after Thales, looks back at the first philosophers in Book I of his Metaphysics. Most of them, he says, thought the only principles of things were material ones: a basic stuff that persists while its forms change. Thales, the founder of this kind of philosophy, said the principle is water. Aristotle adds that Thales also held that the earth rests on water.",
-        "Then Aristotle does something worth watching closely. He offers reasons Thales might have had: the nourishment of all things is moist, heat itself seems to arise from moisture, and the seeds of all things are wet. Aristotle presents these as his own guesses. He had no book by Thales to consult, so the claim that Thales chose water is a report, and the reasons for the choice are Aristotle’s reconstruction.",
+        "Aristotle, writing some two and a half centuries after Thales, looks back at the first philosophers in Book I of his Metaphysics. Most of them, he says, thought the only principles of things were material ones: a basic stuff that persists while its forms change. Thales, the founder of this kind of philosophy, said the principle is water. Aristotle adds that Thales also held that the earth rests on water.",
+        "Then Aristotle does something worth watching closely. He offers reasons Thales might have had: the nourishment of all things is moist, heat itself seems to arise from moisture, and the seeds of all things are wet. Aristotle presents these as his own guesses. As far as we know, he had no book by Thales to consult, so the claim that Thales chose water is a report, and the reasons for the choice are Aristotle’s reconstruction.",
         "The guessed reasoning is still worth testing. Living things do depend on water: a seed without moisture never sprouts. To conclude that everything is water, though, you need a further premise, roughly that what living things need must also be what stones and fire are made of. That premise is far from obvious.",
         "The answer is wrong, and it changed the conversation anyway. Thales offered one natural principle to explain many things, with reasons anyone could inspect. That made it possible to disagree with him on the merits, and the next philosopher from Miletus did exactly that."
       ],
       [
         "Anaximander and the boundless",
         "Anaximander, a younger Milesian who may have been Thales’ pupil, is reported to have written the first Greek prose book about nature and to have drawn one of the first maps of the inhabited world. He also made a startling claim about the earth: it hangs in the middle of everything, supported by nothing. Aristotle explains the reasoning. Because the earth sits at the centre, at the same distance from everything around it, it has no more reason to move in one direction than in any other, so it stays put.",
-        "Anaximander rejected Thales’ water, and Aristotle’s report suggests why. The world is full of opposites, hot and cold, wet and dry, and they keep encroaching on one another. If the source of everything were water, which is wet and cold, its qualities would overwhelm their opposites, and fire could never have arisen. So the source must have none of those qualities. Anaximander called it the apeiron, the boundless or indefinite: an inexhaustible source, without limits and without any particular character, from which the opposites separate out.",
+        "Anaximander rejected Thales’ water, and an argument Aristotle reports without naming its author, usually taken to be Anaximander’s, suggests why. The world is full of opposites, hot and cold, wet and dry, and they keep encroaching on one another. If the source of everything were water, which is wet and cold, its qualities would long since have destroyed their opposites, fire among them. So the source must have none of those qualities. Anaximander called it the apeiron, the boundless or indefinite: an inexhaustible source, without limits and without any particular character, from which the opposites separate out.",
         "One sentence of Anaximander survives, quoted many centuries later by the commentator Simplicius. Paraphrased, it says that things pay penalty and make amends to one another for their injustice, according to the ordering of time. Most scholars read it as describing the opposites taking turns: summer’s heat oversteps, and winter’s cold pays it back. The world stays in balance because no opposite wins for good."
       ],
       [
@@ -371,7 +371,7 @@ const COURSE = [
     "sec": 7,
     "anchor": "fresh waters are ever flowing",
     "citation": "Heraclitus · River passage, Burnet § fragments",
-    "read": "Read the river fragment in Burnet’s translation, fragment 41–42 in his numbering. Then compare it with the version Plato made famous: that you cannot step into the same river twice because everything flows. Ask whether the two say the same thing.",
+    "read": "Read the river fragment in Burnet’s translation, numbered 41, 42. Burnet runs two ancient quotations together: “you cannot step twice into the same rivers”, close to the version Plato made famous and which Graham takes to be a later paraphrase, and “fresh waters are ever flowing in upon you”, from the fragment Graham accepts. Burnet leaves out that fragment’s opening words, “on those who step into the same rivers”; put them back, then ask which half lets the river stay the same river.",
     "terms": [
       "necessity",
       "ontology"
@@ -393,13 +393,13 @@ const COURSE = [
     "sections": [
       [
         "The riddler of Ephesus",
-        "Around 500 BCE, in Ephesus, a wealthy city a short way up the coast from Miletus, Heraclitus wrote a book so compressed and paradoxical that later Greeks nicknamed him the Obscure. What survives is a little over a hundred short sayings, quoted by other writers, and they read like riddles. The road up and the road down are one and the same. Sea water is the purest and the foulest: fish can drink it and live, while for people it is undrinkable and deadly. War is the father of all things.",
+        "Around 500 BCE, in Ephesus, a wealthy city a short way up the coast from Miletus, Heraclitus wrote a book so compressed and paradoxical that later Greeks nicknamed him the Obscure. What survives is more than a hundred short sayings, quoted by other writers, and they read like riddles. The road up and the road down are one and the same. Sea water is the purest and the foulest: fish can drink it and live, while for people it is undrinkable and deadly. War is the father of all things.",
         "Behind the riddles is a serious claim. Heraclitus says there is a logos, an account or underlying order, which holds for everything, and that most people fail to grasp it even after hearing it, like sleepers who each live in a private world. The order he has in mind is one of opposites held in tension. Hot and cold, day and night, life and death depend on one another. Take away the struggle between them and the world would fall apart, so strife keeps things in being.",
         "The Milesians had asked what single stuff underlies change. On Aristotle’s reading, Heraclitus’ candidate was fire. Heraclitus himself called the world an ever-living fire, kindled in measures and going out in measures. Fire is a good emblem for his view. A flame looks like one steady thing, yet it exists only by consuming fuel and giving off smoke every moment. Its stability is a pattern in constant exchange."
       ],
       [
         "Stepping into rivers",
-        "Heraclitus’ most famous saying is that you cannot step into the same river twice. That exact line may never have been his. Plato reports it as Heraclitus’ view, adding the slogan that everything flows and nothing stays still. Many scholars, including Daniel Graham in the Stanford Encyclopedia, think the genuine fragment is a different sentence, which says that as people step into the same rivers, different waters flow past them.",
+        "Heraclitus’ most famous saying is that you cannot step into the same river twice. That exact line may never have been his. Plato reports it as Heraclitus’ view, adding that all things pass and nothing stays. Many scholars, including Daniel Graham in the Stanford Encyclopedia, think the genuine fragment is a different sentence, which says that as people step into the same rivers, different waters flow past them.",
         "The difference matters. Plato’s version says the river is never the same, so nothing is stable. The other version says the rivers are the same, while the waters keep changing. Read that way, it makes a subtler point: a river stays one river because its water keeps moving. Stop the flow and you have a pond, or a dry bed. The identity of the river depends on change in its parts.",
         "This is also a lesson in how to read ancient philosophy. Heraclitus’ words survive only inside other people’s books. Some writers quoted him; others paraphrased him in their own vocabulary, and the paraphrases can drift. A fragment is a quotation preserved by a later author; a testimony is a report about what someone thought. Before arguing with Heraclitus, it is worth asking which of the two you are holding."
       ],
@@ -522,7 +522,7 @@ const COURSE = [
       [
         "Five tries at piety",
         "Euthyphro’s first answer is the one you will read: “Piety is doing as I am doing”, prosecuting wrongdoers whoever they are. Socrates does not say this is false. He says it is an example. Many other things are pious too, and he wants the one feature that makes all of them pious.",
-        "Euthyphro tries again: piety is what is dear to the gods. But the gods of Greek myth quarrel, Socrates points out, and they quarrel about exactly these questions of right and wrong. So the same act could be loved by one god and hated by another, and would be both pious and impious. Euthyphro amends the definition: piety is what all the gods love.",
+        "Euthyphro tries again: piety is what is dear to the gods. But the gods of Greek myth quarrel, Socrates points out, and they quarrel about exactly these questions of right and wrong. So the same act could be loved by one god and hated by another, and would be both pious and impious. Socrates proposes an amendment, and Euthyphro accepts it: piety is what all the gods love.",
         "Then comes the most famous question in the dialogue. Is the pious loved by the gods because it is pious, or is it pious because the gods love it? Euthyphro chooses the first. But then the gods’ love is a response to something already there, a consequence of piety, and Euthyphro has named something that happens to pious things without saying what piety is. Philosophers still call this the Euthyphro dilemma, and they apply it to any theory that grounds morality in what a god commands. Euthyphro complains that their arguments keep walking away from him. Socrates replies that they are like the moving statues the legendary craftsman Daedalus was said to have made.",
         "Two more attempts follow. Piety is the part of justice concerned with looking after the gods. Looking after them how, Socrates asks: improving them, as a groom improves horses? Surely not. Then perhaps piety is knowing how to pray and sacrifice, a kind of trade in which we give the gods gifts. But what do the gods get from the trade, if not something that pleases them? The answer has circled back to what the gods love, the definition already rejected."
       ],
@@ -736,14 +736,14 @@ const COURSE = [
       ],
       [
         "Why a beautiful example disappoints",
-        "Why should anyone believe in Forms? One of Plato’s main reasons is that physical examples never fully have the qualities we use them to illustrate. In the Phaedo, Socrates points to sticks and stones that look equal. The same pieces of wood can look equal from one angle and unequal from another, or equal to one thing and unequal to another. Equality itself is never unequal. So when we judge that two sticks are equal, or falling short of equal, we are measuring them against something we never saw with our eyes.",
+        "Why should anyone believe in Forms? One of Plato’s main reasons is that physical examples never fully have the qualities we use them to illustrate. In the Phaedo, Socrates points to sticks and stones that look equal. The same pieces of wood can appear equal to one person and unequal to another, or equal to one thing and unequal to another; Plato’s Greek allows either reading. Equality itself is never unequal. So when we judge that two sticks are equal, or falling short of equal, we are measuring them against something we never saw with our eyes.",
         "Beauty works the same way. A beautiful face is plain beside a more beautiful one; a melody that is lovely at a wedding is grotesque at a funeral. In Book V of the Republic Socrates argues that each of the many beautiful things also appears ugly in some respect, and each double also appears a half. Scholars call this the compresence of opposites: sensible things combine a quality with its opposite.",
         "So the examples disappoint. They point toward a quality they never possess purely. For Plato, the fact that we can see their shortcomings shows that our minds already have some grasp of the standard they fall short of, and that standard is the Form."
       ],
       [
         "The sun, the line and the cave",
         "Just before the cave, in Book VI, Plato offers two other images. The first is the sun. In the visible world, the sun gives things light so they can be seen, and it also makes them grow. At the top of the intelligible world stands the Form of the good, which does both jobs for the Forms: it makes them knowable, and it is the source of their being. That is why the freed prisoner’s journey ends with looking at the sun.",
-        "The second image is a divided line. Plato splits a line into two parts, the visible and the intelligible, and divides each part again. At the bottom are images: shadows and reflections. Above them are the physical things that cast them. Above those are the objects of mathematics, which reason grasps by starting from assumptions it does not question. At the top are the Forms themselves, which dialectic reaches by questioning every assumption until it arrives at a first principle.",
+        "The second image is a divided line. Plato splits a line into two parts, the visible and the intelligible, and divides each part again. At the bottom are images: shadows and reflections. Above them are the physical things that cast them. Above those, on a common reading, are the objects of mathematics, which reason grasps by starting from assumptions it does not question. At the top are the Forms themselves, which dialectic reaches by questioning every assumption until it arrives at a first principle.",
         "Many readers map the cave onto the line. The shadows on the wall are images; the carried objects are physical things; the world outside stands for the intelligible realm; the sun is the good. Socrates draws the lesson for education. The power to learn is already in each soul, as sight is in the eye. Teaching is the art of turning the whole soul around, away from shadows and toward what is real, until it can bear to look at the brightest thing of all."
       ],
       [
@@ -846,7 +846,7 @@ const COURSE = [
         "Four answers to “why?”",
         "Aristotle’s word for a cause is aitia, which means roughly the reason or explanation for something. English “cause” suggests one event pushing another. Aristotle has a wider idea in mind, and some scholars prefer to speak of his four becauses.",
         "Take a bronze statue. First, it is made of bronze: that is the material cause, what it is made from. Second, it has a certain shape, the form that makes it a statue of a particular figure: that is the formal cause, what it is. Third, a sculptor made it: that is the efficient cause, the source of the change that produced it. Fourth, it was made for some purpose, to honour a god perhaps: that is the final cause, that for the sake of which the thing exists.",
-        "Aristotle’s own examples range widely. The formal cause of an octave is a ratio of two to one. The efficient cause of a child is the father, and of a decision the person who gave the advice. The final cause of someone’s walking after dinner is health: ask why he is walking, answer “to be healthy,” and you think you have explained it. A complete explanation, Aristotle holds, may need all four. The Milesians looked almost entirely at material causes, which is why, in his view, their accounts left so much unexplained."
+        "Aristotle’s own examples range widely. The formal cause of an octave is a ratio of two to one. The efficient cause of a child is the father, and of an action the person who advised it. The final cause of someone’s walking after dinner is health: ask why he is walking, answer “to be healthy,” and you think you have explained it. A complete explanation, Aristotle holds, may need all four. The Milesians looked almost entirely at material causes, which is why, in his view, their accounts left so much unexplained."
       ],
       [
         "What makes a thing natural",
@@ -925,7 +925,7 @@ const COURSE = [
     "sec": 3,
     "anchor": "where we do things by nature",
     "citation": "Aristotle · Nicomachean Ethics II.1",
-    "read": "Read Nicomachean Ethics II.1, from the comparison with the senses through the builders and lyre players. Find the sentence that explains why practice can make people bad as well as good.",
+    "read": "Read Nicomachean Ethics II.1, from the comparison with the senses through the builders and harpers (lyre players). Find the sentence that explains why practice can make people bad as well as good.",
     "terms": [
       "eudaimonia",
       "virtue-mean",
@@ -948,7 +948,7 @@ const COURSE = [
         "The function argument",
         "To find out what living well really is, Aristotle asks what human beings are for. A flute player has a function, playing the flute, and a good flute player is one who performs that function well. The eye has a function, and so does the hand. It would be strange, he says, if a human being as such had none.",
         "Plants share our capacity for nutrition and growth, and animals share our capacity for perception. What is distinctive of human beings is the capacity to live by reason. So the human good, Aristotle concludes, is activity of the soul in accordance with reason, done well, which is to say in accordance with virtue. The Greek word for virtue, aretē, means excellence of any kind; a sharp knife has the aretē of a knife.",
-        "He adds a condition: over a complete life. One swallow does not make a summer, he says, and one good day does not make a person happy. Living well also needs some external goods. Friends, a decent income and reasonable health give virtue room to act, and Aristotle grants that terrible misfortune, like the disasters that fell on old King Priam of Troy, can ruin a good person’s happiness."
+        "He adds a condition: over a complete life. One swallow does not make a spring, he says (the English proverb says summer), and one good day does not make a person happy. Living well also needs some external goods. Friends, a decent income and reasonable health give virtue room to act, and Aristotle grants that terrible misfortune, like the disasters that fell on old King Priam of Troy, can ruin a good person’s happiness."
       ],
       [
         "Becoming good by practice",
@@ -960,7 +960,7 @@ const COURSE = [
       [
         "The mean relative to us",
         "Aristotle’s best-known idea is that each virtue is a mean between two vices, one of excess and one of deficiency. Courage lies between cowardice, too much fear, and rashness, too much confidence. Generosity lies between stinginess and extravagance. Good temper lies between irascibility and a slavish inability to get angry at anything.",
-        "The mean is relative to us, and it is easy to misread. It is no instruction to be moderate in everything. Aristotle’s example comes from athletic training. If ten pounds of food is too much for most people and two pounds too little, the trainer will not simply prescribe six. Milo the wrestler, a famous strongman, needs more; a beginner needs less. The right amount depends on the person and the situation.",
+        "The mean is relative to us, and it is easy to misread. It is no instruction to be moderate in everything. Aristotle’s example comes from athletic training. If ten pounds of food is too much for a given person and two pounds too little, the trainer will not simply prescribe six. Milo the wrestler, a famous strongman, needs more; a beginner needs less. The right amount depends on the person and the situation.",
         "Virtue, Aristotle says, means feeling and acting at the right times, about the right things, toward the right people, for the right reason and in the right way. Sometimes the right response is great anger, or great fear. And some actions have no mean at all. There is no right amount of murder or theft, no right time for adultery. Those are wrong in themselves."
       ],
       [
@@ -1036,7 +1036,7 @@ const COURSE = [
       [
         "A school in a garden",
         "Around 307 BCE, a philosopher from the island of Samos bought a garden just outside the walls of Athens and opened a school there. Epicurus’ school became known simply as the Garden. It was unusual in several ways. Members lived together as a community of friends, and ancient sources report that women and slaves were among them, which almost no other school allowed.",
-        "Epicurus taught that pleasure is the goal of life, and his enemies took that to mean feasting and orgies. The rumours followed him for centuries; the English word epicure, someone devoted to fine food, still carries them. The real Garden was famously frugal. Its members lived mostly on bread and water. In one surviving letter, Epicurus asks a friend to send him a little pot of cheese, so that he can have a feast whenever he likes.",
+        "Epicurus taught that pleasure is the goal of life, and his enemies took that to mean feasting and orgies. The rumours followed him for centuries; the English word epicure, someone devoted to fine food, still carries them. The real Garden was famously frugal. Its members lived mostly on bread and water. In a letter quoted by Diogenes Laertius, Epicurus asks a friend to send him a little pot of cheese, so that he can have a feast whenever he likes.",
         "That small joke contains the whole philosophy. If a pot of cheese can be a feast, then the person who has learned what really satisfies is very hard to make unhappy. Epicurus wanted to show people how much they already had."
       ],
       [
@@ -1059,7 +1059,7 @@ const COURSE = [
       ],
       [
         "Who would be harmed?",
-        "Many readers find these arguments clever and still unconvincing. The most influential modern reply comes from Thomas Nagel, who argued in 1970 that death can be bad for a person by depriving them of the good things they would otherwise have had. A harm, on this view, does not have to be felt. If your friends mock you behind your back, you are wronged even if you never find out. In the same way, death harms you by taking away the life you would have lived.",
+        "Many readers find these arguments clever and still unconvincing. The most influential modern reply comes from Thomas Nagel, who argued in 1970 that death can be bad for a person by depriving them of the good things they would otherwise have had. A harm, on this view, does not have to be felt. If your friends mock you behind your back, it is bad for you even if you never find out. In the same way, death harms you by taking away the life you would have lived.",
         "Defenders of Epicurus ask when exactly this harm happens. Before death, the person has lost nothing yet. After death, there is no one left to have lost anything. Critics of the symmetry argument ask a different question. Even if the time before birth and the time after death are alike, perhaps our attitudes to past and future are rightly different. Pains that are over rarely trouble us; pains still to come fill us with dread.",
         "Notice that both arguments are about being dead. Neither addresses the process of dying, which can be painful, or grief for people we lose. Epicurus did not deny that either can be hard. His aim was narrower: to remove the dread of not existing, which he thought poisoned people’s lives. The next module turns to the Garden’s great rival, the Stoics, who thought the key to a good life lay in judgment and virtue, with pleasure no part of the good at all."
       ]
@@ -1269,7 +1269,7 @@ const COURSE = [
       [
         "Wind and grass",
         "In the state of Lu, in eastern China, early in the fifth century BCE, a powerful minister named Ji Kangzi asked a teacher for advice. What if he simply executed people who had no principles, to help those who did? The teacher was Kong Qiu, known to later generations as Kongzi, Master Kong, and in the West as Confucius. His answer is recorded in the Analects. Why use killing to govern at all? If you desire good, the people will be good. The virtue of a ruler is like the wind, and the virtue of the common people like grass. When the wind blows over the grass, the grass bends.",
-        "Confucius lived from about 551 to 479 BCE, during a long period when the Zhou dynasty’s authority had collapsed and rival states fought for power. He held minor offices, spent years travelling between courts looking for a ruler who would put his ideas into practice, and never found one. What he did establish was a way of teaching. His students and their students collected his sayings and conversations into the Analects over several generations after his death.",
+        "Confucius lived from about 551 to 479 BCE, during a long period when the Zhou dynasty’s authority had collapsed and rival states fought for power. He held office in Lu, though early sources disagree about how high he rose, and spent years travelling between courts looking for a ruler who would put his ideas into practice, and never found one. What he did establish was a way of teaching. By the traditional account, his students and their students collected his sayings and conversations into the Analects over several generations after his death. Some scholars think the text took its present shape centuries later.",
         "Another saying states his case against government by force. Lead the people with regulations and keep them in line with punishments, and they will stay out of trouble but have no sense of shame. Lead them with virtue and keep them in line with ritual, and they will have a sense of shame and will correct themselves. Punishment teaches people how to avoid being caught. Example and custom change what they want to do."
       ],
       [
@@ -1403,7 +1403,7 @@ const COURSE = [
         "The argument from control",
         "The first argument appears at the very start of the discourse. Form is not-self, the Buddha tells the five mendicants. If form were self, it would not lead to affliction, and you could command it: let my body be like this, let it not be like that. But you cannot. The body gets sick, ages and fails whatever you want. So form is not-self. Then the same argument is applied to feeling, perception, choices and consciousness.",
         "The argument relies on an assumption about what a self would be. A self, if there were one, would be in charge: something that is truly yours would be under your control and would never turn against you. Each aggregate fails that test. Even consciousness cannot be ordered to be otherwise.",
-        "This is worth comparing with Epictetus. The Stoic also drew a line around what is up to us, and placed the body, property and reputation outside it. But Epictetus kept judgment and choice inside the line: they are our own, he said, and nothing can take them from us. The Buddha’s list puts choices and consciousness among the heaps that cannot be commanded. On his account, there is nothing left inside the line to be the controller."
+        "This is worth comparing with Epictetus. The Stoic also drew a line around what is up to us, and placed the body, property and reputation outside it. But Epictetus kept judgment and choice inside the line: they are our own, he said, and nothing can take them from us. The Buddha’s list puts choices and consciousness among the heaps that cannot be commanded. Among the five heaps, nothing is left inside the line to be the controller."
       ],
       [
         "The argument from impermanence",
@@ -1414,7 +1414,7 @@ const COURSE = [
       [
         "Looking back over the Ancient period",
         "This module ends the Ancient period, and it connects back to where the course began. The Milesians looked for something permanent beneath the world’s changes. Heraclitus said identity is a pattern sustained by change, like a river. Parmenides argued that real being cannot change at all. The Buddha turns the same question inward: if every part of you is changing, what, if anything, is the you that persists?",
-        "Twenty centuries later, the Scottish philosopher David Hume would look inward for his self and report that he found only a bundle of perceptions, with no self beneath them. Whether he and the Buddha were saying the same thing, and whether their reasons were the same, is one of the comparisons you will be able to make later in this course.",
+        "Some twenty-two centuries later, the Scottish philosopher David Hume would look inward for his self and report that he found only a bundle of perceptions, with no self beneath them. Whether he and the Buddha were saying the same thing, and whether their reasons were the same, is one of the comparisons you will be able to make later in this course.",
         "You have now met the questions that the rest of philosophy keeps returning to: what the world is made of, how anything can change and stay the same, what a definition is, why be just, what knowledge is, what explains a thing, how to live well, how to face death, how to rule, and who the self is. Pass this test and the Ancient assignment will open, your chance to put one of these arguments into your own words."
       ]
     ],
@@ -1985,7 +1985,7 @@ const COURSE_BANK = {
         "A handful of verse fragments",
         "Several sentences quoted by Aristotle"
       ],
-      "e": "Everything we know about Thales comes from later reports, starting with Herodotus, Plato and Aristotle.",
+      "e": "Everything we know about Thales comes from later reports, such as those of Herodotus, Plato and Aristotle.",
       "target": "If Thales wrote anything, none of it survives."
     },
     {
@@ -2057,7 +2057,7 @@ const COURSE_BANK = {
         "As a report of an experiment Thales ran with seeds",
         "As Theophrastus’ summary of what Thales taught"
       ],
-      "e": "Aristotle had no text by Thales; he reconstructs a possible line of thought.",
+      "e": "As far as we know, Aristotle had no text by Thales; he reconstructs a possible line of thought.",
       "target": "the reasons for the choice are Aristotle’s reconstruction"
     },
     {
@@ -2100,13 +2100,13 @@ const COURSE_BANK = {
       "s": 3,
       "q": "Why did Anaximander reject water as the source of everything?",
       "options": [
-        "Water’s qualities would overwhelm their opposites, so fire could never have arisen.",
+        "Water’s qualities would long since have destroyed their opposites, fire among them.",
         "Water is too scarce, compared with earth and air, to make up everything there is in the world.",
         "Water cannot be divided into parts, so it cannot make many things.",
         "Thales offered no evidence that living things need water."
       ],
       "e": "A source with a definite character, wet and cold, would destroy its opposites; the source must have none of them.",
-      "target": "its qualities would overwhelm their opposites, and fire could never have arisen"
+      "target": "its qualities would long since have destroyed their opposites, fire among them"
     },
     {
       "s": 3,
@@ -2268,7 +2268,7 @@ const COURSE_BANK = {
     },
     {
       "s": 1,
-      "q": "Who reports that Heraclitus said everything flows and you cannot step into the same river twice?",
+      "q": "Who reports that Heraclitus said all things pass and you cannot step into the same river twice?",
       "options": [
         "Plato",
         "Thales",
@@ -3090,7 +3090,7 @@ const COURSE_BANK = {
     },
     {
       "s": 3,
-      "q": "On the divided line, what sits just above physical things?",
+      "q": "On a common reading of the divided line, what sits just above physical things?",
       "options": [
         "The objects of mathematics",
         "The Forms",
@@ -3098,7 +3098,7 @@ const COURSE_BANK = {
         "The Form of the good"
       ],
       "e": "Above physical things come mathematical objects, then the Forms at the top.",
-      "target": "Above those are the objects of mathematics"
+      "target": "Above those, on a common reading, are the objects of mathematics"
     },
     {
       "s": 3,
@@ -3478,7 +3478,7 @@ const COURSE_BANK = {
     },
     {
       "s": 1,
-      "q": "What does “one swallow does not make a summer” mean in Aristotle’s argument?",
+      "q": "What does “one swallow does not make a spring” mean in Aristotle’s argument?",
       "options": [
         "Living well has to be judged over a complete life.",
         "Happiness comes and goes like the seasons, so no life is happy for long.",
@@ -3486,7 +3486,7 @@ const COURSE_BANK = {
         "One good action is enough to show a person’s character."
       ],
       "e": "One good day does not make a person happy.",
-      "target": "One swallow does not make a summer, he says, and one good day does not make a person happy."
+      "target": "One swallow does not make a spring, he says (the English proverb says summer), and one good day does not make a person happy."
     },
     {
       "s": 1,
@@ -3872,7 +3872,7 @@ const COURSE_BANK = {
         "It shows that reputation is the most important good a person has."
       ],
       "e": "If unfelt harms exist, death could be one of them.",
-      "target": "you are wronged even if you never find out"
+      "target": "it is bad for you even if you never find out"
     },
     {
       "s": 4,
@@ -4168,15 +4168,15 @@ const COURSE_BANK = {
     },
     {
       "s": 0,
-      "q": "How was the Analects composed?",
+      "q": "By the traditional account, how was the Analects composed?",
       "options": [
         "Students and their students collected his sayings after his death.",
         "Confucius wrote it himself, late in life, as a single treatise on government.",
         "A ruler of Lu commissioned it.",
         "Laozi recorded their conversations."
       ],
-      "e": "The Analects is a collection gathered over several generations.",
-      "target": "His students and their students collected his sayings and conversations into the Analects over several generations after his death."
+      "e": "By the traditional account, the Analects is a collection gathered over several generations; some scholars date its present shape centuries later.",
+      "target": "By the traditional account, his students and their students collected his sayings and conversations into the Analects over several generations after his death."
     },
     {
       "s": 0,

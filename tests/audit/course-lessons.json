@@ -1,0 +1,175 @@
+{
+ "audit": "Learning: factual audit of the course lessons, questions and reading instructions",
+ "audited": "2026-12-06",
+ "scope": "Modules foundations, milesians, change, socrates, justice, cave, causes, character, garden, stoics, way, buddhism (data/course.js): every lesson sentence, every right answer and explanation, every read instruction. The arguments module was audited the same day (tests/audit/course-questions.json, split). Asked for by the owner (2026-12-06: find any factual errors in the modules).",
+ "by": {
+  "draft": "Claude (thread session, 2026-12-06)",
+  "review": "Independent reviewer (a separate Claude agent with no part in the audit), 2026-12-06"
+ },
+ "checked_against": [
+  "bundled texts: Plato, Euthyphro and Republic (Jowett); Aristotle, Physics (Hardie and Gaye), Metaphysics (Ross), Nicomachean Ethics (Peters); Lucretius (Leonard); Marcus Aurelius, Meditations; the Daodejing (Legge); SN 22.59 (Sujato); Russell, The Problems of Philosophy; Burnet, Early Greek Philosophy",
+  "SEP entries cited in each section's refs (Heraclitus: Graham, rev. 8 Dec 2023; Confucius; and others), IEP Anaximander"
+ ],
+ "fixes": [
+  {
+   "module": "milesians",
+   "where": "§2",
+   "was": "writing about two centuries after Thales",
+   "now": "some two and a half centuries",
+   "why": "Thales fl. c. 585 BCE; the Metaphysics dates to the 330s"
+  },
+  {
+   "module": "milesians",
+   "where": "§2 and Q7 e",
+   "was": "He had no book by Thales to consult (stated flatly)",
+   "now": "As far as we know, he had no book",
+   "why": "an inference from silence"
+  },
+  {
+   "module": "milesians",
+   "where": "Q1 e",
+   "was": "later reports, starting with Herodotus, Plato and Aristotle",
+   "now": "such as those of",
+   "why": "Xenophanes and Heraclitus mention Thales earlier"
+  },
+  {
+   "module": "milesians",
+   "where": "§0",
+   "was": "walking at night with his eyes on the stars",
+   "now": "gazing up at the stars as he walked",
+   "why": "Theaetetus 174a does not say at night"
+  },
+  {
+   "module": "milesians",
+   "where": "§3 and Q11",
+   "was": "Aristotle’s report suggests why … fire could never have arisen",
+   "now": "an argument Aristotle reports without naming its author, usually taken to be Anaximander’s … its qualities would long since have destroyed their opposites, fire among them",
+   "why": "Physics III.5 204b names no author and speaks of the others ceasing to be; IEP calls reconstructions conjectural"
+  },
+  {
+   "module": "change",
+   "where": "§0",
+   "was": "a little over a hundred short sayings",
+   "now": "more than a hundred",
+   "why": "Diels–Kranz has about 130; Graham: over one hundred"
+  },
+  {
+   "module": "change",
+   "where": "§1 and Q5",
+   "was": "the slogan that everything flows and nothing stays still",
+   "now": "all things pass and nothing stays",
+   "why": "Cratylus 402a; panta rhei is a later slogan"
+  },
+  {
+   "module": "change",
+   "where": "read",
+   "was": "compare Burnet’s fragment 41–42 with Plato’s version",
+   "now": "Burnet joins B91 (Plutarch’s paraphrase, Graham) with the second half of B12 and leaves out B12’s opening words",
+   "why": "the old instruction treated Burnet’s line as the genuine fragment"
+  },
+  {
+   "module": "socrates",
+   "where": "§3",
+   "was": "Euthyphro amends the definition",
+   "now": "Socrates proposes an amendment, and Euthyphro accepts it",
+   "why": "Euthyphro 9d: Socrates makes the amendment"
+  },
+  {
+   "module": "cave",
+   "where": "§2",
+   "was": "look equal from one angle and unequal from another",
+   "now": "appear equal to one person and unequal to another, or equal to one thing and unequal to another; Plato’s Greek allows either reading",
+   "why": "Phaedo 74b is ambiguous; angle is not in the text"
+  },
+  {
+   "module": "cave",
+   "where": "§3 and Q13",
+   "was": "Above those are the objects of mathematics",
+   "now": "on a common reading",
+   "why": "whether that segment holds distinct mathematical objects is disputed"
+  },
+  {
+   "module": "causes",
+   "where": "§1",
+   "was": "of a decision the person who gave the advice",
+   "now": "of an action the person who advised it",
+   "why": "Physics II.3 says only that the man who gave advice is a cause"
+  },
+  {
+   "module": "character",
+   "where": "§1 and Q5",
+   "was": "One swallow does not make a summer",
+   "now": "a spring (the English proverb says summer)",
+   "why": "the Greek and the bundled translation say spring"
+  },
+  {
+   "module": "character",
+   "where": "§3",
+   "was": "too much for most people",
+   "now": "too much for a given person",
+   "why": "NE II.6"
+  },
+  {
+   "module": "character",
+   "where": "read",
+   "was": "builders and lyre players",
+   "now": "builders and harpers (lyre players)",
+   "why": "the bundled translation says harpers"
+  },
+  {
+   "module": "garden",
+   "where": "§0",
+   "was": "In one surviving letter",
+   "now": "In a letter quoted by Diogenes Laertius",
+   "why": "DL 10.11 quotes a line; the letter does not survive"
+  },
+  {
+   "module": "garden",
+   "where": "§4",
+   "was": "you are wronged even if you never find out",
+   "now": "it is bad for you",
+   "why": "Nagel’s point is about harm"
+  },
+  {
+   "module": "way",
+   "where": "§0",
+   "was": "He held minor offices",
+   "now": "He held office in Lu, though early sources disagree about how high he rose",
+   "why": "SEP Confucius: Mencius, the Zuo Commentary and Sima Qian differ"
+  },
+  {
+   "module": "way",
+   "where": "§0 and Q2",
+   "was": "the Analects collected over several generations (stated as fact)",
+   "now": "by the traditional account; some scholars date its present shape centuries later",
+   "why": "SEP Confucius: the conventional view, disputed (e.g. Hunter)"
+  },
+  {
+   "module": "buddhism",
+   "where": "§3",
+   "was": "On his account, there is nothing left inside the line to be the controller",
+   "now": "Among the five heaps, nothing is left inside the line",
+   "why": "the discourse makes the narrower claim (§4)"
+  },
+  {
+   "module": "buddhism",
+   "where": "§5",
+   "was": "Twenty centuries later",
+   "now": "Some twenty-two centuries later",
+   "why": "c. 400 BCE to 1739"
+  },
+  {
+   "module": "foundations",
+   "where": "§4",
+   "was": "the table he is writing at; the reading for this unit",
+   "now": "the table he is sitting at; this module",
+   "why": "Russell’s chapter I; Foundations now has two modules"
+  }
+ ],
+ "review": {
+  "verdict": "PASS once three further errors were fixed (milesians Q7 e, the Euthyphro amendment, Confucius’s offices); fixes applied, with the reviewer’s optional points",
+  "checked": "All read anchors exist in the right book and section and are described correctly; tests/run.py classics content passed."
+ },
+ "disputes": [],
+ "unread": []
+}
