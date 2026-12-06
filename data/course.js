@@ -1381,8 +1381,9 @@ const COURSE_BANK = {
       "q": "Two groups agree on exactly who asked first for the room. What is left for them to argue about?",
       "options": [
         "Which principle should decide who gets it",
-        "When the requests arrived",
-        "What the booking records say"
+        "Whose account of the booking dates is more accurate",
+        "What the booking records say about the order of requests",
+        "Which group’s request reached the centre first"
       ],
       "e": "The facts are settled. The open question is which fact should count, and that needs a principle and reasons for it.",
       "target": "What answers it, if anything does, is a principle"
@@ -1392,8 +1393,9 @@ const COURSE_BANK = {
       "q": "Which question is most likely to survive after every fact is known?",
       "options": [
         "Is it fair to favour whoever asked first?",
-        "Who asked first?",
-        "How many rooms are free on Saturday?"
+        "Which group sent its request to the centre first?",
+        "How many rooms are free at the centre on Saturday?",
+        "Could the orchestra practise anywhere else this month?"
       ],
       "e": "Questions about timing and availability are settled by looking. Whether a rule is fair is still open after the looking is done.",
       "target": "A philosophical question is one that survives after all the looking is done."
@@ -1404,7 +1406,8 @@ const COURSE_BANK = {
       "options": [
         "Metaphysics",
         "Epistemology",
-        "Aesthetics"
+        "Aesthetics",
+        "Logic"
       ],
       "e": "Asking what makes a thing the same thing over time is a question about identity, which belongs to metaphysics.",
       "target": "That is a metaphysical question, about identity."
@@ -1414,8 +1417,9 @@ const COURSE_BANK = {
       "q": "Why would a complete repair log leave the ship puzzle unresolved?",
       "options": [
         "The log records what happened; the puzzle asks what that history amounts to.",
-        "The log might have been forged.",
-        "Ships cannot be repaired without changing their names."
+        "No log could record every plank, so some of the ship’s history would always be missing.",
+        "Only an expert shipwright could read the log, and none is available.",
+        "A log is only testimony, so it can never give anyone knowledge of the past."
       ],
       "e": "Even a perfect record of every replaced plank leaves open whether the result counts as the same ship.",
       "target": "the log tells you what happened and the question is what that history amounts to"
@@ -1426,7 +1430,8 @@ const COURSE_BANK = {
       "options": [
         "Epistemological",
         "Metaphysical",
-        "Political"
+        "Political",
+        "Logical"
       ],
       "e": "You are asking what entitles anyone to believe the claim, which is the business of epistemology.",
       "target": "You are asking what entitles you to believe a claim."
@@ -1436,8 +1441,9 @@ const COURSE_BANK = {
       "q": "You promised to help a friend move, and a neighbour needs a lift to hospital. What does ethics ask about this?",
       "options": [
         "Which claim on you is stronger, and why",
-        "What most people would do",
-        "Which choice is legal"
+        "What most people in your position would actually do",
+        "Which choice the law requires of you in this situation",
+        "Which choice would leave you feeling better about yourself afterwards"
       ],
       "e": "Ethics asks what you ought to do and what makes one obligation outweigh another. A survey of behaviour leaves that open.",
       "target": "Ethics studies questions like that: what makes a promise binding, whether urgent need outranks a commitment, and why."
@@ -1447,8 +1453,9 @@ const COURSE_BANK = {
       "q": "A majority always outvotes the same minority. Which question belongs to political philosophy?",
       "options": [
         "Does the vote still give the rules authority over that minority?",
-        "How many people voted?",
-        "Did the minority enjoy the meeting?"
+        "How many people voted, and how often has the minority lost?",
+        "Which voting method counts the votes most quickly and cheaply?",
+        "Why do members of the minority tend to vote the way they do?"
       ],
       "e": "Political philosophy asks what gives rules and rulers legitimate authority.",
       "target": "does the vote still give the rules authority over that minority?"
@@ -1458,8 +1465,9 @@ const COURSE_BANK = {
       "q": "Why can the Republic be a book about the good life and about the ideal city at once?",
       "options": [
         "A principle about treating people can become a principle for designing institutions.",
-        "Plato wrote it for working politicians.",
-        "Ancient Greek had no separate word for ethics."
+        "Plato wrote it as a handbook for the working politicians of Athens.",
+        "Plato wanted readers to treat ethics and politics as one subject with no difference between them.",
+        "It is two shorter books, one on each subject, that later editors joined together."
       ],
       "e": "Ethics and politics meet wherever a view about how to treat people shapes how a society should be arranged.",
       "target": "Ethics and politics meet whenever a principle about how to treat people becomes a principle for designing institutions."
@@ -1469,8 +1477,9 @@ const COURSE_BANK = {
       "q": "Two listeners disagree about a slow performance. What shows they are doing aesthetics?",
       "options": [
         "They point to features of the music as reasons.",
-        "They clap at different moments.",
-        "One has heard the song before."
+        "They each say how much they enjoyed it.",
+        "They agree to settle it by asking the rest of the audience.",
+        "They clap at different moments during the performance."
       ],
       "e": "Pointing to a held note or a late entry gives the other person something to check, which makes the judgment answerable to reasons.",
       "target": "Each can point to things in the music, a held note or a late entry, and ask the other to listen again."
@@ -1480,8 +1489,9 @@ const COURSE_BANK = {
       "q": "“Everyone applauded, so the performance was excellent.” What does this argument need?",
       "options": [
         "A reason to think popularity tracks artistic merit",
-        "A count of exactly how many people clapped",
-        "A recording of the applause"
+        "An exact count of how many people in the hall clapped",
+        "A recording showing that the applause really happened",
+        "Evidence that the audience applauded for a long time"
       ],
       "e": "Applause shows popularity. A further premise is needed to get from popularity to merit.",
       "target": "it would take a further argument to show that popularity tracks artistic merit"
@@ -1491,8 +1501,9 @@ const COURSE_BANK = {
       "q": "A complete map of your brain while you taste coffee raises which question in philosophy of mind?",
       "options": [
         "Would the map tell anyone what the coffee tastes like to you?",
-        "How should coffee be brewed?",
-        "Is coffee better than tea?"
+        "Which parts of your brain are active while you taste coffee?",
+        "How should the coffee be brewed to taste its best?",
+        "Could anyone actually make so complete a map of a living brain?"
       ],
       "e": "The question is whether a physical description captures what an experience is like for the person having it.",
       "target": "Would that map tell her what the coffee tastes like to you?"
@@ -1502,8 +1513,9 @@ const COURSE_BANK = {
       "q": "Why is a judge’s “I sentence you to five years” called a speech act?",
       "options": [
         "Saying it changes the person’s legal situation.",
-        "It is spoken aloud in public.",
-        "It reports something that already happened."
+        "It is spoken aloud in a public courtroom.",
+        "It reports a decision the judge reached earlier in private.",
+        "It expresses how the judge feels about the crime."
       ],
       "e": "In the right setting, the words themselves do the deed: they impose the sentence.",
       "target": "she changes someone’s legal situation by speaking"
@@ -1514,7 +1526,8 @@ const COURSE_BANK = {
       "options": [
         "The orchestra should get the room.",
         "The orchestra has nowhere else to practise.",
-        "Other groups also need rooms."
+        "A group with nowhere else to go deserves priority.",
+        "Other groups would also like to use the room."
       ],
       "e": "The conclusion is what the argument asks you to accept; “since” introduces the reason offered for it.",
       "target": "The conclusion is that the orchestra should get the room."
@@ -1524,8 +1537,9 @@ const COURSE_BANK = {
       "q": "Which unstated premise links the orchestra’s situation to the conclusion?",
       "options": [
         "Other things equal, a group with no alternative deserves priority.",
-        "The orchestra practises every week.",
-        "Rooms should go to the largest group."
+        "The orchestra has nowhere else to practise.",
+        "Rooms should go to whichever group has the most members.",
+        "The orchestra practises every week and needs a regular room."
       ],
       "e": "Without some such principle, lacking a room is just a fact; the premise turns it into a reason for priority.",
       "target": "when other things are equal, a group with no alternative deserves priority"
@@ -1536,7 +1550,8 @@ const COURSE_BANK = {
       "options": [
         "Mark it as your own addition.",
         "Put it in quotation marks as the author’s words.",
-        "Leave it out entirely."
+        "Leave it out, since the author never wrote it.",
+        "Present it as the author’s, since the argument needs it."
       ],
       "e": "Marking supplied premises keeps you from putting words in the author’s mouth while still making the argument complete.",
       "target": "mark any premise you supplied yourself, so you never put words in an author’s mouth"
@@ -1546,8 +1561,9 @@ const COURSE_BANK = {
       "q": "The lamp turns out to be steel. What has gone wrong with the argument that it is wooden?",
       "options": [
         "It is valid, but a premise is false, so it is unsound.",
-        "It is invalid.",
-        "Its conclusion does not follow from its premises."
+        "It is invalid, because its conclusion turned out false.",
+        "It is sound, but its conclusion happens to be false.",
+        "It is neither valid nor sound, because a premise is false."
       ],
       "e": "The reasoning is fine: if the premises were true, the conclusion would be. The first premise is false.",
       "target": "The argument is still valid; it is unsound, because the first premise is false."
@@ -1557,8 +1573,9 @@ const COURSE_BANK = {
       "q": "What shows that an argument is invalid?",
       "options": [
         "One possible situation with true premises and a false conclusion",
-        "One premise that is false in the actual world",
-        "A conclusion most people find surprising"
+        "One premise that turns out to be false in the actual world",
+        "A conclusion that most people would find surprising or hard to accept",
+        "A conclusion that turns out to be false"
       ],
       "e": "Invalidity means the premises could all be true while the conclusion is false; a single such case proves it.",
       "target": "To show that an argument is invalid, describe one possible situation in which the premises are true and the conclusion is false."
@@ -1568,8 +1585,9 @@ const COURSE_BANK = {
       "q": "“Every moving performance gets applause; this one got applause; so it was moving.” Which case exposes the flaw?",
       "options": [
         "A dull performance applauded out of politeness",
-        "A moving performance that was applauded",
-        "A moving performance nobody attended"
+        "A moving performance that the audience applauded",
+        "A moving performance that nobody came to see",
+        "A dull performance that nobody applauded at all"
       ],
       "e": "A dull but applauded performance makes both premises true and the conclusion false.",
       "target": "an audience can applaud a dull performance out of politeness"
@@ -1578,9 +1596,10 @@ const COURSE_BANK = {
       "s": 6,
       "q": "Why, on Russell’s account, can no single colour simply be called the table’s real colour?",
       "options": [
-        "Its colour varies with where you stand, and no viewpoint has a better claim than the others.",
-        "The table has no colour at all in daylight.",
-        "Colour words are too vague to apply to furniture."
+        "Its colour changes with where you stand, and no viewpoint has the better claim.",
+        "Colour words are too vague to apply to something as ordinary as a table.",
+        "The table keeps changing colour as it ages, so any colour you name is soon out of date.",
+        "Only a scientist measuring the light could say what the colour is."
       ],
       "e": "Each observer sees a different distribution of colour, and nothing makes one position the privileged one.",
       "target": "no position has a better claim than the others"
@@ -1591,7 +1610,8 @@ const COURSE_BANK = {
       "options": [
         "From my chair, the left edge looks almost white.",
         "The table is brown, whoever looks at it.",
-        "The table goes on existing when nobody sees it."
+        "The table goes on existing when nobody sees it.",
+        "The table is made of wood that has been varnished."
       ],
       "e": "A report of appearance says how something looks from a particular point of view.",
       "target": "Some report how the table looks from somewhere."
@@ -1603,8 +1623,9 @@ const COURSE_BANK = {
       "q": "What was Aristotle’s olive-press story about Thales meant to show?",
       "options": [
         "That a philosopher could become rich if he chose to",
-        "That Thales could predict eclipses",
-        "That philosophy is useless for practical life"
+        "That philosophy is useless for practical life, as his critics said",
+        "That Thales cared more about money than about the heavens",
+        "That a good olive harvest depends on careful study of the soil"
       ],
       "e": "Thales was mocked for being poor; cornering the olive presses showed his poverty was a choice.",
       "target": "The point, Aristotle says, was to show that philosophers could be rich if they wanted to be."
@@ -1615,7 +1636,8 @@ const COURSE_BANK = {
       "options": [
         "None",
         "One complete book on water",
-        "A handful of verse fragments"
+        "A handful of verse fragments",
+        "Several sentences quoted by Aristotle"
       ],
       "e": "Everything we know about Thales comes from later reports, starting with Herodotus, Plato and Aristotle.",
       "target": "If Thales wrote anything, none of it survives."
@@ -1625,8 +1647,9 @@ const COURSE_BANK = {
       "q": "How does Hesiod’s Theogony explain the order of the world?",
       "options": [
         "By telling who was born from whom and who defeated whom",
-        "By naming the stuff everything is made of",
-        "By measuring the movements of the stars"
+        "By naming the single stuff that everything is made of",
+        "By measuring the movements of the sun, moon and stars",
+        "By describing how the gods made the world out of water"
       ],
       "e": "The Theogony is a genealogy: the present order follows from births, quarrels and victories among gods.",
       "target": "Things are arranged as they are because of who was born from whom and who defeated whom."
@@ -1636,8 +1659,9 @@ const COURSE_BANK = {
       "q": "What does archē mean, as later writers applied it to the Milesians?",
       "options": [
         "A beginning and a first principle",
-        "A god of the underworld",
-        "A proof from premises"
+        "A god who rules the underworld",
+        "A proof that starts from premises",
+        "The boundless stuff from which the opposites separate"
       ],
       "e": "The Milesians looked for the archē: what things come from and what underlies them.",
       "target": "a word that means both a beginning and a first principle"
@@ -1647,8 +1671,9 @@ const COURSE_BANK = {
       "q": "Which question is characteristically Milesian?",
       "options": [
         "What underlying stuff do all things come from?",
-        "Which god rules the sea?",
-        "Who were the parents of Zeus?"
+        "Which god first separated the earth from the sky?",
+        "Who were the parents of Zeus, and whom did he defeat?",
+        "How should a city be governed so that it lasts?"
       ],
       "e": "The Milesians asked about the material source of things, where Hesiod asked about divine family history.",
       "target": "what underlying stuff do all things come from, and what do they turn back into?"
@@ -1658,8 +1683,9 @@ const COURSE_BANK = {
       "q": "Aristotle reports that Thales said all things are full of gods. What does that suggest?",
       "options": [
         "The new kind of explanation coexisted with talk of the divine.",
-        "Thales was a priest of Zeus.",
-        "Thales accepted Hesiod’s genealogy in full."
+        "Thales served as a priest and wrote hymns to Zeus.",
+        "Thales accepted Hesiod’s genealogy of the gods in full.",
+        "Thales gave up looking for a natural principle of things."
       ],
       "e": "What changed was the form of explanation, a natural principle with reasons, while the gods stayed in the picture.",
       "target": "They did not simply throw the gods away."
@@ -1669,8 +1695,9 @@ const COURSE_BANK = {
       "q": "Which claim does Aristotle report as Thales’ own view?",
       "options": [
         "Thales held that water is the principle of all things.",
-        "Thales argued from the moistness of seeds.",
-        "Thales wrote a treatise on nourishment."
+        "Thales argued that all seeds are moist, so water must be the source.",
+        "Thales wrote a treatise explaining why all nourishment is moist.",
+        "Thales held that the earth rests on a column of compressed air."
       ],
       "e": "Aristotle reports the water thesis as Thales’ view; the reasoning about seeds is Aristotle’s own guess.",
       "target": "Thales, the founder of this kind of philosophy, said the principle is water."
@@ -1680,8 +1707,9 @@ const COURSE_BANK = {
       "q": "How should you classify Aristotle’s remarks about moist seeds and nourishment?",
       "options": [
         "As Aristotle’s own guess at Thales’ reasons",
-        "As a quotation from Thales",
-        "As a report of an experiment Thales ran"
+        "As a quotation Aristotle copied from Thales’ book",
+        "As a report of an experiment Thales ran with seeds",
+        "As Theophrastus’ summary of what Thales taught"
       ],
       "e": "Aristotle had no text by Thales; he reconstructs a possible line of thought.",
       "target": "the reasons for the choice are Aristotle’s reconstruction"
@@ -1691,8 +1719,9 @@ const COURSE_BANK = {
       "q": "Living things depend on water. What extra premise do you need to conclude that everything is water?",
       "options": [
         "What living things need is also what stones and fire are made of.",
-        "Seeds need moisture to sprout.",
-        "Water is found almost everywhere."
+        "Seeds need moisture before they can sprout and grow.",
+        "Water can be found in almost every place and in almost every living thing on earth.",
+        "Living things die quickly when they are deprived of water."
       ],
       "e": "Dependence on water shows something about life; a further, doubtful premise is needed to extend it to everything.",
       "target": "what living things need must also be what stones and fire are made of"
@@ -1702,8 +1731,9 @@ const COURSE_BANK = {
       "q": "Why does Thales’ answer matter even though it is wrong?",
       "options": [
         "It offered one natural principle with reasons others could examine.",
-        "It was correct about the chemistry of water.",
-        "It ended belief in the gods at Miletus."
+        "It turned out to be correct about the chemistry of water.",
+        "It ended belief in the gods among the people of Miletus.",
+        "It was the first answer to come with a proof as strict as the proofs of geometry."
       ],
       "e": "Because the claim came with reasons, others could disagree with it on the merits, which is what happened next.",
       "target": "Thales offered one natural principle to explain many things, with reasons anyone could inspect."
@@ -1712,9 +1742,10 @@ const COURSE_BANK = {
       "s": 3,
       "q": "Why does Anaximander’s earth stay where it is?",
       "options": [
-        "It sits at the centre, equally far from everything, so it has no reason to move one way.",
-        "It floats on a great ocean.",
-        "It is held up by a column of air."
+        "It is at the centre, equally far from everything, so it has no reason to go one way.",
+        "It floats on water, as a log floats on a lake.",
+        "It rests on a cushion of compressed air beneath it.",
+        "It is held in place by the gods, who keep it fixed until the long cycle of the opposites ends."
       ],
       "e": "Anaximander needs no support for the earth: symmetry leaves it no direction to fall.",
       "target": "it has no more reason to move in one direction than in any other, so it stays put"
@@ -1724,8 +1755,9 @@ const COURSE_BANK = {
       "q": "Why did Anaximander reject water as the source of everything?",
       "options": [
         "Water’s qualities would overwhelm their opposites, so fire could never have arisen.",
-        "Water is too rare to make up the world.",
-        "Water cannot be divided into parts."
+        "Water is too scarce, compared with earth and air, to make up everything there is in the world.",
+        "Water cannot be divided into parts, so it cannot make many things.",
+        "Thales offered no evidence that living things need water."
       ],
       "e": "A source with a definite character, wet and cold, would destroy its opposites; the source must have none of them.",
       "target": "its qualities would overwhelm their opposites, and fire could never have arisen"
@@ -1735,8 +1767,9 @@ const COURSE_BANK = {
       "q": "What is the apeiron?",
       "options": [
         "A boundless, indefinite source without any particular character",
-        "A fifth element finer than fire",
-        "The god who separated earth from sky"
+        "A fifth element, finer and hotter than fire",
+        "The god who first separated the earth from the sky",
+        "Air in its thinnest and most spread-out state, just before it turns into fire"
       ],
       "e": "Anaximander’s source has no limits and none of the opposed qualities, which separate out of it.",
       "target": "an inexhaustible source, without limits and without any particular character"
@@ -1746,8 +1779,9 @@ const COURSE_BANK = {
       "q": "Anaximander’s surviving sentence speaks of things paying penalty to one another in time. What is it usually read as describing?",
       "options": [
         "Opposites taking turns, so no one of them wins for good",
-        "The gods punishing human wrongdoing",
-        "A single moment when the world was created"
+        "The gods punishing human beings for their wrongdoing",
+        "The single moment at which the world was first created",
+        "The boundless itself being slowly used up as things form"
       ],
       "e": "Heat oversteps in summer and is paid back in winter; balance comes from the exchange.",
       "target": "The world stays in balance because no opposite wins for good."
@@ -1757,8 +1791,9 @@ const COURSE_BANK = {
       "q": "What did Anaximenes add to Milesian thought?",
       "options": [
         "A mechanism for change: thinning and thickening",
-        "A new god behind the elements",
-        "The idea of the boundless"
+        "A new god standing behind the four elements",
+        "The idea of a boundless source without any qualities",
+        "The proof that the earth floats on a great ocean of water"
       ],
       "e": "Anaximander left the separation of opposites unexplained; Anaximenes made one process do all the work.",
       "target": "His real contribution was a mechanism."
@@ -1769,7 +1804,8 @@ const COURSE_BANK = {
       "options": [
         "Fire",
         "Stone",
-        "Cloud"
+        "Cloud",
+        "Water"
       ],
       "e": "Thinning yields fire; thickening runs the other way, through wind and cloud to water, earth and stone.",
       "target": "When air is thinned, it becomes fire."
@@ -1779,8 +1815,9 @@ const COURSE_BANK = {
       "q": "In what order does condensing air produce new things?",
       "options": [
         "Wind, cloud, water, earth, stone",
-        "Fire, cloud, water, stone",
-        "Stone, earth, water, wind"
+        "Fire, cloud, water, earth, stone",
+        "Cloud, wind, water, stone, earth",
+        "Stone, earth, water, cloud, wind"
       ],
       "e": "Each step packs the same stuff more tightly.",
       "target": "When it is condensed, it becomes wind; condensed further, cloud; then water; then earth; and finally stone."
@@ -1790,8 +1827,9 @@ const COURSE_BANK = {
       "q": "The breath on your hand was offered as evidence for what?",
       "options": [
         "A link between how dense air is and how warm it feels",
-        "That breath is the soul",
-        "That air is warmer than water"
+        "The claim that the soul is made of breath",
+        "The claim that air is always warmer than water",
+        "A link between how fast air moves and how loud it sounds"
       ],
       "e": "Compressed breath feels cold and relaxed breath warm, so density and temperature go together.",
       "target": "Compressed air is cold, relaxed air is warm, so density and temperature are linked."
@@ -1801,8 +1839,9 @@ const COURSE_BANK = {
       "q": "What did each Milesian do with his predecessor’s answer?",
       "options": [
         "Rejected the answer and kept the question",
-        "Repeated it in new words",
-        "Proved it with mathematics"
+        "Repeated it in new words to honour his teacher",
+        "Proved it true with the help of mathematics",
+        "Kept the answer but asked a new question about it"
       ],
       "e": "Each offered a better account of the same problem, which made disagreement a way of making progress.",
       "target": "Each rejected the previous answer and kept the question."
@@ -1812,8 +1851,9 @@ const COURSE_BANK = {
       "q": "How do we know what the Milesians thought?",
       "options": [
         "Through later writers who reported and quoted them",
-        "From their own surviving books",
-        "From inscriptions found at Miletus"
+        "From their own books, which survive complete",
+        "From inscriptions found in the ruins of Miletus",
+        "From the records kept at the oracle of Delphi"
       ],
       "e": "Their books are lost; Aristotle, Theophrastus and commentators like Simplicius preserve their views.",
       "target": "We know their views through later writers"
@@ -1825,8 +1865,9 @@ const COURSE_BANK = {
       "q": "Why did later Greeks call Heraclitus the Obscure?",
       "options": [
         "His sayings were compressed and paradoxical, like riddles.",
-        "He lived in hiding from the Persians.",
-        "None of his words survived."
+        "He lived in hiding from the Persians and wrote nothing down.",
+        "None of his words survived, only later reports of them.",
+        "He taught in a dialect that few other Greeks could read."
       ],
       "e": "His surviving sayings deliberately pack opposites together, which made him famously hard to read.",
       "target": "wrote a book so compressed and paradoxical that later Greeks nicknamed him the Obscure"
@@ -1836,8 +1877,9 @@ const COURSE_BANK = {
       "q": "Sea water is drinkable for fish and deadly for people. What is Heraclitus illustrating?",
       "options": [
         "Opposites can belong to one and the same thing.",
-        "Fish are wiser than people.",
-        "Water is the source of everything."
+        "Fish are wiser than people about what is good.",
+        "Water is the source from which everything comes.",
+        "What is good for one creature is good for all of them."
       ],
       "e": "The same sea is both pure and foul, depending on who drinks it: a unity of opposites.",
       "target": "Sea water is the purest and the foulest"
@@ -1847,8 +1889,9 @@ const COURSE_BANK = {
       "q": "What does Heraclitus mean by the logos?",
       "options": [
         "An underlying order that holds for everything",
-        "The words of the gods to the Ephesians",
-        "A rule of grammar"
+        "The words the gods spoke to the people of Ephesus",
+        "A rule of grammar for building correct sentences",
+        "The fire into which all things eventually return"
       ],
       "e": "The logos is the account or order behind things, which most people fail to grasp.",
       "target": "there is a logos, an account or underlying order, which holds for everything"
@@ -1858,8 +1901,9 @@ const COURSE_BANK = {
       "q": "Why is fire a good emblem for Heraclitus’ view?",
       "options": [
         "A flame stays one thing only by constantly consuming fuel.",
-        "Fire was the cheapest fuel in Ephesus.",
-        "Fire never changes."
+        "Fire was the most valuable thing in Ephesus.",
+        "Fire never changes, however long it burns or whatever fuel is put on it.",
+        "Fire destroys everything and leaves nothing behind."
       ],
       "e": "The flame’s stability is a pattern sustained by exchange, which is how Heraclitus sees the world.",
       "target": "Its stability is a pattern in constant exchange."
@@ -1869,8 +1913,9 @@ const COURSE_BANK = {
       "q": "According to Heraclitus, what would happen if the strife between opposites stopped?",
       "options": [
         "The world would fall apart.",
-        "The world would reach perfect peace.",
-        "Everything would turn to water."
+        "The world would reach perfect and lasting peace.",
+        "Everything would turn back into water.",
+        "The opposites would finally merge into one fire."
       ],
       "e": "Opposites depend on one another; their struggle is what keeps things in being.",
       "target": "Take away the struggle between them and the world would fall apart"
@@ -1881,7 +1926,8 @@ const COURSE_BANK = {
       "options": [
         "Plato",
         "Thales",
-        "Parmenides"
+        "Parmenides",
+        "Zeno"
       ],
       "e": "The famous slogan reaches us through Plato, and it may be a paraphrase.",
       "target": "Plato reports it as Heraclitus’ view"
@@ -1892,7 +1938,8 @@ const COURSE_BANK = {
       "options": [
         "Its water keeps moving.",
         "Its water never changes.",
-        "People keep stepping into it."
+        "People keep stepping into it.",
+        "Its banks stay in the same place."
       ],
       "e": "Read this way, the fragment says the river stays the same because the waters change.",
       "target": "a river stays one river because its water keeps moving"
@@ -1903,7 +1950,8 @@ const COURSE_BANK = {
       "options": [
         "A fragment quotes the author; a testimony reports what the author thought.",
         "A fragment is a damaged papyrus; a testimony is a court record.",
-        "There is none; the words are interchangeable."
+        "A fragment is a paraphrase; a testimony gives the author’s exact words.",
+        "There is no difference; scholars use the two words interchangeably."
       ],
       "e": "Fragments preserve words; testimonies paraphrase or describe, and paraphrases can drift.",
       "target": "A fragment is a quotation preserved by a later author; a testimony is a report about what someone thought."
@@ -1913,8 +1961,9 @@ const COURSE_BANK = {
       "q": "Why does the wording of the river saying matter so much?",
       "options": [
         "One version denies any stability; the other explains stability through change.",
-        "One version is in prose and the other in verse.",
-        "Only one version mentions water."
+        "One version is in prose and the other is in verse.",
+        "Only one of the versions mentions water at all.",
+        "One version is by Heraclitus and the other by Parmenides, who answered him in his poem."
       ],
       "e": "“Never the same river” and “the same rivers, different waters” make opposite claims about identity.",
       "target": "Plato’s version says the river is never the same, so nothing is stable."
@@ -1925,7 +1974,8 @@ const COURSE_BANK = {
       "options": [
         "An epic poem",
         "A dialogue",
-        "A collection of letters"
+        "A collection of letters",
+        "A book of short riddles"
       ],
       "e": "Parmenides wrote in verse, framing his argument as a goddess’s teaching.",
       "target": "He wrote philosophy in the form of an epic poem."
@@ -1935,8 +1985,9 @@ const COURSE_BANK = {
       "q": "Why does the goddess close the road of “it is not”?",
       "options": [
         "Nothing that is not can be known or pointed out.",
-        "It leads to the underworld.",
-        "It is too long for a mortal to travel."
+        "It leads down into the underworld.",
+        "It is too long for any mortal to travel.",
+        "It is the road the senses travel, and the senses always deceive."
       ],
       "e": "Pure nothing gives thought no object, so no inquiry can follow that road.",
       "target": "You could never come to know what is not, she says, and you could never point it out."
@@ -1946,8 +1997,9 @@ const COURSE_BANK = {
       "q": "What does the goddess say most mortals do?",
       "options": [
         "Wander a confused road on which things both are and are not",
-        "Follow the road of what is",
-        "Refuse to inquire at all"
+        "Follow the road of what is, but too slowly",
+        "Refuse to inquire into anything at all",
+        "Take the road of what is not and find nothing there"
       ],
       "e": "Ordinary thinking mixes being and not-being when it talks of coming to be and passing away.",
       "target": "Ordinary thinking, the goddess says, wanders along a third road that mixes the two"
@@ -1957,8 +2009,9 @@ const COURSE_BANK = {
       "q": "What is the core of Parmenides’ argument against coming into being?",
       "options": [
         "It would have to come from what is not, which cannot be thought.",
-        "Nobody has ever seen anything born.",
-        "The gods forbid it."
+        "Nobody has ever seen anything come into being.",
+        "The gods forbid anything new to be born.",
+        "Everything that comes into being must one day pass away again, and the world never does."
       ],
       "e": "Any beginning needs a source; the only alternative to what is, is nothing.",
       "target": "It cannot have come from what is not, because what is not cannot be thought or spoken of."
@@ -1968,8 +2021,9 @@ const COURSE_BANK = {
       "q": "“What need would have made it start at one moment instead of another?” What is this question for?",
       "options": [
         "To show nothing could have prompted a beginning at one time over another",
-        "To prove the world began very recently",
-        "To show that time does not exist"
+        "To prove that the world began very recently",
+        "To show that time does not exist at all",
+        "To show that the gods must have chosen the moment at which the world was created"
       ],
       "e": "With nothing before it, there is no reason for being to begin at any particular moment.",
       "target": "And what need would have made it start at one moment instead of another?"
@@ -1979,8 +2033,9 @@ const COURSE_BANK = {
       "q": "Why does Parmenides rule out motion?",
       "options": [
         "To move, a thing would have to go where it is not.",
-        "Moving things wear out.",
-        "The senses cannot detect motion."
+        "Moving things wear out and eventually stop.",
+        "The senses cannot detect motion at all.",
+        "Every motion needs a mover, and nothing moves the whole of what is."
       ],
       "e": "Motion, change and division all seem to require not-being somewhere, which Parmenides has ruled out.",
       "target": "a thing would have to go where it is not"
@@ -1990,8 +2045,9 @@ const COURSE_BANK = {
       "q": "What does the second part of Parmenides’ poem contain?",
       "options": [
         "An account of the world as mortals experience it, including astronomy",
-        "A retraction of the first part",
-        "A list of laws for Elea"
+        "A retraction of everything argued in the first part",
+        "A list of laws written for the city of Elea",
+        "A line-by-line reply to Heraclitus’ sayings about the river and about fire"
       ],
       "e": "The poem goes on to describe a cosmos built from light and night, and seems to explain the moon’s borrowed light.",
       "target": "gives an account of the world as mortals experience it, built from two forms, light and night"
@@ -2001,8 +2057,9 @@ const COURSE_BANK = {
       "q": "How do Heraclitus and Parmenides differ on change?",
       "options": [
         "Heraclitus makes change hold the world together; Parmenides argues real being cannot change.",
-        "Both deny that anything changes.",
-        "Both say change is the only reality."
+        "Both deny that anything really changes.",
+        "Both say that change is the only reality.",
+        "Parmenides makes change hold the world together; Heraclitus argues real being cannot change."
       ],
       "e": "They reject ordinary talk of change from opposite directions.",
       "target": "Heraclitus says the world holds together through change"
@@ -2012,8 +2069,9 @@ const COURSE_BANK = {
       "q": "Why is pointing out that things obviously change no answer to Parmenides?",
       "options": [
         "He already grants that things appear to change; his argument targets real being.",
-        "He never mentions appearances.",
-        "He was blind and could not see change."
+        "He never mentions appearances at all.",
+        "His argument was about the heavens, which never seem to change.",
+        "Everyone in his time already agreed that the senses never show us anything changing at all."
       ],
       "e": "Parmenides’ challenge is an argument, so it needs an argument in reply.",
       "target": "To insist that things obviously change is to repeat what Parmenides already granted about appearances."
@@ -2023,8 +2081,9 @@ const COURSE_BANK = {
       "q": "What did Zeno contribute to Parmenides’ cause?",
       "options": [
         "Paradoxes, such as Achilles and the tortoise",
-        "A cosmology of light and night",
-        "A theory of atoms"
+        "A cosmology built from light and night",
+        "A theory of atoms moving in the void",
+        "A defence of change against Parmenides"
       ],
       "e": "Zeno’s paradoxes made the difficulties of motion and plurality vivid.",
       "target": "His follower Zeno sharpened the challenge with paradoxes"
@@ -2034,8 +2093,9 @@ const COURSE_BANK = {
       "q": "How did the atomists try to save change?",
       "options": [
         "Tiny unchanging bits of being rearrange themselves in empty space.",
-        "They denied that atoms exist.",
-        "They said everything is fire."
+        "Each atom slowly turns into other stuff, as air thickens into water.",
+        "They said that everything is fire.",
+        "They said that being changes slowly, too slowly for anyone to notice."
       ],
       "e": "Each atom keeps Parmenides’ unchanging being; change becomes rearrangement.",
       "target": "The atomists said that tiny unchanging bits of being rearrange themselves in empty space."
@@ -2047,8 +2107,9 @@ const COURSE_BANK = {
       "q": "Why is Euthyphro at the court of the king archon?",
       "options": [
         "He is prosecuting his own father for murder.",
-        "He is defending Socrates.",
-        "He has been charged with impiety."
+        "He has come to defend Socrates against Meletus.",
+        "He has been charged with impiety himself.",
+        "He is suing a labourer who killed one of his slaves."
       ],
       "e": "Euthyphro has come to bring a charge against his father over the labourer’s death.",
       "target": "He is prosecuting his father for murder."
@@ -2058,8 +2119,9 @@ const COURSE_BANK = {
       "q": "How did the labourer in Euthyphro’s case die?",
       "options": [
         "Of cold and hunger after being tied up in a ditch",
-        "In a fight with Euthyphro’s father",
-        "From a sickness on the voyage to Athens"
+        "In a fight with Euthyphro’s father over a slave",
+        "From a sickness he caught on the voyage to Athens",
+        "At the hands of the slave he had attacked"
       ],
       "e": "The father bound him and waited for advice from Athens; the man died in the meantime.",
       "target": "While he waited, the labourer died of cold and hunger."
@@ -2069,8 +2131,9 @@ const COURSE_BANK = {
       "q": "Why does Socrates want to learn what piety is from Euthyphro?",
       "options": [
         "He faces a charge of impiety and could use the knowledge in his defence.",
-        "He wants to become a priest.",
-        "He hopes to prosecute Euthyphro’s father himself."
+        "He wants to train as a priest and needs to know the rites properly.",
+        "He hopes to prosecute Euthyphro’s father himself.",
+        "He suspects Euthyphro is lying and wants to expose him in court."
       ],
       "e": "Socrates frames his questions as a request for help with his own trial.",
       "target": "If Euthyphro really knows what piety is, he can teach Socrates, and Socrates can use that knowledge in his own defence."
@@ -2079,9 +2142,10 @@ const COURSE_BANK = {
       "s": 1,
       "q": "What is the Socratic problem?",
       "options": [
-        "The difficulty of separating the historical Socrates from the portraits others wrote",
-        "The question of why Socrates was convicted",
-        "The puzzle of the oracle’s answer"
+        "Telling the historical Socrates apart from the portraits others wrote",
+        "The question of why the Athenian jury convicted Socrates",
+        "The puzzle of what the Delphic oracle meant about him",
+        "Whether Socrates’ method of questioning can ever reach a definition"
       ],
       "e": "Socrates wrote nothing, and Plato, Xenophon and Aristophanes portray him differently.",
       "target": "Scholars call the puzzle of separating the two the Socratic problem."
@@ -2091,8 +2155,9 @@ const COURSE_BANK = {
       "q": "What did Socrates conclude after testing the Delphic oracle’s answer?",
       "options": [
         "He was wiser only in not thinking he knew what he did not know.",
-        "The oracle had made a mistake.",
-        "He was the wisest man in Athens."
+        "The oracle had made a mistake about him.",
+        "He was the wisest man in Athens, as the oracle said.",
+        "He was wiser than the politicians because he knew more about virtue than they did."
       ],
       "e": "His one advantage over others was awareness of his own ignorance.",
       "target": "he did not think he knew what he did not know"
@@ -2102,8 +2167,9 @@ const COURSE_BANK = {
       "q": "Why is the setting of the Euthyphro ironic?",
       "options": [
         "The man accused of impiety asks what piety is, and the expert cannot say.",
-        "Euthyphro is secretly Socrates’ accuser.",
-        "The dialogue takes place in a temple."
+        "Euthyphro is secretly one of Socrates’ accusers.",
+        "The dialogue takes place inside a temple.",
+        "Socrates, the defendant, teaches the prosecutor how to win a case for murder."
       ],
       "e": "Plato sets the dialogue just before the trial so readers feel the contrast.",
       "target": "The man accused of impiety is the one asking what piety is, and the man sure he knows cannot say."
@@ -2113,8 +2179,9 @@ const COURSE_BANK = {
       "q": "What does the elenchus try to show?",
       "options": [
         "That a person’s beliefs, taken together, contradict their definition",
-        "That the person is lying",
-        "That the definition is popular"
+        "That the person is lying about what they believe",
+        "That the definition is the one most people accept",
+        "That the person’s definition is false and Socrates’ own definition is true"
       ],
       "e": "Socrates secures agreement to further claims and shows they conflict with the definition.",
       "target": "Finally he shows that those claims, taken together, contradict the definition."
@@ -2124,8 +2191,9 @@ const COURSE_BANK = {
       "q": "A contradiction appears in someone’s beliefs. What does that alone establish?",
       "options": [
         "At least one of the beliefs is false, without saying which.",
-        "The definition is false.",
-        "The person is ignorant of everything."
+        "The definition is false, since it was the first thing the person claimed.",
+        "The person is ignorant of everything.",
+        "The belief added most recently is the false one."
       ],
       "e": "A contradiction shows the beliefs cannot all be true together; which to give up is a further question.",
       "target": "It does not by itself show which belief is false."
@@ -2136,7 +2204,8 @@ const COURSE_BANK = {
       "options": [
         "The single feature that makes every pious act pious",
         "A list of the best-known pious acts",
-        "The meaning most Athenians give the word"
+        "The meaning that most Athenians give the word when they use it in court",
+        "A rule for what to do at each religious festival"
       ],
       "e": "He wants the eidos, the form or character all pious acts share.",
       "target": "He wants the single feature that all pious actions share and that makes each of them pious."
@@ -2146,8 +2215,9 @@ const COURSE_BANK = {
       "q": "What is Socrates’ objection to “Piety is doing as I am doing”?",
       "options": [
         "It gives an example, and Socrates wants a definition.",
-        "It is false, since prosecuting a father is impious.",
-        "It is too short."
+        "It is false, since prosecuting your own father is plainly an impious act.",
+        "It is too short to count as a definition.",
+        "It is circular, because it uses the word it defines."
       ],
       "e": "Socrates never calls it false; he needs what all pious acts have in common.",
       "target": "He says it is an example."
@@ -2157,8 +2227,9 @@ const COURSE_BANK = {
       "q": "Why does “piety is what is dear to the gods” fail?",
       "options": [
         "The gods quarrel, so one act could be both pious and impious.",
-        "The gods love nothing.",
-        "Nobody knows what the gods love."
+        "The gods love nothing that humans do.",
+        "Nobody can know what the gods love, so the definition could never be applied.",
+        "It only gives one example of piety."
       ],
       "e": "If gods disagree about right and wrong, the definition makes the same act both pious and impious.",
       "target": "So the same act could be loved by one god and hated by another, and would be both pious and impious."
@@ -2168,8 +2239,9 @@ const COURSE_BANK = {
       "q": "State the Euthyphro dilemma.",
       "options": [
         "Is the pious loved by the gods because it is pious, or pious because they love it?",
-        "Should a son prosecute his father?",
-        "Are there many gods or one?"
+        "Should a son prosecute his father, or protect him?",
+        "Are there many gods or only one?",
+        "Is piety one part of justice, or is justice only one part of a wider piety towards the gods?"
       ],
       "e": "The dilemma asks which comes first, the piety or the gods’ love.",
       "target": "Is the pious loved by the gods because it is pious, or is it pious because the gods love it?"
@@ -2179,8 +2251,9 @@ const COURSE_BANK = {
       "q": "Euthyphro says the gods love the pious because it is pious. Why does that sink his definition?",
       "options": [
         "Then the gods’ love responds to piety and leaves piety itself unexplained.",
-        "Then the gods have no reason to love anything.",
-        "Then piety becomes whatever humans choose."
+        "Then the gods have no reason to love anything at all.",
+        "Then piety becomes whatever humans decide it is.",
+        "Then the gods would have to love impious acts as much as pious ones, which is absurd."
       ],
       "e": "The gods’ love becomes something that happens to pious things, leaving the nature of piety unexplained.",
       "target": "Euthyphro has named something that happens to pious things without saying what piety is"
@@ -2190,8 +2263,9 @@ const COURSE_BANK = {
       "q": "Where is the Euthyphro dilemma still used today?",
       "options": [
         "Against theories that ground morality in what a god commands",
-        "In debates about legal procedure",
-        "In arguments about the size of juries"
+        "In debates about the procedures of law courts",
+        "In arguments about how large juries should be",
+        "In arguments about whether children should report their parents’ crimes to the courts"
       ],
       "e": "The same structure asks whether God commands things because they are right or they are right because God commands them.",
       "target": "they apply it to any theory that grounds morality in what a god commands"
@@ -2201,8 +2275,9 @@ const COURSE_BANK = {
       "q": "What goes wrong with defining piety as knowing how to pray and sacrifice?",
       "options": [
         "It circles back to what pleases the gods, already rejected.",
-        "Sacrifice was illegal in Athens.",
-        "Socrates did not believe in prayer."
+        "Sacrifice was illegal in Athens at the time.",
+        "Socrates did not believe in prayer.",
+        "It describes what priests do, and most pious people are not priests at all."
       ],
       "e": "If the gods gain only gratification from the trade, piety is again what the gods love.",
       "target": "The answer has circled back to what the gods love, the definition already rejected."
@@ -2212,8 +2287,9 @@ const COURSE_BANK = {
       "q": "Why does Socrates compare Euthyphro’s answers to the statues of Daedalus?",
       "options": [
         "His definitions will not stay where he puts them.",
-        "They are beautiful but lifeless.",
-        "Daedalus was his ancestor."
+        "They are beautiful to look at but have no life in them.",
+        "Daedalus was Euthyphro’s ancestor.",
+        "They are copies of what others have said before him."
       ],
       "e": "Daedalus’ statues were said to move; Euthyphro’s answers keep walking away.",
       "target": "Euthyphro complains that their arguments keep walking away from him"
@@ -2224,7 +2300,8 @@ const COURSE_BANK = {
       "options": [
         "Being at a loss, with no way through a problem",
         "A proof that a definition is correct",
-        "A prayer to the gods"
+        "A prayer asking the gods for wisdom",
+        "The method of question and answer by which Socrates tests a definition"
       ],
       "e": "The dialogue ends without a definition, a typical Socratic aporia.",
       "target": "Scholars call this kind of ending aporia, a state of being at a loss, with no way through."
@@ -2235,7 +2312,8 @@ const COURSE_BANK = {
       "options": [
         "He has lost a false confidence.",
         "He has found the definition of piety.",
-        "He has won his case."
+        "He has won his case against his father.",
+        "He has learned that piety cannot be defined."
       ],
       "e": "Losing false confidence is the first step toward real knowledge.",
       "target": "He has lost a false confidence, which is the first step toward real knowledge."
@@ -2245,8 +2323,9 @@ const COURSE_BANK = {
       "q": "Which claim about the examined life is attributed to Socrates?",
       "options": [
         "An unexamined life is not worth living.",
-        "Only the gods can examine a life.",
-        "Examination makes people unhappy."
+        "Only philosophers need to examine their lives.",
+        "Examination makes people unhappy.",
+        "A life becomes worth living once its questions have been answered."
       ],
       "e": "Socrates held that examination is what makes a life worth living.",
       "target": "Socrates held that an unexamined life is not worth living"
@@ -2256,8 +2335,9 @@ const COURSE_BANK = {
       "q": "Which question does Plato take up in the Republic?",
       "options": [
         "What justice is, and why anyone should care about it",
-        "Whether Socrates was guilty",
-        "How to measure the stars"
+        "Whether Socrates was guilty as charged",
+        "How to measure the movements of the stars",
+        "What piety is, since the Euthyphro left it open"
       ],
       "e": "Plato carries the Socratic search for definitions into a full account of justice.",
       "target": "what is justice, and why should anyone care about it?"
@@ -2269,8 +2349,9 @@ const COURSE_BANK = {
       "q": "What counterexample does Socrates give to Cephalus’ definition of justice?",
       "options": [
         "Returning a borrowed weapon to a friend who has gone mad",
-        "Lying to an enemy in wartime",
-        "Refusing to pay taxes to a tyrant"
+        "Lying to an enemy to win a war for your city",
+        "Refusing to pay taxes to a tyrant who has seized power",
+        "Paying a debt to a moneylender who has cheated others"
       ],
       "e": "Paying back what you owe would require handing the weapon over, and nobody calls that just.",
       "target": "Suppose a friend lends you a weapon and later asks for it back after he has gone mad."
@@ -2281,7 +2362,8 @@ const COURSE_BANK = {
       "options": [
         "The advantage of the stronger",
         "Helping friends and harming enemies",
-        "Telling the truth and paying debts"
+        "Telling the truth and paying your debts",
+        "A compromise the weak agree to among themselves"
       ],
       "e": "Rulers write laws that serve themselves and call obedience justice.",
       "target": "Justice, he says, is simply the advantage of the stronger."
@@ -2291,8 +2373,9 @@ const COURSE_BANK = {
       "q": "How does Book I end?",
       "options": [
         "Thrasymachus falls silent, but nobody thinks the question is settled.",
-        "Thrasymachus converts to Socrates’ view.",
-        "They agree on Cephalus’ definition."
+        "Thrasymachus comes round to Socrates’ view and praises justice.",
+        "They all agree to accept Cephalus’ definition after all.",
+        "Socrates gives his own definition, and the others accept it."
       ],
       "e": "Socrates wins the exchange without answering the underlying question, which is why Book II restarts it.",
       "target": "nobody, Socrates included, thinks the question has really been answered"
@@ -2303,7 +2386,8 @@ const COURSE_BANK = {
       "options": [
         "Become invisible",
         "Read other people’s thoughts",
-        "Live forever"
+        "Live for ever",
+        "Command the obedience of others"
       ],
       "e": "Invisibility removes any chance of being caught, which is the point of the story.",
       "target": "makes its wearer invisible when the setting is turned"
@@ -2313,8 +2397,9 @@ const COURSE_BANK = {
       "q": "What is Glaucon’s point in telling the story of Gyges?",
       "options": [
         "Given the chance to act unseen, a just person would act like an unjust one.",
-        "Shepherds should not become kings.",
-        "Rings are dangerous to wear."
+        "Shepherds should never be allowed to become kings.",
+        "Power always goes to those who are willing to lie.",
+        "Only a person of good character can resist the temptations of power."
       ],
       "e": "If fear of being caught is all that keeps people just, invisibility would erase the difference.",
       "target": "Give a just person and an unjust person each such a ring, he says, and they would end up behaving the same way."
@@ -2324,8 +2409,9 @@ const COURSE_BANK = {
       "q": "On Glaucon’s account, where does justice come from?",
       "options": [
         "A compromise the weak agree to so they will not be wronged",
-        "A gift from the gods",
-        "The natural kindness of human beings"
+        "A gift the gods gave to human beings",
+        "The natural kindness people feel for one another",
+        "Laws the strong write to serve their own advantage"
       ],
       "e": "Since suffering wrong is worse than the gain from doing it, people agree to laws.",
       "target": "Justice is a compromise that the weak agree to"
@@ -2335,8 +2421,9 @@ const COURSE_BANK = {
       "q": "What must Socrates prove to meet Glaucon’s challenge?",
       "options": [
         "That justice is good for its own sake, apart from rewards and reputation",
-        "That just people are always rewarded",
-        "That the unjust are always caught"
+        "That just people are always rewarded in the end",
+        "That the unjust are always caught and punished",
+        "That most people would choose to stay just even if they had the ring"
       ],
       "e": "Glaucon strips away reputation and reward so only justice itself is left to compare.",
       "target": "Socrates must prove that justice is good for its own sake, apart from any reward or reputation it brings."
@@ -2346,8 +2433,9 @@ const COURSE_BANK = {
       "q": "Why does Socrates look for justice in a city first?",
       "options": [
         "A city is bigger, so justice should be easier to see there.",
-        "Only cities have souls.",
-        "Only cities can be just."
+        "Only cities, and not individual people, can be just.",
+        "Justice in a person is a matter of obeying the city’s laws.",
+        "Glaucon asked about cities, so the city has to be the subject."
       ],
       "e": "It is like reading large letters before small ones.",
       "target": "as you would read large letters before small ones"
@@ -2357,8 +2445,9 @@ const COURSE_BANK = {
       "q": "When is the ideal city just?",
       "options": [
         "When each class does its own work and none takes over another’s",
-        "When everyone shares the same work",
-        "When the producers rule"
+        "When everyone shares in all the work equally",
+        "When the producers rule, since they are the majority",
+        "When the guardians are wise, whatever the other classes do"
       ],
       "e": "Producers, auxiliaries and guardians each keep to their own task.",
       "target": "The city is just when each class does its own work and none takes over another’s."
@@ -2369,7 +2458,8 @@ const COURSE_BANK = {
       "options": [
         "The same thing cannot do or undergo opposites in the same respect at the same time.",
         "Every soul resembles the city it lives in.",
-        "Desires are always irrational."
+        "Desires are always irrational and must be suppressed.",
+        "Whatever changes must have parts, since part of it stays the same while the rest changes."
       ],
       "e": "If one person both wants and refuses the same drink, two different sources must be at work.",
       "target": "the same thing cannot do or undergo opposite things in the same respect at the same time"
@@ -2380,7 +2470,8 @@ const COURSE_BANK = {
       "options": [
         "Appetite and reason",
         "Spirit and appetite",
-        "Reason and spirit"
+        "Reason and spirit",
+        "Appetite and moderation"
       ],
       "e": "Appetite wants the drink; reason holds back because the water is unsafe.",
       "target": "there must be two sources: appetite, which wants the drink, and reason, which holds back"
@@ -2390,8 +2481,9 @@ const COURSE_BANK = {
       "q": "What does the story of Leontius show?",
       "options": [
         "Anger can turn against desire, so spirit is separate from appetite.",
-        "Curiosity is a virtue.",
-        "Reason always defeats appetite."
+        "Curiosity about death is a kind of virtue.",
+        "Reason always defeats appetite in the end.",
+        "Anger is a kind of appetite, since both are strong feelings."
       ],
       "e": "Leontius is angry with his own desire to look, so the anger cannot come from appetite.",
       "target": "His anger is aimed at his own desire, so it cannot be part of appetite."
@@ -2401,8 +2493,9 @@ const COURSE_BANK = {
       "q": "When is a soul just, according to Book IV?",
       "options": [
         "When reason rules, spirit supports it, and appetite keeps its place",
-        "When appetite is completely removed",
-        "When all three parts take turns ruling"
+        "When appetite has been removed from the soul completely",
+        "When all three parts take turns ruling the soul",
+        "When spirit rules, and reason and appetite both obey it"
       ],
       "e": "Justice in the soul mirrors justice in the city: each part does its own work.",
       "target": "reason rules, because it can see what is good for the whole person; spirit backs reason up; and appetite, the largest part, is kept in its place"
@@ -2413,7 +2506,8 @@ const COURSE_BANK = {
       "options": [
         "Courage",
         "Wisdom",
-        "Moderation"
+        "Moderation",
+        "Justice"
       ],
       "e": "Wisdom belongs to reason and moderation to the agreement of all three parts.",
       "target": "Wisdom belongs to reason, courage to spirit"
@@ -2423,8 +2517,9 @@ const COURSE_BANK = {
       "q": "Why does Socrates compare justice to health?",
       "options": [
         "Both are a natural order of parts, and their absence ruins a life.",
-        "Just people live longer.",
-        "Doctors were the first judges."
+        "Just people tend to live longer and fall ill less often.",
+        "Doctors were the first judges in Greek cities.",
+        "Both can be bought by anyone who has enough money to pay for them."
       ],
       "e": "An unjust soul is like a diseased body, its parts at war.",
       "target": "A body is healthy when its parts stand in their natural order, and sick when that order is overturned."
@@ -2434,8 +2529,9 @@ const COURSE_BANK = {
       "q": "What does the portrait of the tyrant in Book IX show?",
       "options": [
         "The most unjust person lives in fear as a slave to his cravings.",
-        "Tyrants are usually just.",
-        "Power makes people wise."
+        "Tyrants are usually just, despite their reputation.",
+        "Power makes people wise, whatever their character.",
+        "The tyrant is happy, but only because nobody can punish him."
       ],
       "e": "The man who has everything he wants is ruled by appetite, the opposite of a well-ordered soul.",
       "target": "who has everything he wants and lives in fear, surrounded by flatterers, a slave to his own cravings"
@@ -2446,7 +2542,8 @@ const COURSE_BANK = {
       "options": [
         "A defence of justice is only as good as the attack it survives.",
         "He secretly agreed with Thrasymachus.",
-        "Athenian law required it."
+        "Athenian law required both sides of a case to be heard.",
+        "He wanted the dialogue to end without a conclusion, as the Euthyphro does."
       ],
       "e": "Answering the strongest version of the challenge is what makes the defence worth having.",
       "target": "A defence of justice is only as good as the attack it survives."
@@ -2456,8 +2553,9 @@ const COURSE_BANK = {
       "q": "What gap did David Sachs point out?",
       "options": [
         "Inner order of the soul might not guarantee ordinary just behaviour.",
-        "Plato never defined justice.",
-        "The city has too many classes."
+        "Plato never gives any definition of justice.",
+        "The ideal city has too many classes to be stable.",
+        "Glaucon’s ring could never exist, so his challenge is unfair to Socrates."
       ],
       "e": "Glaucon asked about not stealing or lying; Socrates answered with inner harmony.",
       "target": "why should someone with an ordered soul never steal or betray?"
@@ -2467,8 +2565,9 @@ const COURSE_BANK = {
       "q": "How do defenders of Plato reply to Sachs?",
       "options": [
         "A person ruled by reason would have no motive for most ordinary crimes.",
-        "Sachs misread the Greek.",
-        "Ordinary justice does not matter."
+        "Sachs misread the Greek word for justice.",
+        "Ordinary just behaviour does not matter to Plato.",
+        "Plato meant the Republic as a story, so a gap in the argument does no harm."
       ],
       "e": "Greed and ambition drive most crimes, and a reason-ruled soul keeps them in check.",
       "target": "Defenders reply that a person ruled by reason would have no motive for most ordinary crimes"
@@ -2478,8 +2577,9 @@ const COURSE_BANK = {
       "q": "What did answering a question about how to live lead Plato to offer?",
       "options": [
         "Theories of the mind, the state and knowledge",
-        "A new religion",
-        "A history of Athens"
+        "A new religion to replace the gods of Athens",
+        "A history of the war between Athens and Sparta",
+        "A list of laws for Athens to adopt"
       ],
       "e": "The Republic grows from ethics into psychology, politics and epistemology.",
       "target": "he found himself offering a theory of the mind, a theory of the state and, in the books that follow, a theory of knowledge"
@@ -2491,8 +2591,9 @@ const COURSE_BANK = {
       "q": "What do the prisoners in the cave see?",
       "options": [
         "Shadows of carried objects cast on the wall in front of them",
-        "The fire behind them",
-        "The sun reflected in water"
+        "The fire burning behind them",
+        "The sun reflected in water",
+        "The objects themselves, carried past in front of them"
       ],
       "e": "Chained facing the wall, they see only shadows of things carried along the low wall behind them.",
       "target": "The prisoners see only the shadows these things cast on the wall in front of them."
@@ -2502,8 +2603,9 @@ const COURSE_BANK = {
       "q": "What earns a prisoner honour inside the cave?",
       "options": [
         "Predicting which shadow will come next",
-        "Escaping the chains",
-        "Building the best statues"
+        "Escaping the chains and climbing out",
+        "Carving the best statues for others to carry",
+        "Persuading the others to stay in their chains"
       ],
       "e": "In a world of shadows, expertise means skill at forecasting shadows.",
       "target": "give prizes to whoever is best at predicting which shadow will come next"
@@ -2514,7 +2616,8 @@ const COURSE_BANK = {
       "options": [
         "The shadows he knew were clearer than the real objects.",
         "He has finally found the truth.",
-        "The fire is the sun."
+        "He is glad to be free and wants to climb higher at once.",
+        "The objects are real and the shadows were only their images."
       ],
       "e": "Pain and confusion make the familiar shadows seem more real than what produces them.",
       "target": "he thinks the shadows he knew were clearer"
@@ -2525,7 +2628,8 @@ const COURSE_BANK = {
       "options": [
         "The sun",
         "The fire in the cave",
-        "His own reflection"
+        "His own reflection",
+        "The stars at night"
       ],
       "e": "His eyes adjust in stages, ending with the sun, which governs everything visible.",
       "target": "and finally at the sun"
@@ -2536,7 +2640,8 @@ const COURSE_BANK = {
       "options": [
         "The single unchanging thing that many examples share, grasped by thought",
         "A physical shape that can be measured",
-        "The appearance of something from a given angle"
+        "The appearance of something from a given angle",
+        "An idea in a person’s mind, built up from the many examples they have seen"
       ],
       "e": "Beauty itself is what all beautiful things participate in.",
       "target": "They are unchanging and perfect, and they can only be grasped by thought."
@@ -2546,8 +2651,9 @@ const COURSE_BANK = {
       "q": "How does the theory of Forms connect to the Euthyphro?",
       "options": [
         "Socrates’ request for what all pious acts share was a request for a Form.",
-        "Euthyphro invented the theory.",
-        "The Euthyphro rejects Forms entirely."
+        "Euthyphro is the first to state the theory of Forms.",
+        "The Euthyphro rejects the Forms entirely.",
+        "The Euthyphro shows that piety has no Form, since it could not be defined."
       ],
       "e": "The Socratic search for definitions becomes a claim about what exists.",
       "target": "he was asking about what Plato now calls a Form"
@@ -2557,8 +2663,9 @@ const COURSE_BANK = {
       "q": "In Book V, what are knowledge and opinion about?",
       "options": [
         "Knowledge is of what fully is; opinion is of the changing world of the senses.",
-        "Both are about the same things, with different confidence.",
-        "Knowledge is about the senses; opinion is about Forms."
+        "Both are about the same things, held with different degrees of confidence.",
+        "Knowledge is of the senses; opinion is of the Forms.",
+        "Knowledge is opinion that has been tested and found true."
       ],
       "e": "Plato ties the difference between knowledge and opinion to a difference in their objects.",
       "target": "Opinion deals with the changing, uncertain world the senses report."
@@ -2568,8 +2675,9 @@ const COURSE_BANK = {
       "q": "Why does Socrates compare the lover of sights who denies beauty itself to a dreamer?",
       "options": [
         "He takes a likeness for the thing it resembles.",
-        "He sleeps too much.",
-        "He cannot remember what he saw."
+        "He sleeps through the day and misses the sights.",
+        "He cannot remember what he saw.",
+        "He enjoys beautiful things without being able to describe them."
       ],
       "e": "A dreamer mistakes images for reality, as the lover of sights mistakes beautiful things for beauty.",
       "target": "taking a likeness for the thing it resembles"
@@ -2579,8 +2687,9 @@ const COURSE_BANK = {
       "q": "What point does Socrates make with equal sticks in the Phaedo?",
       "options": [
         "Sticks can look both equal and unequal; equality itself never is unequal.",
-        "Sticks are never really equal.",
-        "Equality can be seen with the eyes."
+        "Sticks are never really equal, so we have no idea of equality.",
+        "Equality can be seen with the eyes if you measure carefully.",
+        "Equality is only a name for sticks that happen to match."
       ],
       "e": "Since physical equals fall short, our judgment must rely on a standard we never saw.",
       "target": "Equality itself is never unequal."
@@ -2590,8 +2699,9 @@ const COURSE_BANK = {
       "q": "What does “compresence of opposites” mean?",
       "options": [
         "Sensible things combine a quality with its opposite.",
-        "Opposites cannot exist together.",
-        "Every Form has an opposite Form."
+        "Opposites can never exist together in one thing.",
+        "Every Form has an opposite Form.",
+        "Forms and sensible things are present in the same place."
       ],
       "e": "A beautiful thing also appears ugly in some respect; a double is also a half.",
       "target": "sensible things combine a quality with its opposite"
@@ -2602,7 +2712,8 @@ const COURSE_BANK = {
       "options": [
         "It shows we already grasp the standard they fall short of.",
         "It proves the senses are always wrong.",
-        "It shows that beauty is a matter of opinion."
+        "It shows that beauty is a matter of opinion.",
+        "It shows that perfect examples must exist somewhere in the world."
       ],
       "e": "To see that something falls short, you need some grasp of what it falls short of.",
       "target": "our minds already have some grasp of the standard they fall short of"
@@ -2612,8 +2723,9 @@ const COURSE_BANK = {
       "q": "A melody lovely at a wedding is grotesque at a funeral. What does this example illustrate?",
       "options": [
         "A beautiful thing can also appear ugly.",
-        "Music has no beauty at all.",
-        "Weddings are better than funerals."
+        "Music has no beauty of its own.",
+        "Weddings are happier occasions than funerals.",
+        "Beauty depends entirely on the listener’s mood."
       ],
       "e": "Context shows that the melody does not have beauty purely and always.",
       "target": "a melody that is lovely at a wedding is grotesque at a funeral"
@@ -2624,7 +2736,8 @@ const COURSE_BANK = {
       "options": [
         "Makes them knowable and is the source of their being",
         "Makes them visible to the eyes",
-        "Makes them change over time"
+        "Makes them depend on the minds that know them",
+        "Copies them into the world of the senses"
       ],
       "e": "As the sun gives light and growth, the good gives knowability and being.",
       "target": "it makes them knowable, and it is the source of their being"
@@ -2635,7 +2748,8 @@ const COURSE_BANK = {
       "options": [
         "The objects of mathematics",
         "The Forms",
-        "Shadows and reflections"
+        "Shadows and reflections",
+        "The Form of the good"
       ],
       "e": "Above physical things come mathematical objects, then the Forms at the top.",
       "target": "Above those are the objects of mathematics"
@@ -2645,8 +2759,9 @@ const COURSE_BANK = {
       "q": "How does dialectic differ from mathematical reasoning on the line?",
       "options": [
         "It questions every assumption until it reaches a first principle.",
-        "It relies on diagrams.",
-        "It starts from assumptions it never questions."
+        "It relies on drawn diagrams to make its proofs visible.",
+        "It starts from assumptions it never questions.",
+        "It works from images of the Forms."
       ],
       "e": "Mathematics reasons from unquestioned assumptions; dialectic examines them.",
       "target": "which dialectic reaches by questioning every assumption until it arrives at a first principle"
@@ -2656,8 +2771,9 @@ const COURSE_BANK = {
       "q": "What does the cave teach about education?",
       "options": [
         "Teaching turns the soul around toward what is real.",
-        "Teaching places sight into blind eyes.",
-        "Teaching is memorizing what experts say."
+        "Teaching puts sight into eyes that were blind.",
+        "Teaching is memorizing what experts say.",
+        "Teaching frees the soul by training the body."
       ],
       "e": "The power to learn is already there; education changes its direction.",
       "target": "Teaching is the art of turning the whole soul around"
@@ -2668,7 +2784,8 @@ const COURSE_BANK = {
       "options": [
         "Images",
         "Forms",
-        "Mathematical objects"
+        "Mathematical objects",
+        "Physical things"
       ],
       "e": "Shadows correspond to the lowest section of the line.",
       "target": "The shadows on the wall are images"
@@ -2679,7 +2796,8 @@ const COURSE_BANK = {
       "options": [
         "His eyes, used to daylight, cannot see in the dark.",
         "He has forgotten what shadows are.",
-        "The other prisoners cheat."
+        "The other prisoners cheat to keep him from winning.",
+        "He no longer cares about shadows, so he does not try."
       ],
       "e": "Coming back down takes time to adjust, and the prisoners mistake this for ruined sight.",
       "target": "His eyes, used to daylight, cannot see in the dark"
@@ -2690,7 +2808,8 @@ const COURSE_BANK = {
       "options": [
         "Socrates",
         "Thales",
-        "Thrasymachus"
+        "Thrasymachus",
+        "Euthyphro"
       ],
       "e": "Socrates was executed for questioning his fellow citizens.",
       "target": "Plato’s readers knew who had been put to death for questioning his fellow citizens."
@@ -2700,8 +2819,9 @@ const COURSE_BANK = {
       "q": "What was Aristotle’s main objection to the Forms?",
       "options": [
         "If beauty exists apart from beautiful things, it cannot make them beautiful.",
-        "There are too few Forms.",
-        "The Forms are visible."
+        "There are too few Forms to explain the variety of things in the world.",
+        "Forms are only thoughts in a mind, so nothing could take part in them.",
+        "Only the Form of the good is real; the other Forms are images of it."
       ],
       "e": "Aristotle looked for explanation inside things themselves.",
       "target": "if beauty exists apart from beautiful things, it cannot be what makes them beautiful"
@@ -2714,7 +2834,8 @@ const COURSE_BANK = {
       "options": [
         "Plato’s Academy",
         "The Lyceum",
-        "The court of Macedon"
+        "The court of Macedon",
+        "The school at Miletus"
       ],
       "e": "He joined the Academy at seventeen and stayed until Plato died.",
       "target": "At seventeen he went to Athens to study at Plato’s Academy and stayed for twenty years"
@@ -2724,8 +2845,9 @@ const COURSE_BANK = {
       "q": "Why were Aristotle’s followers called Peripatetics?",
       "options": [
         "He was said to teach while walking up and down.",
-        "They travelled from city to city.",
-        "They studied the planets."
+        "They travelled from city to city to teach.",
+        "They studied the paths of the planets.",
+        "They refused to settle in Athens after Plato died."
       ],
       "e": "Peripatetic means walking about, after his habit of teaching on the move.",
       "target": "He is said to have taught while walking up and down its covered walkway"
@@ -2736,7 +2858,8 @@ const COURSE_BANK = {
       "options": [
         "The study of living things",
         "Poetry and myth",
-        "Astrology"
+        "Astrology and the stars",
+        "The law courts of Athens"
       ],
       "e": "His years of observing animals shaped how he thought about explanation.",
       "target": "Aristotle’s thinking about explanation was shaped just as much by the study of living things."
@@ -2746,8 +2869,9 @@ const COURSE_BANK = {
       "q": "Where does Aristotle locate a thing’s nature?",
       "options": [
         "Inside the thing, in its own form and capacities",
-        "In a separate Form",
-        "In the mind of the observer"
+        "In a separate Form outside the world of the senses",
+        "In the mind of the observer",
+        "In the matter the thing is made of"
       ],
       "e": "He keeps Plato’s question and moves the answer into things themselves.",
       "target": "For Aristotle, it lies inside the thing, in its own form and its own capacities."
@@ -2756,9 +2880,10 @@ const COURSE_BANK = {
       "s": 1,
       "q": "Why do some scholars speak of Aristotle’s four becauses?",
       "options": [
-        "Aitia means the reason or explanation for something, wider than one event pushing another.",
-        "Aristotle wrote in English.",
-        "He had four different words for cause."
+        "Aitia means any reason or explanation, a wider idea than one event pushing another.",
+        "Aristotle wrote four separate books, one on each cause.",
+        "He had four different Greek words for cause.",
+        "The Greek word for cause had already been used up by doctors, so Aristotle needed four new ones."
       ],
       "e": "English “cause” is narrower than aitia.",
       "target": "Aristotle’s word for a cause is aitia, which means roughly the reason or explanation for something."
@@ -2769,7 +2894,8 @@ const COURSE_BANK = {
       "options": [
         "Material",
         "Formal",
-        "Final"
+        "Final",
+        "Efficient"
       ],
       "e": "The material cause is what the thing is made from.",
       "target": "that is the material cause, what it is made from"
@@ -2780,7 +2906,8 @@ const COURSE_BANK = {
       "options": [
         "Efficient",
         "Material",
-        "Formal"
+        "Formal",
+        "Final"
       ],
       "e": "The efficient cause is the source of the change that produced the thing.",
       "target": "a sculptor made it: that is the efficient cause"
@@ -2791,7 +2918,8 @@ const COURSE_BANK = {
       "options": [
         "Final",
         "Efficient",
-        "Material"
+        "Material",
+        "Formal"
       ],
       "e": "The final cause is that for the sake of which something is done.",
       "target": "The final cause of someone’s walking after dinner is health"
@@ -2802,7 +2930,8 @@ const COURSE_BANK = {
       "options": [
         "A ratio of two to one",
         "The string that vibrates",
-        "The musician who plays it"
+        "The musician who plays it",
+        "The pleasure it gives the listener"
       ],
       "e": "The formal cause says what the thing is; an octave is a two-to-one ratio.",
       "target": "The formal cause of an octave is a ratio of two to one."
@@ -2812,8 +2941,9 @@ const COURSE_BANK = {
       "q": "Why, for Aristotle, did the Milesians leave so much unexplained?",
       "options": [
         "They looked almost entirely at material causes.",
-        "They ignored the material cause.",
-        "They used too many causes."
+        "They ignored material causes altogether.",
+        "They used too many causes at once.",
+        "They looked only at purposes and ignored matter."
       ],
       "e": "Naming what things are made of leaves form, origin and purpose unexplained.",
       "target": "The Milesians looked almost entirely at material causes"
@@ -2823,8 +2953,9 @@ const COURSE_BANK = {
       "q": "What distinguishes a natural thing from a made thing?",
       "options": [
         "It has within itself a source of change and rest.",
-        "It is older.",
-        "It cannot be destroyed."
+        "It is older than anything made.",
+        "It cannot be destroyed.",
+        "It is made of the four elements, and made things are not."
       ],
       "e": "An acorn grows by its own nature; a bed must be made by a carpenter.",
       "target": "A natural thing has within itself a source of change and of rest."
@@ -2834,8 +2965,9 @@ const COURSE_BANK = {
       "q": "What does Aristotle conclude from the buried bed?",
       "options": [
         "What reproduces itself is the form, so form has the stronger claim to be a thing’s nature.",
-        "Matter is all there is to a thing’s nature.",
-        "Beds are a kind of living thing."
+        "Matter is all there is to a thing’s nature, since what sprouts from the bed is wood.",
+        "Beds are a kind of living thing.",
+        "Made things have natures of their own, like living things."
       ],
       "e": "Antiphon used the example for matter; Aristotle points out that human comes from human, while bed never comes from bed.",
       "target": "So form has the stronger claim to be a thing’s nature"
@@ -2846,7 +2978,8 @@ const COURSE_BANK = {
       "options": [
         "The material cause",
         "The formal cause",
-        "The final cause"
+        "The final cause",
+        "The efficient cause"
       ],
       "e": "Form, goal and origin tend to coincide in living things; matter stays distinct.",
       "target": "Only the material cause stays separate."
@@ -2857,7 +2990,8 @@ const COURSE_BANK = {
       "options": [
         "Change starts from something that was potentially what it becomes.",
         "Change comes from sheer nothing.",
-        "Change is an illusion of the senses."
+        "Change is an illusion of the senses.",
+        "Change is the rearrangement of tiny unchanging atoms in empty space."
       ],
       "e": "An acorn is potentially an oak, which is quite different from being nothing.",
       "target": "Each change starts from something that already had the capacity for it."
@@ -2867,8 +3001,9 @@ const COURSE_BANK = {
       "q": "A trained musician is asleep. In what sense is she a musician?",
       "options": [
         "Potentially",
-        "Actually",
-        "Not at all"
+        "Fully, in the same way as when she is playing",
+        "Not at all",
+        "In name only"
       ],
       "e": "She has the capacity; playing is its exercise.",
       "target": "A trained musician asleep is a musician potentially; playing, she is one actually."
@@ -2879,7 +3014,8 @@ const COURSE_BANK = {
       "options": [
         "Matter is the capacity; form is its realization.",
         "Form is the capacity; matter is its realization.",
-        "They are unrelated ideas."
+        "Matter is the thing’s purpose; form is what it is made of.",
+        "Matter and form are both capacities, realized only by an efficient cause."
       ],
       "e": "Bronze is potentially a statue; the shaped bronze is actually one.",
       "target": "Matter is the capacity; form is its realization."
@@ -2890,7 +3026,8 @@ const COURSE_BANK = {
       "options": [
         "A capacity is defined by what it is a capacity for.",
         "Things always exist before their capacities.",
-        "Actual things are larger."
+        "Actual things are larger than potential ones.",
+        "Definitions must start from what can be seen, and capacities cannot be seen."
       ],
       "e": "You understand an acorn only when you know what an oak is.",
       "target": "a capacity is defined by what it is a capacity for"
@@ -2900,8 +3037,9 @@ const COURSE_BANK = {
       "q": "What objection to final causes does Aristotle consider in Physics II.8?",
       "options": [
         "Useful results, like rain helping crops, might be mere coincidence.",
-        "There are only three causes.",
-        "Plants have no purposes because they lack souls."
+        "Rain falls in order to make the crops grow.",
+        "Final causes are only formal causes under another name.",
+        "Living things are too complicated to have come about at all."
       ],
       "e": "The objector says rain falls because vapour cools, and any benefit is accidental.",
       "target": "If rain happens to help the crops, that is a coincidence."
@@ -2911,8 +3049,9 @@ const COURSE_BANK = {
       "q": "Why does Aristotle think chance cannot explain how teeth are shaped?",
       "options": [
         "Chance explains rare events; teeth come out suited to their work always or for the most part.",
-        "Teeth are too small to be shaped by chance.",
-        "Chance does not exist."
+        "Teeth are shaped by the animal’s own chewing as it grows.",
+        "Chance does not exist at all, since every single event has a cause that makes it happen of necessity.",
+        "Teeth that grew wrongly would have been noticed and corrected."
       ],
       "e": "Regularity calls for an explanation of its own.",
       "target": "Chance, he says, explains what happens rarely."
@@ -2922,8 +3061,9 @@ const COURSE_BANK = {
       "q": "What did Darwin’s natural selection offer that bears on Aristotle’s debate?",
       "options": [
         "A way for organs to suit their work without a purpose behind them",
-        "Proof that Aristotle was right about everything",
-        "A list of the four causes"
+        "Proof that Aristotle was right that a purpose stands behind every organ",
+        "Proof that organs have no functions at all",
+        "Proof that living things never change their form"
       ],
       "e": "Natural selection explains fit between organ and function by survival, a version of the view Aristotle rejected.",
       "target": "Natural selection accounts for how organs come to suit their work without any purpose behind them."
@@ -2936,7 +3076,8 @@ const COURSE_BANK = {
       "options": [
         "Some good",
         "Pleasure",
-        "Wealth"
+        "Wealth",
+        "Honour"
       ],
       "e": "Medicine aims at health, shipbuilding at ships, and so on.",
       "target": "Every craft, every inquiry and every action seems to aim at some good."
@@ -2946,8 +3087,9 @@ const COURSE_BANK = {
       "q": "Why is eudaimonia better translated as flourishing than as a happy feeling?",
       "options": [
         "It describes how a whole life goes.",
-        "It only applies to gods.",
-        "It means being wealthy."
+        "It applies only to the gods, who never suffer misfortune.",
+        "It means being wealthy.",
+        "It names the pleasure of doing what you want."
       ],
       "e": "A feeling comes and goes; eudaimonia is a property of a life.",
       "target": "Eudaimonia describes how a whole life goes."
@@ -2956,9 +3098,10 @@ const COURSE_BANK = {
       "s": 0,
       "q": "Why does Aristotle reject honour as the highest good?",
       "options": [
-        "It depends on others, and we want honour for being good, so goodness is deeper.",
-        "Honour is always undeserved.",
-        "Only kings can be honoured."
+        "It depends on others, and we seek it for being good, so goodness is deeper.",
+        "Honour goes to the wealthy, and wealth is only a means.",
+        "Honour lasts only as long as the honoured person lives.",
+        "Honour is a kind of pleasure, and Aristotle has already shown that no pleasure can be the highest good."
       ],
       "e": "Seeking honour for goodness shows that goodness is the more basic aim.",
       "target": "Honour depends on other people’s opinions, and we want to be honoured for being good, so goodness must be the deeper aim."
@@ -2969,7 +3112,8 @@ const COURSE_BANK = {
       "options": [
         "The capacity to live by reason",
         "The capacity for growth",
-        "The capacity for perception"
+        "The capacity for perception",
+        "The capacity to feel pleasure and pain"
       ],
       "e": "Plants share growth and animals share perception; reason is what is distinctively human.",
       "target": "What is distinctive of human beings is the capacity to live by reason."
@@ -2979,8 +3123,9 @@ const COURSE_BANK = {
       "q": "What does the Greek word aretē mean?",
       "options": [
         "Excellence of any kind",
-        "Obedience to the gods",
-        "Strength of the body"
+        "Obedience to the city’s laws and customs",
+        "Strict obedience to one’s parents",
+        "Moral goodness only, with no link to skill or craft"
       ],
       "e": "A sharp knife has the aretē of a knife; human virtue is human excellence.",
       "target": "The Greek word for virtue, aretē, means excellence of any kind"
@@ -2990,8 +3135,9 @@ const COURSE_BANK = {
       "q": "What does “one swallow does not make a summer” mean in Aristotle’s argument?",
       "options": [
         "Living well has to be judged over a complete life.",
-        "Birds cannot be happy.",
-        "Summer is the happiest season."
+        "Happiness comes and goes like the seasons, so no life is happy for long.",
+        "Living well depends more on luck than on virtue.",
+        "One good action is enough to show a person’s character."
       ],
       "e": "One good day does not make a person happy.",
       "target": "One swallow does not make a summer, he says, and one good day does not make a person happy."
@@ -3001,8 +3147,9 @@ const COURSE_BANK = {
       "q": "What does the example of King Priam show?",
       "options": [
         "Terrible misfortune can ruin a good person’s happiness.",
-        "Kings cannot be virtuous.",
-        "Wealth guarantees happiness."
+        "External goods are worthless to a virtuous person.",
+        "Priam’s fall shows he was never truly virtuous.",
+        "A good person stays happy whatever misfortune strikes."
       ],
       "e": "Living well needs some external goods, and disaster can take them away.",
       "target": "terrible misfortune, like the disasters that fell on old King Priam of Troy, can ruin a good person’s happiness"
@@ -3013,7 +3160,8 @@ const COURSE_BANK = {
       "options": [
         "By habit, through practice",
         "By birth",
-        "By reading philosophy"
+        "By understanding what virtue is",
+        "By being taught the rules"
       ],
       "e": "We are born able to acquire virtues, and practice completes them.",
       "target": "Book II asks how virtue of character is acquired, and the answer is habit."
@@ -3023,8 +3171,9 @@ const COURSE_BANK = {
       "q": "Why does Aristotle mention throwing a stone ten thousand times?",
       "options": [
         "To show that nothing can be trained against its nature",
-        "To show that practice always works",
-        "To praise athletes"
+        "To show that practice always works in the end",
+        "To praise the patience of athletes",
+        "To show that virtues are as fixed as a stone’s nature"
       ],
       "e": "The stone never learns to rise; the virtues are not like that.",
       "target": "you could throw it up ten thousand times without teaching it to rise"
@@ -3035,7 +3184,8 @@ const COURSE_BANK = {
       "options": [
         "We had the senses before using them; virtues come from doing the acts.",
         "The senses come from practice too.",
-        "Virtues are present at birth."
+        "Virtues are present at birth, as the senses are.",
+        "Senses can be lost, but a virtue once gained can never be lost again."
       ],
       "e": "Sight came before any looking; justice comes from acting justly.",
       "target": "We had sight before we ever used it; we did not get it by looking."
@@ -3045,8 +3195,9 @@ const COURSE_BANK = {
       "q": "Why would nobody need a teacher if practice could not go wrong?",
       "options": [
         "Building badly makes bad builders, and teachers prevent that.",
-        "Because everyone builds well by nature",
-        "Because teachers only explain theory"
+        "Everyone builds well by nature.",
+        "Teachers only explain theory.",
+        "Practice is useless without a written book of rules to follow."
       ],
       "e": "Practice shapes you either way, so it matters how you practise.",
       "target": "If building makes builders, building badly makes bad builders, and if there were no such risk, nobody would need a teacher."
@@ -3057,7 +3208,8 @@ const COURSE_BANK = {
       "options": [
         "Self-indulgent",
         "Moderate",
-        "Fully virtuous"
+        "Fully virtuous",
+        "Courageous"
       ],
       "e": "Resenting the loss shows the appetite still has its way; the moderate person is glad to give the pleasure up.",
       "target": "someone who gives it up and resents it is, Aristotle says, self-indulgent"
@@ -3067,8 +3219,9 @@ const COURSE_BANK = {
       "q": "Courage is a mean between which two vices?",
       "options": [
         "Cowardice and rashness",
-        "Anger and calm",
-        "Pride and humility"
+        "Stinginess and extravagance",
+        "Irascibility and slavishness",
+        "Fear and hope"
       ],
       "e": "Cowardice is too much fear; rashness is too much confidence.",
       "target": "Courage lies between cowardice, too much fear, and rashness, too much confidence."
@@ -3078,8 +3231,9 @@ const COURSE_BANK = {
       "q": "What does the example of Milo the wrestler show?",
       "options": [
         "The mean depends on the person and the situation.",
-        "Everyone should eat six pounds of food.",
-        "Athletes need no virtue."
+        "Everyone should eat as much as Milo does.",
+        "Athletes have no need of virtue.",
+        "The mean is the exact middle between too much and too little."
       ],
       "e": "The right amount for Milo is different from the right amount for a beginner.",
       "target": "The right amount depends on the person and the situation."
@@ -3089,8 +3243,9 @@ const COURSE_BANK = {
       "q": "Does the doctrine of the mean tell us always to feel things moderately?",
       "options": [
         "No: sometimes great anger or great fear is right.",
-        "Yes, always halfway between extremes.",
-        "Yes, except in war."
+        "Yes: always halfway between the extremes.",
+        "Yes, except in times of war.",
+        "No: virtue means feeling nothing at all."
       ],
       "e": "The mean is the right response for the situation, which may be intense.",
       "target": "Sometimes the right response is great anger, or great fear."
@@ -3100,8 +3255,9 @@ const COURSE_BANK = {
       "q": "Which actions have no mean, according to Aristotle?",
       "options": [
         "Actions wrong in themselves, like murder and theft",
-        "All actions involving pleasure",
-        "Actions done in anger"
+        "All actions that involve bodily pleasure, such as eating and drinking",
+        "Actions done in anger",
+        "Actions that only the young perform"
       ],
       "e": "There is no right amount or right time for such acts.",
       "target": "There is no right amount of murder or theft, no right time for adultery."
@@ -3112,7 +3268,8 @@ const COURSE_BANK = {
       "options": [
         "As precise as the subject allows, which is less than mathematics",
         "Exactly as precise as mathematics",
-        "Not precise at all"
+        "Only as precise as each person’s feelings about a case",
+        "Precise enough to give a definite rule that settles every case in advance"
       ],
       "e": "An educated person expects only the precision the subject admits.",
       "target": "an educated person looks for only as much precision as the subject allows"
@@ -3122,8 +3279,9 @@ const COURSE_BANK = {
       "q": "What is phronēsis?",
       "options": [
         "Practical wisdom: seeing what a situation calls for and acting on it",
-        "Knowledge of the stars",
-        "A virtue of the body"
+        "A virtue of character acquired by habit alone",
+        "Cleverness that serves whatever ends you happen to have",
+        "Theoretical wisdom: knowledge of the unchanging first principles of nature and the heavens"
       ],
       "e": "Practical wisdom fills the gap that rules leave.",
       "target": "the ability to see what a particular situation calls for and to act on it"
@@ -3133,8 +3291,9 @@ const COURSE_BANK = {
       "q": "Why can the young be brilliant at mathematics but lack practical wisdom?",
       "options": [
         "Practical wisdom comes from experience.",
-        "Mathematics is easier than ethics.",
-        "The young have no habits."
+        "Mathematics is easier than ethics, so it can be mastered faster.",
+        "The young have no habits.",
+        "The young have not yet read enough ethics."
       ],
       "e": "Judgment about how to live grows from experience of particular cases.",
       "target": "Practical wisdom comes from experience"
@@ -3145,7 +3304,8 @@ const COURSE_BANK = {
       "options": [
         "Mere cunning",
         "Practical wisdom",
-        "Courage"
+        "Courage",
+        "Self-indulgence"
       ],
       "e": "Without good ends, cleverness serves whatever ends you happen to have.",
       "target": "Aristotle calls it mere cunning"
@@ -3158,7 +3318,8 @@ const COURSE_BANK = {
       "options": [
         "Women and slaves were reported among its members.",
         "Only citizens of Samos could join.",
-        "Members had to be wealthy."
+        "Members had to give all their property to the school.",
+        "Only those who had first studied with Plato could join."
       ],
       "e": "Almost no other ancient school admitted women and slaves.",
       "target": "ancient sources report that women and slaves were among them"
@@ -3168,8 +3329,9 @@ const COURSE_BANK = {
       "q": "Why does Epicurus ask a friend for a little pot of cheese?",
       "options": [
         "So he can have a feast whenever he likes",
-        "To sell it in the market",
-        "To offer it to the gods"
+        "To sell it in the market to pay for the Garden",
+        "To offer it to the gods at a festival",
+        "To share it with the slaves who worked in the Garden"
       ],
       "e": "For someone used to bread and water, a little cheese is a feast.",
       "target": "so that he can have a feast whenever he likes"
@@ -3180,7 +3342,8 @@ const COURSE_BANK = {
       "options": [
         "Feasting and orgies",
         "Mathematics and astronomy",
-        "Fasting and prayer"
+        "Fasting and prayer",
+        "Avoiding all bodily pleasure"
       ],
       "e": "The real Garden was frugal; the rumours survive in the word epicure.",
       "target": "his enemies took that to mean feasting and orgies"
@@ -3191,7 +3354,8 @@ const COURSE_BANK = {
       "options": [
         "Diogenes Laertius, who copied three letters and the Principal Doctrines",
         "The complete On Nature in thirty-seven books",
-        "Plato’s dialogues"
+        "Plato’s dialogues, in which Epicurus appears",
+        "Lucretius’ Latin poem, which quotes all of Epicurus’ letters word for word"
       ],
       "e": "Nearly all of Epicurus’ writing is lost; Diogenes Laertius preserved key texts.",
       "target": "Most of what we read today comes from one ancient biographer, Diogenes Laertius"
@@ -3201,8 +3365,9 @@ const COURSE_BANK = {
       "q": "Why does Lucretius compare his poem to honey on the rim of a cup?",
       "options": [
         "Poetry makes a bitter teaching easier to take.",
-        "He was a beekeeper.",
-        "Epicurus loved sweet food."
+        "He kept bees in a garden of his own.",
+        "Epicurus loved sweet food.",
+        "Pleasure is the only good, and honey is the sweetest pleasure there is."
       ],
       "e": "Doctors smeared honey so children would drink bitter medicine.",
       "target": "Lucretius says he sweetens the medicine with poetry"
@@ -3212,8 +3377,9 @@ const COURSE_BANK = {
       "q": "Which item belongs to the Epicurean fourfold cure?",
       "options": [
         "Death is nothing to worry about.",
-        "Pain is the highest good.",
-        "The gods reward the virtuous."
+        "Death ends every good, and so it is right to fear it.",
+        "The gods watch over us and punish the wicked.",
+        "The good is hard to get but worth the effort."
       ],
       "e": "The cure: the gods are nothing to fear, death nothing to worry about, the good easy to get, the terrible easy to endure.",
       "target": "death is nothing to worry about"
@@ -3224,7 +3390,8 @@ const COURSE_BANK = {
       "options": [
         "The absence of pain in the body and disturbance in the mind",
         "The most intense sensations available",
-        "Wealth and fame"
+        "Whatever a person happens to want at the moment",
+        "Any pleasure at all, as long as you can afford it"
       ],
       "e": "The highest pleasure is a settled state, which luxuries only vary.",
       "target": "the absence of pain in the body and of disturbance in the mind"
@@ -3234,8 +3401,9 @@ const COURSE_BANK = {
       "q": "What is ataraxia?",
       "options": [
         "Freedom from mental disturbance",
-        "A kind of atom",
-        "The pleasure of eating"
+        "A kind of atom that cannot be divided",
+        "The pleasure of eating well",
+        "Freedom from all bodily desire"
       ],
       "e": "Ataraxia is the untroubled mind Epicurus aimed at.",
       "target": "His word for an untroubled mind is ataraxia, freedom from disturbance."
@@ -3246,7 +3414,8 @@ const COURSE_BANK = {
       "options": [
         "The desire for fame",
         "The desire for food",
-        "The desire for shelter"
+        "The desire for shelter",
+        "The desire for friendship"
       ],
       "e": "Empty desires come from false beliefs about what we need to be safe and happy.",
       "target": "such as the belief that you need fame, power or endless wealth to be safe and happy"
@@ -3256,8 +3425,9 @@ const COURSE_BANK = {
       "q": "What is the key difference between natural and empty desires?",
       "options": [
         "Natural desires have a limit; empty ones never do.",
-        "Empty desires are always for food.",
-        "Natural desires are harder to satisfy."
+        "Empty desires are for things that harm the body.",
+        "Natural desires are harder to satisfy.",
+        "Natural desires come from the body; empty ones come from the gods."
       ],
       "e": "A meal satisfies hunger, but no amount of fame stops the desire for more.",
       "target": "Empty desires have no limit at all."
@@ -3267,8 +3437,9 @@ const COURSE_BANK = {
       "q": "Why does Epicurus think simple living leads to pleasure?",
       "options": [
         "It is cheap, easy to secure and leaves you free.",
-        "Suffering makes later pleasures sweeter.",
-        "The gods reward the poor."
+        "Suffering now makes later pleasures sweeter.",
+        "The gods reward those who live simply.",
+        "Simple food is healthier, and health is the highest good."
       ],
       "e": "Satisfying limited, natural desires is within reach for nearly everyone.",
       "target": "It costs little, it is easy to secure, and it leaves you free."
@@ -3278,8 +3449,9 @@ const COURSE_BANK = {
       "q": "What is the first premise of Epicurus’ argument about death?",
       "options": [
         "All good and bad lies in sensation.",
-        "The soul is immortal.",
-        "Death is painful."
+        "What we cannot feel can still be bad for us.",
+        "Death is painful.",
+        "The gods punish the wicked after death."
       ],
       "e": "If good and bad require sensation, the end of sensation cannot be bad.",
       "target": "All good and bad, he says, lies in sensation."
@@ -3289,8 +3461,9 @@ const COURSE_BANK = {
       "q": "“When we exist, death is not present, and when death is present, we no longer exist.” What follows?",
       "options": [
         "Death and the person it supposedly harms never meet.",
-        "Death is a great harm.",
-        "We should fear death more."
+        "Death is a great harm, but a brief one.",
+        "We should fear death more than we do.",
+        "We exist after death, but in a different form."
       ],
       "e": "There is no moment at which a subject exists to be harmed by death.",
       "target": "There is never a moment at which death and the person it supposedly harms are in the same place."
@@ -3300,8 +3473,9 @@ const COURSE_BANK = {
       "q": "Why does the Epicurean argument depend on atomism?",
       "options": [
         "The mind is made of atoms that scatter at death, leaving nothing to feel.",
-        "Atoms are immortal souls.",
-        "Atoms feel pain after death."
+        "The mind’s atoms leave the body and live on elsewhere, free of pain.",
+        "Atoms never change, so the person they make up never really dies.",
+        "Atoms are too small to be harmed, so the person they make up cannot be harmed either."
       ],
       "e": "Without an afterlife, there is nothing after death to fear.",
       "target": "When a person dies, the atoms of the mind scatter, and nothing is left to feel anything."
@@ -3311,8 +3485,9 @@ const COURSE_BANK = {
       "q": "What is Lucretius’ symmetry argument?",
       "options": [
         "The time after death mirrors the time before birth, which never troubled us.",
-        "Life and death are equally long.",
-        "We should fear birth as much as death."
+        "Life and death last equally long.",
+        "We should fear birth as much as death.",
+        "Every life has as much pleasure as pain, so it comes out even in the end."
       ],
       "e": "If the time before birth was nothing to you, so is the time after death.",
       "target": "The time after your death is a mirror of the time before your birth."
@@ -3322,8 +3497,9 @@ const COURSE_BANK = {
       "q": "Why does Lucretius mention the war between Carthage and Rome?",
       "options": [
         "It happened before you were born, and it could not touch you.",
-        "Lucretius fought in it.",
-        "It proves that death is painful."
+        "It shows that even great empires fall, so death comes to everything.",
+        "It proves that death is painful.",
+        "It shows how many people can die in a single war."
       ],
       "e": "Great events before your birth were nothing to you because you did not exist.",
       "target": "Nothing at all could reach you then, because you did not yet exist."
@@ -3333,8 +3509,9 @@ const COURSE_BANK = {
       "q": "What is Thomas Nagel’s objection to Epicurus?",
       "options": [
         "Death can harm by depriving a person of goods they would have had.",
-        "Death is painful to experience.",
-        "The soul survives death."
+        "Fearing death in advance is itself a harm.",
+        "Death is bad only for those who believe in an afterlife.",
+        "Death harms the people left behind, so it is bad even if it cannot harm the dead."
       ],
       "e": "A harm need not be felt, so loss of future goods can be bad for you.",
       "target": "death can be bad for a person by depriving them of the good things they would otherwise have had"
@@ -3345,7 +3522,8 @@ const COURSE_BANK = {
       "options": [
         "It is a harm you never feel.",
         "It shows friends are unreliable.",
-        "It proves the soul is immortal."
+        "It shows that a harm counts only once you find out about it.",
+        "It shows that reputation is the most important good a person has."
       ],
       "e": "If unfelt harms exist, death could be one of them.",
       "target": "you are wronged even if you never find out"
@@ -3355,8 +3533,9 @@ const COURSE_BANK = {
       "q": "What question do defenders of Epicurus press against the deprivation view?",
       "options": [
         "When exactly does the harm happen?",
-        "Who invented atoms?",
-        "Why do people grieve?"
+        "Is the time before birth really like the time after death?",
+        "Why do people grieve?",
+        "Is it ever reasonable to want to live for ever?"
       ],
       "e": "Before death nothing is lost yet; after death no one is left to lose it.",
       "target": "Defenders of Epicurus ask when exactly this harm happens."
@@ -3367,7 +3546,8 @@ const COURSE_BANK = {
       "options": [
         "The process of dying and grief for others",
         "The state of being dead",
-        "The time before birth"
+        "The claim that being dead cannot harm you",
+        "The fear of no longer existing"
       ],
       "e": "Both arguments concern being dead, and Epicurus aimed narrowly at the dread of not existing.",
       "target": "Neither addresses the process of dying, which can be painful, or grief for people we lose."
@@ -3380,7 +3560,8 @@ const COURSE_BANK = {
       "options": [
         "As private notes to himself while emperor, often on campaign",
         "As a public speech to the Senate",
-        "As a textbook for his students"
+        "As a history of his wars on the Danube",
+        "As letters to his son and heir, written to prepare him for ruling the empire"
       ],
       "e": "The notes were never meant for publication; their title means To Himself.",
       "target": "The notes were never meant for publication."
@@ -3391,7 +3572,8 @@ const COURSE_BANK = {
       "options": [
         "They do not know what is good and bad.",
         "They are naturally evil.",
-        "The gods punish them."
+        "The gods are punishing them.",
+        "They have been treated badly by others and are passing it on."
       ],
       "e": "Their faults come from ignorance, which is why Marcus treats them as kin.",
       "target": "They are like this because they do not know what is good and bad."
@@ -3402,7 +3584,8 @@ const COURSE_BANK = {
       "options": [
         "None of them can make him do wrong.",
         "He has guards to protect him.",
-        "He will avoid them all day."
+        "He has trained himself to feel nothing when people are rude.",
+        "He is emperor, so nobody dares to act against him."
       ],
       "e": "For a Stoic, the only real harm is doing wrong, which is up to Marcus alone.",
       "target": "none of them can harm me, since none of them can make me do wrong"
@@ -3412,8 +3595,9 @@ const COURSE_BANK = {
       "q": "What do feet, hands and eyelids illustrate in Marcus’s note?",
       "options": [
         "People are made to work together.",
-        "The body is more important than the mind.",
-        "Each person should work alone."
+        "The body matters more than the mind.",
+        "Each person should work alone.",
+        "Each part of the body has its own job and should keep to it."
       ],
       "e": "Turning away from others in irritation goes against our nature as cooperative beings.",
       "target": "We are made to work together, Marcus writes, like feet, hands, eyelids, or the upper and lower rows of teeth."
@@ -3423,8 +3607,9 @@ const COURSE_BANK = {
       "q": "Where does the name Stoic come from?",
       "options": [
         "The Painted Porch in Athens where Zeno taught",
-        "A Greek word for endurance",
-        "The founder’s family name"
+        "A Greek word meaning endurance of pain",
+        "The founder’s family name",
+        "The island where the school began"
       ],
       "e": "Zeno taught in the Stoa Poikile, a painted colonnade.",
       "target": "the Stoa Poikile or Painted Porch, and the school was named after it"
@@ -3434,8 +3619,9 @@ const COURSE_BANK = {
       "q": "How do we know Epictetus’ teaching?",
       "options": [
         "His student Arrian recorded his lectures.",
-        "From his own books",
-        "From Seneca’s letters"
+        "From the books he wrote in exile",
+        "From Seneca’s letters, which report his sayings",
+        "From Marcus Aurelius’ notes about him"
       ],
       "e": "Epictetus wrote nothing; Arrian produced the Discourses and Handbook.",
       "target": "His student Arrian recorded his lectures as the Discourses and condensed them into a short Handbook."
@@ -3446,7 +3632,8 @@ const COURSE_BANK = {
       "options": [
         "It located the good in what nobody can take from you.",
         "It taught that rank does not exist.",
-        "Both groups had the same education."
+        "It taught that a slave and an emperor have the same duties.",
+        "It promised that the gods favour slaves and emperors alike."
       ],
       "e": "If the good lies in your own choices, social position cannot touch it.",
       "target": "it located the good in the one thing nobody can take from you"
@@ -3457,7 +3644,8 @@ const COURSE_BANK = {
       "options": [
         "Our judgments",
         "Our reputations",
-        "Our bodies"
+        "Our bodies",
+        "Our possessions"
       ],
       "e": "Judgments, intentions, desires and aversions are our own doing.",
       "target": "Up to us are our judgments, our intentions, our desires and aversions"
@@ -3467,8 +3655,9 @@ const COURSE_BANK = {
       "q": "What happens if you set your heart on someone’s approval?",
       "options": [
         "You hand your happiness to whoever controls it.",
-        "You become free.",
-        "You gain a virtue."
+        "You learn to deserve the approval you want.",
+        "You become more useful to the people around you.",
+        "You learn to judge yourself as others do."
       ],
       "e": "Approval is outside your control, so your happiness becomes dependent on others.",
       "target": "you have handed your happiness to whoever controls it"
@@ -3479,7 +3668,8 @@ const COURSE_BANK = {
       "options": [
         "Their judgments about things",
         "Things themselves",
-        "The gods"
+        "The gods",
+        "Other people’s actions"
       ],
       "e": "Death is nothing terrible; the judgment that it is terrible is what upsets us.",
       "target": "What upsets people, he says, are their judgments about things."
@@ -3489,8 +3679,9 @@ const COURSE_BANK = {
       "q": "Why does Epictetus mention Socrates in discussing death?",
       "options": [
         "Socrates did not find death terrible, so death itself cannot be terrible.",
-        "Socrates feared death most of all.",
-        "Socrates taught Epictetus."
+        "Socrates died bravely, so a brave death is the best death.",
+        "Socrates was put to death unjustly, which shows death is an evil.",
+        "Socrates had proved in his last conversation that the soul survives death and is rewarded."
       ],
       "e": "If death were terrible in itself, Socrates would have found it so.",
       "target": "Socrates did not find it terrible"
@@ -3501,7 +3692,8 @@ const COURSE_BANK = {
       "options": [
         "Your own judgment that the abuse is an injury",
         "The other person’s words",
-        "Your bad luck"
+        "Your failure to avoid the person in time",
+        "The other person’s intention to hurt you"
       ],
       "e": "The insult is a sound; whether it wounds depends on your judgment.",
       "target": "remember that it is your own judgment that the abuse is an injury which has provoked you"
@@ -3511,8 +3703,9 @@ const COURSE_BANK = {
       "q": "What did the Stoics mean by living in agreement with nature?",
       "options": [
         "Living as a rational part of a rational whole",
-        "Living in the countryside",
-        "Following every natural impulse"
+        "Living as other animals do, by instinct",
+        "Following every natural impulse",
+        "Living without luxury or comfort of any kind"
       ],
       "e": "The universe is ordered by reason, which humans share.",
       "target": "living as a rational part of a rational whole"
@@ -3523,7 +3716,8 @@ const COURSE_BANK = {
       "options": [
         "As indifferents, some of them preferred",
         "As the highest goods",
-        "As evils"
+        "As evils",
+        "As goods, but lesser goods than virtue"
       ],
       "e": "Only virtue is good; health is preferred but makes no difference to living well.",
       "target": "Everything else, including health, wealth and even life itself, is indifferent"
@@ -3534,7 +3728,8 @@ const COURSE_BANK = {
       "options": [
         "A judgment: the mind’s assent to an impression",
         "A bodily reflex beyond control",
-        "A message from the gods"
+        "A disease of the body that reason cannot reach",
+        "A feeling that happens before any judgment"
       ],
       "e": "Fear, grief and rage are judgments that something terrible or wonderful is happening.",
       "target": "A violent emotion, such as fear, grief or rage, is a judgment"
@@ -3545,7 +3740,8 @@ const COURSE_BANK = {
       "options": [
         "An involuntary first jolt that comes before judgment",
         "A period of prayer",
-        "A long argument"
+        "A long argument with oneself",
+        "A moment of full anger for which nobody can be blamed"
       ],
       "e": "A start of alarm is involuntary; the emotion begins with the mind’s agreement.",
       "target": "Seneca allowed for an involuntary first jolt"
@@ -3556,7 +3752,8 @@ const COURSE_BANK = {
       "options": [
         "So that its death will not overturn you",
         "Because children are indifferent and unloved",
-        "To make the child behave"
+        "To make the child behave",
+        "So that you love the child less while it lives"
       ],
       "e": "Many readers find this cold; it is meant to keep love from becoming dependence on fortune.",
       "target": "so that its death will not overturn them"
@@ -3567,7 +3764,8 @@ const COURSE_BANK = {
       "options": [
         "Caring for others is part of acting well, which is up to us.",
         "Stoics owe others nothing.",
-        "Care is a preferred indifferent only."
+        "Care is only a preferred indifferent.",
+        "The law of the empire requires it of every citizen."
       ],
       "e": "Roles bring duties, and fulfilling them is virtue.",
       "target": "Caring for others is itself part of acting well, which is up to us."
@@ -3577,8 +3775,9 @@ const COURSE_BANK = {
       "q": "What makes all people kin, on the Stoic view?",
       "options": [
         "Every human being shares in reason.",
-        "All people descend from Zeno.",
-        "Everyone lives in the same empire."
+        "Everyone needs the same things to survive.",
+        "Everyone lives in the same empire.",
+        "Everyone feels the same emotions."
       ],
       "e": "Shared reason makes the whole world a single city.",
       "target": "every human being shares in reason, which makes all people kin"
@@ -3587,9 +3786,10 @@ const COURSE_BANK = {
       "s": 4,
       "q": "What does Cicero’s archer illustrate?",
       "options": [
-        "A Stoic does everything to achieve good outcomes and stakes happiness only on the effort.",
-        "Stoics should take up archery.",
-        "Outcomes are all that matter."
+        "A Stoic tries hard for good outcomes but stakes happiness only on the effort.",
+        "A Stoic should keep practising until success is certain.",
+        "Outcomes are all that matter.",
+        "A Stoic should not aim at any outcome at all, since outcomes are not up to us."
       ],
       "e": "The archer’s task is the effort; where the arrow lands depends partly on things outside his control.",
       "target": "The archer does everything in his power to hit the target, and that effort is his whole task"
@@ -3602,7 +3802,8 @@ const COURSE_BANK = {
       "options": [
         "The wind, which the grass bends under",
         "A sword that cuts down the wicked",
-        "A river that floods the fields"
+        "A father who punishes a disobedient son",
+        "Water that wears away the hardest rock"
       ],
       "e": "The people respond to the ruler’s example as grass bends in the wind.",
       "target": "The virtue of a ruler is like the wind, and the virtue of the common people like grass."
@@ -3613,7 +3814,8 @@ const COURSE_BANK = {
       "options": [
         "If the ruler desires good, the people will be good.",
         "He agreed, if the law allowed it.",
-        "He said to exile them."
+        "He said to exile them instead.",
+        "He said to punish them so that others would learn."
       ],
       "e": "Confucius rejects killing as a method of government and points to the ruler’s example.",
       "target": "If you desire good, the people will be good."
@@ -3623,8 +3825,9 @@ const COURSE_BANK = {
       "q": "How was the Analects composed?",
       "options": [
         "Students and their students collected his sayings after his death.",
-        "Confucius wrote it himself as a treatise.",
-        "A ruler of Lu commissioned it."
+        "Confucius wrote it himself, late in life, as a single treatise on government.",
+        "A ruler of Lu commissioned it.",
+        "Laozi recorded their conversations."
       ],
       "e": "The Analects is a collection gathered over several generations.",
       "target": "His students and their students collected his sayings and conversations into the Analects over several generations after his death."
@@ -3635,7 +3838,8 @@ const COURSE_BANK = {
       "options": [
         "They stay out of trouble but have no sense of shame.",
         "They become virtuous.",
-        "They rebel immediately."
+        "They come to feel shame and correct themselves.",
+        "They learn to love the laws that guide them."
       ],
       "e": "Punishment teaches avoidance, while virtue and ritual change what people want.",
       "target": "they will stay out of trouble but have no sense of shame"
@@ -3646,7 +3850,8 @@ const COURSE_BANK = {
       "options": [
         "Love people.",
         "Obey the ruler.",
-        "Perform every ritual."
+        "Perform every ritual.",
+        "Know yourself."
       ],
       "e": "Ren is humaneness, the full development of care for others.",
       "target": "Asked what ren is, Confucius once answered simply: love people."
@@ -3656,8 +3861,9 @@ const COURSE_BANK = {
       "q": "Which rule did Confucius offer as one to live by?",
       "options": [
         "Do not impose on others what you would not want for yourself.",
-        "Always repay harm with harm.",
-        "Follow your desires."
+        "Always repay harm with harm, so that others learn not to wrong you.",
+        "Follow your desires.",
+        "Repay harm with kindness."
       ],
       "e": "This rule resembles the golden rule.",
       "target": "do not impose on others what you would not want for yourself"
@@ -3667,8 +3873,9 @@ const COURSE_BANK = {
       "q": "What is li?",
       "options": [
         "Ritual propriety, the forms through which humaneness takes shape",
-        "A unit of distance",
-        "The name of Confucius’ state"
+        "Humaneness, the care a person feels for others",
+        "The respect a child owes its parents",
+        "Effortless action that follows the way without forcing anything"
       ],
       "e": "Li covers sacrifices, greetings, mourning and manners.",
       "target": "The second is li, ritual propriety."
@@ -3679,7 +3886,8 @@ const COURSE_BANK = {
       "options": [
         "It is worthless.",
         "It is still fully virtuous.",
-        "It is the highest form of li."
+        "It is the highest form of li.",
+        "It is better than none, since the form still trains the body."
       ],
       "e": "Ritual matters because it trains feeling; done emptily, it does nothing.",
       "target": "Empty ritual, performed without care, is worthless"
@@ -3689,8 +3897,9 @@ const COURSE_BANK = {
       "q": "How did Confucius change the meaning of junzi?",
       "options": [
         "From a matter of birth to a matter of character",
-        "From a ruler to a soldier",
-        "From a teacher to a student"
+        "From a matter of wealth to a matter of rank",
+        "From a sage to anyone who obeys the law",
+        "From a matter of character to a matter of birth"
       ],
       "e": "Junzi once meant a ruler’s son; Confucius made it an achievement open to anyone who learns.",
       "target": "Confucius made it a matter of character, open to anyone who learns."
@@ -3701,7 +3910,8 @@ const COURSE_BANK = {
       "options": [
         "Uprightness is found in fathers and sons covering for each other.",
         "He praises the son’s honesty.",
-        "He says the father should be executed."
+        "He says the son should report it, since theft harms the state.",
+        "He says the son should testify, then ask the ruler for mercy."
       ],
       "e": "Confucius places the bond between parent and child above impartial testimony.",
       "target": "Fathers cover for their sons, and sons cover for their fathers."
@@ -3712,7 +3922,8 @@ const COURSE_BANK = {
       "options": [
         "Filial piety, the bond between parent and child",
         "Non-action",
-        "The way"
+        "The way",
+        "Ritual propriety, the forms of greeting, mourning and sacrifice"
       ],
       "e": "In the Analects, the disciple Youzi calls filial piety the root of humaneness.",
       "target": "xiao or filial piety, the root of humaneness"
@@ -3722,8 +3933,9 @@ const COURSE_BANK = {
       "q": "How do many interpreters read the passage about the stolen sheep?",
       "options": [
         "It concerns what a son owes his father, leaving punishment to the state.",
-        "Theft should never be punished.",
-        "Fathers may do whatever they like."
+        "Sons should help their fathers escape justice in every case.",
+        "A son owes his father nothing once the father breaks the law.",
+        "The state should never interfere in family matters, even when a crime has been committed."
       ],
       "e": "The passage is about family duty and leaves the state its own work.",
       "target": "the passage concerns what a son owes his father, and leaves the state with its own work to do"
@@ -3734,7 +3946,8 @@ const COURSE_BANK = {
       "options": [
         "Duties depend on who you are to the other person.",
         "All duties are the same for everyone.",
-        "Family bonds do not matter."
+        "Duties to the state always come before duties to the family.",
+        "Telling the truth outranks every other duty."
       ],
       "e": "Confucian ethics is role-based, which sets it apart from impartial rules.",
       "target": "Your duties depend on who you are to the other person."
@@ -3744,8 +3957,9 @@ const COURSE_BANK = {
       "q": "Why do modern scholars doubt the traditional story of Laozi?",
       "options": [
         "The Daodejing looks like a collection that grew over time.",
-        "Laozi’s tomb was found empty.",
-        "Confucius never existed."
+        "The ancient biography was written by Laozi himself.",
+        "Nobody in China read the Daodejing until modern times.",
+        "No early Chinese text mentions Laozi or his book at all."
       ],
       "e": "The Guodian manuscripts show early versions of parts of the text.",
       "target": "The text looks like a collection that grew over time"
@@ -3756,7 +3970,8 @@ const COURSE_BANK = {
       "options": [
         "Acting without forcing",
         "Doing nothing at all, ever",
-        "Following ritual exactly"
+        "Following ritual exactly",
+        "Ruling through fear of punishment"
       ],
       "e": "Wuwei is effortless action, like water wearing away rock.",
       "target": "It means acting without forcing"
@@ -3766,8 +3981,9 @@ const COURSE_BANK = {
       "q": "Why compare governing a large state to cooking a small fish?",
       "options": [
         "Too much stirring makes it fall apart.",
-        "Both need a hot fire.",
-        "Rulers should be good cooks."
+        "A large state, like a fish, needs constant attention to come out right.",
+        "Small matters deserve as much care as large ones.",
+        "Both must be done quickly before they spoil."
       ],
       "e": "Constant intervention ruins what it means to help.",
       "target": "which falls apart if you keep stirring it"
@@ -3778,7 +3994,8 @@ const COURSE_BANK = {
       "options": [
         "When the great way is abandoned",
         "When a sage becomes ruler",
-        "At the beginning of time"
+        "When the people learn to read the classics",
+        "When rituals are performed with care"
       ],
       "e": "Moral rules are a symptom of a world that has lost its way.",
       "target": "When the great way is abandoned, one chapter says, then benevolence and righteousness appear."
@@ -3789,7 +4006,8 @@ const COURSE_BANK = {
       "options": [
         "One the people barely know exists",
         "One the people love and praise",
-        "One the people fear"
+        "One the people fear",
+        "One who leads by a visible example"
       ],
       "e": "The ranking runs from the barely noticed, through loved, feared and despised.",
       "target": "The best are those the people barely know exist."
@@ -3800,7 +4018,8 @@ const COURSE_BANK = {
       "options": [
         "That it happened of itself, by their own doing",
         "That the ruler saved them",
-        "That the gods intervened"
+        "That they had obeyed the laws well",
+        "That the ruler’s example showed them the way"
       ],
       "e": "The best ruler leaves the people feeling they did it themselves.",
       "target": "the people all say that it happened of itself, by their own doing"
@@ -3811,7 +4030,8 @@ const COURSE_BANK = {
       "options": [
         "The Confucian is a visible example; the Daoist withdraws.",
         "The Confucian rules by force; the Daoist by ritual.",
-        "There is no difference."
+        "Both rule mainly through clear laws and punishments.",
+        "The Daoist is a visible example; the Confucian withdraws."
       ],
       "e": "Both reject force, but one leads by example and the other by not being noticed.",
       "target": "The Confucian ruler is visible"
@@ -3824,7 +4044,8 @@ const COURSE_BANK = {
       "options": [
         "He chose a middle way between indulgence and self-torture.",
         "He reached awakening by fasting.",
-        "His teachers ordered him to stop."
+        "He decided that pleasure was the true path after all.",
+        "He decided the body must be fed so that the soul could leave it."
       ],
       "e": "After nearly dying of fasting, he rejected both extremes.",
       "target": "choosing a middle way between indulgence and self-torture"
@@ -3835,7 +4056,8 @@ const COURSE_BANK = {
       "options": [
         "Five former companions from his years of fasting",
         "A king of Varanasi",
-        "His own family"
+        "The monks of a monastery he had founded",
+        "The teachers he had studied meditation with"
       ],
       "e": "The Buddha’s first teachings at Isipatana were given to five companions.",
       "target": "According to tradition, the discourse you will read was among the first, given to those same five."
@@ -3846,7 +4068,8 @@ const COURSE_BANK = {
       "options": [
         "They were memorized and recited orally.",
         "The Buddha wrote them on palm leaves.",
-        "They were carved in stone at Varanasi."
+        "Students copied them into books as he spoke.",
+        "Each monastery kept its own written copy."
       ],
       "e": "The Pali discourses were written down in Sri Lanka around the first century BCE.",
       "target": "His teachings were memorized, recited and passed down orally for centuries"
@@ -3856,8 +4079,9 @@ const COURSE_BANK = {
       "q": "What view of the self was the Buddha’s teaching aimed at?",
       "options": [
         "A permanent, unchanging true self, or atman",
-        "The view that people have no bodies",
-        "The Stoic view of judgment"
+        "The view that the gods give each person a self at birth",
+        "The view that a person is a bundle of perceptions",
+        "The view that the self is made of atoms"
       ],
       "e": "Upanishadic thought held that each person has a permanent atman.",
       "target": "each person has an atman, a true self: permanent, unchanging"
@@ -3868,7 +4092,8 @@ const COURSE_BANK = {
       "options": [
         "Every kind of unsatisfactoriness, from pain to the sense that nothing lasts",
         "Only physical pain",
-        "Only grief at death"
+        "Only the pain of illness and old age",
+        "The punishment that comes from wrongs done in earlier lives, and nothing else"
       ],
       "e": "Dukkha is broader than the English word suffering.",
       "target": "covering every kind of unsatisfactoriness"
@@ -3879,7 +4104,8 @@ const COURSE_BANK = {
       "options": [
         "Craving",
         "The gods",
-        "Bad luck"
+        "Bad luck",
+        "Having a body"
       ],
       "e": "The second truth identifies craving, the thirst for pleasure and existence, as the cause.",
       "target": "Dukkha has an origin: craving"
@@ -3890,7 +4116,8 @@ const COURSE_BANK = {
       "options": [
         "They give the illness, its cause, its cure and the treatment.",
         "The Buddha trained as a doctor.",
-        "They were written in a medical book."
+        "They treat suffering as a disease of the body.",
+        "They promise to cure bodily illness as well as suffering."
       ],
       "e": "The structure mirrors diagnosis, cause, prognosis and treatment.",
       "target": "here is the illness, here is its cause, it can be cured, and here is the treatment"
@@ -3900,8 +4127,9 @@ const COURSE_BANK = {
       "q": "What is the point of the parable of the poisoned arrow?",
       "options": [
         "Some questions do nothing to end suffering and can wait forever.",
-        "Archers should be punished.",
-        "Surgery is dangerous."
+        "The Buddha did not know the answers, so he set the questions aside.",
+        "Before curing suffering you must learn exactly where it came from.",
+        "Every question has an answer if you look hard enough."
       ],
       "e": "The wounded man dies before his idle questions are answered.",
       "target": "He will die before he finds out."
@@ -3911,8 +4139,9 @@ const COURSE_BANK = {
       "q": "What are the five khandhas?",
       "options": [
         "Form, feeling, perception, choices and consciousness",
-        "Earth, water, air, fire and space",
-        "Five stages of meditation"
+        "Earth, water, air, fire and the space in which they move",
+        "Five stages of meditation",
+        "Body, mind, soul, will and memory"
       ],
       "e": "These five heaps are everything a person is made of.",
       "target": "The first is form: the physical body."
@@ -3923,7 +4152,8 @@ const COURSE_BANK = {
       "options": [
         "The list is meant to be complete, so a self should turn up in one of them.",
         "To show that some heaps are holy",
-        "To count how many selves a person has"
+        "To find the heap a person should care for most",
+        "To show that each heap is permanent, so that one of them could serve as a lasting self"
       ],
       "e": "If the self is anywhere, it should be in one of the heaps.",
       "target": "So if there is a self, it should turn up in one of them."
@@ -3934,7 +4164,8 @@ const COURSE_BANK = {
       "options": [
         "Something under your control that never turns against you",
         "Something permanent",
-        "Something physical"
+        "Something that feels whatever happens to you",
+        "Something you can always find and observe whenever you look inward at your mind"
       ],
       "e": "A self would be in charge; each aggregate fails that test.",
       "target": "something that is truly yours would be under your control and would never turn against you"
@@ -3945,7 +4176,8 @@ const COURSE_BANK = {
       "options": [
         "You cannot command your body to be as you wish.",
         "The body is impermanent.",
-        "The body is made of atoms."
+        "The body is the one thing outside the five heaps.",
+        "The body is made by your parents, so it belongs to them more than to you."
       ],
       "e": "The body sickens and ages whatever you want, so it is not under your control.",
       "target": "If form were self, it would not lead to affliction, and you could command it"
@@ -3956,7 +4188,8 @@ const COURSE_BANK = {
       "options": [
         "The Buddha places choices and consciousness outside it too.",
         "The Buddha places the body inside it.",
-        "There is no difference."
+        "Both place everything outside it except the body.",
+        "Epictetus places judgments outside it; the Buddha keeps them inside."
       ],
       "e": "Epictetus kept judgment and choice as our own; the Buddha’s list leaves nothing inside to be the controller.",
       "target": "The Buddha’s list puts choices and consciousness among the heaps that cannot be commanded."
@@ -3967,7 +4200,8 @@ const COURSE_BANK = {
       "options": [
         "A self would be permanent and a source of lasting satisfaction.",
         "A self would be under our control.",
-        "A self would be visible."
+        "A self would be what others see when they look at you.",
+        "A self would have to be all five heaps taken together, never any single one of them."
       ],
       "e": "The aggregates are impermanent and unsatisfactory, so none can be the self.",
       "target": "a self, if there were one, would be permanent and a source of lasting satisfaction"
@@ -3978,7 +4212,8 @@ const COURSE_BANK = {
       "options": [
         "Impermanent",
         "Permanent",
-        "Neither"
+        "Neither",
+        "Both"
       ],
       "e": "The dialogue secures agreement step by step.",
       "target": "Impermanent, the mendicants answer."
@@ -3988,8 +4223,9 @@ const COURSE_BANK = {
       "q": "What practice does the discourse recommend?",
       "options": [
         "Regarding every aggregate with the thought: this is not mine, I am not this, this is not my self",
-        "Fasting until the body fails",
-        "Praying to the atman"
+        "Training each heap until it is under your control",
+        "Praying to the atman",
+        "Regarding one aggregate, consciousness, as the true self that the others belong to, and the rest as not-self"
       ],
       "e": "The conclusion is a way of seeing applied to all five heaps.",
       "target": "this is not mine, I am not this, this is not my self"
@@ -4000,7 +4236,8 @@ const COURSE_BANK = {
       "options": [
         "That none of the five heaps is the self",
         "That no self exists anywhere",
-        "That the self is the body"
+        "That the self is the body",
+        "That the self is all five heaps together"
       ],
       "e": "The discourse makes the narrower claim; later thinkers drew the stronger conclusion.",
       "target": "The discourse itself makes the narrower claim about each heap."
@@ -4010,8 +4247,9 @@ const COURSE_BANK = {
       "q": "What does Nagasena’s chariot comparison argue?",
       "options": [
         "A name refers to an arrangement of parts, with no extra thing beyond them.",
-        "Chariots have souls.",
-        "People are made of wood."
+        "A person is the driver who controls the chariot of the body.",
+        "Since the word chariot names nothing extra, the parts do not exist either.",
+        "A chariot is something over and above its wheels, axle and frame."
       ],
       "e": "As “chariot” names wheels, axle and frame, a person’s name refers to the aggregates.",
       "target": "there is no extra thing, the chariot itself, beyond the parts"
@@ -4022,7 +4260,8 @@ const COURSE_BANK = {
       "options": [
         "He turns their question about change and permanence inward, to the self.",
         "He agrees with Parmenides that nothing changes.",
-        "He never met them, so there is no connection."
+        "He borrows their arguments from Greek travellers in India.",
+        "He agrees with Heraclitus that a single logos orders everything that changes in the world."
       ],
       "e": "If every part of you changes, what is the you that persists?",
       "target": "The Buddha turns the same question inward"
@@ -4033,7 +4272,8 @@ const COURSE_BANK = {
       "options": [
         "Only a bundle of perceptions, with no self beneath them",
         "A permanent soul",
-        "The five aggregates exactly"
+        "A self that stays the same beneath every perception",
+        "A self that thinks, and so certainly exists"
       ],
       "e": "Hume’s report invites comparison with the Buddha’s argument.",
       "target": "he found only a bundle of perceptions, with no self beneath them"

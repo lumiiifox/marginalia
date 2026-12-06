@@ -1,0 +1,93 @@
+{
+ "audit": "Learning: the answer options of every course test question (COURSE_BANK, data/course.js)",
+ "audited": "2026-12-06",
+ "scope": "All 240 questions in the 12 modules (Unit 0 and the Ancient period). Asked for by the owner after a critique of the Learning modules (2026-12-06): the right answer was the uniquely longest option in 207 of 240 questions and many wrong options were throwaways, so a test could be passed by picking the longest answer. The questions (q), explanations (e), supporting sentences (target) and lessons are unchanged.",
+ "by": {
+  "draft": "Claude (thread session, 2026-12-06)",
+  "review": "Independent reviewer (a separate Claude agent with no part in the draft), two passes, 2026-12-06"
+ },
+ "method": "Each question has four options; the first is right and the app shuffles them. Wrong options are misreadings a beginner who half-read the lesson might choose: reversals, a neighbouring thinker's view, a true fact that does not answer the question. Each was checked against the module's lesson so that exactly one option is defensible.",
+ "measures": {
+  "questions": 240,
+  "options_per_question": {
+   "before": 3,
+   "after": 4
+  },
+  "right_answer_uniquely_longest": {
+   "before": 207,
+   "after": 57
+  },
+  "chance_with_four_options": 60
+ },
+ "changed_right_answers": [
+  {
+   "module": "foundations",
+   "q": 18,
+   "was": "Its colour varies with where you stand, and no viewpoint has a better claim than the others.",
+   "now": "Its colour changes with where you stand, and no viewpoint has the better claim.",
+   "note": "reworded to shorten; same answer (reviewer confirmed)"
+  },
+  {
+   "module": "milesians",
+   "q": 10,
+   "was": "It sits at the centre, equally far from everything, so it has no reason to move one way.",
+   "now": "It is at the centre, equally far from everything, so it has no reason to go one way.",
+   "note": "reworded to shorten; same answer (reviewer confirmed)"
+  },
+  {
+   "module": "socrates",
+   "q": 3,
+   "was": "The difficulty of separating the historical Socrates from the portraits others wrote",
+   "now": "Telling the historical Socrates apart from the portraits others wrote",
+   "note": "reworded to shorten; same answer (reviewer confirmed)"
+  },
+  {
+   "module": "causes",
+   "q": 4,
+   "was": "Aitia means the reason or explanation for something, wider than one event pushing another.",
+   "now": "Aitia means any reason or explanation, a wider idea than one event pushing another.",
+   "note": "reworded to shorten; same answer (reviewer confirmed)"
+  },
+  {
+   "module": "character",
+   "q": 2,
+   "was": "It depends on others, and we want honour for being good, so goodness is deeper.",
+   "now": "It depends on others, and we seek it for being good, so goodness is deeper.",
+   "note": "reworded to shorten; same answer (reviewer confirmed)"
+  },
+  {
+   "module": "stoics",
+   "q": 19,
+   "was": "A Stoic does everything to achieve good outcomes and stakes happiness only on the effort.",
+   "now": "A Stoic tries hard for good outcomes but stakes happiness only on the effort.",
+   "note": "reworded to shorten; same answer (reviewer confirmed)"
+  }
+ ],
+ "review": {
+  "pass1": {
+   "verdict": "PASS WITH FIXES",
+   "findings": [
+    "justice 17: a distractor restated Sachs's charge and was defensible; replaced",
+    "socrates 10: a distractor used contrastive negation; replaced",
+    "35% of distractors were carried over unchanged, many of them throwaways that still pointed to the answer; 19 named questions fixed with the reviewer's replacements, then about 55 more rewritten",
+    "optional: foundations 7, causes 14, character 4, socrates 18, garden 11 and 16 rewritten"
+   ],
+   "checked": "Every right answer against its lesson; e and target unchanged and fitting; tests/run.py classics and content passed."
+  },
+  "pass2": {
+   "verdict": "PASS WITH FIXES, fixes applied",
+   "findings": [
+    "character 16: “No more precise than a speech meant to persuade” is arguable from NE I.3 (1094b25–27); replaced with “Only as precise as each person’s feelings about a case”",
+    "socrates 18: “Examining your life is a duty owed to the city” is defensible from Apology 30a, 30e; replaced with “Only philosophers need to examine their lives”",
+    "optional, applied: character 4 “The courage of a soldier in battle” (aretē as valour, LSJ) replaced with “Strict obedience to one’s parents”"
+   ],
+   "checked": "Every new option of the second round; tests/run.py classics passed."
+  }
+ },
+ "disputes": [],
+ "left": [
+  "justice: the right answer is still the longest or joint longest in 10 of 20 questions; its wrong options are sound, and some short ones could be lengthened in a later pass.",
+  "Options that are sibling technical terms (the four causes, the parts of the soul, the virtues, the branch names) were kept short on purpose."
+ ],
+ "unread": []
+}
