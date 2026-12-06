@@ -133,7 +133,7 @@ async def main():
           validDaily({ ...r, answer: { at: 1, day: '2026-1-1', x: 'x' } }), validDaily({ ...r, followups: [{ id: 'a', at: 'x', x: 'y' }] }), validDaily({ ...r, seen: ['2026-01-01', 3] })]; })()""")
         check(v == [True, False, False, False, False, False, False], f"the backup check refuses malformed daily records ({v})")
         # 9 passages open where they say
-        await page.evaluate("addClassics(true)"); await page.wait_for_function("S.texts.has('classic-xenophon-memorabilia') && S.texts.has('classic-plato-socrates') && S.texts.has('classic-aristotle-metaphysics')", timeout=60000)
+        await page.evaluate("addClassics(true)"); await page.wait_for_function("S.texts.has('classic-xenophon-memorabilia') && S.texts.has('classic-plato-socrates') && S.texts.has('classic-aristotle-metaphysics') && S.texts.has('classic-aristotle-ethics') && S.texts.has('classic-aristotle-physics') && S.texts.has('classic-plato-republic')", timeout=60000)
         bad = await page.evaluate("""async () => { const bad = [], html = [];
           for (const d of DAILY_QUESTIONS) html.push(passageLinks(esc(d.text), d.xr));
           const P = PATHS.find((x) => x.id === 'socratic-piety');
@@ -143,7 +143,7 @@ async def main():
           for (const l of links) { const style = PASSAGE_STYLES[l.dataset.passage], B = await loadContent(style.book); if (passageBlock(B, l.dataset.passageAt, l.dataset.passage) < 0) bad.push(l.textContent); }
           for (const [k] of Object.entries(XEN_MEM)) { const B = await loadContent('classic-xenophon-memorabilia'); if (PASSAGE_STYLES['xenophon-memorabilia'].find(B, k.split('.').concat([]).map(String)) < 0) bad.push('XEN_MEM ' + k); }
           return [links.length, bad]; }""")
-        check(bad[0] >= 12 and not bad[1], f"every cited passage opens its book there ({bad[0]} links; missing: {bad[1]})")
+        check(bad[0] >= 37 and not bad[1], f"every cited passage opens its book there ({bad[0]} links; missing: {bad[1]})")
         await page.evaluate("go({ screen: 'paths', path: 'socratic-piety' })"); await page.wait_for_selector(".syllabus")
         for k in range(3):
             await page.evaluate("(k) => selectPathStep('socratic-piety', k)", k); await page.wait_for_timeout(100)

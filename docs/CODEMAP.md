@@ -244,7 +244,8 @@ Each entry below names its functions; `grep -n` over `js/` finds them.
   attempt, its path); `dailyView` (the `daily` screen, Study → Daily questions) lists every one seen; kept ones show in Open questions
   (`dqKeptHTML`); home search matches the question, its thinker, work, topic and your answers (`dqSearch`, `dqSearchHTML`). Backed up
   (backup version unchanged: the store is an added key); restore checks with `validDaily` and joins both copies' days and follow-ups
-  (`withDaily`; `seen` counts as activity). Content audit: `tests/audit/daily-questions.json`. Tested by `tests/daily.py`.
+  (`withDaily`; `seen` counts as activity). Eighteen questions (Plato and Aristotle); content audits: `tests/audit/daily-questions.json`
+  (the first three) and `tests/audit/daily-questions-2.json` (the other fifteen). Tested by `tests/daily.py`.
 - Term of the day (`termOfDay`, `todHTML`, at the top of Reference when nothing is searched): one of the checked entries (`TOD_POOL`: `GLOSSARY` in `VERIFIED_TERMS`) a day by
   `dayNumber`, in an order shuffled once per round so every one comes up before any repeats; your edit of it if you made one. Nothing is stored.
 - Hear it (`sayBtn`, `sayIt`, `CAN_SAY`): on a glossary term and a thinker's card, the phone's own voice (Web Speech API, English) says the name;

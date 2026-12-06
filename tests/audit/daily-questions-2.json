@@ -1,0 +1,395 @@
+{
+ "audit": "Daily questions, second batch: fifteen questions on Plato and Aristotle",
+ "audited": "2026-12-06",
+ "scope": "DAILY_QUESTIONS (data/branches.js) entries know-nothing, function, thirst, teeth, examined, mean, equals, time, leon, akrasia, cave-return, achilles, sign, friendship, contradiction. Asked for by the owner (2026-12-06, after noticing the same three questions repeating). Drawn from the bundled classics on the current route (Plato and Aristotle, ROUTE_QUEUE.md); passages cited only at Stephanus pages already in PLATO_ST and at book-chapter references the app resolves, so no new locators were added.",
+ "by": {
+  "draft": "Claude (thread session, 2026-12-06)",
+  "review": "Independent reviewer (a separate Claude agent with no part in the draft), 2026-12-06"
+ },
+ "texts": {
+  "jowett": "Plato, Apology and Phaedo (classic-plato-socrates) and Republic (classic-plato-republic), trans. Jowett (bundled); Stephanus pages through PLATO_ST",
+  "peters": "Aristotle, Nicomachean Ethics, trans. F. H. Peters (bundled, classic-aristotle-ethics); references by book and chapter",
+  "hardie-gaye": "Aristotle, Physics, trans. R. P. Hardie and R. K. Gaye (bundled, classic-aristotle-physics); book and chapter",
+  "ross": "Aristotle, Metaphysics, trans. W. D. Ross (bundled, classic-aristotle-metaphysics); book and chapter"
+ },
+ "sources": [
+  {
+   "id": "woodruff",
+   "name": "Paul Woodruff, 'Plato's Shorter Ethical Works', SEP (substantive revision 18 Dec 2022)",
+   "used_by": [
+    "know-nothing",
+    "examined"
+   ],
+   "claims": [
+    "§11: Socrates concluded that the oracle probably meant that true wisdom belongs to the god, and that no human can be wiser than one aware of falling short in wisdom (reported as Socrates’ conclusion, not Woodruff’s own reading)",
+    "§2: questions start from the partner’s initial statement, which usually implies a claim to wisdom or knowledge; the partner answers from his own beliefs and judges the outcome"
+   ]
+  },
+  {
+   "id": "nails-monoson",
+   "name": "Debra Nails and S. Sara Monoson, 'Socrates', SEP (substantive revision 26 May 2022); authors from the entry's copyright line (the page metadata lists Monoson only)",
+   "used_by": [
+    "leon",
+    "sign"
+   ],
+   "claims": [
+    "§3: the Thirty ordered Socrates to join others in fetching the former democratic general Leon from Salamis; the refusal has 'controversially been called an act of civil disobedience'",
+    "§1: a daimonion or internal voice that prohibited his doing certain things, 'not to be confused with the popular notions of a superego or a conscience'"
+   ]
+  },
+  {
+   "id": "brown",
+   "name": "Eric Brown, 'Plato's Ethics and Politics in The Republic', SEP (substantive revision 12 Sep 2017)",
+   "used_by": [
+    "thirst",
+    "cave-return"
+   ],
+   "claims": [
+    "§2.1: principle of non-opposition (436b8–9); desire to drink opposed by a calculated judgement (439a–d) distinguishes appetite and reason; the 'same part' restatement (439b) lets one soul hold opposing attitudes in different parts. Jowett already renders 436b as “in the same part”; the Greek there says “in the same respect”, and the frame says so",
+    "§2.3: Socrates says eight times that the philosophers must be compelled to rule; Brown favours the reading that a law justly compels them, which their justice motivates them to obey; they prefer not to rule even while ruling (520e–521b)"
+   ]
+  },
+  {
+   "id": "silverman",
+   "name": "Allan Silverman, 'Plato's Middle Period Metaphysics and Epistemology', SEP (substantive revision 14 Jul 2014)",
+   "used_by": [
+    "equals"
+   ],
+   "claims": [
+    "§11: the knowledge cannot come from the sticks and stones, which sometimes appear equal and sometimes unequal, while Equality itself never appears unequal; Plato does not say in what way they fall short beyond this; comparing the sticks with the Form seems to need the Form in mind already"
+   ]
+  },
+  {
+   "id": "kraut",
+   "name": "Richard Kraut, 'Aristotle's Ethics', SEP (substantive revision 11 Aug 2026)",
+   "used_by": [
+    "function",
+    "mean",
+    "akrasia",
+    "friendship"
+   ],
+   "claims": [
+    "§2: the human ergon consists in activity of the rational part of the soul in accordance with virtue (1097b22–1098a20), drawing on his biology; happiness is virtuous activity over a full life",
+    "§§5.1–5.2: the right amount fits the seriousness of the situation, determined taking account of particular circumstances (the food example); no decision procedure settles every case",
+    "§7: Socrates' denial conflicts with appearances (1145b25–8), yet 'in a way Socrates was right' (1147b13–17); Aristotle insists on the power of the emotions to rival, weaken or bypass reason",
+    "§9: friendships rest on goodness, utility or pleasure; character friendships perfect when the parties are equally virtuous; the others imperfect, still called friendships"
+   ]
+  },
+  {
+   "id": "falcon",
+   "name": "Andrea Falcon, 'Aristotle on Causality', SEP (substantive revision 7 Mar 2023)",
+   "used_by": [
+    "teeth"
+   ],
+   "claims": [
+    "§4: the opponent must explain why sharp front teeth and broad molars form regularly; 'coincidence is no explanation at all'; final causality explains the regularity. Falcon does not discuss the Empedoclean survival alternative; the passage quotes it from the Physics, and the frame does not attribute it to him"
+   ]
+  },
+  {
+   "id": "emery-markosian-sullivan",
+   "name": "Nina Emery, Ned Markosian and Meghan Sullivan, 'Time', SEP (substantive revision 4 Dec 2025)",
+   "used_by": [
+    "time"
+   ],
+   "claims": [
+    "§2: Aristotle and Leibniz held that time is not independent of the events that occur in time; if time without change is possible, time is in some important sense independent of the events within time. The entry does not discuss Physics IV.11 itself; the passage quotes it"
+   ]
+  },
+  {
+   "id": "huggett",
+   "name": "Nick Huggett, 'Zeno's Paradoxes', SEP (substantive revision 6 Mar 2024)",
+   "used_by": [
+    "achilles"
+   ],
+   "claims": [
+    "§3.2: the run seems an infinite series with no last member; Cantor's transfinite theory makes the series 'mathematically legitimate'",
+    "§§3.1, 5: whether an infinite series of tasks (a supertask) can be completed is a further, disputed question"
+   ]
+  },
+  {
+   "id": "gottlieb",
+   "name": "Paula Gottlieb, 'Aristotle on Non-contradiction', SEP (substantive revision 19 Oct 2023)",
+   "used_by": [
+    "contradiction"
+   ],
+   "claims": [
+    "§2: demonstration needs firmer prior premises; demonstrating PNC would regress, and argument relies on PNC",
+    "§§3–4: elenctic refutation; the opponent must signify some one thing to himself and another"
+   ]
+  }
+ ],
+ "quotations": [
+  {
+   "id": "know-nothing",
+   "quote": "I know that I have no wisdom, small or great",
+   "book": "classic-plato-socrates",
+   "refs": [
+    "Apology 21b"
+   ],
+   "ok": true
+  },
+  {
+   "id": "know-nothing",
+   "quote": "he knows nothing, and thinks that he knows; I neither know nor think that I know",
+   "book": "classic-plato-socrates",
+   "refs": [
+    "Apology 21d"
+   ],
+   "ok": true
+  },
+  {
+   "id": "function",
+   "quote": "while a carpenter and a cobbler has a function and a business of his own, man has no business and no function assigned him by nature?",
+   "book": "classic-aristotle-ethics",
+   "refs": [
+    "NE I.7"
+   ],
+   "ok": true
+  },
+  {
+   "id": "thirst",
+   "quote": "The same thing clearly cannot act or be acted upon in the same part or in relation to the same thing at the same time, in contrary ways",
+   "book": "classic-plato-republic",
+   "refs": [
+    "Rep. 436b"
+   ],
+   "ok": true
+  },
+  {
+   "id": "thirst",
+   "quote": "And might a man be thirsty, and yet unwilling to drink?",
+   "book": "classic-plato-republic",
+   "refs": [
+    "Rep. 439c"
+   ],
+   "ok": true
+  },
+  {
+   "id": "thirst",
+   "quote": "Yes, he said, it constantly happens",
+   "book": "classic-plato-republic",
+   "refs": [
+    "Rep. 439c"
+   ],
+   "ok": true
+  },
+  {
+   "id": "teeth",
+   "quote": "why should not nature work, not for the sake of something, nor because it is better so, but just as the sky rains, not in order to make the corn grow, but of necessity?",
+   "book": "classic-aristotle-physics",
+   "refs": [
+    "Phys. II.8"
+   ],
+   "ok": true
+  },
+  {
+   "id": "teeth",
+   "quote": "survived, being organized spontaneously in a fitting way",
+   "book": "classic-aristotle-physics",
+   "refs": [
+    "Phys. II.8"
+   ],
+   "ok": true
+  },
+  {
+   "id": "examined",
+   "quote": "is the greatest good of man, and that the unexamined life is not worth living",
+   "book": "classic-plato-socrates",
+   "refs": [
+    "Apology 38a"
+   ],
+   "ok": true
+  },
+  {
+   "id": "mean",
+   "quote": "comes in the middle or mean between two vices, one on the side of excess, the other on the side of defect",
+   "book": "classic-aristotle-ethics",
+   "refs": [
+    "NE II.6"
+   ],
+   "ok": true
+  },
+  {
+   "id": "mean",
+   "quote": "relatively to the persons concerned, as determined by reason",
+   "book": "classic-aristotle-ethics",
+   "refs": [
+    "NE II.6"
+   ],
+   "ok": true
+  },
+  {
+   "id": "equals",
+   "quote": "Do not the same pieces of wood or stone appear at one time equal, and at another time unequal?",
+   "book": "classic-plato-socrates",
+   "refs": [
+    "Phaedo 74b"
+   ],
+   "ok": true
+  },
+  {
+   "id": "equals",
+   "quote": "But are real equals ever unequal?",
+   "book": "classic-plato-socrates",
+   "refs": [
+    "Phaedo 74c"
+   ],
+   "ok": true
+  },
+  {
+   "id": "equals",
+   "quote": "strive to attain absolute equality, but fall short of it",
+   "book": "classic-plato-socrates",
+   "refs": [
+    "Phaedo 75a"
+   ],
+   "ok": true
+  },
+  {
+   "id": "time",
+   "quote": "neither does time exist without change; for when the state of our own minds does not change at all, or we have not noticed its changing, we do not realize that time has elapsed",
+   "book": "classic-aristotle-physics",
+   "refs": [
+    "Phys. IV.11"
+   ],
+   "ok": true
+  },
+  {
+   "id": "leon",
+   "quote": "bring Leon the Salaminian from Salamis",
+   "book": "classic-plato-socrates",
+   "refs": [
+    "Apology 32c–d"
+   ],
+   "ok": true
+  },
+  {
+   "id": "leon",
+   "quote": "the other four went to Salamis and fetched Leon, but I went quietly home",
+   "book": "classic-plato-socrates",
+   "refs": [
+    "Apology 32c–d"
+   ],
+   "ok": true
+  },
+  {
+   "id": "akrasia",
+   "quote": "that there is no such thing as incontinence: when a man acts contrary to what is best, he never, according to Socrates, has a right judgment of the case, but acts so by reason of ignorance",
+   "book": "classic-aristotle-ethics",
+   "refs": [
+    "NE VII.2"
+   ],
+   "ok": true
+  },
+  {
+   "id": "cave-return",
+   "quote": "ought we to give them a worse life, when they might have a better?",
+   "book": "classic-plato-republic",
+   "refs": [],
+   "ok": true,
+   "note": "Rep. 519d (Burnet 519d8–9); no reference in the passage because 519d is not in PLATO_ST. The who line (519c–521b) covers it; adding 519d needs a Burnet-matched PLATO_ST entry."
+  },
+  {
+   "id": "cave-return",
+   "quote": "must go down to the general underground abode, and get the habit of seeing in the dark",
+   "book": "classic-plato-republic",
+   "refs": [
+    "Rep. 520c"
+   ],
+   "ok": true
+  },
+  {
+   "id": "achilles",
+   "quote": "in a race the quickest runner can never overtake the slowest, since the pursuer must first reach the point whence the pursued started, so that the slower must always hold a lead",
+   "book": "classic-aristotle-physics",
+   "refs": [
+    "Phys. VI.9"
+   ],
+   "ok": true
+  },
+  {
+   "id": "sign",
+   "quote": "a kind of voice,",
+   "book": "classic-plato-socrates",
+   "refs": [
+    "Apology 31d"
+   ],
+   "ok": true
+  },
+  {
+   "id": "sign",
+   "quote": "it always forbids but never commands me to do anything which I am going to do",
+   "book": "classic-plato-socrates",
+   "refs": [
+    "Apology 31d"
+   ],
+   "ok": true
+  },
+  {
+   "id": "friendship",
+   "quote": "the object of affection is loved, not as being the person or character that he is, but as the source of some good or some pleasure",
+   "book": "classic-aristotle-ethics",
+   "refs": [
+    "NE VIII.3"
+   ],
+   "ok": true
+  },
+  {
+   "id": "friendship",
+   "quote": "if they cease to be pleasant or useful to one another, their love ceases",
+   "book": "classic-aristotle-ethics",
+   "refs": [
+    "NE VIII.3"
+   ],
+   "ok": true
+  },
+  {
+   "id": "contradiction",
+   "quote": "the same attribute cannot at the same time belong and not belong to the same subject and in the same respect",
+   "book": "classic-aristotle-metaphysics",
+   "refs": [
+    "Met. IV.3"
+   ],
+   "ok": true
+  },
+  {
+   "id": "contradiction",
+   "quote": "but this they do through want of education",
+   "book": "classic-aristotle-metaphysics",
+   "refs": [
+    "Met. IV.4"
+   ],
+   "ok": true
+  }
+ ],
+ "locators": "Every bracketed reference in the passages opens its book there: tests/daily.py ('every cited passage opens its book there', 37 links, none missing). Stephanus pages used: Apology 21b, 21d, 31d, 32c–d, 38a; Phaedo 74b, 74c, 75a; Rep. 436b, 439c, 520c, all already in PLATO_ST.",
+ "disputes": [
+  "Achilles: the frame records that the completion of an infinite series of tasks is disputed (Huggett), so the question stays open.",
+  "Leon: the 'civil disobedience' label is recorded as controversial, as Nails and Monoson have it.",
+  "know-nothing: whether Socrates claims to know that he knows nothing is disputed (Gail Fine, “Does Socrates Claim to Know that He Knows Nothing?”, Oxford Studies in Ancient Philosophy 35 (2008), 49–85). The question asks what someone knows who is aware of lacking wisdom, Woodruff’s word, so it leaves the dispute open; Jowett’s 21b “I know” renders a verb of awareness."
+ ],
+ "unread": [
+  "The SEP entries were read through the fetch tool's extracts (first 100,000 characters of each long entry); sections cited fall inside what was read. Woodruff has no discussion of Apology 38a itself: the 'examined' frame rests on his account of the elenchus (§2), and says so by what it claims."
+ ],
+ "review": {
+  "verdict": "PASS WITH FIXES, fixes applied 2026-12-06",
+  "checked": "All 27 quotations verbatim in the bundled texts; every locator (Stephanus against Burnet, Aristotle against the bundled chapter headings); all nine SEP entries read, authors and revision dates confirmed; no contrastive negation; SEP wording under 15 words; tests/daily.py passed.",
+  "fixes": [
+   "know-nothing frame: the oracle’s meaning is attributed to Socrates’ conclusion, as Woodruff reports it",
+   "examined frame: Woodruff’s “usually implies a claim to wisdom” restored",
+   "thirst frame: the “later same part” clash with Jowett’s 436b removed; the restatement at 439b and the translation point stated"
+  ],
+  "nits_applied": [
+   "know-nothing question now uses “aware” (dispute recorded)",
+   "thirst question no longer presupposes parts",
+   "teeth: “tear” (Hardie–Gaye and Falcon)",
+   "equals: “The apparent equals” (Jowett’s subject)",
+   "achilles srcName adds §5",
+   "SEP wording reused in frames (function, teeth, time, akrasia, sign) now marked as quotation",
+   "quotation refs now list each quotation’s own reference"
+  ],
+  "left": [
+   "cave-return: Glaucon’s question (Rep. 519d) has no reference link, since 519d is not in PLATO_ST; recorded on the quotation"
+  ]
+ }
+}
