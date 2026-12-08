@@ -1584,6 +1584,7 @@ button.src::after { content: ""; position: absolute; inset: -8px -2px; }
 .course-page .lp-passage { padding: 14px 16px 10px; background: var(--field); border-left: 5px solid var(--brass); }
 .course-page .lp-passage blockquote { margin: 0; font: 400 1.12rem/1.6 var(--f-text); }
 .course-page .lp-passage blockquote p { margin: 0 0 10px; }
+.course-page .lp-passage .lp-who { font: 700 0.95rem/1 var(--f-ui); color: var(--brass); letter-spacing: 0.02em; margin-right: 4px; }
 .course-page .lp-passage figcaption { font: 500 0.98rem/1.4 var(--f-ui); color: var(--ink); }
 .course-page .lp-think { padding: 12px 16px; border: 2px dashed var(--link); }
 .course-page .lp-think .lp-label { color: var(--link); }

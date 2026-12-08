@@ -1,0 +1,166 @@
+{
+ "audit": "Learning: the second Ancient unit (The Buddha, Socrates and their contemporaries)",
+ "audited": "2026-12-08",
+ "scope": "New modules atomists (Leucippus and Democritus) and sophists (Protagoras, Gorgias, Callicles, Antiphon). Passages, think, steps and aside blocks added to buddhism, socrates, justice and cave. The athens unit's title and intro, and bridge or cross-reference sentences in parmenides, buddhism, causes and garden (data/course.js). New passage books data/books/course-buddha.json and data/books/course-plato.json. Asked for by the owner (2026-12-08: 'can you keep going?' after approving the rebuilt first unit).",
+ "by": {
+  "draft": "Claude (thread session, 2026-12-08)",
+  "review": "Independent reviewer, a separate Claude agent with no part in the drafting, 2026-12-08, then a second look at the fixes"
+ },
+ "checked_against": [
+  "every new passage, word for word, against its bundled book: course-buddha (Sujato, SN 56.11 and MN 63), course-notself (SN 22.59), course-plato (Jowett: Protagoras, Gorgias, Theaetetus, Symposium), classic-plato-socrates, classic-plato-republic, classic-xenophon-memorabilia (Dakyns), classic-burnet-early (chapter IX), classic-aristotle-metaphysics (Ross)",
+  "course-plato.json against the Standard Ebooks XHTML of Jowett's Dialogues, and course-buddha.json against SuttaCentral's bilara-data segments",
+  "Burnet, Early Greek Philosophy §§171–179, for the Theophrastus report, Aristotle's account, Epicurus' denial and the void",
+  "Jowett's introduction to the Theaetetus, for his remark on readers siding with Protagoras"
+ ],
+ "texts": "course-buddha.json: Bhikkhu Sujato's translations, dedicated to the public domain (CC0). course-plato.json: Jowett (died 1893), 1892 translation, via the Standard Ebooks text (CC0 editing). Both pass the Canada and US tests.",
+ "fixes": [
+  {
+   "module": "atomists, sophists",
+   "where": "question banks",
+   "was": "the right option was the longest in most questions, often by far",
+   "now": "distractors rewritten to match; no question is answerable from length alone",
+   "why": "a test should need the lesson"
+  },
+  {
+   "module": "sophists",
+   "where": "§3",
+   "was": "Thrasymachus argues something similar to Callicles",
+   "now": "reaches a related conclusion from the other side: the rulers make the laws for their own advantage",
+   "why": "SEP Barney treats the two positions as distinct, nearly inverse"
+  },
+  {
+   "module": "atomists",
+   "where": "§1",
+   "was": "Leucippus ‘denied the conclusion by denying that the void is nothing’; Aristotle's passage says he conceded ‘the void was not real’",
+   "now": "he denied the third premise; a sentence glosses Burnet's ‘not real’ as ‘what is not, a non-body’",
+   "why": "Burnet §175"
+  },
+  {
+   "module": "sophists",
+   "where": "§0 cite",
+   "was": "Protagoras 318e–319a",
+   "now": "318d–319a",
+   "why": "the passage begins at 318d"
+  },
+  {
+   "module": "atomists",
+   "where": "Q10 explanation",
+   "was": "a letter turned on its side",
+   "now": "M and W",
+   "why": "Ross's text"
+  },
+  {
+   "module": "sophists",
+   "where": "§1, §2, §3, Q6, Q10, Q15",
+   "was": "contested points stated as settled: Plato's motive, the weakness of the self-refutation argument, Antiphon's advice; ‘two objections’",
+   "now": "softened, with Burnyeat named for the other side; ‘two of Socrates' objections stand out’",
+   "why": "contested readings are credited"
+  },
+  {
+   "module": "atomists",
+   "where": "§2, §4, aside",
+   "was": "atoms differ only as Aristotle lists; fever; ‘later Epicureans’; ‘scientists such as … Locke’",
+   "now": "size as well; jaundice, the example later writers attach to Democritus; Epicurus; ‘thinkers’",
+   "why": "Burnet §179; Sextus; Letter to Herodotus"
+  },
+  {
+   "module": "atomists",
+   "where": "§0, §2",
+   "was": "Burnet's ‘(R. P. 185)’ inside the quotation; Ross passage with transcription faults",
+   "now": "cut around them; Burnet's spelling explained",
+   "why": "readability"
+  },
+  {
+   "module": "justice",
+   "where": "§0",
+   "was": "only a few lines of Thrasymachus survive; Thrasymachus introduced twice",
+   "now": "a few short fragments; one introduction",
+   "why": "DK 85 B1 is paragraph-length"
+  },
+  {
+   "module": "cave",
+   "where": "§2, §3",
+   "was": "the Phaedo passage's ‘at one time … at another’ unexplained; the divided-line aside dropped ‘on a common reading’",
+   "now": "both noted",
+   "why": "the lesson gives two other readings of the Greek"
+  },
+  {
+   "module": "buddhism",
+   "where": "§0, §1, §4",
+   "was": "‘the discourse you will read’ (now two discourses); a steps conclusion that did not follow; ‘around the turn of the era’, ‘two centuries after Alexander’; the self ‘among’ the questions he argued",
+   "now": "the discourse on not-self; the conclusion restated; oldest parts, some 170 years; the undeclared soul-and-body question noted",
+   "why": "the reviewer's points"
+  },
+  {
+   "module": "parmenides, causes, garden",
+   "where": "bridges",
+   "was": "the atomist answer stated twice; Antiphon and Democritus introduced as strangers",
+   "now": "trimmed; ‘whom you met’",
+   "why": "the new order"
+  },
+  {
+   "module": "atomists, sophists",
+   "where": "style",
+   "was": "contrastive negation in six places",
+   "now": "stated directly",
+   "why": "house style"
+  },
+  {
+   "module": "sophists, atomists, justice, buddhism",
+   "where": "second look",
+   "was": "Q15 option ambiguous (‘nature alone’); jaundice attributed to Democritus; small wording points",
+   "now": "‘when alone’; honey sweet to some and bitter to others is Democritus’ example in Sextus, jaundice the usual ancient case; wording fixed",
+   "why": "the reviewer's second look at the fixes"
+  }
+ ],
+ "disputes": [
+  {
+   "module": "sophists",
+   "where": "§2",
+   "claim": "the self-refutation argument against Protagoras",
+   "status": "debated: some think it fails against a relativist who always adds ‘for them’; Burnyeat (1976) argues it succeeds. The lesson presents both."
+  },
+  {
+   "module": "sophists",
+   "where": "§3",
+   "claim": "Antiphon on laws before witnesses",
+   "status": "whether he recommends this or analyses it is debated; the lesson says what he wrote"
+  },
+  {
+   "module": "sophists",
+   "where": "people",
+   "claim": "Gorgias c. 483–c. 375 BCE",
+   "status": "approximate; ancient reports give him a life of over a hundred years"
+  },
+  {
+   "module": "atomists",
+   "where": "aside",
+   "claim": "whether atoms are indivisible in principle",
+   "status": "debated; Burnet's view and Epicurus' minimal parts are both named"
+  },
+  {
+   "module": "atomists",
+   "where": "§5",
+   "claim": "whether Democritus' ethics follows from his physics",
+   "status": "debated; the lesson says so"
+  },
+  {
+   "module": "buddhism",
+   "where": "§1 think",
+   "claim": "why the Buddha left questions undeclared",
+   "status": "debated; the lesson gives the discourse's own practical reason and names the debate"
+  }
+ ],
+ "unread": [
+  {
+   "part": "SEP and IEP entries cited by the two new modules (Berryman on atomism, Taylor and Lee on the Sophists, IEP Protagoras and Gorgias, Barney)",
+   "why": "the reviewer's request to fetch web pages went unanswered",
+   "terms": "dates, attributions and the debates recorded above",
+   "effect": "checked against the bundled primary texts, Burnet, and the reviewer's knowledge of the scholarship; marked here so the next pass reads the entries themselves"
+  }
+ ],
+ "review": {
+  "verdict": "PASS once errors 1–5 were fixed; the second look at the fixes passed after one more fix (sophists Q15) and a corrected attribution (jaundice); its optional points applied",
+  "checked": "Every new passage matches its book; every question target and cloze blank occurs in its section; bridges follow the new order; no modern quotation reaches 15 words."
+ }
+}

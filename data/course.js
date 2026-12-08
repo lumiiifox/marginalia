@@ -11,9 +11,9 @@ const COURSE_UNITS = [
   {
     "id": "athens",
     "period": "Ancient",
-    "title": "The Buddha, Socrates and Plato",
+    "title": "The Buddha, Socrates and their contemporaries",
     "when": "c. 480–347 BCE",
-    "intro": "In northern India the Buddha asks what a self is. In Athens Socrates turns philosophy toward how to live, and Plato builds a whole system out of his questions."
+    "intro": "In northern India the Buddha asks what a self is. In Greece, Leucippus and Democritus answer Parmenides with atoms and the void. In Athens, paid teachers called Sophists ask whether justice is only convention, Socrates questions everyone who claims to know, and Plato builds a whole philosophy out of his questions."
   },
   {
     "id": "aristotle",
@@ -1488,7 +1488,7 @@ const COURSE = [
         "A problem handed to Athens",
         "Set the two side by side. Heraclitus says the world holds together through change: identity is a stable pattern in constant flow. Parmenides says real being cannot change at all, and that the world of coming-to-be is how things appear to mortals. Both reject the way most people talk about change, from opposite directions.",
         "The answers that came later shaped the rest of Greek philosophy. The atomists said that tiny unchanging bits of being rearrange themselves in empty space. Plato placed unchanging being in the Forms and left the changing world to the senses. Aristotle distinguished what a thing is from what it can become. In a dialogue named after him, Plato even imagines old Parmenides visiting Athens and questioning Socrates, then quite young.",
-        "The next unit moves to the following decades, with two teachers whose questions turned toward how to live: the Buddha in northern India and Socrates in Athens."
+        "The next unit moves to the following decades: the Buddha in northern India, the first atomists, and in Athens the Sophists and Socrates, whose questions turned toward how to live."
       ]
     ],
     "refs": [
@@ -1606,44 +1606,138 @@ const COURSE = [
       [
         "Stanford Encyclopedia of Philosophy · Ethics Indian Buddhism",
         "https://plato.stanford.edu/entries/ethics-indian-buddhism/"
+      ],
+      [
+        "SuttaCentral · Bhikkhu Sujato’s translations (SN 56.11, MN 63, SN 22.59)",
+        "https://suttacentral.net/sn56.11/en/sujato"
       ]
     ],
     "sections": [
       [
         "The teacher in the deer park",
         "In northern India, at roughly the time Socrates was questioning Athenians, a young man from the Sakya clan left a comfortable home to find an end to suffering. His name was Siddhattha Gotama. His dates are uncertain; many scholars now place his death around 400 BCE. According to the traditional accounts, he studied with meditation teachers and then practised such severe fasting that he nearly died. He gave that up too, choosing a middle way between indulgence and self-torture, and after a night of meditation under a tree at Bodh Gaya he attained awakening. From then on he was called the Buddha, the awakened one.",
-        "His first teaching took place in a deer park at Isipatana, near the city of Varanasi, to five former companions from his years of fasting. According to tradition, the discourse you will read was among the first, given to those same five. The Buddha wrote nothing. His teachings were memorized, recited and passed down orally for centuries before being written down. The Pali discourses you are reading were set down in Sri Lanka around the first century BCE.",
-        "India in the Buddha’s time was full of rival teachers, and one widely held view, found in the Upanishads, was that each person has an atman, a true self: permanent, unchanging and, in some versions, identical with the ultimate reality of the universe. The Buddha’s teaching about the self takes aim at ideas like this."
+        "His first teaching took place in a deer park at Isipatana, near the city of Varanasi, to five former companions from his years of fasting. According to tradition, the discourse on not-self that you will read was among the first, given to those same five. The Buddha wrote nothing. His teachings were memorized, recited and passed down orally for centuries before being written down. The Pali discourses you are reading were set down in Sri Lanka around the first century BCE.",
+        "The discourse traditionally counted as his very first opens by rejecting both of the lives he had tried, the comfortable one and the starving one:",
+        {
+          "k": "passage",
+          "x": "“Mendicants, these two extremes should not be cultivated by one gone forth. What two? Indulgence in sensual pleasures, which is low, crude, ordinary, ignoble, and pointless. And indulgence in self-mortification, which is painful, ignoble, and pointless. Avoiding these two extremes, the Realized One understood the middle way of practice, which gives vision and knowledge, and leads to peace, direct knowledge, awakening, and extinguishment.\n\nAnd what is that middle way of practice? It is simply this noble eightfold path, that is: right view, right purpose, right speech, right action, right livelihood, right effort, right mindfulness, and right immersion. This is that middle way of practice, which gives vision and knowledge, and leads to peace, direct knowledge, awakening, and extinguishment.",
+          "cite": "Linked Discourses 56.11, trans. Bhikkhu Sujato",
+          "book": "course-buddha",
+          "sec": 1,
+          "anchor": "these two extremes should not be cultivated"
+        },
+        "India in the Buddha’s time was full of rival teachers, and one widely held view, found in the Upanishads, was that each person has an atman, a true self: permanent, unchanging and, in some versions, identical with the ultimate reality of the universe. The Buddha’s teaching about the self takes aim at ideas like this.",
+        {
+          "k": "think",
+          "q": "In the first unit, Yajnavalkya argued that the Self is the knower and can never be found as an object. What would the Buddha need to show to answer that?",
+          "a": "He would need to show that nothing a person can find, in body or mind, is a lasting self. Whether a Self that can never be found as an object still exists is the question the two traditions went on to dispute for centuries."
+        }
       ],
       [
         "A diagnosis and a cure",
         "The Buddha’s teaching is usually summed up in four noble truths. There is dukkha, a word translated as suffering but covering every kind of unsatisfactoriness, from pain and grief to the quiet sense that nothing lasts. Dukkha has an origin: craving, the thirst for pleasure, for existence and for non-existence. Dukkha can end, and its ending is called nirvana. And there is a path to that end, the noble eightfold path of right understanding, conduct and meditation.",
+        {
+          "k": "passage",
+          "x": "Now this is the noble truth of suffering. Rebirth is suffering; old age is suffering; illness is suffering; death is suffering; being coupled with the disliked is suffering; separation from the liked is suffering; not getting what you wish for is suffering. In brief, the five grasping aggregates are suffering.\n\nNow this is the noble truth of the origin of suffering. It’s the craving that leads to future lives, mixed up with relishing and greed, taking pleasure there wherever it alights. That is, craving for sensual pleasures, craving for continued existence, and craving for nonexistence.\n\nNow this is the noble truth of the cessation of suffering. It’s the fading away and cessation of that very same craving no residue left behind; giving it away, letting it go, releasing it, and not clinging to it.\n\nNow this is the noble truth of the practice that leads to the cessation of suffering. It is simply this noble eightfold path, that is: right view, right purpose, right speech, right action, right livelihood, right effort, right mindfulness, and right immersion.",
+          "cite": "Linked Discourses 56.11, trans. Bhikkhu Sujato",
+          "book": "course-buddha",
+          "sec": 1,
+          "anchor": "Now this is the noble truth of suffering."
+        },
         "Scholars often point out that the four truths follow the pattern of a doctor’s reasoning: here is the illness, here is its cause, it can be cured, and here is the treatment. The Buddha presented his teaching as medicine and judged ideas by whether they help end suffering.",
-        "He was impatient with questions that do not. In a famous parable, a man shot with a poisoned arrow refuses to let the surgeon remove it until he knows who shot it, what clan the archer came from, and what the bow was made of. He will die before he finds out. Questions about whether the world is eternal, the Buddha said, are like that. His questions about the self were asked for a practical reason: he held that clinging to a false idea of self is a root of suffering."
+        {
+          "k": "steps",
+          "t": "The four truths as a doctor’s reasoning",
+          "x": [
+            "Diagnosis: there is suffering, dukkha.",
+            "Cause: suffering arises from craving.",
+            "Prognosis: when craving fades away and ceases, suffering ceases.",
+            "Treatment: the noble eightfold path."
+          ],
+          "c": "Because suffering depends on craving, ending craving ends suffering, and the path is how to end it."
+        },
+        "He was impatient with questions that do not. In a famous parable, a man shot with a poisoned arrow refuses to let the surgeon remove it until he knows who shot it, what clan the archer came from, and what the bow was made of. He will die before he finds out. Questions about whether the world is eternal, the Buddha said, are like that. His questions about the self were asked for a practical reason: he held that clinging to a false idea of self is a root of suffering.",
+        {
+          "k": "passage",
+          "x": "Suppose a man was struck by an arrow thickly smeared with poison. His friends and colleagues, relatives and kin would get a surgeon to treat him. But the man would say: ‘I won’t extract this arrow as long as I don’t know whether the man who wounded me was an aristocrat, a brahmin, a peasant, or a menial.’\n\n…\n\nThat man would still not have learned these things, and meanwhile they’d die. …\n\nAnd why haven’t I declared these things? Because they aren’t beneficial or relevant to the fundamentals of the spiritual life. They don’t lead to disillusionment, dispassion, cessation, peace, insight, awakening, and extinguishment. That’s why I haven’t declared them.",
+          "cite": "Middle Discourses 63, trans. Bhikkhu Sujato",
+          "book": "course-buddha",
+          "sec": 2,
+          "anchor": "Suppose a man was struck by an arrow"
+        },
+        {
+          "k": "think",
+          "q": "The Buddha left undeclared whether the cosmos is eternal and whether a realized one exists after death. Is setting questions aside a way of avoiding philosophy?",
+          "a": "In this discourse his reason is practical: these answers do not lead to the end of suffering. He argues in detail about other questions, as the next sections show. The undeclared list includes whether the soul is the same as the body. Scholars debate how that fits his arguments about the self, and why he left these questions undeclared: whether he thought them unhelpful, unanswerable or wrongly framed."
+        }
       ],
       [
         "Five heaps",
         "To examine the self, the Buddha first lists what a person is made of. Early Buddhism divides a person into five khandhas, literally heaps or bundles, usually called aggregates. The first is form: the physical body. The second is feeling: the pleasant, painful or neutral tone of each experience. The third is perception: recognizing and labelling things. The fourth is choices, sometimes translated as volitional formations: intentions, impulses and habits of will. The fifth is consciousness: awareness itself.",
         "That list is meant to be complete. Everything you can find when you look at yourself, body or mind, belongs to one of the five heaps. So if there is a self, it should turn up in one of them. The discourse goes through the heaps one by one and asks of each whether it is the self.",
+        {
+          "k": "think",
+          "q": "Try it. Notice one thing in your experience right now, an itch, say, and sort it into the five heaps.",
+          "a": "The skin is form. The unpleasant tone of the itch is feeling. Recognising it as an itch is perception. Deciding to scratch is a choice. Being aware of all this is consciousness. On the early Buddhist view, nothing is left over to be a sixth thing, the self."
+        },
         "Notice the method. The Buddha starts with a narrow question about each item on a list and lets the answers add up to a conclusion."
       ],
       [
         "The argument from control",
         "The first argument appears at the very start of the discourse. Form is not-self, the Buddha tells the five mendicants. If form were self, it would not lead to affliction, and you could command it: let my body be like this, let it not be like that. But you cannot. The body gets sick, ages and fails whatever you want. So form is not-self. Then the same argument is applied to feeling, perception, choices and consciousness.",
+        {
+          "k": "passage",
+          "x": "“Mendicants, form is not-self. For if form were self, it wouldn’t lead to affliction. And you could compel form: ‘May my form be like this! May it not be like that!’ But because form is not-self, it leads to affliction. And you can’t compel form: ‘May my form be like this! May it not be like that!’",
+          "cite": "Linked Discourses 22.59, trans. Bhikkhu Sujato",
+          "book": "course-notself",
+          "sec": 1,
+          "anchor": "form is not-self. For if form were self"
+        },
+        {
+          "k": "steps",
+          "t": "The argument from control",
+          "x": [
+            "If form were self, you could command it: may my form be like this, may it not be like that.",
+            "You cannot command form. It sickens and ages whatever you want.",
+            "The same holds for feeling, perception, choices and consciousness."
+          ],
+          "c": "So none of the five heaps is self."
+        },
         "The argument relies on an assumption about what a self would be. A self, if there were one, would be in charge: something that is truly yours would be under your control and would never turn against you. Each aggregate fails that test. Even consciousness cannot be ordered to be otherwise.",
-        "This is worth comparing with Epictetus. The Stoic also drew a line around what is up to us, and placed the body, property and reputation outside it. But Epictetus kept judgment and choice inside the line: they are our own, he said, and nothing can take them from us. The Buddha’s list puts choices and consciousness among the heaps that cannot be commanded. Among the five heaps, nothing is left inside the line to be the controller."
+        "Later in the course you will meet Epictetus, a Stoic who also drew a line around what is up to us, and placed the body, property and reputation outside it. But Epictetus kept judgment and choice inside the line: they are our own, he said, and nothing can take them from us. The Buddha’s list puts choices and consciousness among the heaps that cannot be commanded. Among the five heaps, nothing is left inside the line to be the controller."
       ],
       [
         "The argument from impermanence",
         "The second argument comes as a dialogue. Is form permanent or impermanent, the Buddha asks. Impermanent, the mendicants answer. And is what is impermanent suffering or happiness? Suffering. Then is it fit to regard what is impermanent, suffering and liable to change as this is mine, this I am, this is my self? No. The same questions follow for each of the other four heaps.",
+        {
+          "k": "passage",
+          "x": "What do you think, mendicants? Is form permanent or impermanent?” “Impermanent, sir.” “But if it’s impermanent, is it suffering or happiness?” “Suffering, sir.” “But if it’s impermanent, suffering, and perishable, is it fit to be regarded thus: ‘This is mine, I am this, this is my self’?” “No, sir.” “Is feeling permanent or impermanent?” … “Is perception permanent or impermanent?” … “Are choices permanent or impermanent?” … “Is consciousness permanent or impermanent?” “Impermanent, sir.” “But if it’s impermanent, is it suffering or happiness?” “Suffering, sir.” “But if it’s impermanent, suffering, and perishable, is it fit to be regarded thus: ‘This is mine, I am this, this is my self’?” “No, sir.”",
+          "cite": "Linked Discourses 22.59, trans. Bhikkhu Sujato",
+          "book": "course-notself",
+          "sec": 1,
+          "anchor": "Is form permanent or impermanent?"
+        },
         "This argument relies on a different assumption: that a self, if there were one, would be permanent and a source of lasting satisfaction. The aggregates are neither, so none of them can be what you are. The conclusion is a practice. You should see every kind of form, feeling, perception, choice and consciousness, past, future or present, near or far, with the thought: this is not mine, I am not this, this is not my self.",
-        "Does the Buddha deny that any self exists, or only that any of the five heaps is the self? Scholars disagree. The discourse itself makes the narrower claim about each heap. Later Buddhist philosophers drew the stronger conclusion. In a well-known later text, the monk Nagasena compares a person to a chariot: the word chariot names an arrangement of wheels, axle and frame, and there is no extra thing, the chariot itself, beyond the parts. In the same way, he argues, a person’s name refers to the aggregates and nothing more."
+        {
+          "k": "passage",
+          "x": "“So you should truly see any kind of form at all—past, future, or present; internal or external; solid or subtle; inferior or superior; far or near: all form—with right understanding: ‘This is not mine, I am not this, this is not my self.’",
+          "cite": "Linked Discourses 22.59, trans. Bhikkhu Sujato",
+          "book": "course-notself",
+          "sec": 1,
+          "anchor": "So you should truly see any kind of form at all"
+        },
+        "Does the Buddha deny that any self exists, or only that any of the five heaps is the self? Scholars disagree. The discourse itself makes the narrower claim about each heap. Later Buddhist philosophers drew the stronger conclusion. In a well-known later text, the monk Nagasena compares a person to a chariot: the word chariot names an arrangement of wheels, axle and frame, and there is no extra thing, the chariot itself, beyond the parts. In the same way, he argues, a person’s name refers to the aggregates and nothing more.",
+        {
+          "k": "aside",
+          "t": "A Greek king and a Buddhist monk",
+          "x": "The Questions of King Milinda is a later Pali text whose oldest parts are usually dated to around the turn of the era. Its king is generally identified with Menander, a Greek who ruled in northwest India in the second century BCE, some 170 years after Alexander’s armies reached the region. The chariot argument comes from its opening conversation."
+        }
       ],
       [
         "Looking back, and ahead",
         "This module connects back to the first unit. The Upanishad teachers looked for a lasting Self beneath the changing person. The Milesians looked for something permanent beneath the world’s changes. Heraclitus said identity is a pattern sustained by change, like a river. Parmenides argued that real being cannot change at all. The Buddha turns the same question inward: if every part of you is changing, what, if anything, is the you that persists?",
         "Some twenty-two centuries later, the Scottish philosopher David Hume would look inward for his self and report that he found only a bundle of perceptions, with no self beneath them. Whether he and the Buddha were saying the same thing, and whether their reasons were the same, is a comparison you can take up if you continue past the Ancient period.",
-        "In Athens, in the same years, a stonemason’s son was stopping his fellow citizens in the market to ask what courage, piety and justice are. Socrates is the next module."
+        "In Greece, in the same decades, Leucippus and Democritus were answering Parmenides with a world of tiny, unchangeable bodies moving through empty space. Their atoms are the next module."
       ]
     ],
     "refs": [
@@ -1651,6 +1745,10 @@ const COURSE = [
         [
           "Stanford Encyclopedia of Philosophy · Buddha",
           "https://plato.stanford.edu/entries/buddha/"
+        ],
+        [
+          "SuttaCentral · Bhikkhu Sujato’s translations (SN 56.11, MN 63, SN 22.59)",
+          "https://suttacentral.net/sn56.11/en/sujato"
         ]
       ],
       [
@@ -1661,6 +1759,10 @@ const COURSE = [
         [
           "Stanford Encyclopedia of Philosophy · Ethics in Indian Buddhism",
           "https://plato.stanford.edu/entries/ethics-indian-buddhism/"
+        ],
+        [
+          "SuttaCentral · Bhikkhu Sujato’s translations (SN 56.11, MN 63, SN 22.59)",
+          "https://suttacentral.net/sn56.11/en/sujato"
         ]
       ],
       [
@@ -1681,6 +1783,10 @@ const COURSE = [
         [
           "Stanford Encyclopedia of Philosophy · Mind in Indian Buddhist Philosophy",
           "https://plato.stanford.edu/entries/mind-indian-buddhism/"
+        ],
+        [
+          "SuttaCentral · Bhikkhu Sujato’s translations (SN 56.11, MN 63, SN 22.59)",
+          "https://suttacentral.net/sn56.11/en/sujato"
         ]
       ],
       [
@@ -1691,6 +1797,10 @@ const COURSE = [
         [
           "Stanford Encyclopedia of Philosophy · Buddha",
           "https://plato.stanford.edu/entries/buddha/"
+        ],
+        [
+          "SuttaCentral · Bhikkhu Sujato’s translations (SN 56.11, MN 63, SN 22.59)",
+          "https://suttacentral.net/sn56.11/en/sujato"
         ]
       ],
       [
@@ -1714,6 +1824,528 @@ const COURSE = [
       [
         "Siddhattha Gotama, the Buddha",
         "died c. 400 BCE"
+      ]
+    ]
+  },
+  {
+    "id": "atomists",
+    "title": "Leucippus and Democritus: atoms and the void",
+    "tags": [
+      "Greek",
+      "Metaphysics",
+      "Philosophy of nature",
+      "Epistemology"
+    ],
+    "period": "Ancient",
+    "book": "classic-burnet-early",
+    "sec": 13,
+    "anchor": "Leukippos, however, thought he had a theory which was in harmony with sense-perception",
+    "citation": "Aristotle, On Generation and Corruption I.8, in Burnet’s Early Greek Philosophy",
+    "read": "Read Aristotle’s account of Leucippus in Burnet’s chapter IX, from ‘Leukippos and Demokritos have decided about all things’ through Leucippus’ own reply. List the premises of the Eleatic argument, then mark the one premise Leucippus refuses.",
+    "terms": [
+      "materialism"
+    ],
+    "sources": [
+      [
+        "Stanford Encyclopedia of Philosophy · Sylvia Berryman, Ancient Atomism",
+        "https://plato.stanford.edu/entries/atomism-ancient/"
+      ],
+      [
+        "Stanford Encyclopedia of Philosophy · Sylvia Berryman, Leucippus",
+        "https://plato.stanford.edu/entries/leucippus/"
+      ],
+      [
+        "Stanford Encyclopedia of Philosophy · Sylvia Berryman, Democritus",
+        "https://plato.stanford.edu/entries/democritus/"
+      ],
+      [
+        "John Burnet, Early Greek Philosophy (3rd ed., 1920), chapter IX (Project Gutenberg)",
+        "https://www.gutenberg.org/ebooks/67097"
+      ]
+    ],
+    "sections": [
+      [
+        "An answer to Parmenides",
+        "Parmenides had argued that what is cannot come from what is not, and that change, motion and plurality are therefore impossible. Zeno had backed him with paradoxes. The arguments were hard to answer, and the next generation of Greek thinkers tried to keep the world of change without breaking Parmenides’ rules. Empedocles proposed four unchanging roots (earth, water, air and fire) mixed and separated by Love and Strife. Anaxagoras proposed that everything contains a portion of everything, sorted by Mind.",
+        "The boldest answer came from Leucippus, a thinker so shadowy that Epicurus later claimed he never existed. Aristotle and his student Theophrastus treated him as real and credited him with the theory of atoms. Theophrastus reports that Leucippus came from Elea or Miletus and had been associated with Parmenides himself.",
+        "Burnet spells Greek names as they are written in Greek, so in his pages Leucippus is Leukippos and Democritus is Demokritos.",
+        {
+          "k": "passage",
+          "x": "Leukippos of Elea or Miletos (for both accounts are given of him) had associated with Parmenides in philosophy. He did not, however, follow the same path in his explanation of things as Parmenides and Xenophanes did, but, as is believed, the very opposite …\n\n… They made the All one, immovable, uncreated, and finite, and did not even permit us to search for what is not; he assumed innumerable and ever-moving elements, namely, the atoms. And he made their forms infinite in number, since there was no reason why they should be of one kind rather than another, and because he saw that there was unceasing becoming and change in things. He held, further, that what is is no more real than what is not, and that both are alike causes of the things that come into being; for he laid down that the substance of the atoms was compact and full, and he called them what is, while they moved in the void which he called what is not, but affirmed to be just as real as what is. …",
+          "cite": "Theophrastus, preserved by Simplicius, quoted in John Burnet, Early Greek Philosophy, §172",
+          "book": "classic-burnet-early",
+          "sec": 13,
+          "anchor": "had associated with Parmenides in philosophy"
+        },
+        "His younger follower Democritus came from Abdera, a Greek city on the coast of Thrace, and was born around 460 BCE. Democritus wrote dozens of books on physics, mathematics, ethics and music. None survives whole. Later writers could no longer tell the two men’s ideas apart, so the theory is usually credited to both."
+      ],
+      [
+        "Accepting the argument, denying one premise",
+        "Aristotle explains exactly how Leucippus answered the Eleatics. Their argument against motion ran like this.",
+        {
+          "k": "steps",
+          "t": "The Eleatic argument against motion",
+          "x": [
+            "Motion needs empty space, a void, for things to move into.",
+            "Empty space would be what is not.",
+            "What is not, is not."
+          ],
+          "c": "So there is no void, and nothing moves."
+        },
+        "Leucippus accepted the first premise. Motion does need a void. He accepted the second premise too, and also that what truly is must be full, solid and unchanging. He denied the third premise. The void is what is not, he said, and it exists all the same. Then there can be many full things, separated by emptiness and moving through it.",
+        {
+          "k": "passage",
+          "x": "Leukippos, however, thought he had a theory which was in harmony with sense-perception, and did not do away with coming into being and passing away, nor motion, nor the multiplicity of things. He made this concession to experience, while he conceded, on the other hand, to those who invented the One that motion was impossible without the void, that the void was not real, and that nothing of what was real was not real. “For,” said he, “that which is strictly speaking real is an absolute plenum; but the plenum is not one. On the contrary, there are an infinite number of them, and they are invisible owing to the smallness of their bulk. They move in the void (for there is a void); and by their coming together they effect coming into being; by their separation, passing away.”",
+          "cite": "Aristotle, On Generation and Corruption I.8, 325a, quoted in John Burnet, Early Greek Philosophy, §173",
+          "book": "classic-burnet-early",
+          "sec": 13,
+          "anchor": "Leukippos, however, thought he had a theory which was in harmony with sense-perception"
+        },
+        "In Burnet’s translation, ‘the void was not real’ means that the void is what is not, a non-body. Leucippus’ break with the Eleatics comes in the brackets: ‘for there is a void’.",
+        {
+          "k": "think",
+          "q": "Leucippus says the void is ‘what is not’ and yet exists. Is that a contradiction, or a new idea of what it is to exist?",
+          "a": "It looks like a contradiction only if ‘is’ always means ‘is a body’. Leucippus separates the two: the void is no body, and it is real. Burnet thought this made the atomists the first to say clearly that something can be real without being a body."
+        },
+        "Notice the method. Leucippus found the one premise he could deny and kept the rest, including the idea that what truly is never comes to be or passes away."
+      ],
+      [
+        "Atoms",
+        "The full things are atoms. The Greek word atomos means uncuttable. Each atom has the features Parmenides gave to what is: it never came to be, it never perishes, it is solid all the way through, and it cannot be split. Atoms are too small to see, and there are infinitely many of them.",
+        "Atoms differ in size and shape, and the arrangements they form differ in order and position. Aristotle names three: shape, order and position. He reports the atomists’ own words for them, ‘rhythm’, ‘inter-contact’ and ‘turning’, and explains them in his own terms.",
+        {
+          "k": "passage",
+          "x": "… and of these rhythm is shape, inter-contact is order, and turning is position; for A differs from N in shape, AN from NA in order, M from W in position. …",
+          "cite": "Aristotle, Metaphysics I.4, 985b, trans. W. D. Ross",
+          "book": "classic-aristotle-metaphysics",
+          "sec": 1,
+          "anchor": "Leucippus and his associate Democritus say"
+        },
+        "Aristotle’s example uses letters. A and N differ in shape. AN and NA differ in order. A letter and the same letter turned upside down, M and W in this translation, differ in position. A small alphabet makes every word in a language, and a few kinds of difference among atoms make every thing in the world.",
+        "Everything else we meet comes from how atoms are arranged and how they strike our senses: colour, taste, heat, the solidity of a stone and the softness of water. Change is atoms coming together and moving apart. What truly is stays; arrangements come to be and perish.",
+        {
+          "k": "aside",
+          "t": "Indivisible how?",
+          "x": "Atoms have size and shape, so they have parts you could pick out in thought, a left side and a right. Scholars disagree about whether Leucippus and Democritus thought atoms were indivisible only in fact, because they contain no void to cut along, or also in principle. Burnet took the first view. Epicurus later argued that each atom has least parts that cannot exist on their own."
+        }
+      ],
+      [
+        "Worlds from a whirl",
+        "If atoms have always been moving in an endless void, how do we get a world with an earth and a sky? Ancient summaries of Leucippus describe a whirl.",
+        {
+          "k": "passage",
+          "x": "He says that the All is infinite, and that it is part full, and part empty. These (the full and the empty), he says, are the elements. From them arise innumerable worlds and are resolved into them. The worlds come into being thus. There were borne along by “abscision from the infinite” many bodies of all sorts of figures “into a mighty void,” and they being gathered together produce a single vortex. In it, as they came into collision with one another and were whirled round in all manner of ways, those which were alike were separated apart and came to their likes. But, as they were no longer able to revolve in equilibrium owing to their multitude, those of them that were fine went out to the external void, as if passed through a sieve; the rest stayed together, and becoming entangled with one another, ran down together, and made a first spherical structure. …",
+          "cite": "Diogenes Laertius IX.31, from Theophrastus, quoted in John Burnet, Early Greek Philosophy, §176",
+          "book": "classic-burnet-early",
+          "sec": 13,
+          "anchor": "He says that the All is infinite, and that it is part full"
+        },
+        "Since the void and the atoms are both endless, the atomists held that there are countless worlds, forming and breaking up in different regions of the void. Our world is one of many, and it will not last forever.",
+        "Collision and the shapes of atoms do all the work, with no mind or god directing them toward a goal. Aristotle complained that the atomists never said where motion itself comes from. They seem to have thought it needs no source: atoms have always moved.",
+        "The one sentence that survives from Leucippus himself states the principle: nothing happens at random; everything happens for a reason and by necessity. The reason is mechanical. Every event follows from earlier collisions.",
+        {
+          "k": "think",
+          "q": "The Milesians asked what everything is made of. How does the atomists’ answer differ from Thales’ water or Anaximenes’ air?",
+          "a": "The Milesians named one stuff that changes into everything else. The atomists named a stuff that never changes at all, and explained change as rearrangement. Their account also explains qualities, such as colour and taste, that the Milesians took for granted."
+        }
+      ],
+      [
+        "Sweet by convention",
+        "If the world is only atoms and void, what about the sweetness of honey or the colour of a rose? Democritus answered with a line that Sextus Empiricus reports: sweet exists by convention, bitter by convention, hot and cold and colour by convention; in reality there are atoms and void. The Greek word for convention, nomos, also means custom or law.",
+        "Democritus meant that tastes and colours are how atoms affect creatures like us. Sextus Empiricus reports that Democritus pointed to honey tasting sweet to some people and bitter to others; jaundice was the usual ancient example of the second. What changes is our way of being affected; the atoms in the honey stay the same.",
+        {
+          "k": "steps",
+          "t": "Democritus’ reasoning about qualities",
+          "x": [
+            "The same honey tastes sweet to one person and bitter to another.",
+            "The honey’s atoms are the same for both.",
+            "A real feature of the honey would be the same for everyone."
+          ],
+          "c": "So sweetness is a feature of how honey affects us. In reality there are only atoms and void."
+        },
+        "That raised a problem Democritus saw clearly. All our evidence about atoms comes through the senses, and the senses report sweetness and colour. In another fragment, the senses answer back to the mind: you take your evidence from us, and then you try to overthrow us, but our overthrow is your own fall. Democritus distinguished a dim kind of knowledge that comes through the senses from a genuine kind that comes from reasoning, and admitted that genuine knowledge of how things are is hard to reach.",
+        "Seventeenth-century thinkers such as Galileo and Locke drew a similar line between the shape, size and motion of bodies and the colours and tastes we perceive. In Democritus’ own time, the same word, nomos, was at the centre of another argument in Athens. Teachers called Sophists asked whether justice and the laws are, like sweetness, a matter of convention."
+      ],
+      [
+        "A cheerful life, and what came later",
+        "Most of the surviving fragments of Democritus are about how to live. He praised euthumia, a word usually translated as cheerfulness: a calm, steady state of mind that comes from moderation and from wanting what you can have. Later writers called him the laughing philosopher, though that picture comes from long after his death.",
+        "Whether his ethics follows from his atoms is debated. Some scholars see a link: a soul made of atoms is disturbed by violent motions, and moderation keeps it steady. Others treat the ethical sayings as a separate body of advice.",
+        "The atomists’ influence ran far. About a century later Epicurus took over their atoms and void and built a philosophy of life on them, which the poet Lucretius set out in Latin verse. You will meet them later in the course. Through Lucretius and others, atomism returned in the seventeenth century and became part of modern physics, though modern atoms turned out to be cuttable.",
+        "The next module stays in the same decades and moves to Athens, where Protagoras, also from Abdera, claimed that a human being is the measure of all things."
+      ]
+    ],
+    "refs": [
+      [
+        [
+          "Stanford Encyclopedia of Philosophy · Sylvia Berryman, Leucippus",
+          "https://plato.stanford.edu/entries/leucippus/"
+        ],
+        [
+          "Stanford Encyclopedia of Philosophy · Sylvia Berryman, Ancient Atomism",
+          "https://plato.stanford.edu/entries/atomism-ancient/"
+        ],
+        [
+          "John Burnet, Early Greek Philosophy (3rd ed., 1920), chapter IX (Project Gutenberg)",
+          "https://www.gutenberg.org/ebooks/67097"
+        ]
+      ],
+      [
+        [
+          "Stanford Encyclopedia of Philosophy · Sylvia Berryman, Ancient Atomism",
+          "https://plato.stanford.edu/entries/atomism-ancient/"
+        ],
+        [
+          "Stanford Encyclopedia of Philosophy · Sylvia Berryman, Leucippus",
+          "https://plato.stanford.edu/entries/leucippus/"
+        ],
+        [
+          "John Burnet, Early Greek Philosophy (3rd ed., 1920), chapter IX (Project Gutenberg)",
+          "https://www.gutenberg.org/ebooks/67097"
+        ]
+      ],
+      [
+        [
+          "Stanford Encyclopedia of Philosophy · Sylvia Berryman, Ancient Atomism",
+          "https://plato.stanford.edu/entries/atomism-ancient/"
+        ],
+        [
+          "Stanford Encyclopedia of Philosophy · Sylvia Berryman, Democritus",
+          "https://plato.stanford.edu/entries/democritus/"
+        ]
+      ],
+      [
+        [
+          "Stanford Encyclopedia of Philosophy · Sylvia Berryman, Leucippus",
+          "https://plato.stanford.edu/entries/leucippus/"
+        ],
+        [
+          "Stanford Encyclopedia of Philosophy · Sylvia Berryman, Ancient Atomism",
+          "https://plato.stanford.edu/entries/atomism-ancient/"
+        ],
+        [
+          "John Burnet, Early Greek Philosophy (3rd ed., 1920), chapter IX (Project Gutenberg)",
+          "https://www.gutenberg.org/ebooks/67097"
+        ]
+      ],
+      [
+        [
+          "Stanford Encyclopedia of Philosophy · Sylvia Berryman, Democritus",
+          "https://plato.stanford.edu/entries/democritus/"
+        ],
+        [
+          "Stanford Encyclopedia of Philosophy · Sylvia Berryman, Ancient Atomism",
+          "https://plato.stanford.edu/entries/atomism-ancient/"
+        ]
+      ],
+      [
+        [
+          "Stanford Encyclopedia of Philosophy · Sylvia Berryman, Democritus",
+          "https://plato.stanford.edu/entries/democritus/"
+        ],
+        [
+          "Stanford Encyclopedia of Philosophy · Sylvia Berryman, Ancient Atomism",
+          "https://plato.stanford.edu/entries/atomism-ancient/"
+        ]
+      ]
+    ],
+    "unit": "athens",
+    "short": "The atomists",
+    "era": "c. 440–370 BCE",
+    "year": -440,
+    "region": "Greece",
+    "place": "Abdera, in northern Greece",
+    "people": [
+      [
+        "Leucippus",
+        "fl. c. 440 BCE"
+      ],
+      [
+        "Democritus of Abdera",
+        "born c. 460 BCE"
+      ]
+    ]
+  },
+  {
+    "id": "sophists",
+    "title": "The Sophists: is it all convention?",
+    "tags": [
+      "Greek",
+      "Epistemology",
+      "Ethics",
+      "Politics",
+      "Language"
+    ],
+    "period": "Ancient",
+    "book": "course-plato",
+    "sec": 3,
+    "anchor": "Man, he says, is the measure of all things",
+    "citation": "Plato, Theaetetus 152a–b · Jowett’s translation",
+    "read": "Read the opening of Socrates’ examination of Protagoras in the Theaetetus, from ‘Man, he says, is the measure of all things’ to the example of the wind. Work out what it could mean for the wind to be cold for one person and not cold for another, and whether both can be right.",
+    "terms": [],
+    "sources": [
+      [
+        "Stanford Encyclopedia of Philosophy · C. C. W. Taylor and Mi-Kyoung Lee, The Sophists",
+        "https://plato.stanford.edu/entries/sophists/"
+      ],
+      [
+        "Internet Encyclopedia of Philosophy · Protagoras",
+        "https://iep.utm.edu/protagoras/"
+      ],
+      [
+        "Internet Encyclopedia of Philosophy · Gorgias",
+        "https://iep.utm.edu/gorgias/"
+      ],
+      [
+        "Stanford Encyclopedia of Philosophy · Rachel Barney, Callicles and Thrasymachus",
+        "https://plato.stanford.edu/entries/callicles-thrasymachus/"
+      ],
+      [
+        "The Dialogues of Plato, trans. Benjamin Jowett (Standard Ebooks)",
+        "https://standardebooks.org/ebooks/plato/dialogues/benjamin-jowett"
+      ]
+    ],
+    "sections": [
+      [
+        "Teachers for hire",
+        "In the middle of the fifth century BCE Athens was a democracy. Every adult male citizen could speak in the assembly, which decided war, peace and taxes, and citizens served on juries of hundreds and argued their own cases in court. A man who could speak well could win power, and a man who spoke badly could lose his property or his life.",
+        "Into this market came the Sophists, travelling teachers who charged fees to teach young men how to speak, argue and succeed in public life. The Greek word sophistēs first meant an expert or a wise man. Their own books are almost all lost, so we know them mostly through others, above all Plato. The most famous of them, Protagoras, came from Abdera, the home city of Democritus. Plato’s Protagoras shows him explaining what a student will learn.",
+        {
+          "k": "passage",
+          "x": "When Protagoras heard me say this, he replied: You ask questions fairly, and I like to answer a question which is fairly put. If Hippocrates comes to me he will not experience the sort of drudgery with which other Sophists are in the habit of insulting their pupils; who, when they have just escaped from the arts, are taken and driven back into them by these teachers, and made to learn calculation, and astronomy, and geometry, and music (he gave a look at Hippias as he said this); but if he comes to me, he will learn that which he comes to learn. And this is prudence in affairs private as well as public; he will learn to order his own house in the best manner, and he will be able to speak and act for the best in the affairs of the state.\n\nDo I understand you, I said; and is your meaning that you teach the art of politics, and that you promise to make men good citizens?\n\nThat, Socrates, is exactly the profession which I make.",
+          "cite": "Plato, Protagoras 318d–319a, trans. Benjamin Jowett",
+          "book": "course-plato",
+          "sec": 1,
+          "anchor": "this is prudence in affairs private"
+        },
+        "Protagoras promises to teach aretē, a word usually translated as virtue, which covered being good at living, running a household and taking part in politics. Socrates doubts that it can be taught at all. Others in the same trade were Gorgias of Leontini in Sicily, Prodicus of Ceos, who drew fine distinctions between words, Hippias of Elis, who claimed to know every subject, and Thrasymachus of Chalcedon.",
+        {
+          "k": "aside",
+          "t": "Why ‘sophist’ became an insult",
+          "x": "Plato set the Sophists up as the opposite of the philosopher: people who sell the appearance of wisdom for money. Aristotle repeated the charge, and the word ‘sophistry’ still means clever, dishonest argument. Many modern scholars read the Sophists more generously, as serious thinkers about language, knowledge and society."
+        }
+      ],
+      [
+        "A human being is the measure",
+        "Protagoras’ most famous claim opened a book that Plato calls Truth. Plato quotes it in his Theaetetus, where Socrates and a young mathematician examine the idea that knowledge is perception.",
+        {
+          "k": "passage",
+          "x": "Socrates: Well, you have delivered yourself of a very important doctrine about knowledge; it is indeed the opinion of Protagoras, who has another way of expressing it. Man, he says, is the measure of all things, of the existence of things that are, and of the nonexistence of things that are not:⁠—You have read him?\n\nTheaetetus: O yes, again and again.\n\nSocrates: Does he not say that things are to you such as they appear to you, and to me such as they appear to me, and that you and I are men?\n\nTheaetetus: Yes, he says so.\n\nSocrates: A wise man is not likely to talk nonsense. Let us try to understand him: the same wind is blowing, and yet one of us may be cold and the other not, or one may be slightly and the other very cold?",
+          "cite": "Plato, Theaetetus 151e–152b, trans. Benjamin Jowett",
+          "book": "course-plato",
+          "sec": 3,
+          "anchor": "Man, he says, is the measure of all things"
+        },
+        "On the reading Plato gives, Protagoras means that each person’s perceptions are true for that person. The wind is cold for me and warm for you, and neither of us is wrong, because there is no further fact about how the wind is in itself. Whatever appears to someone is so, for them.",
+        "Scholars disagree about how far Protagoras took this. He may have meant only perceptions, or also judgements of good and bad, just and unjust. ‘Man’ may mean each individual, or human beings in general, or each community. Plato reads it in the widest way, every belief of every person, and attacks that version.",
+        "Protagoras applied the same caution to religion. Another of his books is reported to have opened by saying that he could not know whether the gods exist or what they are like, since the subject is obscure and human life is short. In the Theaetetus, Plato has an imagined Protagoras put the point in his own way.",
+        {
+          "k": "passage",
+          "x": "Socrates: … Protagoras, or someone speaking on his behalf, will doubtless say in reply⁠—Good people, young and old, you meet and harangue, and bring in the gods, whose existence or nonexistence I banish from writing and speech, or you talk about the reason of man being degraded to the level of the brutes, which is a telling argument with the multitude, but not one word of proof or demonstration do you offer. …",
+          "cite": "Plato, Theaetetus 162d–e, trans. Benjamin Jowett",
+          "book": "course-plato",
+          "sec": 3,
+          "anchor": "whose existence or nonexistence I banish from writing and speech"
+        }
+      ],
+      [
+        "Can a relativist be refuted?",
+        "Two of Socrates’ objections stand out. The first is a joke with a point. If whatever appears to anyone is true for them, why should Protagoras be paid as a teacher? A pig or a dog-faced baboon has perceptions too, so it would be as much a measure of all things as Protagoras.",
+        "The second objection is more famous, and it turns Protagoras’ claim against itself.",
+        {
+          "k": "passage",
+          "x": "Socrates: And how about Protagoras himself? If neither he nor the multitude thought, as indeed they do not think, that man is the measure of all things, must it not follow that the truth of which Protagoras wrote would be true to no one? But if you suppose that he himself thought this, and that the multitude does not agree with him, you must begin by allowing that in whatever proportion the many are more than one, in that proportion his truth is more untrue than true.\n\nTheodorus: That would follow if the truth is supposed to vary with individual opinion.\n\nSocrates: And the best of the joke is, that he acknowledges the truth of their opinion who believe his own opinion to be false; for he admits that the opinions of all men are true.\n\nTheodorus: Certainly.\n\nSocrates: And does he not allow that his own opinion is false, if he admits that the opinion of those who think him false is true?",
+          "cite": "Plato, Theaetetus 171a–b, trans. Benjamin Jowett",
+          "book": "course-plato",
+          "sec": 3,
+          "anchor": "And how about Protagoras himself? If neither he nor the multitude"
+        },
+        {
+          "k": "steps",
+          "t": "The self-refutation argument",
+          "x": [
+            "Protagoras holds that every belief is true for whoever holds it.",
+            "Many people believe that Protagoras’ doctrine is false.",
+            "By his own doctrine, their belief is true for them."
+          ],
+          "c": "So Protagoras must grant that his doctrine is false, at least for them."
+        },
+        "Whether the argument works is still debated. It works against someone who says every belief is simply true. Some scholars think it is weaker against someone who adds ‘for them’ every time, since ‘Protagoras is wrong, for them’ may not contradict ‘Protagoras is right, for him’. Others, notably Myles Burnyeat, argue that it still succeeds. Plato has an imagined Protagoras reply with a different idea of what a teacher is for.",
+        {
+          "k": "passage",
+          "x": "Socrates: … And I am far from saying that wisdom and the wise man have no existence; but I say that the wise man is he who makes the evils which appear and are to a man, into goods which are and appear to him. And I would beg you not to press my words in the letter, but to take the meaning of them as I will explain them. Remember what has been already said⁠—that to the sick man his food appears to be and is bitter, and to the man in health the opposite of bitter. Now I cannot conceive that one of these men can be or ought to be made wiser than the other: nor can you assert that the sick man because he has one impression is foolish, and the healthy man because he has another is wise; but the one state requires to be changed into the other, the worse into the better. As in education, a change of state has to be effected, and the sophist accomplishes by words the change which the physician works by the aid of drugs. …",
+          "cite": "Plato, Theaetetus 166d–167a, trans. Benjamin Jowett",
+          "book": "course-plato",
+          "sec": 3,
+          "anchor": "The worthy Socrates asked a little boy"
+        },
+        {
+          "k": "think",
+          "q": "On this reply, a teacher makes beliefs better. What could ‘better’ mean here, if every belief is already true for the person who holds it?",
+          "a": "It could mean healthier, more useful or more agreeable to live with, as a sick person’s bitter taste is worse than a healthy person’s sweet one. Plato’s Socrates presses next on judgements about the future: whether a city’s law will benefit it is a matter on which some people can be wrong."
+        }
+      ],
+      [
+        "Nature and convention",
+        "The Sophists made a contrast between two Greek words central to their age. Nomos means law, custom or convention: what people have agreed or grown used to. Phusis means nature: how things are regardless of what anyone agrees. You met nomos in Democritus, who said sweet and bitter exist by convention. The Sophists asked the same question about justice.",
+        "Greeks had travelled and traded widely, and they knew that customs differ from people to people. The historian Herodotus tells of a Persian king who asked Greeks what it would take for them to eat their dead fathers, and asked an Indian people who did eat their dead what it would take for them to burn them, as Greeks did. Each was horrified. If justice and piety vary in the same way, are they only customs?",
+        "Some Sophists used the contrast to question ordinary morality. The Sophist Antiphon wrote that a person does best to respect the laws when there are witnesses and to follow nature when alone. In Plato’s Gorgias, an Athenian named Callicles goes further.",
+        {
+          "k": "passage",
+          "x": "Callicles: … The reason, as I conceive, is that the makers of laws are the majority who are weak; and they make laws and distribute praises and censures with a view to themselves and to their own interests; and they terrify the stronger sort of men, and those who are able to get the better of them, in order that they may not get the better of them; and they say, that dishonesty is shameful and unjust; meaning, by the word injustice, the desire of a man to have more than his neighbours; for knowing their own inferiority, I suspect that they are too glad of equality. And therefore the endeavour to have more than the many, is conventionally said to be shameful and unjust, and is called injustice, whereas nature herself intimates that it is just for the better to have more than the worse, the more powerful than the weaker; …",
+          "cite": "Plato, Gorgias 483b–d, trans. Benjamin Jowett",
+          "book": "course-plato",
+          "sec": 2,
+          "anchor": "O Socrates, you are a regular declaimer"
+        },
+        "Callicles turns the usual praise of law upside down. Laws are a device the weak majority invented to restrain the strong, and by nature justice is the stronger having more. Thrasymachus, whom you will meet in the Republic, reaches a related conclusion from the other side: the rulers, who are the stronger, make the laws for their own advantage, and justice is obeying them. Callicles is known only from this dialogue. Both positions are Plato’s portraits, and scholars debate how far they match what any historical person held.",
+        {
+          "k": "think",
+          "q": "Callicles says nature shows the strong ruling the weak, among animals and among cities. Does a fact about what happens in nature tell us what is just?",
+          "a": "Callicles moves from how things go to how they should go. A critic can grant the facts and deny the step, which philosophers later called deriving an ought from an is. Callicles might reply that the conventional morality he attacks rests on no better ground."
+        }
+      ],
+      [
+        "Can goodness be taught?",
+        "Protagoras used nomos differently. Laws and customs are human inventions, he thought, and that makes them valuable. In Plato’s dialogue Socrates asks how goodness can be taught when the Athenians let any citizen advise the assembly on politics, as if no expertise were needed, and when great men like Pericles failed to make their own sons good.",
+        {
+          "k": "passage",
+          "x": "… But when the question is an affair of state, then everybody is free to have a say⁠—carpenter, tinker, cobbler, sailor, passenger; rich and poor, high and low⁠—anyone who likes gets up, and no one reproaches him, as in the former case, with not having learned, and having no teacher, and yet giving advice; evidently because they are under the impression that this sort of knowledge cannot be taught. …",
+          "cite": "Plato, Protagoras 319c–d, trans. Benjamin Jowett",
+          "book": "course-plato",
+          "sec": 1,
+          "anchor": "Then, I said, you do indeed possess a noble art"
+        },
+        "Protagoras answers with a story. When the gods made living things, every creature got some means of survival, and human beings got fire and skills. But people kept harming each other and could not live together in cities. So Zeus sent Hermes with two more gifts.",
+        {
+          "k": "passage",
+          "x": "… Zeus feared that the entire race would be exterminated, and so he sent Hermes to them, bearing reverence and justice to be the ordering principles of cities and the bonds of friendship and conciliation. Hermes asked Zeus how he should impart justice and reverence among men:⁠—Should he distribute them as the arts are distributed; that is to say, to a favoured few only, one skilled individual having enough of medicine or of any other art for many unskilled ones? “Shall this be the manner in which I am to distribute justice and reverence among men, or shall I give them to all?” “To all,” said Zeus; “I should like them all to have a share; for cities cannot exist, if a few only share in the virtues, as in the arts. And further, make a law by my order, that he who has no part in reverence and justice shall be put to death, for he is a plague of the state.”\n\nAnd this is the reason, Socrates, why the Athenians and mankind in general, when the question relates to carpentering or any other mechanical art, allow but a few to share in their deliberations; and when anyone else interferes, then, as you say, they object, if he be not of the favoured few; which, as I reply, is very natural. But when they meet to deliberate about political virtue, which proceeds only by way of justice and wisdom, they are patient enough of any man who speaks of them, as is also natural, because they think that every man ought to share in this sort of virtue, and that states could not exist if this were otherwise. I have explained to you, Socrates, the reason of this phenomenon.",
+          "cite": "Plato, Protagoras 322c–323a, trans. Benjamin Jowett",
+          "book": "course-plato",
+          "sec": 1,
+          "anchor": "Zeus feared that the entire race would be exterminated"
+        },
+        "Protagoras’ answer has two parts. Everyone has some share of justice and reverence, which is why every citizen may speak in the assembly. And everyone teaches them all the time, as parents, nurses, schoolmasters and the laws themselves correct children from infancy, which is why no special teacher of goodness is easy to see. A Sophist helps a little more than most. Many readers find this a strong defence of democracy. Jowett, introducing another dialogue, remarked that few modern readers fail to side with Protagoras against Socrates in the dialogue named after him."
+      ],
+      [
+        "Persuasion without knowledge",
+        "Gorgias of Leontini, a city in Sicily, arrived in Athens in 427 BCE as an ambassador and dazzled the assembly with his speaking. He taught rhetoric, the art of persuasive speech, and in Plato’s Gorgias he states its power plainly.",
+        {
+          "k": "passage",
+          "x": "Gorgias: What is there greater than the word which persuades the judges in the courts, or the senators in the council, or the citizens in the assembly, or at any other political meeting?⁠—if you have the power of uttering this word, you will have the physician your slave, and the trainer your slave, and the moneymaker of whom you talk will be found to gather treasures, not for himself, but for you who are able to speak and to persuade the multitude.",
+          "cite": "Plato, Gorgias 452e, trans. Benjamin Jowett",
+          "book": "course-plato",
+          "sec": 2,
+          "anchor": "What is there greater than the word which persuades the judges"
+        },
+        "Socrates asks what kind of persuasion this is. A teacher of arithmetic persuades by teaching, so the student ends up knowing. A speaker in court has a few minutes before a crowd.",
+        {
+          "k": "passage",
+          "x": "Socrates: Shall we then assume two sorts of persuasion⁠—one which is the source of belief without knowledge, as the other is of knowledge?\n\nGorgias: By all means.\n\nSocrates: And which sort of persuasion does rhetoric create in courts of law and other assemblies about the just and unjust, the sort of persuasion which gives belief without knowledge, or that which gives knowledge?\n\nGorgias: Clearly, Socrates, that which only gives belief.",
+          "cite": "Plato, Gorgias 454e–455a, trans. Benjamin Jowett",
+          "book": "course-plato",
+          "sec": 2,
+          "anchor": "Shall we then assume two sorts of persuasion"
+        },
+        "Gorgias’ own surviving works show what he could do with words. In his Encomium of Helen he defends the most blamed woman in Greek legend, arguing that if speech persuaded her to go to Troy, she is no more guilty than someone overpowered by force, since speech can work on the soul like a drug on the body. In a work called On What Is Not he argued that nothing exists; that if anything existed, it could not be known; and that if it could be known, it could not be told to anyone else. Scholars still argue about whether he meant this seriously or as a display of skill turned against Parmenides.",
+        "Many Athenians could not tell Socrates from these teachers. In 423 BCE Aristophanes’ comedy The Clouds showed him running a school that taught young men to win bad arguments. Socrates took no fees and claimed to know nothing, and he spent his life asking what virtue, justice and courage are. The next module follows him to the courthouse."
+      ]
+    ],
+    "refs": [
+      [
+        [
+          "Stanford Encyclopedia of Philosophy · C. C. W. Taylor and Mi-Kyoung Lee, The Sophists",
+          "https://plato.stanford.edu/entries/sophists/"
+        ],
+        [
+          "The Dialogues of Plato, trans. Benjamin Jowett (Standard Ebooks)",
+          "https://standardebooks.org/ebooks/plato/dialogues/benjamin-jowett"
+        ]
+      ],
+      [
+        [
+          "Stanford Encyclopedia of Philosophy · C. C. W. Taylor and Mi-Kyoung Lee, The Sophists",
+          "https://plato.stanford.edu/entries/sophists/"
+        ],
+        [
+          "Internet Encyclopedia of Philosophy · Protagoras",
+          "https://iep.utm.edu/protagoras/"
+        ],
+        [
+          "The Dialogues of Plato, trans. Benjamin Jowett (Standard Ebooks)",
+          "https://standardebooks.org/ebooks/plato/dialogues/benjamin-jowett"
+        ]
+      ],
+      [
+        [
+          "Stanford Encyclopedia of Philosophy · C. C. W. Taylor and Mi-Kyoung Lee, The Sophists",
+          "https://plato.stanford.edu/entries/sophists/"
+        ],
+        [
+          "Internet Encyclopedia of Philosophy · Protagoras",
+          "https://iep.utm.edu/protagoras/"
+        ],
+        [
+          "The Dialogues of Plato, trans. Benjamin Jowett (Standard Ebooks)",
+          "https://standardebooks.org/ebooks/plato/dialogues/benjamin-jowett"
+        ]
+      ],
+      [
+        [
+          "Stanford Encyclopedia of Philosophy · C. C. W. Taylor and Mi-Kyoung Lee, The Sophists",
+          "https://plato.stanford.edu/entries/sophists/"
+        ],
+        [
+          "Stanford Encyclopedia of Philosophy · Rachel Barney, Callicles and Thrasymachus",
+          "https://plato.stanford.edu/entries/callicles-thrasymachus/"
+        ],
+        [
+          "The Dialogues of Plato, trans. Benjamin Jowett (Standard Ebooks)",
+          "https://standardebooks.org/ebooks/plato/dialogues/benjamin-jowett"
+        ]
+      ],
+      [
+        [
+          "Stanford Encyclopedia of Philosophy · C. C. W. Taylor and Mi-Kyoung Lee, The Sophists",
+          "https://plato.stanford.edu/entries/sophists/"
+        ],
+        [
+          "Internet Encyclopedia of Philosophy · Protagoras",
+          "https://iep.utm.edu/protagoras/"
+        ],
+        [
+          "The Dialogues of Plato, trans. Benjamin Jowett (Standard Ebooks)",
+          "https://standardebooks.org/ebooks/plato/dialogues/benjamin-jowett"
+        ]
+      ],
+      [
+        [
+          "Internet Encyclopedia of Philosophy · Gorgias",
+          "https://iep.utm.edu/gorgias/"
+        ],
+        [
+          "Stanford Encyclopedia of Philosophy · C. C. W. Taylor and Mi-Kyoung Lee, The Sophists",
+          "https://plato.stanford.edu/entries/sophists/"
+        ],
+        [
+          "The Dialogues of Plato, trans. Benjamin Jowett (Standard Ebooks)",
+          "https://standardebooks.org/ebooks/plato/dialogues/benjamin-jowett"
+        ]
+      ]
+    ],
+    "unit": "athens",
+    "short": "The Sophists",
+    "era": "c. 450–400 BCE",
+    "year": -430,
+    "region": "Greece",
+    "place": "Athens, visited by teachers from across the Greek world",
+    "people": [
+      [
+        "Protagoras of Abdera",
+        "c. 490–420 BCE"
+      ],
+      [
+        "Gorgias of Leontini",
+        "c. 483–c. 375 BCE"
       ]
     ]
   },
@@ -1750,33 +2382,120 @@ const COURSE = [
       [
         "Two men at the courthouse",
         "In 399 BCE, two men meet outside the office of the king archon, the Athenian official who handled cases involving religion. One is Socrates, about seventy years old, who has just been charged with impiety and with corrupting the young. The other is Euthyphro, a religious expert, who has come to bring a charge of his own. He is prosecuting his father for murder.",
+        {
+          "k": "passage",
+          "x": "Socrates: And what is your suit, Euthyphro? are you the pursuer or the defendant?\n\nEuthyphro: I am the pursuer.\n\nSocrates: Of whom?\n\nEuthyphro: You will think me mad when I tell you.\n\nSocrates: Why, has the fugitive wings?\n\nEuthyphro: Nay, he is not very volatile at his time of life.\n\nSocrates: Who is he?\n\nEuthyphro: My father.\n\nSocrates: Your father! my good man?",
+          "cite": "Plato, Euthyphro 3e–4a, trans. Benjamin Jowett",
+          "book": "classic-plato-socrates",
+          "sec": 1,
+          "anchor": "And what is your suit, Euthyphro?"
+        },
         "The story behind the charge is ugly. On the family’s farm on the island of Naxos, a hired labourer got drunk and killed one of the household slaves. Euthyphro’s father tied the man up, threw him into a ditch and sent a messenger to Athens to ask what should be done. While he waited, the labourer died of cold and hunger. Euthyphro’s relatives are furious with him. A son prosecuting his father, they say, is itself an impious act.",
         "Euthyphro is untroubled. He knows, he says, exactly what the gods require. Socrates, who is about to stand trial on a religious charge, sees an opportunity. If Euthyphro really knows what piety is, he can teach Socrates, and Socrates can use that knowledge in his own defence. So he asks the question that drives the whole dialogue: what is piety?"
       ],
       [
         "The real Socrates",
         "Socrates wrote nothing. Everything we know about him comes from others, chiefly his followers Plato and Xenophon, and the comic playwright Aristophanes, whose play The Clouds mocked him in 423 BCE as a fraud who taught young men to win arguments by trickery. These portraits disagree, and Plato’s Socrates is partly Plato’s own creation. Scholars call the puzzle of separating the two the Socratic problem.",
+        {
+          "k": "passage",
+          "x": "I have often wondered by what arguments those who indicted Socrates could have persuaded the Athenians that his life was justly forfeit to the state. The indictment was to this effect: “Socrates is guilty of crime in refusing to recognise the gods acknowledged by the state, and importing strange divinities of his own; he is further guilty of corrupting the young.”",
+          "cite": "Xenophon, Memorabilia I.1, trans. H. G. Dakyns",
+          "book": "classic-xenophon-memorabilia",
+          "sec": 1,
+          "anchor": "his life was justly forfeit to the state"
+        },
         "Some facts are secure. Socrates was an Athenian citizen who served as a foot soldier in several of the city’s battles, was famous for his poverty and his ugliness, and spent his days in the marketplace questioning anyone who would talk to him. In Plato’s Apology, he says a friend once asked the oracle at Delphi whether anyone was wiser than Socrates, and the oracle said no one was. Socrates was baffled, since he believed he knew nothing of importance. He set out to find someone wiser and concluded that he had the edge in one respect only: he did not think he knew what he did not know.",
-        "In the spring of 399 BCE, an Athenian jury of five hundred citizens found him guilty, and he was sentenced to death. He drank a cup of hemlock in prison. Plato wrote the Euthyphro after Socrates’ death, setting it in the days just before the trial, and readers are meant to feel the irony. The man accused of impiety is the one asking what piety is, and the man sure he knows cannot say."
+        {
+          "k": "passage",
+          "x": "… When I heard the answer, I said to myself, What can the god mean? and what is the interpretation of his riddle? for I know that I have no wisdom, small or great. …\n\n… Well, although I do not suppose that either of us knows anything really beautiful and good, I am better off than he is—for he knows nothing, and thinks that he knows; I neither know nor think that I know. …",
+          "cite": "Plato, Apology 21b–d, trans. Benjamin Jowett",
+          "book": "classic-plato-socrates",
+          "sec": 2,
+          "anchor": "When I heard the answer, I said to myself"
+        },
+        "In the spring of 399 BCE, an Athenian jury of five hundred citizens found him guilty, and he was sentenced to death. He drank a cup of hemlock in prison. Plato wrote the Euthyphro after Socrates’ death, setting it in the days just before the trial, and readers are meant to feel the irony. The man accused of impiety is the one asking what piety is, and the man sure he knows cannot say.",
+        {
+          "k": "passage",
+          "x": "The hour of departure has arrived, and we go our ways—I to die, and you to live. Which is better God only knows.",
+          "cite": "Plato, Apology 42a, the last words of Socrates’ defence, trans. Benjamin Jowett",
+          "book": "classic-plato-socrates",
+          "sec": 2,
+          "anchor": "The hour of departure has arrived"
+        }
       ],
       [
         "How Socrates examines an answer",
         "Socrates’ way of questioning is called the elenchus, Greek for cross-examination or refutation. It follows a recognizable pattern. He asks for a definition. The other person offers one. Socrates then gets the person to agree to some further claims, each of which seems obviously true. Finally he shows that those claims, taken together, contradict the definition. Something has to go.",
         "Notice what the method does and does not prove. A contradiction shows that the person’s beliefs cannot all be true together. It does not by itself show which belief is false. The person might give up the definition, or one of the further claims. That is why the elenchus works best as a test of whether someone actually understands what they claim to know.",
+        {
+          "k": "think",
+          "q": "Euthyphro’s beliefs turn out to contradict each other. Why can’t Socrates tell him which belief to give up?",
+          "a": "A contradiction shows only that the beliefs cannot all be true together. Choosing which to drop needs further reasons, and Euthyphro could keep his definition and give up one of the claims he agreed to. That is why the elenchus is best at showing that someone does not yet understand what they claim to know."
+        },
         "Socrates also has a demanding idea of what a definition is. He wants the single feature that all pious actions share and that makes each of them pious. Plato’s word for this is eidos or idea, the form or character of a thing. A list of examples will not do. Someone who knew what piety is could look at any new case and tell whether it counts."
       ],
       [
         "Five tries at piety",
         "Euthyphro’s first answer is the one you will read: “Piety is doing as I am doing”, prosecuting wrongdoers whoever they are. Socrates does not say this is false. He says it is an example. Many other things are pious too, and he wants the one feature that makes all of them pious.",
+        {
+          "k": "passage",
+          "x": "Euthyphro: Piety is doing as I am doing; that is to say, prosecuting anyone who is guilty of murder, sacrilege, or of any similar crime—whether he be your father or mother, or whoever he may be—that makes no difference; and not to prosecute them is impiety. …",
+          "cite": "Plato, Euthyphro 5d–e, trans. Benjamin Jowett",
+          "book": "classic-plato-socrates",
+          "sec": 1,
+          "anchor": "Piety is doing as I am doing; that is to say"
+        },
         "Euthyphro tries again: piety is what is dear to the gods. But the gods of Greek myth quarrel, Socrates points out, and they quarrel about exactly these questions of right and wrong. So the same act could be loved by one god and hated by another, and would be both pious and impious. Socrates proposes an amendment, and Euthyphro accepts it: piety is what all the gods love.",
+        {
+          "k": "steps",
+          "t": "Why “dear to the gods” fails",
+          "x": [
+            "Piety is what is dear to the gods (Euthyphro’s definition).",
+            "The gods quarrel about what is just and unjust, good and bad.",
+            "So one act can be dear to one god and hateful to another."
+          ],
+          "c": "Then one act would be both pious and impious, which is absurd. The definition needs amending."
+        },
         "Then comes the most famous question in the dialogue. Is the pious loved by the gods because it is pious, or is it pious because the gods love it? Euthyphro chooses the first. But then the gods’ love is a response to something already there, a consequence of piety, and Euthyphro has named something that happens to pious things without saying what piety is. Philosophers still call this the Euthyphro dilemma, and they apply it to any theory that grounds morality in what a god commands. Euthyphro complains that their arguments keep walking away from him. Socrates replies that they are like the moving statues the legendary craftsman Daedalus was said to have made.",
+        {
+          "k": "passage",
+          "x": "Socrates: We shall know better, my good friend, in a little while. The point which I should first wish to understand is whether the pious or holy is beloved by the gods because it is holy, or holy because it is beloved of the gods.",
+          "cite": "Plato, Euthyphro 10a, trans. Benjamin Jowett",
+          "book": "classic-plato-socrates",
+          "sec": 1,
+          "anchor": "whether the pious or holy is beloved by the gods because it is holy"
+        },
+        {
+          "k": "passage",
+          "x": "Socrates: … Thus you appear to me, Euthyphro, when I ask you what is the essence of holiness, to offer an attribute only, and not the essence—the attribute of being loved by all the gods. …",
+          "cite": "Plato, Euthyphro 11a, trans. Benjamin Jowett",
+          "book": "classic-plato-socrates",
+          "sec": 1,
+          "anchor": "But, friend Euthyphro, if that which is holy is the same"
+        },
         "Two more attempts follow. Piety is the part of justice concerned with looking after the gods. Looking after them how, Socrates asks: improving them, as a groom improves horses? Surely not. Then perhaps piety is knowing how to pray and sacrifice, a kind of trade in which we give the gods gifts. But what do the gods get from the trade, if not something that pleases them? The answer has circled back to what the gods love, the definition already rejected."
       ],
       [
         "An ending without an answer",
         "Socrates proposes they start over. Euthyphro says he is in a hurry and leaves. The dialogue ends without a definition of piety. Scholars call this kind of ending aporia, a state of being at a loss, with no way through.",
+        {
+          "k": "passage",
+          "x": "Socrates: Then we must begin again and ask, What is piety? That is an enquiry which I shall never be weary of pursuing as far as in me lies; and I entreat you not to scorn me, but to apply your mind to the utmost, and tell me the truth. For, if any man knows, you are he; and therefore I must detain you, like Proteus, until you tell. If you had not certainly known the nature of piety and impiety, I am confident that you would never, on behalf of a serf, have charged your aged father with murder. You would not have run such a risk of doing wrong in the sight of the gods, and you would have had too much respect for the opinions of men. I am sure, therefore, that you know the nature of piety and impiety. Speak out then, my dear Euthyphro, and do not hide your knowledge.\n\nEuthyphro: Another time, Socrates; for I am in a hurry, and must go now.\n\nSocrates: Alas! my companion, and will you leave me in despair? I was hoping that you would instruct me in the nature of piety and impiety; …",
+          "cite": "Plato, Euthyphro 15c–16a, trans. Benjamin Jowett",
+          "book": "classic-plato-socrates",
+          "sec": 1,
+          "anchor": "Then we must begin again and ask, What is piety?"
+        },
         "It can feel like a failure. Read closely, it is a result. Euthyphro began certain enough to prosecute his own father and leaves unable to say what he was so certain about. He has lost a false confidence, which is the first step toward real knowledge. The reader has also gained something: a clearer view of what a good definition would have to do, and an argument, the dilemma, that is still in use twenty-four centuries later.",
-        "Socrates held that an unexamined life is not worth living, and he gave his life for the habit of examination. His student Plato took up the questions Socrates left open, and in the Republic he tried to answer one of them in full: what is justice, and why should anyone care about it? That is the next module."
+        "Socrates held that an unexamined life is not worth living, and he gave his life for the habit of examination. His student Plato took up the questions Socrates left open, and in the Republic he tried to answer one of them in full: what is justice, and why should anyone care about it? That is the next module.",
+        {
+          "k": "passage",
+          "x": "… if I say again that daily to discourse about virtue, and of those other things about which you hear me examining myself and others, is the greatest good of man, and that the unexamined life is not worth living, you are still less likely to believe me. …",
+          "cite": "Plato, Apology 38a, trans. Benjamin Jowett",
+          "book": "classic-plato-socrates",
+          "sec": 2,
+          "anchor": "the unexamined life is not worth living"
+        }
       ]
     ],
     "refs": [
@@ -1871,6 +2590,10 @@ const COURSE = [
       [
         "Stanford Encyclopedia of Philosophy · Plato",
         "https://plato.stanford.edu/entries/plato/"
+      ],
+      [
+        "Stanford Encyclopedia of Philosophy · Rachel Barney, Callicles and Thrasymachus",
+        "https://plato.stanford.edu/entries/callicles-thrasymachus/"
       ]
     ],
     "sections": [
@@ -1878,24 +2601,96 @@ const COURSE = [
         "A conversation at the festival",
         "The Republic opens on an evening in the Piraeus, the port of Athens. Socrates has come down to watch a festival for a newly imported goddess, complete with a torch race on horseback, and a group of young men talk him into staying for dinner at the house of Polemarchus, where they find his father Cephalus, a rich old businessman. The conversation that follows runs to ten books and asks what justice is and whether being just is worth it.",
         "Cephalus offers a simple answer: justice is telling the truth and paying back what you owe. Socrates gives a counterexample. Suppose a friend lends you a weapon and later asks for it back after he has gone mad. Returning it would be paying your debt, and nobody would call it just. Cephalus’ son Polemarchus tries next: justice is helping your friends and harming your enemies. That one falls too.",
-        "Then Thrasymachus, a professional teacher of rhetoric, loses patience. Justice, he says, is simply the advantage of the stronger. Rulers write laws that serve themselves and call obedience justice. Ordinary justice is a mug’s game, and the clever person who can get away with injustice lives better. Socrates argues him into silence by the end of Book I, though nobody, Socrates included, thinks the question has really been answered."
+        {
+          "k": "passage",
+          "x": "… Suppose that a friend when in his right mind has deposited arms with me and he asks for them when he is not in his right mind, ought I to give them back to him? No one would say that I ought or that I should be right in doing so, …",
+          "cite": "Plato, Republic I, 331c, trans. Benjamin Jowett",
+          "book": "classic-plato-republic",
+          "sec": 1,
+          "anchor": "Suppose that a friend when in his right mind"
+        },
+        "Then Thrasymachus, a professional teacher of rhetoric, loses patience. Justice, he says, is simply the advantage of the stronger. Rulers write laws that serve themselves and call obedience justice. Ordinary justice is a mug’s game, and the clever person who can get away with injustice lives better. Socrates argues him into silence by the end of Book I, though nobody, Socrates included, thinks the question has really been answered.",
+        {
+          "k": "passage",
+          "x": "And the different forms of government make laws democratical, aristocratical, tyrannical, with a view to their several interests; and these laws, which are made by them for their own interests, are the justice which they deliver to their subjects, and him who transgresses them they punish as a breaker of the law, and unjust. And that is what I mean when I say that in all states there is the same principle of justice, which is the interest of the government; and as the government must be supposed to have power, the only reasonable conclusion is, that everywhere there is one principle of justice, which is the interest of the stronger.",
+          "cite": "Plato, Republic I, 338e–339a, trans. Benjamin Jowett",
+          "book": "classic-plato-republic",
+          "sec": 1,
+          "anchor": "everywhere there is one principle of justice"
+        },
+        "Thrasymachus was a real person, from Chalcedon on the Bosporus, a teacher of the kind you met in the module on the Sophists. Only a few short fragments of his own writing survive, so what we know of his views comes mostly from Plato’s portrait."
       ],
       [
         "The ring of Gyges",
         "At the start of Book II, Plato’s brothers Glaucon and Adeimantus take up Thrasymachus’ case, more carefully, and ask Socrates to defeat it properly. Glaucon tells a story. A shepherd named Gyges finds a gold ring that makes its wearer invisible when the setting is turned. He uses it to get into the palace, seduces the queen, kills the king and takes the throne.",
+        {
+          "k": "passage",
+          "x": "… According to the tradition, Gyges was a shepherd in the service of the king of Lydia; there was a great storm, and an earthquake made an opening in the earth at the place where he was feeding his flock. Amazed at the sight, he descended into the opening, where, among other marvels, he beheld a hollow brazen horse, having doors, at which he stooping and looking in saw a dead body of stature, as appeared to him, more than human, and having nothing on but a gold ring; this he took from the finger of the dead and reascended. …",
+          "cite": "Plato, Republic II, 359d–e, trans. Benjamin Jowett",
+          "book": "classic-plato-republic",
+          "sec": 2,
+          "anchor": "a shepherd in the service of the king of Lydia"
+        },
         "Glaucon’s point is about everyone else. Give a just person and an unjust person each such a ring, he says, and they would end up behaving the same way. People act justly only because they fear being caught. Justice is a compromise that the weak agree to: since each of us would suffer more from being wronged than we would gain from doing wrong, we make laws and call keeping them just.",
-        "Then Glaucon sets the terms. Imagine a perfectly unjust man with a spotless reputation, and a perfectly just man whom everyone believes to be wicked, who is whipped, tortured and finally killed. Show, he says, that the just man is still better off. Socrates must prove that justice is good for its own sake, apart from any reward or reputation it brings. The rest of the Republic is his attempt."
+        {
+          "k": "think",
+          "q": "Suppose you had the ring. Would you stay just? Whatever you answer, what does it show about Glaucon’s claim?",
+          "a": "Glaucon claims that anyone with the ring would act unjustly. If you think you would stay just, you are a counterexample only if you are right about yourself, and nobody has tested that. Glaucon’s challenge is built so that guesses about behaviour cannot settle it: Socrates has to show that justice is better for the person who has it, ring or no ring."
+        },
+        "Then Glaucon sets the terms. Imagine a perfectly unjust man with a spotless reputation, and a perfectly just man whom everyone believes to be wicked, who is whipped, tortured and finally killed. Show, he says, that the just man is still better off. Socrates must prove that justice is good for its own sake, apart from any reward or reputation it brings. The rest of the Republic is his attempt.",
+        {
+          "k": "passage",
+          "x": "… no one has ever blamed injustice or praised justice except with a view to the glories, honours, and benefits which flow from them. No one has ever adequately described either in verse or prose the true essential nature of either of them abiding in the soul, and invisible to any human or divine eye; or shown that of all the things of a man’s soul which he has within him, justice is the greatest good, and injustice the greatest evil. …",
+          "cite": "Plato, Republic II, 366e, Adeimantus speaking, trans. Benjamin Jowett",
+          "book": "classic-plato-republic",
+          "sec": 2,
+          "anchor": "no one has ever blamed injustice or praised justice except with a view"
+        }
       ],
       [
         "The city and the soul",
         "Socrates suggests a strategy. Justice belongs to a city as well as to a person, and a city is bigger, so it should be easier to see justice there first, as you would read large letters before small ones. He sketches an ideal city with three classes: producers, such as farmers and craftsmen, who supply what everyone needs; auxiliaries, who defend the city; and guardians, who rule. The city is just when each class does its own work and none takes over another’s.",
         "If the analogy holds, the soul should have three parts too, and Book IV argues that it does. The argument rests on one principle: the same thing cannot do or undergo opposite things in the same respect at the same time. Now take a thirsty person who refuses to drink, perhaps because the water is unsafe. Something in them pulls toward drinking, and something pulls away. Since one thing cannot pull both ways at once in the same respect, there must be two sources: appetite, which wants the drink, and reason, which holds back.",
-        "A third part shows itself in a story. A man named Leontius, walking up from the Piraeus, sees corpses lying by the place of execution. He wants to look and is disgusted with himself for wanting to. For a while he covers his eyes; then he gives in, runs over and shouts at his own eyes to take their fill of the fine sight. His anger is aimed at his own desire, so it cannot be part of appetite. Plato calls this third part spirit, the source of anger, shame and pride. It sides with reason when things go well."
+        {
+          "k": "passage",
+          "x": "I replied as follows: The same thing clearly cannot act or be acted upon in the same part or in relation to the same thing at the same time, in contrary ways; and therefore whenever this contradiction occurs in things apparently the same, we know that they are really not the same, but different.",
+          "cite": "Plato, Republic IV, 436b, trans. Benjamin Jowett",
+          "book": "classic-plato-republic",
+          "sec": 4,
+          "anchor": "The same thing clearly cannot act or be acted upon"
+        },
+        {
+          "k": "steps",
+          "t": "The argument from the thirsty person who will not drink",
+          "x": [
+            "The same thing cannot do or undergo opposite things in the same respect at the same time.",
+            "A thirsty person who refuses to drink is drawn toward drinking and held back from it at the same time.",
+            "Being drawn toward and being held back are opposites."
+          ],
+          "c": "So two different parts are at work: appetite, which draws toward the drink, and reason, which holds back."
+        },
+        "A third part shows itself in a story. A man named Leontius, walking up from the Piraeus, sees corpses lying by the place of execution. He wants to look and is disgusted with himself for wanting to. For a while he covers his eyes; then he gives in, runs over and shouts at his own eyes to take their fill of the fine sight. His anger is aimed at his own desire, so it cannot be part of appetite. Plato calls this third part spirit, the source of anger, shame and pride. It sides with reason when things go well.",
+        {
+          "k": "passage",
+          "x": "Well, I said, there is a story which I remember to have heard, and in which I put faith. The story is, that Leontius, the son of Aglaion, coming up one day from the Piraeus, under the north wall on the outside, observed some dead bodies lying on the ground at the place of execution. He felt a desire to see them, and also a dread and abhorrence of them; for a time he struggled and covered his eyes, but at length the desire got the better of him; and forcing them open, he ran up to the dead bodies, saying, Look, ye wretches, take your fill of the fair sight.",
+          "cite": "Plato, Republic IV, 439e–440a, trans. Benjamin Jowett",
+          "book": "classic-plato-republic",
+          "sec": 4,
+          "anchor": "Leontius, the son of Aglaion"
+        }
       ],
       [
         "Justice as health",
         "Now the pieces fit. A soul is just when each part does its own work: reason rules, because it can see what is good for the whole person; spirit backs reason up; and appetite, the largest part, is kept in its place. Wisdom belongs to reason, courage to spirit, and moderation to the agreement among all three about who should rule.",
         "Socrates then compares justice to health. A body is healthy when its parts stand in their natural order, and sick when that order is overturned. In the same way a just soul has its parts in their proper order, while an unjust soul is in a state of civil war, with appetite or ambition overthrowing reason. Nobody would want to live with a ruined body, however rich they were. Why would anyone want to live with a ruined soul?",
+        {
+          "k": "passage",
+          "x": "And the creation of health is the institution of a natural order and government of one by another in the parts of the body; and the creation of disease is the production of a state of things at variance with this natural order?\n\n…\n\nAnd is not the creation of justice the institution of a natural order and government of one by another in the parts of the soul, and the creation of injustice the production of a state of things at variance with the natural order?\n\n…\n\nThen virtue is the health and beauty and well-being of the soul, and vice the disease and weakness and deformity of the same?",
+          "cite": "Plato, Republic IV, 444c–e, trans. Benjamin Jowett",
+          "book": "classic-plato-republic",
+          "sec": 4,
+          "anchor": "And the creation of health is the institution of a natural order"
+        },
         "That is Socrates’ answer to Glaucon. Injustice looks attractive only from outside. The unjust man with the ring gets what his appetites demand, but he gets it by becoming a person whose life is run by appetite. In Book IX Plato completes the argument with a portrait of the tyrant, the most unjust person imaginable, who has everything he wants and lives in fear, surrounded by flatterers, a slave to his own cravings."
       ],
       [
@@ -1914,6 +2709,10 @@ const COURSE = [
         [
           "Stanford Encyclopedia of Philosophy · Plato",
           "https://plato.stanford.edu/entries/plato/"
+        ],
+        [
+          "Stanford Encyclopedia of Philosophy · Rachel Barney, Callicles and Thrasymachus",
+          "https://plato.stanford.edu/entries/callicles-thrasymachus/"
         ]
       ],
       [
@@ -1999,31 +2798,134 @@ const COURSE = [
       [
         "The prisoners in the cave",
         "At the start of Book VII of the Republic, Socrates asks his listeners to picture an underground cave. Inside, people have been chained since childhood, legs and necks fixed so they can only look at the wall in front of them. Behind them a fire burns. Between the fire and the prisoners runs a low wall, like a puppet-show screen, and along it people carry statues and models of animals and objects. The prisoners see only the shadows these things cast on the wall in front of them.",
+        {
+          "k": "passage",
+          "x": "And now, I said, let me show in a figure how far our nature is enlightened or unenlightened:—Behold! human beings living in a underground den, which has a mouth open towards the light and reaching all along the den; here they have been from their childhood, and have their legs and necks chained so that they cannot move, and can only see before them, being prevented by the chains from turning round their heads. Above and behind them a fire is blazing at a distance, and between the fire and the prisoners there is a raised way; and you will see, if you look, a low wall built along the way, like the screen which marionette players have in front of them, over which they show the puppets.\n\n…\n\nAnd do you see, I said, men passing along the wall carrying all sorts of vessels, and statues and figures of animals made of wood and stone and various materials, which appear over the wall? Some of them are talking, others silent.\n\n…\n\nLike ourselves, I replied; and they see only their own shadows, or the shadows of one another, which the fire throws on the opposite wall of the cave?",
+          "cite": "Plato, Republic VII, 514a–515a, trans. Benjamin Jowett",
+          "book": "classic-plato-republic",
+          "sec": 7,
+          "anchor": "let me show in a figure"
+        },
         "For the prisoners, the shadows are the whole of reality. They name them, discuss them, and give prizes to whoever is best at predicting which shadow will come next. Then one prisoner is freed and made to turn around. The firelight hurts his eyes. Shown the objects that were casting the shadows and told that these are more real, he is confused, and he thinks the shadows he knew were clearer.",
-        "Someone drags him up a steep path into daylight, and at first he is blinded. Slowly he adjusts: first he can look at shadows and reflections in water, then at the things themselves, then at the moon and stars at night, and finally at the sun. He comes to understand that the sun produces the seasons and governs everything visible, and is in a way the cause of all that he and his companions used to see. Socrates says plainly that the prisoners are like us."
+        {
+          "k": "passage",
+          "x": "… At first, when any of them is liberated and compelled suddenly to stand up and turn his neck round and walk and look towards the light, he will suffer sharp pains; the glare will distress him, and he will be unable to see the realities of which in his former state he had seen the shadows; and then conceive someone saying to him, that what he saw before was an illusion, but that now, when he is approaching nearer to being and his eye is turned towards more real existence, he has a clearer vision—what will be his reply? …",
+          "cite": "Plato, Republic VII, 515c–d, trans. Benjamin Jowett",
+          "book": "classic-plato-republic",
+          "sec": 7,
+          "anchor": "if the prisoners are released and disabused of their error"
+        },
+        "Someone drags him up a steep path into daylight, and at first he is blinded. Slowly he adjusts: first he can look at shadows and reflections in water, then at the things themselves, then at the moon and stars at night, and finally at the sun. He comes to understand that the sun produces the seasons and governs everything visible, and is in a way the cause of all that he and his companions used to see. Socrates says plainly that the prisoners are like us.",
+        {
+          "k": "passage",
+          "x": "He will require to grow accustomed to the sight of the upper world. And first he will see the shadows best, next the reflections of men and other objects in the water, and then the objects themselves; then he will gaze upon the light of the moon and the stars and the spangled heaven; and he will see the sky and the stars by night better than the sun or the light of the sun by day?\n\n…\n\nLast of all he will be able to see the sun, and not mere reflections of him in the water, but he will see him in his own proper place, and not in another; and he will contemplate him as he is.\n\n…\n\nHe will then proceed to argue that this is he who gives the season and the years, and is the guardian of all that is in the visible world, and in a certain way the cause of all things which he and his fellows have been accustomed to behold?",
+          "cite": "Plato, Republic VII, 516a–c, trans. Benjamin Jowett",
+          "book": "classic-plato-republic",
+          "sec": 7,
+          "anchor": "He will require to grow accustomed to the sight of the upper world"
+        }
       ],
       [
         "Beauty itself and beautiful things",
         "The cave is an image of a theory, and the theory is Plato’s account of the Forms. Think about all the beautiful things you know: a face, a melody, a proof, a sunset. They differ from one another in nearly every way, yet each is beautiful. Plato held that there must be one thing they share, which he called beauty itself, the Form of beauty. Beautiful things are beautiful because they participate in it.",
+        "Plato gives his fullest picture of beauty itself in another dialogue, the Symposium. There Socrates repeats what he says he learned from Diotima, a wise woman of Mantinea: a lover climbs from one beautiful body to all beautiful bodies, then to beautiful souls, laws and kinds of knowledge, and at the top catches sight of beauty itself.",
+        {
+          "k": "passage",
+          "x": "… a nature which in the first place is everlasting, not growing and decaying, or waxing and waning; secondly, not fair in one point of view and foul in another, or at one time or in one relation or at one place fair, at another time or in another relation or at another place foul, as if fair to some and foul to others, or in the likeness of a face or hands or any other part of the bodily frame, or in any form of speech or knowledge, or existing in any other being, as for example, in an animal, or in heaven, or in earth, or in any other place; but beauty absolute, separate, simple, and everlasting, which without diminution and without increase, or any change, is imparted to the ever-growing and perishing beauties of all other things. …",
+          "cite": "Plato, Symposium 211a–b, trans. Benjamin Jowett",
+          "book": "course-plato",
+          "sec": 4,
+          "anchor": "beauty absolute, separate, simple, and everlasting"
+        },
         "The Forms are not things you can see or touch. They are unchanging and perfect, and they can only be grasped by thought. This is the Socratic search for definitions turned into a claim about reality. When Socrates asked Euthyphro what all pious acts have in common, he was asking about what Plato now calls a Form.",
-        "The theory also gave Plato a way to separate knowledge from opinion. In Book V, Socrates argues that knowledge must be of what fully is, and is stable and certain. Opinion deals with the changing, uncertain world the senses report. A person who loves beautiful sights and sounds but denies that beauty itself exists is, Socrates says, like someone living in a dream, taking a likeness for the thing it resembles."
+        "The theory also gave Plato a way to separate knowledge from opinion. In Book V, Socrates argues that knowledge must be of what fully is, and is stable and certain. Opinion deals with the changing, uncertain world the senses report. A person who loves beautiful sights and sounds but denies that beauty itself exists is, Socrates says, like someone living in a dream, taking a likeness for the thing it resembles.",
+        {
+          "k": "passage",
+          "x": "And he who, having a sense of beautiful things has no sense of absolute beauty, or who, if another lead him to a knowledge of that beauty is unable to follow—of such an one I ask, Is he awake or in a dream only? Reflect: is not the dreamer, sleeping or waking, one who likens dissimilar things, who puts the copy in the place of the real object?\n\nI should certainly say that such an one was dreaming.\n\nBut take the case of the other, who recognises the existence of absolute beauty and is able to distinguish the idea from the objects which participate in the idea, neither putting the objects in the place of the idea nor the idea in the place of the objects—is he a dreamer, or is he awake?\n\nHe is wide awake.",
+          "cite": "Plato, Republic V, 476c–d, trans. Benjamin Jowett",
+          "book": "classic-plato-republic",
+          "sec": 5,
+          "anchor": "Is he awake or in a dream only?"
+        }
       ],
       [
         "Why a beautiful example disappoints",
         "Why should anyone believe in Forms? One of Plato’s main reasons is that physical examples never fully have the qualities we use them to illustrate. In the Phaedo, Socrates points to sticks and stones that look equal. The same pieces of wood can appear equal to one person and unequal to another, or equal to one thing and unequal to another; Plato’s Greek allows either reading. Equality itself is never unequal. So when we judge that two sticks are equal, or falling short of equal, we are measuring them against something we never saw with our eyes.",
+        {
+          "k": "passage",
+          "x": "… Did we not see equalities of material things, such as pieces of wood and stones, and gather from them the idea of an equality which is different from them? For you will acknowledge that there is a difference. Or look at the matter in another way:—Do not the same pieces of wood or stone appear at one time equal, and at another time unequal?\n\nThat is certain.\n\nBut are real equals ever unequal? or is the idea of equality the same as of inequality?\n\nImpossible, Socrates.",
+          "cite": "Plato, Phaedo 74b–c, trans. Benjamin Jowett",
+          "book": "classic-plato-socrates",
+          "sec": 4,
+          "anchor": "Do not the same pieces of wood or stone appear at one time equal"
+        },
+        "Jowett’s wording, ‘at one time equal, and at another time unequal’, reflects a third way of taking this sentence of the Greek.",
         "Beauty works the same way. A beautiful face is plain beside a more beautiful one; a melody that is lovely at a wedding is grotesque at a funeral. In Book V of the Republic Socrates argues that each of the many beautiful things also appears ugly in some respect, and each double also appears a half. Scholars call this the compresence of opposites: sensible things combine a quality with its opposite.",
+        {
+          "k": "passage",
+          "x": "… Will you be so very kind, sir, as to tell us whether, of all these beautiful things, there is one which will not be found ugly; or of the just, which will not be found unjust; or of the holy, which will not also be unholy?",
+          "cite": "Plato, Republic V, 479a, trans. Benjamin Jowett",
+          "book": "classic-plato-republic",
+          "sec": 5,
+          "anchor": "which will not be found ugly"
+        },
         "So the examples disappoint. They point toward a quality they never possess purely. For Plato, the fact that we can see their shortcomings shows that our minds already have some grasp of the standard they fall short of, and that standard is the Form."
       ],
       [
         "The sun, the line and the cave",
         "Just before the cave, in Book VI, Plato offers two other images. The first is the sun. In the visible world, the sun gives things light so they can be seen, and it also makes them grow. At the top of the intelligible world stands the Form of the good, which does both jobs for the Forms: it makes them knowable, and it is the source of their being. That is why the freed prisoner’s journey ends with looking at the sun.",
+        {
+          "k": "passage",
+          "x": "Now, that which imparts truth to the known and the power of knowing to the knower is what I would have you term the idea of good, and this you will deem to be the cause of science, and of truth in so far as the latter becomes the subject of knowledge; beautiful too, as are both truth and knowledge, you will be right in esteeming this other nature as more beautiful than either; and, as in the previous instance, light and sight may be truly said to be like the sun, and yet not to be the sun, so in this other sphere, science and truth may be deemed to be like the good, but not the good; the good has a place of honour yet higher.",
+          "cite": "Plato, Republic VI, 508e–509a, trans. Benjamin Jowett",
+          "book": "classic-plato-republic",
+          "sec": 6,
+          "anchor": "that which imparts truth to the known and the power of knowing to the knower"
+        },
         "The second image is a divided line. Plato splits a line into two parts, the visible and the intelligible, and divides each part again. At the bottom are images: shadows and reflections. Above them are the physical things that cast them. Above those, on a common reading, are the objects of mathematics, which reason grasps by starting from assumptions it does not question. At the top are the Forms themselves, which dialectic reaches by questioning every assumption until it arrives at a first principle.",
-        "Many readers map the cave onto the line. The shadows on the wall are images; the carried objects are physical things; the world outside stands for the intelligible realm; the sun is the good. Socrates draws the lesson for education. The power to learn is already in each soul, as sight is in the eye. Teaching is the art of turning the whole soul around, away from shadows and toward what is real, until it can bear to look at the brightest thing of all."
+        {
+          "k": "aside",
+          "t": "The divided line, from top to bottom",
+          "x": "Forms, reached by dialectic, which questions every assumption. Mathematical objects, on a common reading, reached by reasoning from assumptions it does not question. Physical things: animals, plants and everything made. Images: shadows and reflections. The top two make up the intelligible; the bottom two, the visible."
+        },
+        "Many readers map the cave onto the line. The shadows on the wall are images; the carried objects are physical things; the world outside stands for the intelligible realm; the sun is the good. Socrates draws the lesson for education. The power to learn is already in each soul, as sight is in the eye. Teaching is the art of turning the whole soul around, away from shadows and toward what is real, until it can bear to look at the brightest thing of all.",
+        {
+          "k": "passage",
+          "x": "This entire allegory, I said, you may now append, dear Glaucon, to the previous argument; the prison-house is the world of sight, the light of the fire is the sun, and you will not misapprehend me if you interpret the journey upwards to be the ascent of the soul into the intellectual world according to my poor belief, which, at your desire, I have expressed—whether rightly or wrongly God knows. But, whether true or false, my opinion is that in the world of knowledge the idea of good appears last of all, and is seen only with an effort; and, when seen, is also inferred to be the universal author of all things beautiful and right, parent of light and of the lord of light in this visible world, and the immediate source of reason and truth in the intellectual; …",
+          "cite": "Plato, Republic VII, 517b–c, trans. Benjamin Jowett",
+          "book": "classic-plato-republic",
+          "sec": 7,
+          "anchor": "the prison-house is the world of sight"
+        },
+        {
+          "k": "passage",
+          "x": "Whereas, our argument shows that the power and capacity of learning exists in the soul already; and that just as the eye was unable to turn from darkness to light without the whole body, so too the instrument of knowledge can only by the movement of the whole soul be turned from the world of becoming into that of being, and learn by degrees to endure the sight of being, and of the brightest and best of being, or in other words, of the good.",
+          "cite": "Plato, Republic VII, 518c, trans. Benjamin Jowett",
+          "book": "classic-plato-republic",
+          "sec": 7,
+          "anchor": "the power and capacity of learning exists in the soul already"
+        }
       ],
       [
         "The trip back down",
         "The story does not end in the sunlight. The freed prisoner pities those still in the cave and goes back down. His eyes, used to daylight, cannot see in the dark, and when he competes at predicting shadows he does badly. The prisoners laugh at him and say the journey ruined his eyes. If anyone tried to free them and lead them up, Socrates says, they would kill him if they could. Plato’s readers knew who had been put to death for questioning his fellow citizens.",
+        {
+          "k": "passage",
+          "x": "And if there were a contest, and he had to compete in measuring the shadows with the prisoners who had never moved out of the den, while his sight was still weak, and before his eyes had become steady (and the time which would be needed to acquire this new habit of sight might be very considerable), would he not be ridiculous? Men would say of him that up he went and down he came without his eyes; and that it was better not even to think of ascending; and if anyone tried to loose another and lead him up to the light, let them only catch the offender, and they would put him to death.",
+          "cite": "Plato, Republic VII, 516e–517a, trans. Benjamin Jowett",
+          "book": "classic-plato-republic",
+          "sec": 7,
+          "anchor": "they would put him to death"
+        },
         "In Plato’s ideal city, the philosophers who have seen the good must take their turn ruling, though they would much prefer to stay in the light. Glaucon objects that this is unfair to them. Socrates answers that the law aims at the good of the whole city, and that the city educated them for this purpose. Only people who do not want power, he argues, can be trusted with it.",
+        {
+          "k": "passage",
+          "x": "… Wherefore each of you, when his turn comes, must go down to the general underground abode, and get the habit of seeing in the dark. When you have acquired the habit, you will see ten thousand times better than the inhabitants of the den, and you will know what the several images are, and what they represent, because you have seen the beautiful and just and good in their truth. And thus our State, which is also yours, will be a reality, and not a dream only, and will be administered in a spirit unlike that of other States, in which men fight with one another about shadows only and are distracted in the struggle for power, which in their eyes is a great good. …",
+          "cite": "Plato, Republic VII, 520c–d, trans. Benjamin Jowett",
+          "book": "classic-plato-republic",
+          "sec": 7,
+          "anchor": "must go down to the general underground abode"
+        },
         "Plato’s best student found much of this unconvincing. Aristotle spent twenty years in Plato’s school and then argued that the Forms explain nothing: if beauty exists apart from beautiful things, it cannot be what makes them beautiful. The next module follows Aristotle’s alternative, which looks for explanation inside the things themselves."
       ]
     ],
@@ -2137,7 +3039,7 @@ const COURSE = [
       [
         "What makes a thing natural",
         "Aristotle distinguishes natural things, such as animals, plants and the elements, from things made by craft, such as beds and coats. A natural thing has within itself a source of change and of rest. An acorn grows into an oak by its own nature. A bed has no tendency to become anything; a carpenter has to make it.",
-        "He discusses a striking example from an earlier thinker, Antiphon. If you buried a wooden bed and it rotted and sent up a shoot, what would come up would be wood, and never a bed. Antiphon took this to show that a thing’s nature is its matter. Aristotle turns the example around. What reproduces itself is the form: a human being comes from a human being, and a bed never comes from a bed. So form has the stronger claim to be a thing’s nature, and the nature of an oak is to become a fully grown oak.",
+        "He discusses a striking example from Antiphon, whom you met among the Sophists. If you buried a wooden bed and it rotted and sent up a shoot, what would come up would be wood, and never a bed. Antiphon took this to show that a thing’s nature is its matter. Aristotle turns the example around. What reproduces itself is the form: a human being comes from a human being, and a bed never comes from a bed. So form has the stronger claim to be a thing’s nature, and the nature of an oak is to become a fully grown oak.",
         "In living things, the four causes tend to collapse into fewer. The form of an oak, what it is, is also the goal it grows toward, the final cause; and the efficient cause is a parent of the same form, since oaks come from oaks. Only the material cause stays separate. Explanation in biology, for Aristotle, is mostly explanation by form and function."
       ],
       [
@@ -2491,7 +3393,7 @@ const COURSE = [
       [
         "Death is nothing to us",
         "The second great source of disturbance is fear of death, and here Epicurus offers his most famous argument. All good and bad, he says, lies in sensation. Death is the end of sensation. So death is nothing to us. When we exist, death is not present, and when death is present, we no longer exist. There is never a moment at which death and the person it supposedly harms are in the same place.",
-        "The argument depends on Epicurean physics. Following the earlier atomist Democritus, Epicurus held that everything is made of atoms moving in empty space, the mind included. When a person dies, the atoms of the mind scatter, and nothing is left to feel anything. There is no afterlife, and so nothing to fear from it either.",
+        "The argument depends on Epicurean physics. Following Democritus, whom you met earlier in the course, Epicurus held that everything is made of atoms moving in empty space, the mind included. When a person dies, the atoms of the mind scatter, and nothing is left to feel anything. There is no afterlife, and so nothing to fear from it either.",
         "Lucretius adds an argument not found in Epicurus’ surviving writings, the one you will read. Think back, he says, to the years before you were born, when Carthage and Rome fought for control of the world. Did that time trouble you? Nothing at all could reach you then, because you did not yet exist. The time after your death is a mirror of the time before your birth. If one was nothing to you, so is the other. Philosophers call this the symmetry argument."
       ],
       [
@@ -4425,7 +5327,7 @@ const COURSE_BANK = {
         "The teachers he had studied meditation with"
       ],
       "e": "The Buddha’s first teachings at Isipatana were given to five companions.",
-      "target": "According to tradition, the discourse you will read was among the first, given to those same five."
+      "target": "According to tradition, the discourse on not-self that you will read was among the first, given to those same five."
     },
     {
       "s": 0,
@@ -4642,6 +5544,490 @@ const COURSE_BANK = {
       ],
       "e": "Hume’s report invites comparison with the Buddha’s argument.",
       "target": "he found only a bundle of perceptions, with no self beneath them"
+    }
+  ],
+  "atomists": [
+    {
+      "s": 0,
+      "q": "What problem were the atomists answering?",
+      "options": [
+        "Parmenides’ argument that change and plurality are impossible",
+        "Thales’ claim that everything is made of water",
+        "The Buddha’s argument that none of the five heaps is self",
+        "Heraclitus’ claim that you cannot step twice into the same river"
+      ],
+      "e": "They tried to keep the world of change without breaking Parmenides’ rules.",
+      "target": "Parmenides had argued that what is cannot come from what is not"
+    },
+    {
+      "s": 0,
+      "q": "Who credited Leucippus with the theory of atoms?",
+      "options": [
+        "Aristotle and Theophrastus",
+        "Epicurus and Lucretius",
+        "Plato and Socrates",
+        "Heraclitus and Parmenides"
+      ],
+      "e": "Epicurus even claimed Leucippus never existed; Aristotle and Theophrastus treated him as real.",
+      "target": "Aristotle and his student Theophrastus treated him as real and credited him with the theory of atoms."
+    },
+    {
+      "s": 0,
+      "q": "Where did Democritus come from?",
+      "options": [
+        "Abdera, on the coast of Thrace",
+        "Athens, the largest Greek city",
+        "Miletus, the home of Thales",
+        "Elea, the home of Parmenides"
+      ],
+      "e": "Abdera was also the home city of Protagoras.",
+      "target": "His younger follower Democritus came from Abdera"
+    },
+    {
+      "s": 0,
+      "q": "Why is the theory usually credited to both Leucippus and Democritus?",
+      "options": [
+        "Later writers could no longer tell their ideas apart.",
+        "They signed every one of their books together.",
+        "Democritus insisted that the theory was his teacher’s.",
+        "Aristotle refused to say which of them came first."
+      ],
+      "e": "Their works were gathered together and later writers could not separate them.",
+      "target": "Later writers could no longer tell the two men’s ideas apart"
+    },
+    {
+      "s": 1,
+      "q": "Which premise of the Eleatic argument did Leucippus deny?",
+      "options": [
+        "That what is not cannot exist at all",
+        "That motion needs a void to move into",
+        "That empty space would be what is not",
+        "That what truly is must be full and solid"
+      ],
+      "e": "He kept the first two premises and said the void is what is not, and exists all the same.",
+      "target": "He denied the third premise."
+    },
+    {
+      "s": 1,
+      "q": "What did Leucippus accept from the Eleatics?",
+      "options": [
+        "That motion needs a void, and what truly is is full",
+        "That nothing in the world ever really moves at all",
+        "That there is only one thing, with no parts",
+        "That the senses deceive us about everything"
+      ],
+      "e": "He kept as much of their reasoning as he could.",
+      "target": "Leucippus accepted the first premise."
+    },
+    {
+      "s": 1,
+      "q": "What does the void make possible, on Leucippus’ view?",
+      "options": [
+        "Many full things, moving through empty space",
+        "One motionless whole that fills all of space",
+        "Things coming to be out of nothing at all",
+        "Atoms slowly changing into one another"
+      ],
+      "e": "With a real void, plurality and motion are back.",
+      "target": "Then there can be many full things, separated by emptiness and moving through it."
+    },
+    {
+      "s": 1,
+      "q": "What does the lesson point out about Leucippus’ method?",
+      "options": [
+        "He denied one premise and kept the rest.",
+        "He rejected every step of the argument.",
+        "He ignored the argument and trusted his senses.",
+        "He appealed to the authority of the gods."
+      ],
+      "e": "A targeted denial keeps as much of the opponent’s reasoning as possible.",
+      "target": "found the one premise he could deny and kept the rest"
+    },
+    {
+      "s": 2,
+      "q": "What does the Greek word atomos mean?",
+      "options": [
+        "Uncuttable",
+        "Invisible",
+        "Smallest",
+        "Eternal"
+      ],
+      "e": "An atom is a piece of what is that cannot be split.",
+      "target": "The Greek word atomos means uncuttable."
+    },
+    {
+      "s": 2,
+      "q": "Which features of Parmenides’ what-is does each atom have?",
+      "options": [
+        "It never comes to be or perishes, and cannot be split.",
+        "It is the only thing there is, and fills all of space.",
+        "It is alive and thinks, like the soul of the world.",
+        "It turns into fire and back again in measures."
+      ],
+      "e": "Each atom is like a small Parmenidean One.",
+      "target": "Each atom has the features Parmenides gave to what is"
+    },
+    {
+      "s": 2,
+      "q": "Which three differences does Aristotle name?",
+      "options": [
+        "Shape, order and position",
+        "Colour, taste and smell",
+        "Heat, cold and moisture",
+        "Age, weight and speed"
+      ],
+      "e": "A and N differ in shape, AN and NA in order, M and W in position.",
+      "target": "Aristotle names three: shape, order and position."
+    },
+    {
+      "s": 2,
+      "q": "On the atomists’ view, what is change?",
+      "options": [
+        "Atoms coming together and moving apart",
+        "One element turning into another element",
+        "Something coming to be out of nothing whatever",
+        "An illusion with nothing real behind it"
+      ],
+      "e": "What truly is stays; arrangements come to be and perish.",
+      "target": "Change is atoms coming together and moving apart."
+    },
+    {
+      "s": 3,
+      "q": "How do worlds form, on the atomists’ account?",
+      "options": [
+        "Atoms collide in a whirl, and like gathers with like.",
+        "A god shapes them out of shapeless matter, like a potter.",
+        "Mind sorts everything into its proper place.",
+        "Love draws the four roots into a single sphere."
+      ],
+      "e": "The vortex sorts atoms by size and shape.",
+      "target": "Ancient summaries of Leucippus describe a whirl."
+    },
+    {
+      "s": 3,
+      "q": "How many worlds are there, according to the atomists?",
+      "options": [
+        "Countless, forming and breaking up in the void",
+        "Exactly one, which has always existed and always will",
+        "Two, one visible and one invisible",
+        "None; the world is only an appearance"
+      ],
+      "e": "Endless atoms in endless void make many worlds.",
+      "target": "the atomists held that there are countless worlds"
+    },
+    {
+      "s": 3,
+      "q": "What did Aristotle complain the atomists left unexplained?",
+      "options": [
+        "Where motion itself comes from",
+        "Why atoms have different shapes",
+        "Why there are many worlds",
+        "How the senses report colours"
+      ],
+      "e": "Aristotle says they left the source of motion unexplained.",
+      "target": "Aristotle complained that the atomists never said where motion itself comes from."
+    },
+    {
+      "s": 3,
+      "q": "What does Leucippus’ surviving sentence say?",
+      "options": [
+        "Nothing happens at random; all happens by necessity.",
+        "Everything that happens, happens by pure chance.",
+        "Mind is the cause of order in all things.",
+        "The gods decide everything that happens."
+      ],
+      "e": "The reason is mechanical: earlier collisions.",
+      "target": "nothing happens at random; everything happens for a reason and by necessity"
+    },
+    {
+      "s": 4,
+      "q": "What does Democritus mean by saying sweet exists by convention?",
+      "options": [
+        "Sweetness is how atoms affect us; in reality there are atoms and void.",
+        "People in each city vote on which foods should count as sweet.",
+        "Sweetness is a law that each city makes and can change when it likes.",
+        "Honey contains special atoms that are themselves sweet."
+      ],
+      "e": "The atoms stay the same; what varies is how they affect us.",
+      "target": "Democritus meant that tastes and colours are how atoms affect creatures like us."
+    },
+    {
+      "s": 4,
+      "q": "Why does honey taste bitter to someone with jaundice?",
+      "options": [
+        "Their way of being affected changes; the honey stays the same.",
+        "The illness changes the shape of the honey’s atoms.",
+        "Bitterness is the honey’s true taste, hidden from others.",
+        "The tongue of a sick person can no longer taste anything at all."
+      ],
+      "e": "That variation is Democritus’ reason for calling qualities conventional.",
+      "target": "What changes is our way of being affected; the atoms in the honey stay the same."
+    },
+    {
+      "s": 4,
+      "q": "What problem did Democritus see in his own theory?",
+      "options": [
+        "The evidence for atoms comes through the senses his theory distrusts.",
+        "Atoms are too large to explain colours and tastes.",
+        "There is no room for a void in a full world.",
+        "Conventions about taste differ from one city to the next."
+      ],
+      "e": "The senses answer back: our overthrow is your own fall.",
+      "target": "All our evidence about atoms comes through the senses"
+    },
+    {
+      "s": 5,
+      "q": "What did Democritus praise as the aim of a good life?",
+      "options": [
+        "Euthumia, a calm and cheerful state of mind",
+        "Glory won in war and remembered long after death",
+        "Wealth, and as many pleasures as a person can get",
+        "Perfect knowledge of the gods and the heavens"
+      ],
+      "e": "It comes from moderation and wanting what you can have.",
+      "target": "He praised euthumia, a word usually translated as cheerfulness"
+    }
+  ],
+  "sophists": [
+    {
+      "s": 0,
+      "q": "Why was there demand for teachers of speaking in fifth-century Athens?",
+      "options": [
+        "Citizens spoke in the assembly and argued their own cases.",
+        "Only trained speakers were allowed to vote in the assembly.",
+        "The city paid large prizes for the best festival speeches.",
+        "Laws had to be read aloud by a trained speaker."
+      ],
+      "e": "In a democracy, skill in speaking could win power or protect property and life.",
+      "target": "A man who could speak well could win power"
+    },
+    {
+      "s": 0,
+      "q": "What did Protagoras promise his students would learn?",
+      "options": [
+        "Good judgement in private and public affairs",
+        "Calculation, astronomy, geometry and music",
+        "The rituals needed to become a priest",
+        "The hidden teachings of the mystery cults"
+      ],
+      "e": "He contrasts himself with Sophists who drag students back into the arts.",
+      "target": "Plato’s Protagoras shows him explaining what a student will learn."
+    },
+    {
+      "s": 0,
+      "q": "What did the word sophistēs first mean?",
+      "options": [
+        "An expert or a wise man",
+        "A liar paid to deceive",
+        "A lawyer who argues cases",
+        "A student of Socrates"
+      ],
+      "e": "The negative meaning came later, largely through Plato.",
+      "target": "The Greek word sophistēs first meant an expert or a wise man."
+    },
+    {
+      "s": 0,
+      "q": "Why do we know the Sophists mostly through Plato?",
+      "options": [
+        "Their own books are almost all lost.",
+        "They never wrote anything down at all.",
+        "Plato was one of their paid students.",
+        "Athens burned every copy of their books."
+      ],
+      "e": "Plato’s portrait made ‘sophist’ an insult, which is one reason to read it with care.",
+      "target": "Their own books are almost all lost, so we know them mostly through others, above all Plato."
+    },
+    {
+      "s": 1,
+      "q": "On the reading Plato gives, what does ‘a human being is the measure of all things’ mean?",
+      "options": [
+        "Whatever appears to someone is so, for them.",
+        "Human beings matter more than anything else.",
+        "Everything should be measured in human units.",
+        "Only the wise can judge what is really true."
+      ],
+      "e": "The wind is cold for me and warm for you, and neither of us is wrong.",
+      "target": "Whatever appears to someone is so, for them."
+    },
+    {
+      "s": 1,
+      "q": "In the wind example, who is right about the wind?",
+      "options": [
+        "Each person, about how it is for them",
+        "Only the person who feels it as cold",
+        "Nobody, since the senses always deceive",
+        "Whoever measures it with an instrument"
+      ],
+      "e": "On this view there is no further fact about the wind in itself.",
+      "target": "neither of us is wrong"
+    },
+    {
+      "s": 1,
+      "q": "Which reading of Protagoras does Plato attack?",
+      "options": [
+        "The widest: every belief of every person",
+        "The narrowest: perceptions of hot and cold",
+        "A reading about each city’s own laws",
+        "A reading about human beings in general"
+      ],
+      "e": "Protagoras may have meant something narrower; Plato attacks the widest version.",
+      "target": "Plato reads it in the widest way"
+    },
+    {
+      "s": 1,
+      "q": "What did Protagoras say about the gods?",
+      "options": [
+        "He could not know whether they exist or what they are like.",
+        "They certainly exist, and they rule every human life.",
+        "They were invented by rulers to frighten their subjects.",
+        "They are made of fine atoms, like everything else."
+      ],
+      "e": "The subject is obscure and human life is short.",
+      "target": "he could not know whether the gods exist or what they are like"
+    },
+    {
+      "s": 2,
+      "q": "What is the point of Socrates’ joke about pigs and baboons?",
+      "options": [
+        "If every perception is true, why pay Protagoras?",
+        "Animals cannot perceive anything at all.",
+        "Protagoras had insulted the animals of the city.",
+        "Only human beings have souls that can know."
+      ],
+      "e": "The doctrine seems to leave no room for Protagoras’ expertise.",
+      "target": "why should Protagoras be paid as a teacher?"
+    },
+    {
+      "s": 2,
+      "q": "How does the self-refutation argument work?",
+      "options": [
+        "Many think Protagoras is wrong, and his doctrine makes that true for them.",
+        "Protagoras admits that he invented the doctrine to earn his fees.",
+        "Perception sometimes deceives us, as it does in dreams and madness.",
+        "The gods themselves disagree with what Protagoras has written in his book."
+      ],
+      "e": "His doctrine grants the truth of his opponents’ belief.",
+      "target": "it turns Protagoras’ claim against itself"
+    },
+    {
+      "s": 2,
+      "q": "Why do some scholars think the self-refutation argument is weaker than it looks?",
+      "options": [
+        "‘Wrong, for them’ may not contradict ‘right, for him’.",
+        "Nobody in Athens actually disagreed with Protagoras.",
+        "Protagoras never wrote the sentence Plato quotes.",
+        "Socrates made a mistake in his arithmetic."
+      ],
+      "e": "Others, notably Myles Burnyeat, argue that it still succeeds.",
+      "target": "Some scholars think it is weaker against someone who adds ‘for them’ every time"
+    },
+    {
+      "s": 2,
+      "q": "In the imagined reply, what does a wise teacher do, according to Protagoras?",
+      "options": [
+        "Changes worse appearances into better ones",
+        "Replaces every false belief with a true one",
+        "Shows that all beliefs are equally false",
+        "Teaches people to ignore their senses"
+      ],
+      "e": "He judges beliefs by whether they are better for the person who holds them.",
+      "target": "Plato has an imagined Protagoras reply with a different idea of what a teacher is for."
+    },
+    {
+      "s": 3,
+      "q": "What do the Greek words nomos and phusis mean?",
+      "options": [
+        "Law or custom, and nature",
+        "Thought and the body",
+        "Fire and running water",
+        "Speech and silence"
+      ],
+      "e": "The contrast was central to the Sophists’ age.",
+      "target": "Nomos means law, custom or convention"
+    },
+    {
+      "s": 3,
+      "q": "What does Herodotus’ story about the Persian king show?",
+      "options": [
+        "Each people is horrified by the other’s funeral customs.",
+        "Persians and Greeks had exactly the same funeral customs.",
+        "The Indian people burned their dead, as the Greeks did.",
+        "Funeral customs never change from one century to another."
+      ],
+      "e": "If justice varies the same way, is it only custom?",
+      "target": "Each was horrified."
+    },
+    {
+      "s": 3,
+      "q": "What does Callicles claim in Plato’s Gorgias?",
+      "options": [
+        "By nature, justice is the stronger having more.",
+        "Justice is giving each person what is owed.",
+        "The laws of Athens were given by the gods.",
+        "Nature teaches that all people are equal."
+      ],
+      "e": "He says laws are a device the weak majority invented to restrain the strong.",
+      "target": "Laws are a device the weak majority invented to restrain the strong"
+    },
+    {
+      "s": 3,
+      "q": "What did Antiphon write about the laws and witnesses?",
+      "options": [
+        "Respect the laws before witnesses, and follow nature when alone.",
+        "Obey the laws always, whatever it may cost you in the end.",
+        "Break the laws in public and keep them in private.",
+        "Leave the city behind and live by nature alone."
+      ],
+      "e": "The thought anticipates the ring of Gyges in the Republic.",
+      "target": "a person does best to respect the laws when there are witnesses and to follow nature when alone"
+    },
+    {
+      "s": 4,
+      "q": "Why does Socrates doubt that goodness can be taught?",
+      "options": [
+        "Anyone may advise the assembly, and great men fail to teach their sons.",
+        "Goodness is fixed at birth, and nothing a teacher does can change it.",
+        "Nobody in Athens is good, so there is nobody to learn goodness from.",
+        "Teachers of goodness charge too much for most Athenians to pay."
+      ],
+      "e": "Pericles’ sons are his example.",
+      "target": "Socrates asks how goodness can be taught"
+    },
+    {
+      "s": 4,
+      "q": "In Protagoras’ story, what did Zeus send to all human beings?",
+      "options": [
+        "Reverence and justice",
+        "Fire and the arts",
+        "Wealth and power",
+        "Speech and writing"
+      ],
+      "e": "Cities cannot exist if only a few share in these virtues.",
+      "target": "So Zeus sent Hermes with two more gifts."
+    },
+    {
+      "s": 5,
+      "q": "What distinction does Socrates draw in the Gorgias?",
+      "options": [
+        "Persuasion that gives knowledge, and persuasion that gives belief",
+        "Speeches given in the courts, and speeches given in the assembly",
+        "Speech in the Greek language, and speech in foreign languages",
+        "Speeches written in advance, and speeches made up on the spot"
+      ],
+      "e": "Gorgias agrees that rhetoric in court gives only belief.",
+      "target": "Socrates asks what kind of persuasion this is."
+    },
+    {
+      "s": 5,
+      "q": "Why did many Athenians confuse Socrates with the Sophists?",
+      "options": [
+        "He argued in public, and The Clouds mocked him as one.",
+        "He charged high fees to the sons of the rich.",
+        "He came from Abdera, like Protagoras and Democritus.",
+        "He wrote handbooks on how to win cases in court."
+      ],
+      "e": "Socrates took no fees and claimed to know nothing.",
+      "target": "Many Athenians could not tell Socrates from these teachers."
     }
   ],
   "socrates": [
@@ -6744,12 +8130,56 @@ const COURSE_CLOZE = {
   },
   {
    "s": 3,
-   "p": 1,
+   "p": 3,
    "blanks": [
     "in charge",
     "under your control",
     "turn against you",
     "consciousness"
+   ]
+  }
+ ],
+ "atomists": [
+  {
+   "s": 1,
+   "p": 2,
+   "blanks": [
+    "first premise",
+    "full, solid and unchanging",
+    "the third premise",
+    "moving through it"
+   ]
+  },
+  {
+   "s": 4,
+   "p": 0,
+   "blanks": [
+    "Sextus Empiricus",
+    "hot and cold and colour",
+    "nomos",
+    "custom or law"
+   ]
+  }
+ ],
+ "sophists": [
+  {
+   "s": 1,
+   "p": 2,
+   "blanks": [
+    "true for that person",
+    "cold for me",
+    "further fact",
+    "for them"
+   ]
+  },
+  {
+   "s": 3,
+   "p": 0,
+   "blanks": [
+    "Nomos",
+    "custom or convention",
+    "Phusis",
+    "Democritus"
    ]
   }
  ],
@@ -6766,7 +8196,7 @@ const COURSE_CLOZE = {
   },
   {
    "s": 3,
-   "p": 2,
+   "p": 4,
    "blanks": [
     "the gods love it",
     "a consequence of piety",
@@ -6778,7 +8208,7 @@ const COURSE_CLOZE = {
  "justice": [
   {
    "s": 0,
-   "p": 2,
+   "p": 3,
    "blanks": [
     "Thrasymachus",
     "rhetoric",

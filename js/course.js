@@ -112,7 +112,9 @@ function courseTools(m) {
    a question to answer before reading on, with an answer to compare against; { k: "steps", t?, x: [premises], c } an argument laid
    out step by step; { k: "aside", t, x } a box of context. Targets, blanks and notes use paragraphs only (secText). */
 const secText = sec => sec.slice(1).filter(x => typeof x === "string").join(" ");
-const paras = x => String(x).split(/\n\s*\n/).map(p => `<p>${esc(p.trim())}</p>`).join("");
+// a passage's paragraphs; a dialogue line's speaker ("Socrates: …") is set apart so the turns are easy to follow
+const paras = x => String(x).split(/\n\s*\n/).map(p => { const t = p.trim(), w = /^([A-Z][a-z]+): /.exec(t);
+  return `<p>${w ? `<b class="lp-who">${esc(w[1])}</b> ${esc(t.slice(w[0].length))}` : esc(t)}</p>`; }).join("");
 function lessonItem(p, target) {
   if (typeof p === "string") {
     const at = target ? p.indexOf(target) : -1;
