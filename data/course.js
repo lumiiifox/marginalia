@@ -1,4 +1,35 @@
 // The first option is the answer. Display order is randomized for each attempt.
+/* Stretches of time within a period, in order, for the course map: each module names its unit. */
+const COURSE_UNITS = [
+  {
+    "id": "beginnings",
+    "period": "Ancient",
+    "title": "The first philosophers",
+    "when": "c. 700–440 BCE",
+    "intro": "In three places, in the same few centuries, people began to ask what lies beneath everything and how to live, and to answer with reasons: the Upanishad teachers in northern India, Greek thinkers on the coast of what is now Turkey and in southern Italy, and Confucius in China."
+  },
+  {
+    "id": "athens",
+    "period": "Ancient",
+    "title": "The Buddha, Socrates and Plato",
+    "when": "c. 480–347 BCE",
+    "intro": "In northern India the Buddha asks what a self is. In Athens Socrates turns philosophy toward how to live, and Plato builds a whole system out of his questions."
+  },
+  {
+    "id": "aristotle",
+    "period": "Ancient",
+    "title": "Aristotle, and the Daodejing",
+    "when": "c. 384–300 BCE",
+    "intro": "Aristotle looks for explanation inside things themselves and asks how character is formed. In China the Daodejing answers Confucius with a philosophy of not forcing."
+  },
+  {
+    "id": "hellenistic",
+    "period": "Ancient",
+    "title": "Schools for living, after Alexander",
+    "when": "c. 307 BCE – 180 CE",
+    "intro": "Epicureans and Stoics, first in Athens and then in Rome, offer whole ways of life, each built on a theory of nature."
+  }
+];
 const COURSE = [
   {
     "id": "foundations",
@@ -62,7 +93,7 @@ const COURSE = [
         "Russell’s book is on your shelf, and its first chapter is the reading for this module. He begins with the table he is sitting at. To the eye it is oblong, brown and shiny; to the touch it is smooth, cool and hard. Then he notices that its colour changes with where he stands. Parts that reflect the light look much brighter than the rest, even white, and if he moves, the bright patches move with him.",
         "So which of these is the table’s real colour? Every observer in the room sees something slightly different, and no position has a better claim than the others. From this Russell draws a distinction that runs through his whole book: between appearance, what things seem to be from a given point of view, and reality, what they are. How we get from the first to the second is where his inquiry begins.",
         "As you read, keep two kinds of sentence apart. Some report how the table looks from somewhere. Others claim what the table is like, whoever is looking. Notice what extra reason you would need to move from the first kind to the second. That gap is Russell’s problem, and it returns, in different words, in almost every period of this course.",
-        "Russell’s question will be settled, if it can be settled at all, by argument. Before the course goes back to the Greeks, the next module gives you the tools: how to find an argument in a passage, how to test it, and how to read it fairly."
+        "Russell’s question will be settled, if it can be settled at all, by argument. Before the course turns to its first philosophers, in India, Greece and China, the next module gives you the tools: how to find an argument in a passage, how to test it, and how to read it fairly."
       ]
     ],
     "refs": [
@@ -194,7 +225,7 @@ const COURSE = [
         "René Descartes’ Meditations on First Philosophy, published in 1641, is on your shelf in John Veitch’s translation. In the First Meditation Descartes sets out to doubt every belief he can find any reason to doubt, so that whatever survives can serve as a foundation. Then he thinks of dreams. He has often dreamt that he was dressed and sitting by the fire when he was in fact lying undressed in bed, and he writes that “there exist no certain marks by which the state of waking can ever be distinguished from sleep.”",
         "Here is one reconstruction. First: if there is no sure mark by which waking can be told from dreaming, I cannot be certain that what my senses show me now is real. Second: there is no sure mark by which waking can be told from dreaming. So I cannot be certain that what my senses show me now is real. Premise 1 is ours: Descartes never states it in these words, but the argument needs it. The argument has the form modus ponens, so it is valid; the work lies in the premises. Lex Newman, in the Stanford Encyclopedia of Philosophy, points out that the second premise rests on the claim that dreams can seem just like waking life. He also discusses an objection: comparing dreams with waking life seems to require telling them apart. Newman argues, from a passage in the Sixth Meditation, that Descartes escapes it by putting the premise in terms of what we think is waking or dreaming.",
         "Notice what the argument leaves standing. Descartes observes that “whether I am awake or dreaming, it remains true that two and three make five.” The dream doubt reaches beliefs that depend on the senses, and leaves simple arithmetic alone; to doubt arithmetic, Descartes needs a stronger doubt, which begins in the next paragraph.",
-        "With these tools you can go back to the beginning. About 2,600 years ago, in a Greek port on the coast of what is now Turkey, a few people started asking what the world is made of, and answered with reasons that anyone could inspect and attack. That is where the next module begins."
+        "With these tools you can go back to the beginning. Some 2,700 years ago, in northern India, teachers began asking what lies beneath everything, the one who asks included, and answered with reasons others could question. A century or so later, Greek thinkers on the coast of what is now Turkey began asking what the world is made of. The next unit starts with both."
       ]
     ],
     "refs": [
@@ -245,8 +276,285 @@ const COURSE = [
     ]
   },
   {
+    "id": "upanishads",
+    "title": "The Upanishads: the self and everything",
+    "tags": [
+      "Indian",
+      "Metaphysics",
+      "Mind",
+      "Epistemology"
+    ],
+    "period": "Ancient",
+    "book": "course-upanishads",
+    "sec": 2,
+    "anchor": "Place this salt in water",
+    "citation": "Chandogya Upanishad VI.12–13, trans. F. Max Müller",
+    "read": "Read the father’s two demonstrations, the seed and the salt, in Müller’s translation. For each, write down what the son can see, what he cannot, and what the father concludes from the difference.",
+    "terms": [],
+    "sources": [
+      [
+        "Internet Encyclopedia of Philosophy · Brian Black, The Upaniṣads",
+        "https://iep.utm.edu/upanisad/"
+      ],
+      [
+        "The Upanishads, Part 1, trans. F. Max Müller (1879)",
+        "https://www.sacred-texts.com/hin/sbe01/index.htm"
+      ],
+      [
+        "The Upanishads, Part 2, trans. F. Max Müller (1884)",
+        "https://www.sacred-texts.com/hin/sbe15/index.htm"
+      ],
+      [
+        "Internet Encyclopedia of Philosophy · Shyam Ranganathan, Rāmānuja",
+        "https://iep.utm.edu/ramanuja/"
+      ],
+      [
+        "Patrick Olivelle · The Early Upaniṣads (Oxford, 1998)",
+        "https://search.worldcat.org/en/title/38910098"
+      ],
+      [
+        "Internet Encyclopedia of Philosophy · Valerie Stoker, Madhva",
+        "https://iep.utm.edu/madhva/"
+      ]
+    ],
+    "sections": [
+      [
+        "A son comes home too proud",
+        "One of the oldest philosophical dialogues from India begins at home. Svetaketu left home at twelve to study the Vedas, the ancient hymns and ritual texts that a Brahmin family was expected to know. He came back at twenty-four having learned them all, and, as the text puts it, ‘conceited, considering himself well-read, and stern’. His father, Uddalaka Aruni, asks him one question.",
+        {
+          "k": "passage",
+          "x": "3. His father said to him: ‘Svetaketu, as you are so conceited, considering yourself so well-read, and so stern, my dear, have you ever asked for that instruction by which we hear what cannot be heard, by which we perceive what cannot be perceived, by which we know what cannot be known?’\n\n4. ‘What is that instruction, Sir?’ he asked.\n\nThe father replied: ‘My dear, as by one clod of clay all that is made of clay is known, the difference being only a name, arising from speech, but the truth being that all is clay;",
+          "cite": "Chandogya Upanishad VI.1.3–4, trans. F. Max Müller (1879)",
+          "book": "course-upanishads",
+          "sec": 1,
+          "anchor": "have you ever asked for that instruction"
+        },
+        "Svetaketu has memorized a great deal. Uddalaka wants the one thing that, once known, makes everything else known. The examples point the way. A pot, a bowl and a brick look different and carry different names, yet know clay and you know what all of them are. The father calls the differences a matter of name, arising from speech. What the things are made of is the truth about them.",
+        {
+          "k": "think",
+          "q": "Uddalaka’s examples suggest a method. If you wanted to know what everything is made of, what would you look for first?",
+          "a": "His examples move from many products to the one material they share. Look for what stays the same across the differences: the clay in the pot, the bowl and the brick.\n\nGreek thinkers on the coast of what is now Turkey, a century or two later, asked a similar question, and also answered it by looking for an underlying stuff. That is the next module."
+        },
+        "The text that tells this story is the Chandogya Upanishad. The Upanishads are the last layer of the Vedas, the sacred literature of ancient India. The two oldest, the Brihadaranyaka and the Chandogya, are generally dated between about 700 and 500 BCE, earlier than the Buddha, and at least partly earlier than the first Greek philosophers. They were composed and handed down orally, in Sanskrit, probably by many authors, and they collect many voices: dialogues, debates and the teachings of named sages."
+      ],
+      [
+        "The seed and the salt",
+        "Uddalaka teaches through demonstrations. Two of them are the reading for this module, and they repay slow reading.",
+        {
+          "k": "passage",
+          "x": "1. ‘Fetch me from thence a fruit of the Nyagrodha tree.’\n\n‘Here is one, Sir.’ ‘Break it.’\n\n‘It is broken, Sir.’\n\n‘What do you see there?’\n\n‘These seeds, almost infinitesimal.’\n\n‘Break one of them.’\n\n‘It is broken, Sir.’\n\n‘What do you see there?’\n\n‘Not anything, Sir.’\n\n2. The father said: ‘My son, that subtile essence which you do not perceive there, of that very essence this great Nyagrodha tree exists.",
+          "cite": "Chandogya Upanishad VI.12.1–2, trans. F. Max Müller (1879)",
+          "book": "course-upanishads",
+          "sec": 2,
+          "anchor": "Fetch me from thence"
+        },
+        {
+          "k": "passage",
+          "x": "1. ‘Place this salt in water, and then wait on me in the morning.’\n\nThe son did as he was commanded.\n\nThe father said to him: ‘Bring me the salt, which you placed in the water last night.’\n\nThe son having looked for it, found it not, for, of course, it was melted.\n\n2. The father said: ‘Taste it from the surface of the water. How is it?’\n\nThe son replied: ‘It is salt.’\n\n‘Taste it from the middle. How is it?’\n\nThe son replied: ‘It is salt.’\n\n‘Taste it from the bottom. How is it?’\n\nThe son replied ‘It is salt.’",
+          "cite": "Chandogya Upanishad VI.13.1–2, trans. F. Max Müller (1879)",
+          "book": "course-upanishads",
+          "sec": 2,
+          "anchor": "Place this salt in water"
+        },
+        "Look at how each demonstration works. In the first, Svetaketu breaks open a seed of the nyagrodha, the Indian banyan, and sees nothing inside, yet from that invisible something a tree grows wide enough to shade a village. In the second, the salt has vanished from sight, and every sip tells him it is there. In both, something real is present that the eye cannot find. The father calls it the subtile essence, the Sat, which Müller translates as the True.",
+        {
+          "k": "steps",
+          "t": "The salt argument, step by step",
+          "x": [
+            "The salt cannot be seen in the water.",
+            "Yet the water tastes of salt at the top, in the middle and at the bottom.",
+            "So the salt is present throughout the water, though invisible.",
+            "The finest essence of the world is like the salt."
+          ],
+          "c": "It is present in everything, you included, though no one can see it."
+        },
+        "Notice that step 4 carries the weight. The salt shows that something unseen can be present everywhere in a thing; it cannot show, by itself, that the world has such an essence. Uddalaka is teaching by analogy. An analogy shows what a claim means, and whether the claim is true needs further support. Much of the later Indian tradition is an argument about what that support could be."
+      ],
+      [
+        "You are that",
+        "Each demonstration ends with the same refrain: ‘That which is the subtile essence, in it all that exists has its self. It is the True. It is the Self, and thou, O Svetaketu, art it.’ In Sanskrit the last words are tat tvam asi, you are that. The refrain comes nine times in the father’s teaching, and the phrase became the most famous sentence in Indian philosophy.",
+        {
+          "k": "passage",
+          "x": "3. ‘That which is the subtile essence, in it all that exists has its self. It is the True. It is the Self, and thou, O Svetaketu, art it.’\n\n‘Please, Sir, inform me still more,’ said the son.\n\n‘Be it so, my child,’ the father replied.",
+          "cite": "Chandogya Upanishad VI.13.3, trans. F. Max Müller (1879)",
+          "book": "course-upanishads",
+          "sec": 2,
+          "anchor": "Here also, in this body"
+        },
+        "What does it mean? The most influential answer came more than a thousand years later, in the eighth century CE, from Shankara, the great teacher of the Advaita, or non-dual, school of Vedanta. Shankara took the sentence as a strict identity: your true self, atman, is one and the same as brahman, the reality underlying everything. On his reading, the sense that you are a separate individual is the deepest mistake a person can make.",
+        "Other readers took the relation differently. Later Vedanta teachers such as Ramanuja, who held that selves are real and distinct and yet belong to brahman as a body belongs to its soul, and Madhva, who held that the self depends on brahman while remaining distinct from it, built whole philosophies on those differences. Some modern scholars read the sentence more modestly still. Patrick Olivelle translates it ‘And that’s how you are, Svetaketu’: the son is made of the same fine essence as the salt water and the banyan. Brian Black, in the Internet Encyclopedia of Philosophy, reads it as linking the part to the whole, and notes that it was Shankara who took it as an identity of atman and brahman.",
+        {
+          "k": "think",
+          "q": "Which reading would you choose, and what in the salt demonstration supports it?",
+          "a": "The salt seems to favour the modest reading: salt water contains salt everywhere, and it is still water.\n\nAn Advaita reader would answer that the salt and the seed are images for a beginner, and that the refrain, repeated nine times, points past them. Notice what kind of dispute this is. Both sides argue from the wording and the context of the text, and both have to say what the images are for."
+        }
+      ],
+      [
+        "Why anything is dear",
+        "The other oldest Upanishad, the Brihadaranyaka, is dominated by a sharper character, Yajnavalkya. He wins debates at the court of King Janaka of Videha, and he has two wives. As he prepares to leave home for the forest, he offers to divide his property between them. One of them, Maitreyi, asks a question that stops him.",
+        {
+          "k": "passage",
+          "x": "2. Maitreyî said: ‘My Lord, if this whole earth, full of wealth, belonged to me, tell me, should I be immortal by it?’\n\n‘No,’ replied Yâgñavalkya; ‘like the life of rich people will be thy life. But there is no hope of immortality by wealth.’\n\n3. And Maitreyî said: ‘What should I do with that by which I do not become immortal? What my Lord knoweth (of immortality), tell that to me.’",
+          "cite": "Brihadaranyaka Upanishad II.4.2–3, trans. F. Max Müller (1884)",
+          "book": "course-upanishads",
+          "sec": 3,
+          "anchor": "if this whole earth"
+        },
+        "She has seen what wealth cannot do, and she asks him for what he knows. His answer opens with a list. Müller spells his name Yâgñavalkya and hers Maitreyî.",
+        {
+          "k": "passage",
+          "x": "5. And he said: ‘Verily, a husband is not dear, that you may love the husband; but that you may love the Self, therefore a husband is dear.\n\n‘Verily, a wife is not dear, that you may love the wife; but that you may love the Self, therefore a wife is dear.\n\n‘Verily, sons are not dear, that you may love the sons; but that you may love the Self, therefore sons are dear.\n\n…\n\n‘Verily, everything is not dear that you may love everything; but that you may love the Self, therefore everything is dear.\n\n‘Verily, the Self is to be seen, to be heard, to be perceived, to be marked, O Maitreyî! When we see, hear, perceive, and know the Self, then all this is known.",
+          "cite": "Brihadaranyaka Upanishad II.4.5, trans. F. Max Müller (1884), lines of the list left out where marked …",
+          "book": "course-upanishads",
+          "sec": 3,
+          "anchor": "a husband is not dear"
+        },
+        "Read quickly, this sounds like a recommendation of selfishness: love your wife for your own sake. The rest of the passage points elsewhere. The Self Yajnavalkya means is the one he goes on to describe, the Self in which ‘all this’ is known, so that, as he says a few lines later, ‘all is that Self’. On this reading, whatever you love, you love because of the Self in it, and the one thing worth knowing is the Self behind every object of love."
+      ],
+      [
+        "The knower cannot be known",
+        "Then Yajnavalkya returns to the image of salt, and says something that bewilders his wife.",
+        {
+          "k": "passage",
+          "x": "12. ‘As a lump of salt, when thrown into water, becomes dissolved into water, and could not be taken out again, but wherever we taste (the water) it is salt,--thus verily, O Maitreyî, does this great Being, endless, unlimited, consisting of nothing but knowledge, rise from out these elements, and vanish again in them. When he has departed, there is no more knowledge (name), I say, O Maitreyî.’ Thus spoke Yâgñavalkya.\n\n13. Then Maitreyî said: ‘Here thou hast bewildered me, Sir, when thou sayest that having departed, there is no more knowledge.’\n\nBut Yâgñavalkya replied: ‘O Maitreyî, I say nothing that is bewildering. This is enough, O beloved, for wisdom.\n\n‘For when there is as it were duality, then one sees the other, one smells the other, one hears the other, one salutes the other, one perceives the other, one knows the other; but when the Self only is all this, how should he smell another, how should he see another, how should he hear another, how should he salute another, how should he perceive another, how should he know another? How should he know Him by whom he knows all this? How, O beloved, should he know (himself), the Knower?’",
+          "cite": "Brihadaranyaka Upanishad II.4.12–14, trans. F. Max Müller (1884)",
+          "book": "course-upanishads",
+          "sec": 3,
+          "anchor": "As a lump of salt"
+        },
+        "The argument is short and strange, and it is one of the first in any tradition about the limits of self-knowledge. Seeing needs a seer and something seen; knowing needs a knower and something known. If the Self is what does all the knowing, it is always on the knower’s side. To know it as an object you would need a second knower behind it, and then the same question arises about that one.",
+        {
+          "k": "steps",
+          "t": "The knower argument, step by step",
+          "x": [
+            "Whenever there is knowing, one thing knows another.",
+            "The Self is that by which everything is known.",
+            "If the Self were known as an object, something else would have to know it.",
+            "There is no further knower behind the Self."
+          ],
+          "c": "The Self cannot be known as an object."
+        },
+        "Yajnavalkya makes the same point to a challenger at Janaka’s court, Ushasta, who asks him to point out the Self as plainly as one might point out a cow or a horse. His answer: you could not see the seer of sight.",
+        {
+          "k": "passage",
+          "x": "Yâgñavalkya replied: ‘Thou couldst not see the (true) seer of sight, thou couldst not hear the (true) hearer of hearing, nor perceive the perceiver of perception, nor know the knower of knowledge. This is thy Self, who is within all.’",
+          "cite": "Brihadaranyaka Upanishad III.4.2, trans. F. Max Müller (1884)",
+          "book": "course-upanishads",
+          "sec": 4,
+          "anchor": "Thou couldst not see"
+        },
+        {
+          "k": "think",
+          "q": "Try it. Can you catch your own seeing as something you see? What do you find?",
+          "a": "Most people find the things they see, the feel of their eyes, perhaps an image of themselves, and never the seeing itself. Yajnavalkya’s point is that the one who looks always stays behind the look."
+        },
+        "Philosophers keep returning to this puzzle. In the eighteenth century David Hume looked inward for his self and reported finding only perceptions, and Immanuel Kant argued that the ‘I’ that thinks is presupposed by experience and never appears in it as an object. Closer in time, the Upanishads and the Buddha will disagree over the same question: whether there is a Self to find at all. You will meet the Buddha in the next unit."
+      ],
+      [
+        "Reasons, and women who ask for them",
+        "Much of the Upanishads is ritual, praise and myth. These passages are philosophy because they argue. Uddalaka reasons from clay, seed and salt to a claim about everything. Yajnavalkya reasons from what knowing requires to a conclusion about the knower. Maitreyi presses him when his words seem to contradict themselves, and he has to answer. Women appear among the questioners: Maitreyi at home, and Gargi, who challenges Yajnavalkya in public debate at Janaka’s court.",
+        {
+          "k": "aside",
+          "t": "Two ideas that last",
+          "x": "Two ideas from these teachers run through the rest of Indian philosophy: that beneath the world’s variety there is one reality, brahman, and that the self, atman, is the key to knowing it. Later schools argue about how the two relate, and the Buddha, in a later module, denies that any lasting self can be found."
+        },
+        "A century or two later, far to the west, Greek thinkers in the port of Miletus were asking what everything is made of. That is the next module."
+      ]
+    ],
+    "refs": [
+      [
+        [
+          "Internet Encyclopedia of Philosophy · Brian Black, The Upaniṣads",
+          "https://iep.utm.edu/upanisad/"
+        ],
+        [
+          "The Upanishads, Part 1, trans. F. Max Müller (1879)",
+          "https://www.sacred-texts.com/hin/sbe01/index.htm"
+        ]
+      ],
+      [
+        [
+          "The Upanishads, Part 1, trans. F. Max Müller (1879)",
+          "https://www.sacred-texts.com/hin/sbe01/index.htm"
+        ],
+        [
+          "Internet Encyclopedia of Philosophy · Brian Black, The Upaniṣads",
+          "https://iep.utm.edu/upanisad/"
+        ]
+      ],
+      [
+        [
+          "Internet Encyclopedia of Philosophy · Brian Black, The Upaniṣads",
+          "https://iep.utm.edu/upanisad/"
+        ],
+        [
+          "The Upanishads, Part 1, trans. F. Max Müller (1879)",
+          "https://www.sacred-texts.com/hin/sbe01/index.htm"
+        ],
+        [
+          "Internet Encyclopedia of Philosophy · Shyam Ranganathan, Rāmānuja",
+          "https://iep.utm.edu/ramanuja/"
+        ],
+        [
+          "Patrick Olivelle · The Early Upaniṣads (Oxford, 1998)",
+          "https://search.worldcat.org/en/title/38910098"
+        ],
+        [
+          "Internet Encyclopedia of Philosophy · Valerie Stoker, Madhva",
+          "https://iep.utm.edu/madhva/"
+        ]
+      ],
+      [
+        [
+          "The Upanishads, Part 2, trans. F. Max Müller (1884)",
+          "https://www.sacred-texts.com/hin/sbe15/index.htm"
+        ],
+        [
+          "Internet Encyclopedia of Philosophy · Brian Black, The Upaniṣads",
+          "https://iep.utm.edu/upanisad/"
+        ]
+      ],
+      [
+        [
+          "The Upanishads, Part 2, trans. F. Max Müller (1884)",
+          "https://www.sacred-texts.com/hin/sbe15/index.htm"
+        ],
+        [
+          "Internet Encyclopedia of Philosophy · Brian Black, The Upaniṣads",
+          "https://iep.utm.edu/upanisad/"
+        ]
+      ],
+      [
+        [
+          "Internet Encyclopedia of Philosophy · Brian Black, The Upaniṣads",
+          "https://iep.utm.edu/upanisad/"
+        ]
+      ]
+    ],
+    "unit": "beginnings",
+    "short": "The Upanishads",
+    "era": "c. 700–500 BCE",
+    "year": -700,
+    "region": "India",
+    "place": "The Ganges plain, northern India",
+    "people": [
+      [
+        "Uddalaka Aruni",
+        "teacher in the Chandogya"
+      ],
+      [
+        "Yajnavalkya",
+        "teacher in the Brihadaranyaka"
+      ],
+      [
+        "Maitreyi",
+        "his wife, who questions him"
+      ]
+    ]
+  },
+  {
     "id": "milesians",
-    "title": "Where philosophy began",
+    "title": "Thales and Miletus: what is everything made of?",
     "tags": [
       "Greek",
       "Metaphysics",
@@ -277,38 +585,131 @@ const COURSE = [
         "The man who predicted an eclipse",
         "Early in the sixth century BCE, in the Greek port city of Miletus on the coast of what is now Turkey, a man named Thales is said to have predicted that the sun would go dark in the middle of the day. Herodotus, writing over a century later, reports that it happened during a battle between the Lydians and the Medes. Day turned to night, the armies stopped fighting, and the two sides made peace. Thales, Herodotus says, had told the Ionians in advance which year it would come. Historians still argue over whether anyone at the time could have made that prediction.",
         "Either way, Thales became the Greeks’ standard example of a wise man, and a standing joke too. Plato tells of him gazing up at the stars as he walked and falling into a well, while a servant girl laughed that he was so eager to know the heavens he could not see what lay at his feet. Aristotle tells the opposite kind of story. People mocked Thales for being poor, as if his poverty proved that philosophy was useless. So, reading the stars, he foresaw a large olive harvest, quietly rented every olive press in Miletus and Chios during the winter when they were cheap, and made a fortune when the harvest came. The point, Aristotle says, was to show that philosophers could be rich if they wanted to be.",
-        "These stories were told long after Thales died, and nobody can check them. If Thales wrote anything, none of it survives. What made him matter to later philosophers was a single idea, which comes down to us through Aristotle."
+        "These stories were told long after Thales died, and nobody can check them. If Thales wrote anything, none of it survives. What made him matter to later philosophers was a single idea, which comes down to us through Aristotle.",
+        {
+          "k": "aside",
+          "t": "In the same centuries",
+          "x": "The Upanishad teachers of the last module worked in northern India in roughly these same centuries. Thales asked his question in a Greek trading port where merchants from Egypt, Phoenicia and the kingdoms of Asia Minor came and went, and later Greek writers liked to say he had studied in Egypt."
+        }
       ],
       [
         "Before Thales: a family history of the world",
         "To see why that idea mattered, start with how Greeks explained the world before him. Around 700 BCE the poet Hesiod composed the Theogony, the birth of the gods. First came Chaos, a yawning gap; then Earth, Tartarus and Eros. Earth gave birth to Sky, and from them came generations of gods who quarrelled, overthrew one another and fought for power, until Zeus defeated the Titans and took his place as king.",
         "Hesiod explains the world as a family history. Things are arranged as they are because of who was born from whom and who defeated whom. That kind of explanation does real work. It tells you why Zeus rules and why Night and Earth have the places they do. It explains order through persons with desires and rivalries.",
-        "The thinkers of Miletus asked a different kind of question: what underlying stuff do all things come from, and what do they turn back into? Later writers called what they were looking for the archē, a word that means both a beginning and a first principle. They did not simply throw the gods away. Aristotle reports that Thales said all things are full of gods. What changed was the shape of the explanation, which now named a natural principle and offered reasons for it."
+        "The thinkers of Miletus asked a different kind of question: what underlying stuff do all things come from, and what do they turn back into? Later writers called what they were looking for the archē, a word that means both a beginning and a first principle. They kept the gods: Aristotle reports that Thales said all things are full of gods. The shape of the explanation changed: it now named a natural principle and offered reasons for it."
       ],
       [
         "Everything is water",
         "Aristotle, writing some two and a half centuries after Thales, looks back at the first philosophers in Book I of his Metaphysics. Most of them, he says, thought the only principles of things were material ones: a basic stuff that persists while its forms change. Thales, the founder of this kind of philosophy, said the principle is water. Aristotle adds that Thales also held that the earth rests on water.",
+        {
+          "k": "passage",
+          "x": "Yet they do not all agree as to the number and the nature of these principles. Thales, the founder of this type of philosophy, says the principle is water (for which reason he declared that the earth rests on water), getting the notion perhaps from seeing that the nutriment of all things is moist, and that heat itself is generated from the moist and kept alive by it (and that from which they come to be is a principle of all things). He got his notion from this fact, and from the fact that the seeds of all things have a moist nature, and that water is the origin of the nature of moist things.",
+          "cite": "Aristotle, Metaphysics I.3, trans. W. D. Ross",
+          "book": "classic-aristotle-metaphysics",
+          "sec": 1,
+          "anchor": "Thales, the founder of this type"
+        },
         "Then Aristotle does something worth watching closely. He offers reasons Thales might have had: the nourishment of all things is moist, heat itself seems to arise from moisture, and the seeds of all things are wet. Aristotle presents these as his own guesses. As far as we know, he had no book by Thales to consult, so the claim that Thales chose water is a report, and the reasons for the choice are Aristotle’s reconstruction.",
         "The guessed reasoning is still worth testing. Living things do depend on water: a seed without moisture never sprouts. To conclude that everything is water, though, you need a further premise, roughly that what living things need must also be what stones and fire are made of. That premise is far from obvious.",
-        "The answer is wrong, and it changed the conversation anyway. Thales offered one natural principle to explain many things, with reasons anyone could inspect. That made it possible to disagree with him on the merits, and the next philosopher from Miletus did exactly that."
+        {
+          "k": "steps",
+          "t": "Aristotle’s guess at Thales’ reasoning",
+          "x": [
+            "The nourishment of all things is moist.",
+            "The seeds of all things are moist.",
+            "Supplied: what living things grow from and live on is what everything is made of."
+          ],
+          "c": "Water is the principle of all things."
+        },
+        {
+          "k": "think",
+          "q": "Which premise would you attack first, and with what example?",
+          "a": "The supplied third premise is the weak point. Stones and fire do not grow or eat, so the fact that living things need water says nothing about them. Notice that the first two premises are reasonable observations, and the argument still fails: a valid-looking argument is only as good as its least plausible premise."
+        },
+        "The answer is wrong, and it changed the conversation anyway. Thales offered one natural principle to explain many things, with reasons anyone could inspect. That made it possible to disagree with him on the merits, and the next philosopher from Miletus did exactly that.",
+        {
+          "k": "aside",
+          "t": "A soul in a stone",
+          "x": "Aristotle reports one more saying of Thales, in his book On the Soul: that the magnet has a soul, because it moves iron. To Thales, it seems, whatever can move something has a kind of life in it. That fits the report that he said all things are full of gods."
+        }
       ],
       [
         "Anaximander and the boundless",
         "Anaximander, a younger Milesian who may have been Thales’ pupil, is reported to have written the first Greek prose book about nature and to have drawn one of the first maps of the inhabited world. He also made a startling claim about the earth: it hangs in the middle of everything, supported by nothing. Aristotle explains the reasoning. Because the earth sits at the centre, at the same distance from everything around it, it has no more reason to move in one direction than in any other, so it stays put.",
+        {
+          "k": "passage",
+          "x": "The earth swings free, held in its place by nothing. It stays where it is because of its equal distance from everything. Its shape is convex and round, and like a stone pillar. We are on one of the surfaces, and the other is on the opposite side.",
+          "cite": "Hippolytus, Refutation I.6, trans. John Burnet (Early Greek Philosophy, chapter I)",
+          "book": "classic-burnet-early",
+          "sec": 5,
+          "anchor": "The earth swings free"
+        },
+        {
+          "k": "think",
+          "q": "Why is Anaximander’s argument about the earth a step forward, even though his earth is shaped like a pillar?",
+          "a": "Thales needed water to hold the earth up, and then something to hold the water up. Anaximander stops the regress with a reason: at the centre, the earth has no more reason to fall one way than another. He replaces a support with an argument from symmetry, and he implies there is no absolute up and down in the universe."
+        },
         "Anaximander rejected Thales’ water, and an argument Aristotle reports without naming its author, usually taken to be Anaximander’s, suggests why. The world is full of opposites, hot and cold, wet and dry, and they keep encroaching on one another. If the source of everything were water, which is wet and cold, its qualities would long since have destroyed their opposites, fire among them. So the source must have none of those qualities. Anaximander called it the apeiron, the boundless or indefinite: an inexhaustible source, without limits and without any particular character, from which the opposites separate out.",
-        "One sentence of Anaximander survives, quoted many centuries later by the commentator Simplicius. Paraphrased, it says that things pay penalty and make amends to one another for their injustice, according to the ordering of time. Most scholars read it as describing the opposites taking turns: summer’s heat oversteps, and winter’s cold pays it back. The world stays in balance because no opposite wins for good."
+        {
+          "k": "passage",
+          "x": "Further, there cannot be a single, simple body which is infinite, either, as some hold, one distinct from the elements, which they then derive from it, nor without this qualification. For there are some who make this (i.e. a body distinct from the elements) the infinite, and not air or water, in order that the other things may not be destroyed by their infinity. They are in opposition one to another—air is cold, water moist, and fire hot—and therefore, if any one of them were infinite, the rest would have ceased to be by this time.",
+          "cite": "Aristotle, Physics III.5, trans. John Burnet (Early Greek Philosophy, chapter I)",
+          "book": "classic-burnet-early",
+          "sec": 5,
+          "anchor": "there cannot be a single, simple body which is infinite"
+        },
+        "One sentence of Anaximander survives, quoted many centuries later by the commentator Simplicius. Paraphrased, it says that things pay penalty and make amends to one another for their injustice, according to the ordering of time. Most scholars read it as describing the opposites taking turns: summer’s heat oversteps, and winter’s cold pays it back. The world stays in balance because no opposite wins for good.",
+        {
+          "k": "passage",
+          "x": "And into that from which things take their rise they pass away once more, “as is ordained; for they make reparation and satisfaction to one another for their injustice according to the appointed time,” as he says in these somewhat poetical terms.",
+          "cite": "Theophrastus, quoted by Simplicius, trans. John Burnet (Early Greek Philosophy, chapter I)",
+          "book": "classic-burnet-early",
+          "sec": 5,
+          "anchor": "make reparation and satisfaction"
+        },
+        {
+          "k": "aside",
+          "t": "Human beings from fish",
+          "x": "Anaximander also had a theory of where people came from. Human infants are helpless for years, so the first humans could not have survived as babies on their own. Later writers report his answer: the first humans grew inside fish-like creatures until they could look after themselves, and then came ashore. Burnet points out that this is one of the rare cases where an argument survives along with the conclusion."
+        }
       ],
       [
         "Anaximenes and the mechanism of change",
-        "The third Milesian, Anaximenes, seems at first to step backward. He named a familiar stuff as the source of everything: air. His real contribution was a mechanism. Anaximander had said the opposites separate out of the boundless without explaining how. Anaximenes said one process does all the work: air gets thinner or thicker.",
+        "The third Milesian, Anaximenes, named a familiar stuff as the source of everything: air. That can look like a step back from the boundless. His contribution was a mechanism. Anaximander had said the opposites separate out of the boundless without explaining how. Anaximenes said one process does all the work: air gets thinner or thicker.",
         "When air is thinned, it becomes fire. When it is condensed, it becomes wind; condensed further, cloud; then water; then earth; and finally stone. Every difference between kinds of thing becomes a difference in how tightly packed one stuff is.",
-        "Plutarch reports a piece of evidence Anaximenes offered. Breathe on your hand with your lips pressed together and the air feels cold; breathe with your mouth wide open and it feels warm. Compressed air is cold, relaxed air is warm, so density and temperature are linked. Try it. It is an early case of a philosopher pointing to something anyone can test in support of a theory of nature."
+        {
+          "k": "passage",
+          "x": "When it is dilated so as to be rarer, it becomes fire; while winds, on the other hand, are condensed Air. Cloud is formed from Air by felting; and this, still further condensed, becomes water. Water, condensed still more, turns to earth; and when condensed as much as it can be, to stones.",
+          "cite": "Hippolytus, Refutation I.7, trans. John Burnet (Early Greek Philosophy, chapter I)",
+          "book": "classic-burnet-early",
+          "sec": 5,
+          "anchor": "When it is dilated so as to be rarer"
+        },
+        "Plutarch reports a piece of evidence Anaximenes offered. Breathe on your hand with your lips pressed together and the air feels cold; breathe with your mouth wide open and it feels warm. Compressed air is cold, relaxed air is warm, so density and temperature are linked. Try it. It is an early case of a philosopher pointing to something anyone can test in support of a theory of nature.",
+        {
+          "k": "passage",
+          "x": "“Just as our soul, being air, holds us together, so do breath and air encompass the whole world.”",
+          "cite": "Anaximenes, the one saying attributed to him, perhaps reworded by its reporter, as quoted in Burnet’s Early Greek Philosophy, chapter I",
+          "book": "classic-burnet-early",
+          "sec": 5,
+          "anchor": "Just as our soul, being air"
+        },
+        {
+          "k": "steps",
+          "t": "From breath to a theory of everything",
+          "x": [
+            "Air from pursed lips feels cold; air from an open mouth feels warm.",
+            "So compressed air is cold and relaxed air is warm.",
+            "Different degrees of compression give air different qualities."
+          ],
+          "c": "One stuff, more or less compressed, could produce all the qualities and kinds of things in the world."
+        }
       ],
       [
         "What the Milesians started",
         "All three answers are wrong. Nothing is made of water, a boundless stuff or condensed air. What they began has outlasted their answers. Each thinker looked for a single account of the world’s variety, explained it through natural processes, and gave reasons that others could examine. Each rejected the previous answer and kept the question. Disagreement became a way of making progress.",
         "It helps to know where all of this comes from. None of the Milesians’ own books survive. We know their views through later writers: Aristotle and his student Theophrastus, who collected earlier opinions, and commentators like Simplicius, who quoted them many centuries later. Scholars call the surviving quotations fragments and the reports of their views doxography, the recording of opinions. Reading early Greek philosophy always means asking who is reporting and why.",
-        "The Milesians left a problem behind. If everything is constantly changing into something else, what stays the same? Can anything be one stable thing at all? The next module follows two thinkers who gave opposite answers: Heraclitus, who said the world holds together through change, and Parmenides, who argued that change is impossible."
+        "Far to the east, in the same decades in which Anaximenes taught, a boy in the Chinese state of Lu was beginning a life of learning. His questions were about people: how to become good, and how to govern well. That is Confucius, the next module."
       ]
     ],
     "refs": [
@@ -342,12 +743,20 @@ const COURSE = [
         [
           "Internet Encyclopedia of Philosophy · Anaximander",
           "https://iep.utm.edu/anaximander/"
+        ],
+        [
+          "John Burnet · Early Greek Philosophy, chapter I, The Milesian School",
+          "https://www.gutenberg.org/ebooks/53693"
         ]
       ],
       [
         [
           "Stanford Encyclopedia of Philosophy · Presocratic Philosophy",
           "https://plato.stanford.edu/entries/presocratics/"
+        ],
+        [
+          "John Burnet · Early Greek Philosophy, chapter I, The Milesian School",
+          "https://www.gutenberg.org/ebooks/53693"
         ]
       ],
       [
@@ -356,11 +765,570 @@ const COURSE = [
           "https://plato.stanford.edu/entries/presocratics/"
         ]
       ]
+    ],
+    "unit": "beginnings",
+    "short": "Thales and Miletus",
+    "era": "c. 585–525 BCE",
+    "year": -585,
+    "region": "Greece",
+    "place": "Miletus, on the coast of what is now Turkey",
+    "people": [
+      [
+        "Thales",
+        "active 585 BCE"
+      ],
+      [
+        "Anaximander",
+        "c. 610–546 BCE"
+      ],
+      [
+        "Anaximenes",
+        "active c. 546 BCE"
+      ]
     ]
   },
   {
-    "id": "change",
-    "title": "Can change hold a world together?",
+    "id": "confucius",
+    "title": "Confucius: learning to be humane",
+    "tags": [
+      "Chinese",
+      "Ethics",
+      "Politics",
+      "Language"
+    ],
+    "period": "Ancient",
+    "book": "course-analects",
+    "sec": 6,
+    "anchor": "What is necessary is to rectify names",
+    "citation": "The Analects XIII.3 and XIII.18, trans. James Legge",
+    "read": "Read Book XIII, chapters III and XVIII, in Legge’s translation. In the first, follow the chain Confucius draws from incorrect names to people who ‘do not know how to move hand or foot’. In the second, ask whose idea of uprightness each speaker holds, and what each would say about the other.",
+    "terms": [],
+    "sources": [
+      [
+        "Stanford Encyclopedia of Philosophy · Confucius",
+        "https://plato.stanford.edu/entries/confucius/"
+      ],
+      [
+        "Stanford Encyclopedia of Philosophy · Chinese Ethics",
+        "https://plato.stanford.edu/entries/ethics-chinese/"
+      ],
+      [
+        "The Analects, trans. James Legge (Project Gutenberg)",
+        "https://www.gutenberg.org/ebooks/4094"
+      ]
+    ],
+    "sections": [
+      [
+        "A teacher without a post",
+        "In the decades when Anaximenes was teaching in Miletus, a boy named Kong Qiu was growing up in Lu, a small state in eastern China. Later generations called him Kongzi, Master Kong, and in the West he became Confucius. By the traditional dates he lived from 551 to 479 BCE, when the old royal house of Zhou had lost its real power and rival states competed by war and intrigue.",
+        "Confucius wanted office, so that he could put good government into practice. He held office in Lu, though early sources disagree about how high he rose, and he spent years travelling between courts in search of a ruler who would take his advice. He never found one. He built a way of teaching. By the traditional account, his students and their students collected his sayings and conversations into the Analects, the book you will read from in this module. Some scholars think the text took its present shape centuries later.",
+        {
+          "k": "passage",
+          "x": "The Master said, ‘At fifteen, I had my mind bent on learning.\n\n‘At thirty, I stood firm.\n\n‘At forty, I had no doubts.\n\n‘At fifty, I knew the decrees of Heaven.\n\n‘At sixty, my ear was an obedient organ for the reception of truth.\n\n‘At seventy, I could follow what my heart desired, without transgressing what was right.’",
+          "cite": "The Analects II.4, trans. James Legge",
+          "book": "course-analects",
+          "sec": 2,
+          "anchor": "At fifteen, I had my mind bent on learning"
+        },
+        "This is one of the few places where Confucius describes himself. Notice where the account ends. At seventy, what he wants and what is right have become the same thing. The whole of his ethics points toward that state: a person so well formed that doing right is no longer a struggle.",
+        {
+          "k": "passage",
+          "x": "The Master said, ‘A transmitter and not a maker, believing in and loving the ancients, I venture to compare myself with our old P’ang.’",
+          "cite": "The Analects VII.1, trans. James Legge",
+          "book": "course-analects",
+          "sec": 4,
+          "anchor": "A transmitter and not a maker"
+        },
+        "Confucius presents himself as handing on the ways of the early Zhou rulers. Scholars point out that the transmitter changed what he transmitted, and the next sections show how."
+      ],
+      [
+        "Learning, and knowing what you do not know",
+        "The Analects opens with learning.",
+        {
+          "k": "passage",
+          "x": "The Master said, ‘Is it not pleasant to learn with a constant perseverance and application?\n\n‘Is it not delightful to have friends coming from distant quarters?’\n\n‘Is he not a man of complete virtue, who feels no discomposure though men may take no note of him?’",
+          "cite": "The Analects I.1, trans. James Legge",
+          "book": "course-analects",
+          "sec": 1,
+          "anchor": "Is it not pleasant to learn"
+        },
+        "For Confucius, learning means study of the old texts and rites combined with constant reflection on your own conduct. Its aim is to become a better person, and its pleasure lies partly in the company of others who learn with you. The third line names a test: the learner keeps going when no one notices.",
+        {
+          "k": "passage",
+          "x": "The Master said, ‘Yu, shall I teach you what knowledge is? When you know a thing, to hold that you know it; and when you do not know a thing, to allow that you do not know it;-- this is knowledge.’",
+          "cite": "The Analects II.17, trans. James Legge",
+          "book": "course-analects",
+          "sec": 2,
+          "anchor": "shall I teach you what knowledge is"
+        },
+        "Confucius defines knowledge partly as admitting what you do not know. On this account, knowing well includes an honest sense of where your knowledge ends, and a person who claims to know everything shows that he does not know what knowledge is.",
+        {
+          "k": "think",
+          "q": "Confucius treats admitting what you do not know as part of knowledge. You will meet this idea again later in the course. Where?",
+          "a": "In the module on Socrates you will meet a man who says he is wiser than others only because he does not think he knows what he does not know. Confucius and Socrates lived at opposite ends of Eurasia, a few generations apart, and give knowing your own ignorance a central place. They draw different lessons from it. Socrates questions others until they see their ignorance; Confucius sets his students to study."
+        }
+      ],
+      [
+        "Ren: becoming humane",
+        "The central virtue of the Analects is ren. Translators struggle with it: humaneness, benevolence, goodness, perfect virtue. Legge uses several of these in different places, which can make it hard to see that one word lies behind them. Asked directly, Confucius gave a short answer.",
+        {
+          "k": "passage",
+          "x": "Fan Ch’ih asked about benevolence. The Master said, ‘It is to love all men.’ He asked about knowledge. The Master said, ‘It is to know all men.’",
+          "cite": "The Analects XII.22, trans. James Legge",
+          "book": "course-analects",
+          "sec": 5,
+          "anchor": "asked about benevolence"
+        },
+        "Ren is care for others developed into a settled character. Asked for a single word to live by, Confucius chose shu, which Legge translates as reciprocity.",
+        {
+          "k": "passage",
+          "x": "Tsze-kung asked, saying, ‘Is there one word which may serve as a rule of practice for all one’s life?’ The Master said, ‘Is not RECIPROCITY such a word? What you do not want done to yourself, do not do to others.’",
+          "cite": "The Analects XV.23 (15.24 in some modern numberings), trans. James Legge",
+          "book": "course-analects",
+          "sec": 8,
+          "anchor": "Is there one word which may serve as a rule"
+        },
+        "The rule resembles what Europeans later called the golden rule, phrased as a restriction: do not impose on others what you would not want. It asks for imagination. To follow it you have to picture yourself in the other person’s place, which is why Confucius ties it so closely to ren.",
+        "The person who has developed ren is a junzi. Legge translates it ‘superior man’; others say ‘gentleman’ or ‘exemplary person’. The word once meant the son of a ruler, a matter of birth. Confucius made it a matter of character, open to anyone who learns."
+      ],
+      [
+        "Li: why ritual matters",
+        "The second key word is li, ritual propriety: the forms of sacrifice to ancestors, greeting a guest, mourning a parent, addressing a superior. Legge translates it ‘propriety’ or ‘the rules of propriety’. To modern readers, ritual can sound like empty etiquette. Confucius thought it was how humaneness takes shape in a life.",
+        {
+          "k": "passage",
+          "x": "Yen Yuan asked about perfect virtue. The Master said, ‘To subdue one’s self and return to propriety, is perfect virtue. If a man can for one day subdue himself and return to propriety, all under heaven will ascribe perfect virtue to him. Is the practice of perfect virtue from a man himself, or is it from others?’\n\nYen Yuan said, ‘I beg to ask the steps of that process.’ The Master replied, ‘Look not at what is contrary to propriety; listen not to what is contrary to propriety; speak not what is contrary to propriety; make no movement which is contrary to propriety.’",
+          "cite": "The Analects XII.1, trans. James Legge",
+          "book": "course-analects",
+          "sec": 5,
+          "anchor": "return to propriety, is perfect virtue"
+        },
+        "Practising the forms attentively trains a person’s feelings, as scales train a musician’s hands. A bow to a guest, done with care, makes respect visible and teaches the one who bows to feel it. That is why the same passage asks whether perfect virtue comes from oneself or from others: the forms are shared, and the work of living them is one’s own.",
+        {
+          "k": "passage",
+          "x": "The Master said, ‘If a man be without the virtues proper to humanity, what has he to do with the rites of propriety? If a man be without the virtues proper to humanity, what has he to do with music?’",
+          "cite": "The Analects III.3, trans. James Legge",
+          "book": "course-analects",
+          "sec": 3,
+          "anchor": "If a man be without the virtues proper to humanity"
+        },
+        "Ritual without ren is worthless, and Confucius said so sharply. Ren without ritual, on his view, lacks a form in which to show itself and to be learned. The two are meant to grow together."
+      ],
+      [
+        "Names, roles and a stolen sheep",
+        "Asked what he would do first if given a government to run, Confucius said he would rectify names, an answer that puzzled even his disciples.",
+        {
+          "k": "passage",
+          "x": "The Master replied, ‘What is necessary is to rectify names.’\n\n‘So, indeed!’ said Tsze-lu. ‘You are wide of the mark! Why must there be such rectification?’\n\nThe Master said, ‘How uncultivated you are, Yu! A superior man, in regard to what he does not know, shows a cautious reserve.\n\n‘If names be not correct, language is not in accordance with the truth of things. If language be not in accordance with the truth of things, affairs cannot be carried on to success.\n\n‘When affairs cannot be carried on to success, proprieties and music will not flourish. When proprieties and music do not flourish, punishments will not be properly awarded. When punishments are not properly awarded, the people do not know how to move hand or foot.",
+          "cite": "The Analects XIII.3, trans. James Legge",
+          "book": "course-analects",
+          "sec": 6,
+          "anchor": "What is necessary is to rectify names"
+        },
+        {
+          "k": "steps",
+          "t": "From names to disorder",
+          "x": [
+            "If names do not fit things, what people say does not match how things are.",
+            "If speech does not match things, affairs fail.",
+            "If affairs fail, rites and music decline.",
+            "If rites and music decline, punishments are misapplied."
+          ],
+          "c": "The people do not know how to act. Government starts with using words correctly."
+        },
+        "Names here include titles and roles. Asked about government by the Duke of Qi, Confucius answered that there is government ‘when the prince is prince, and the minister is minister; when the father is father, and the son is son’. A ruler who does not act as a ruler should, or a son who does not act as a son should, wears a name he does not live up to.",
+        "Roles bring duties, and the duties can collide with law. One passage of the Analects makes a sharp test case.",
+        {
+          "k": "passage",
+          "x": "The Duke of Sheh informed Confucius, saying, ‘Among us here there are those who may be styled upright in their conduct. If their father have stolen a sheep, they will bear witness to the fact.’\n\nConfucius said, ‘Among us, in our part of the country, those who are upright are different from this. The father conceals the misconduct of the son, and the son conceals the misconduct of the father. Uprightness is to be found in this.’",
+          "cite": "The Analects XIII.18, trans. James Legge",
+          "book": "course-analects",
+          "sec": 6,
+          "anchor": "If their father have stolen a sheep"
+        },
+        "Confucius locates uprightness in father and son covering for each other. Readers ever since have argued about this passage. Does Confucius think theft should go unpunished? Many interpreters say no: the passage concerns what a son owes his father, and leaves the state with its own work to do. It shows clearly how Confucian ethics differs from an ethics of impartial rules. Your duties depend on who you are to the other person. The disciple Youzi calls filial piety, xiao, the root of humaneness, and a son who testifies against his father has cut that root."
+      ],
+      [
+        "Governing by example",
+        "Confucius had a theory of government to match his ethics, and it rests on a claim about how people change.",
+        {
+          "k": "passage",
+          "x": "The Master said, ‘If the people be led by laws, and uniformity sought to be given them by punishments, they will try to avoid the punishment, but have no sense of shame.\n\n‘If they be led by virtue, and uniformity sought to be given them by the rules of propriety, they will have the sense of shame, and moreover will become good.’",
+          "cite": "The Analects II.3, trans. James Legge",
+          "book": "course-analects",
+          "sec": 2,
+          "anchor": "If the people be led by laws"
+        },
+        {
+          "k": "passage",
+          "x": "Chi K’ang asked Confucius about government, saying, ‘What do you say to killing the unprincipled for the good of the principled?’ Confucius replied, ‘Sir, in carrying on your government, why should you use killing at all? Let your evinced desires be for what is good, and the people will be good. The relation between superiors and inferiors, is like that between the wind and the grass. The grass must bend, when the wind blows across it.’",
+          "cite": "The Analects XII.19, trans. James Legge",
+          "book": "course-analects",
+          "sec": 5,
+          "anchor": "Let your evinced desires be for what is good"
+        },
+        "Punishment teaches people how to avoid being caught. Example and custom change what they want to do. The ruler’s character spreads through the people the way wind moves through grass. Critics, then and now, ask whether this is realistic. A later Chinese school, the Legalists, answered that clear laws and certain punishments work better than any ruler’s example.",
+        {
+          "k": "think",
+          "q": "Is Confucius right that punishment teaches people to avoid being caught, while example teaches them to be good? Think of a rule you follow because you agree with it, and one you follow only because of a penalty.",
+          "a": "Most people find that rules they have taken to heart are kept when no one is watching, and penalty-backed rules are kept when someone is. That supports Confucius’s claim about shame. It leaves open his further claim, that a ruler’s example can do the work for a whole state."
+        },
+        "One more saying shows the edges of his kindness. Asked whether injury should be repaid with kindness, Confucius answered: ‘With what then will you recompense kindness? Recompense injury with justice, and recompense kindness with kindness.’ The Daodejing, which you meet in a later unit, takes the other side. The next Greek thinker, Heraclitus, was working in Ephesus in the years of Confucius’s old age, on a very different question: what holds the world together."
+      ]
+    ],
+    "refs": [
+      [
+        [
+          "Stanford Encyclopedia of Philosophy · Confucius",
+          "https://plato.stanford.edu/entries/confucius/"
+        ],
+        [
+          "The Analects, trans. James Legge (Project Gutenberg)",
+          "https://www.gutenberg.org/ebooks/4094"
+        ]
+      ],
+      [
+        [
+          "Stanford Encyclopedia of Philosophy · Confucius",
+          "https://plato.stanford.edu/entries/confucius/"
+        ],
+        [
+          "The Analects, trans. James Legge (Project Gutenberg)",
+          "https://www.gutenberg.org/ebooks/4094"
+        ]
+      ],
+      [
+        [
+          "Stanford Encyclopedia of Philosophy · Confucius",
+          "https://plato.stanford.edu/entries/confucius/"
+        ],
+        [
+          "Stanford Encyclopedia of Philosophy · Chinese Ethics",
+          "https://plato.stanford.edu/entries/ethics-chinese/"
+        ],
+        [
+          "The Analects, trans. James Legge (Project Gutenberg)",
+          "https://www.gutenberg.org/ebooks/4094"
+        ]
+      ],
+      [
+        [
+          "Stanford Encyclopedia of Philosophy · Confucius",
+          "https://plato.stanford.edu/entries/confucius/"
+        ],
+        [
+          "The Analects, trans. James Legge (Project Gutenberg)",
+          "https://www.gutenberg.org/ebooks/4094"
+        ]
+      ],
+      [
+        [
+          "Stanford Encyclopedia of Philosophy · Confucius",
+          "https://plato.stanford.edu/entries/confucius/"
+        ],
+        [
+          "Stanford Encyclopedia of Philosophy · Chinese Ethics",
+          "https://plato.stanford.edu/entries/ethics-chinese/"
+        ],
+        [
+          "The Analects, trans. James Legge (Project Gutenberg)",
+          "https://www.gutenberg.org/ebooks/4094"
+        ]
+      ],
+      [
+        [
+          "Stanford Encyclopedia of Philosophy · Confucius",
+          "https://plato.stanford.edu/entries/confucius/"
+        ],
+        [
+          "Stanford Encyclopedia of Philosophy · Chinese Ethics",
+          "https://plato.stanford.edu/entries/ethics-chinese/"
+        ],
+        [
+          "The Analects, trans. James Legge (Project Gutenberg)",
+          "https://www.gutenberg.org/ebooks/4094"
+        ]
+      ]
+    ],
+    "unit": "beginnings",
+    "short": "Confucius",
+    "era": "trad. 551–479 BCE",
+    "year": -551,
+    "region": "China",
+    "place": "The state of Lu, in what is now Shandong",
+    "people": [
+      [
+        "Kong Qiu, known as Confucius",
+        "551–479 BCE"
+      ]
+    ]
+  },
+  {
+    "id": "heraclitus",
+    "title": "Heraclitus: the world as fire and river",
+    "tags": [
+      "Greek",
+      "Metaphysics",
+      "Epistemology"
+    ],
+    "period": "Ancient",
+    "book": "classic-burnet-early",
+    "sec": 7,
+    "anchor": "You cannot step twice into the same rivers",
+    "citation": "Heraclitus, fragments, trans. John Burnet (Early Greek Philosophy, chapter III)",
+    "read": "Read the river fragment in Burnet’s translation, numbered 41, 42. Burnet runs two ancient quotations together: “you cannot step twice into the same rivers”, close to the version Plato made famous and which Graham takes to be a later paraphrase, and “fresh waters are ever flowing in upon you”, from the fragment Graham accepts. Burnet leaves out that fragment’s opening words, which say the waters flow on those who step into the same rivers; put them back, then ask which half lets the river stay the same river.",
+    "terms": [],
+    "sources": [
+      [
+        "Stanford Encyclopedia of Philosophy · Daniel W. Graham, Heraclitus",
+        "https://plato.stanford.edu/entries/heraclitus/"
+      ],
+      [
+        "Stanford Encyclopedia of Philosophy · Presocratic Philosophy",
+        "https://plato.stanford.edu/entries/presocratics/"
+      ],
+      [
+        "John Burnet · Early Greek Philosophy, chapter III, Herakleitos of Ephesos",
+        "https://www.gutenberg.org/ebooks/53693"
+      ]
+    ],
+    "sections": [
+      [
+        "The riddler of Ephesus",
+        "Around 500 BCE, in Ephesus, a wealthy city a short way up the coast from Miletus, Heraclitus wrote a book so compressed and paradoxical that later Greeks nicknamed him the Obscure. What survives is more than a hundred short sayings, quoted by other writers, and they read like riddles. The road up and the road down are one and the same. Sea water is the purest and the foulest: fish can drink it and live, while for people it is undrinkable and deadly. War is the father of all things.",
+        "Ancient biographers add colour that cannot be checked: that he came from a leading family and gave up an inherited office to his brother, and that he deposited his book in the great temple of Artemis at Ephesus. The book itself seems to have opened with a complaint about his listeners.",
+        {
+          "k": "passage",
+          "x": "Though this Word is true evermore, yet men are as unable to understand it when they hear it for the first time as before they have heard it at all. For, though all things come to pass in accordance with this Word, men seem as if they had no experience of them, when they make trial of words and deeds such as I set forth, dividing each thing according to its nature and showing how it truly is. But other men know not what they are doing when awake, even as they forget what they do in sleep.",
+          "cite": "Heraclitus, fragment 2 in Burnet’s numbering (B1 in Diels–Kranz), trans. John Burnet",
+          "book": "classic-burnet-early",
+          "sec": 7,
+          "anchor": "is true evermore, yet men are as unable"
+        },
+        "Burnet’s ‘Word’ translates logos, which can mean a word, an account, a reckoning or a proportion. Behind the riddles is a serious claim. Heraclitus says there is a logos, an account or underlying order, which holds for everything, and that most people fail to grasp it even after hearing it, like sleepers who each live in a private world.",
+        {
+          "k": "passage",
+          "x": "It is wise to hearken, not to me, but to my Word, and to confess that all things are one.",
+          "cite": "Heraclitus, fragment 1 in Burnet’s numbering (B50 in Diels–Kranz), trans. John Burnet",
+          "book": "classic-burnet-early",
+          "sec": 7,
+          "anchor": "It is wise to hearken"
+        }
+      ],
+      [
+        "One and the same",
+        "The order Heraclitus has in mind is one of opposites bound together. His examples come in several kinds, and it helps to sort them.",
+        {
+          "k": "passage",
+          "x": "The sea is the purest and the impurest water. Fish can drink it, and it is good for them; to men it is undrinkable and destructive.",
+          "cite": "Heraclitus, fragment 52 in Burnet’s numbering (B61 in Diels–Kranz), trans. John Burnet",
+          "book": "classic-burnet-early",
+          "sec": 7,
+          "anchor": "The sea is the purest"
+        },
+        {
+          "k": "passage",
+          "x": "The way up and the way down is one and the same.",
+          "cite": "Heraclitus, fragment 69 in Burnet’s numbering (B60 in Diels–Kranz), trans. John Burnet",
+          "book": "classic-burnet-early",
+          "sec": 7,
+          "anchor": "The way up and the way down"
+        },
+        {
+          "k": "passage",
+          "x": "Men do not know how what is at variance agrees with itself. It is an attunement of opposite tensions, like that of the bow and the lyre.",
+          "cite": "Heraclitus, fragment 45 in Burnet’s numbering (B51 in Diels–Kranz), trans. John Burnet",
+          "book": "classic-burnet-early",
+          "sec": 7,
+          "anchor": "Men do not know how what is at variance"
+        },
+        "In the first, one thing has opposite properties for different creatures: sea water is good for fish and deadly for people. In the second, one thing is described in opposite ways from different points of view: a road up a hill is the road down it. The third goes deepest. A strung bow or lyre holds together because its parts pull against one another; slacken the string and the instrument stops working. On this picture, opposition is what holds a thing together.",
+        {
+          "k": "think",
+          "q": "Find a pair of opposites in your own day that belong to one thing. Which of Heraclitus’ three kinds is it?",
+          "a": "A staircase you climb in the morning and descend at night is the road up and the road down. Medicine that heals in one dose and harms in ten is the sea water. A tug-of-war that stays still while both teams pull hard is the bow: its stillness is made of opposing efforts.\n\nThe third kind is the philosophically interesting one, because it makes stability itself depend on conflict."
+        }
+      ],
+      [
+        "An ever-living fire",
+        "The Milesians had asked what single stuff underlies change. On Aristotle’s reading, Heraclitus’ candidate was fire.",
+        {
+          "k": "passage",
+          "x": "This world, which is the same for all, no one of gods or men has made; but it was ever, is now, and ever shall be an ever-living Fire, with measures kindling, and measures going out.",
+          "cite": "Heraclitus, fragment 20 in Burnet’s numbering (B30 in Diels–Kranz), trans. John Burnet",
+          "book": "classic-burnet-early",
+          "sec": 7,
+          "anchor": "which is the same for all, no one of gods"
+        },
+        {
+          "k": "passage",
+          "x": "All things are an exchange for Fire, and Fire for all things, even as wares for gold and gold for wares.",
+          "cite": "Heraclitus, fragment 22 in Burnet’s numbering (B90 in Diels–Kranz), trans. John Burnet",
+          "book": "classic-burnet-early",
+          "sec": 7,
+          "anchor": "All things are an exchange for Fire"
+        },
+        "Heraclitus himself called the world an ever-living fire, kindled in measures and going out in measures. Fire is a good emblem for his view. A flame looks like one steady thing, yet it exists only by consuming fuel and giving off smoke every moment. Its stability is a pattern in constant exchange. The comparison with gold adds the idea of measure: in trade, goods change hands, and the value is conserved.",
+        "Hot and cold, day and night, life and death depend on one another. Take away the struggle between them and the world would fall apart, so strife keeps things in being. Heraclitus said so in his own sharp way.",
+        {
+          "k": "passage",
+          "x": "War is the father of all and the king of all; and some he has made gods and some men, some bond and some free.",
+          "cite": "Heraclitus, fragment 44 in Burnet’s numbering (B53 in Diels–Kranz), trans. John Burnet",
+          "book": "classic-burnet-early",
+          "sec": 7,
+          "anchor": "War is the father of all"
+        },
+        {
+          "k": "passage",
+          "x": "Homer was wrong in saying: “Would that strife might perish from among gods and men!” He did not see that he was praying for the destruction of the universe; for, if his prayer were heard, all things would pass away....",
+          "cite": "Heraclitus, fragment 43 in Burnet’s numbering (a report in Aristotle’s Eudemian Ethics, A22 in Diels–Kranz), trans. John Burnet",
+          "book": "classic-burnet-early",
+          "sec": 7,
+          "anchor": "Homer was wrong in saying"
+        }
+      ],
+      [
+        "Stepping into rivers",
+        "Heraclitus’ most famous saying is that you cannot step into the same river twice. That exact line may never have been his. Plato reports it as Heraclitus’ view, adding that all things pass and nothing stays. Many scholars, including Daniel Graham in the Stanford Encyclopedia, think the genuine fragment is a different sentence, which says that as people step into the same rivers, different waters flow past them.",
+        {
+          "k": "passage",
+          "x": "You cannot step twice into the same rivers; for fresh waters are ever flowing in upon you.",
+          "cite": "Heraclitus, fragment 41, 42 in Burnet’s numbering (B91 joined to part of B12 in Diels–Kranz), trans. John Burnet",
+          "book": "classic-burnet-early",
+          "sec": 7,
+          "anchor": "You cannot step twice into the same rivers"
+        },
+        "The difference matters. Plato’s version says the river is never the same, so nothing is stable. The other version says the rivers are the same, while the waters keep changing. Read that way, it makes a subtler point: a river stays one river because its water keeps moving. Stop the flow and you have a pond, or a dry bed. The identity of the river depends on change in its parts.",
+        {
+          "k": "steps",
+          "t": "The river on Graham’s reading",
+          "x": [
+            "People step into the same rivers.",
+            "Different waters keep flowing past them.",
+            "If the waters stopped flowing, what remained would be a pond or a dry bed, and no river."
+          ],
+          "c": "The river is the same river because its waters change."
+        },
+        "Plato’s reading had followers. Aristotle tells of Cratylus, an admirer of Heraclitus, who went further than his master: you cannot step into the same river even once, he said, and in the end he would only move his finger, since anything he said would already be out of date.",
+        "This is also a lesson in how to read ancient philosophy. Heraclitus’ words survive only inside other people’s books. Some writers quoted him; others paraphrased him in their own vocabulary, and the paraphrases can drift. A fragment is a quotation preserved by a later author; a testimony is a report about what someone thought. Before arguing with Heraclitus, it is worth asking which of the two you are holding."
+      ],
+      [
+        "What it takes to understand",
+        "If the world’s order is hidden in plain sight, how does anyone come to see it? Heraclitus is scornful of those who pile up information.",
+        {
+          "k": "passage",
+          "x": "The learning of many things teacheth not understanding, else would it have taught Hesiod and Pythagoras, and again Xenophanes and Hekataios.",
+          "cite": "Heraclitus, fragment 16 in Burnet’s numbering (B40 in Diels–Kranz), trans. John Burnet",
+          "book": "classic-burnet-early",
+          "sec": 7,
+          "anchor": "The learning of many things"
+        },
+        {
+          "k": "passage",
+          "x": "Nature loves to hide.",
+          "cite": "Heraclitus, fragment 10 in Burnet’s numbering (B123 in Diels–Kranz), trans. John Burnet",
+          "book": "classic-burnet-early",
+          "sec": 7,
+          "anchor": "Nature loves to hide"
+        },
+        {
+          "k": "passage",
+          "x": "The waking have one common world, but the sleeping turn aside each into a world of his own.",
+          "cite": "Heraclitus, fragment 95 in Burnet’s numbering (B89 in Diels–Kranz), trans. John Burnet",
+          "book": "classic-burnet-early",
+          "sec": 7,
+          "anchor": "The waking have one common world"
+        },
+        "Put together, these sayings make a theory of knowledge in miniature. Understanding means grasping the pattern that connects the facts, and the pattern does not announce itself. The truth is common, open to anyone awake, yet people retreat into private opinions as if dreaming. Heraclitus also turns the question inward. ‘I have sought for myself,’ he says in another fragment, and in a third, ‘Man’s character is his fate.’",
+        {
+          "k": "think",
+          "q": "Heraclitus criticises Pythagoras for learning many things without understanding. What would show that someone understands a subject?",
+          "a": "One test is whether they can say how the facts hang together, and use that to handle a case they have never seen. That is close to what Heraclitus means by grasping the logos: seeing the one account that holds for all the particular things."
+        }
+      ],
+      [
+        "A challenge to the next thinker",
+        "Heraclitus left Greek philosophy with a picture of a world that holds together through change: identity as a stable pattern in constant flow, opposites bound in tension, a common order most people sleep through. The next Greek thinker in this unit, Parmenides, argues almost the reverse. Real being, he says, cannot change at all.",
+        "Parmenides complains about ‘two-headed’ mortals for whom things are and are not, the same and not the same. Some scholars have heard Heraclitus in that complaint; others doubt that Parmenides had any one thinker in mind. Either way, the two of them define the problem the rest of Greek philosophy has to solve: how anything can change and still be what it is."
+      ]
+    ],
+    "refs": [
+      [
+        [
+          "Stanford Encyclopedia of Philosophy · Daniel W. Graham, Heraclitus",
+          "https://plato.stanford.edu/entries/heraclitus/"
+        ],
+        [
+          "John Burnet · Early Greek Philosophy, chapter III, Herakleitos of Ephesos",
+          "https://www.gutenberg.org/ebooks/53693"
+        ]
+      ],
+      [
+        [
+          "Stanford Encyclopedia of Philosophy · Daniel W. Graham, Heraclitus",
+          "https://plato.stanford.edu/entries/heraclitus/"
+        ],
+        [
+          "John Burnet · Early Greek Philosophy, chapter III, Herakleitos of Ephesos",
+          "https://www.gutenberg.org/ebooks/53693"
+        ]
+      ],
+      [
+        [
+          "Stanford Encyclopedia of Philosophy · Daniel W. Graham, Heraclitus",
+          "https://plato.stanford.edu/entries/heraclitus/"
+        ],
+        [
+          "John Burnet · Early Greek Philosophy, chapter III, Herakleitos of Ephesos",
+          "https://www.gutenberg.org/ebooks/53693"
+        ]
+      ],
+      [
+        [
+          "Stanford Encyclopedia of Philosophy · Daniel W. Graham, Heraclitus",
+          "https://plato.stanford.edu/entries/heraclitus/"
+        ],
+        [
+          "Stanford Encyclopedia of Philosophy · Presocratic Philosophy",
+          "https://plato.stanford.edu/entries/presocratics/"
+        ]
+      ],
+      [
+        [
+          "Stanford Encyclopedia of Philosophy · Daniel W. Graham, Heraclitus",
+          "https://plato.stanford.edu/entries/heraclitus/"
+        ],
+        [
+          "John Burnet · Early Greek Philosophy, chapter III, Herakleitos of Ephesos",
+          "https://www.gutenberg.org/ebooks/53693"
+        ]
+      ],
+      [
+        [
+          "Stanford Encyclopedia of Philosophy · Daniel W. Graham, Heraclitus",
+          "https://plato.stanford.edu/entries/heraclitus/"
+        ],
+        [
+          "Stanford Encyclopedia of Philosophy · Presocratic Philosophy",
+          "https://plato.stanford.edu/entries/presocratics/"
+        ]
+      ]
+    ],
+    "unit": "beginnings",
+    "short": "Heraclitus",
+    "era": "c. 500 BCE",
+    "year": -500,
+    "region": "Greece",
+    "place": "Ephesus, a short way up the coast from Miletus",
+    "people": [
+      [
+        "Heraclitus",
+        "active c. 500 BCE"
+      ]
+    ]
+  },
+  {
+    "id": "parmenides",
+    "title": "Parmenides and Zeno: can anything change?",
     "tags": [
       "Greek",
       "Metaphysics",
@@ -368,106 +1336,384 @@ const COURSE = [
     ],
     "period": "Ancient",
     "book": "classic-burnet-early",
-    "sec": 7,
-    "anchor": "fresh waters are ever flowing",
-    "citation": "Heraclitus · River passage, Burnet § fragments",
-    "read": "Read the river fragment in Burnet’s translation, numbered 41, 42. Burnet runs two ancient quotations together: “you cannot step twice into the same rivers”, close to the version Plato made famous and which Graham takes to be a later paraphrase, and “fresh waters are ever flowing in upon you”, from the fragment Graham accepts. Burnet leaves out that fragment’s opening words, “on those who step into the same rivers”; put them back, then ask which half lets the river stay the same river.",
-    "terms": [
-      "necessity",
-      "ontology"
-    ],
+    "sec": 8,
+    "anchor": "One path only is left for us to speak of",
+    "citation": "Parmenides, fragment 8, trans. John Burnet (Early Greek Philosophy, chapter IV)",
+    "read": "Read fragment 8 of Parmenides’ poem in Burnet’s translation, from “One path only is left for us to speak of” to the rounded sphere. Mark each property the goddess proves of what is (uncreated, indivisible, immovable, complete) and, beside each, the reason she gives.",
+    "terms": [],
     "sources": [
       [
-        "Stanford Encyclopedia of Philosophy · Heraclitus",
-        "https://plato.stanford.edu/entries/heraclitus/"
-      ],
-      [
-        "Stanford Encyclopedia of Philosophy · Parmenides",
+        "Stanford Encyclopedia of Philosophy · John Palmer, Parmenides",
         "https://plato.stanford.edu/entries/parmenides/"
       ],
       [
-        "Stanford Encyclopedia of Philosophy · Presocratics",
-        "https://plato.stanford.edu/entries/presocratics/"
+        "Stanford Encyclopedia of Philosophy · Nick Huggett, Zeno’s Paradoxes",
+        "https://plato.stanford.edu/entries/paradox-zeno/"
+      ],
+      [
+        "John Burnet · Early Greek Philosophy, chapter IV, Parmenides of Elea",
+        "https://www.gutenberg.org/ebooks/53693"
+      ],
+      [
+        "Aristotle · Physics VI.9, trans. R. P. Hardie and R. K. Gaye",
+        "https://classics.mit.edu/Aristotle/physics.6.vi.html"
       ]
     ],
     "sections": [
       [
-        "The riddler of Ephesus",
-        "Around 500 BCE, in Ephesus, a wealthy city a short way up the coast from Miletus, Heraclitus wrote a book so compressed and paradoxical that later Greeks nicknamed him the Obscure. What survives is more than a hundred short sayings, quoted by other writers, and they read like riddles. The road up and the road down are one and the same. Sea water is the purest and the foulest: fish can drink it and live, while for people it is undrinkable and deadly. War is the father of all things.",
-        "Behind the riddles is a serious claim. Heraclitus says there is a logos, an account or underlying order, which holds for everything, and that most people fail to grasp it even after hearing it, like sleepers who each live in a private world. The order he has in mind is one of opposites held in tension. Hot and cold, day and night, life and death depend on one another. Take away the struggle between them and the world would fall apart, so strife keeps things in being.",
-        "The Milesians had asked what single stuff underlies change. On Aristotle’s reading, Heraclitus’ candidate was fire. Heraclitus himself called the world an ever-living fire, kindled in measures and going out in measures. Fire is a good emblem for his view. A flame looks like one steady thing, yet it exists only by consuming fuel and giving off smoke every moment. Its stability is a pattern in constant exchange."
-      ],
-      [
-        "Stepping into rivers",
-        "Heraclitus’ most famous saying is that you cannot step into the same river twice. That exact line may never have been his. Plato reports it as Heraclitus’ view, adding that all things pass and nothing stays. Many scholars, including Daniel Graham in the Stanford Encyclopedia, think the genuine fragment is a different sentence, which says that as people step into the same rivers, different waters flow past them.",
-        "The difference matters. Plato’s version says the river is never the same, so nothing is stable. The other version says the rivers are the same, while the waters keep changing. Read that way, it makes a subtler point: a river stays one river because its water keeps moving. Stop the flow and you have a pond, or a dry bed. The identity of the river depends on change in its parts.",
-        "This is also a lesson in how to read ancient philosophy. Heraclitus’ words survive only inside other people’s books. Some writers quoted him; others paraphrased him in their own vocabulary, and the paraphrases can drift. A fragment is a quotation preserved by a later author; a testimony is a report about what someone thought. Before arguing with Heraclitus, it is worth asking which of the two you are holding."
-      ],
-      [
-        "A goddess and two roads",
+        "A goddess and a chariot",
         "Parmenides lived at Elea, a Greek colony in southern Italy, in the early fifth century BCE. He wrote philosophy in the form of an epic poem. In its opening, a young man rides a chariot through the gates of night and day to meet a goddess, who promises to teach him the unshaken truth and also the opinions of mortals, in which there is no true reliance.",
+        {
+          "k": "passage",
+          "x": "The car that bears me carried me as far as ever my heart desired, since it brought me and set me on the renowned way of the goddess, which alone leads the man who knows through all things. On that way was I borne along; for on it did the wise steeds carry me, drawing my car, and maidens showed the way.",
+          "cite": "Parmenides, fragment 1, trans. John Burnet",
+          "book": "classic-burnet-early",
+          "sec": 8,
+          "anchor": "The car that bears me"
+        },
+        {
+          "k": "passage",
+          "x": "Welcome, O youth, that comest to my abode on the car that bears thee tended by immortal charioteers! It is no ill chance, but right and justice that has sent thee forth to travel on this way. Far, indeed, does it lie from the beaten track of men! Meet it is that thou shouldst learn all things, as well the unshaken heart of well-rounded truth, as the opinions of mortals in which is no true belief at all.",
+          "cite": "Parmenides, fragment 1, trans. John Burnet",
+          "book": "classic-burnet-early",
+          "sec": 8,
+          "anchor": "Welcome, O youth"
+        },
+        "His dates come from a clue in Plato. In the dialogue named after him, Plato has Parmenides visit Athens at about sixty-five, when Socrates is ‘quite young’, around twenty. Working back from Socrates’ death in 399 BCE, John Palmer, in the Stanford Encyclopedia, puts Parmenides’ birth at about 515 BCE. Roughly 160 lines of the poem survive, quoted by later writers, out of an original that may have run to some 800.",
+        {
+          "k": "aside",
+          "t": "Why a poem?",
+          "x": "Greek wisdom had long come in verse, from Homer and Hesiod. Casting the argument as a goddess’s speech gives it authority, and the goddess still tells the young man to judge her words by argument. The poem’s form and its method pull in different directions, and that tension is part of its interest."
+        }
+      ],
+      [
+        "Two roads",
         "The goddess says there are only two roads an inquiry could take. On the first, what you are investigating is, and it cannot fail to be. On the second, it is not. She closes the second road at once. You could never come to know what is not, she says, and you could never point it out. Pure nothing gives thought nothing to think about.",
-        "That sounds harmless. Its consequences are drastic. Ordinary thinking, the goddess says, wanders along a third road that mixes the two: things are and are not, come to be and pass away, are here and then not here. Mortals, she says, are two-headed, carried along deaf and blind. Parmenides is about to argue that most of what we believe about the world travels this confused road."
+        {
+          "k": "passage",
+          "x": "Come now, I will tell thee—and do thou hearken to my saying and carry it away—the only two ways of search that can be thought of. The first, namely, that It is, and that it is impossible for it not to be, is the way of belief, for truth is its companion. The other, namely, that It is not, and that it must needs not be,—that, I tell thee, is a path that none can learn of at all. For thou canst not know what is not—that is impossible—nor utter it; for it is the same thing that can be thought and that can be.",
+          "cite": "Parmenides, fragments 4–5 in Burnet’s numbering (B2–B3 in Diels–Kranz), trans. John Burnet",
+          "book": "classic-burnet-early",
+          "sec": 8,
+          "anchor": "Come now, I will tell thee"
+        },
+        {
+          "k": "steps",
+          "t": "Closing the road of “it is not”",
+          "x": [
+            "Whatever can be thought or spoken of must be something.",
+            "What is not is nothing.",
+            "So what is not can be neither thought nor spoken of."
+          ],
+          "c": "An inquiry into what is not can never get started."
+        },
+        "That sounds harmless. Its consequences are drastic. Ordinary thinking, the goddess says, wanders along a third road that mixes the two: things are and are not, come to be and pass away, are here and then not here. Mortals, she says, wander two-headed (Burnet translates ‘two-faced’), carried along deaf and blind. Parmenides is about to argue that most of what we believe about the world travels this confused road.",
+        {
+          "k": "passage",
+          "x": "I hold thee back from this first way of inquiry, and from this other also, upon which mortals knowing naught wander two-faced; for helplessness guides the wandering thought in their breasts, so that they are borne along stupefied like men deaf and blind. Undiscerning crowds, in whose eyes it is, and is not, the same and not the same, and all things travel in opposite directions!",
+          "cite": "Parmenides, fragment 6, trans. John Burnet",
+          "book": "classic-burnet-early",
+          "sec": 8,
+          "anchor": "upon which mortals knowing naught"
+        }
       ],
       [
         "Nothing comes from nothing",
         "If what is cannot come from what is not, then what is was never born and can never perish. Parmenides’ goddess asks the obvious question about any supposed beginning: where would it have come from? It cannot have come from what is not, because what is not cannot be thought or spoken of. And what need would have made it start at one moment instead of another? Nothing could have prompted it.",
+        {
+          "k": "passage",
+          "x": "One path only is left for us to speak of, namely, that It is. In it are very many tokens that what is is uncreated and indestructible; for it is complete, immovable, and without end. Nor was it ever, nor will it be; for now it is, all at once, a continuous one. For what kind of origin for it wilt thou look for? In what way and from what source could it have drawn its increase? I shall not let thee say nor think that it came from what is not; for it can neither be thought nor uttered that anything is not. And, if it came from nothing, what need could have made it arise later rather than sooner?",
+          "cite": "Parmenides, fragment 8, trans. John Burnet",
+          "book": "classic-burnet-early",
+          "sec": 8,
+          "anchor": "One path only is left for us to speak of"
+        },
         "The same reasoning rules out change, motion and division. On a common reconstruction, to move, a thing would have to go where it is not. To change, it would have to become what it was not. To be divided, it would need gaps of nothing inside it. What is, the goddess concludes, is whole, unmoving and complete, like a well-rounded sphere, equally balanced in every direction.",
-        "Parmenides did not stop there. The second part of his poem, now mostly lost, gives an account of the world as mortals experience it, built from two forms, light and night. It contains real astronomy: Parmenides seems to have recognized that the moon shines with light borrowed from the sun. Scholars still disagree about why a philosopher who argued that change is impossible went on to describe a changing cosmos in such detail."
+        {
+          "k": "think",
+          "q": "The goddess asks what need could have made what is arise later rather than sooner. Why is that question an argument?",
+          "a": "If something began at one moment, there should be a reason why then and not at another moment. Before it existed, there was nothing to supply such a reason. So a beginning would be an event with no possible explanation, and the goddess counts that as a reason to deny it. Philosophers later called this kind of reasoning the principle of sufficient reason."
+        },
+        {
+          "k": "passage",
+          "x": "Since, then, it has a furthest limit, it is complete on every side, like the mass of a rounded sphere, equally poised from the centre in every direction; for it cannot be greater or smaller in one place than in another.",
+          "cite": "Parmenides, fragment 8, trans. John Burnet",
+          "book": "classic-burnet-early",
+          "sec": 8,
+          "anchor": "like the mass of a rounded sphere"
+        }
+      ],
+      [
+        "Truth, and the opinions of mortals",
+        "Parmenides did not stop there. The second part of his poem, now mostly lost, gives an account of the world as mortals experience it, built from two forms, light and night. It contains real astronomy: Parmenides seems to have recognized that the moon shines with light borrowed from the sun. Scholars still disagree about why a philosopher who argued that change is impossible went on to describe a changing cosmos in such detail.",
+        "The disagreement is about what the first part claims. On the strict monist reading, Parmenides holds that only one unchanging thing exists and that the world of change is a deception. On the meta-principle reading, associated with Alexander Mourelatos and Patricia Curd, he is describing what anything fundamental would have to be like, and leaves room for more than one such thing. John Palmer, who wrote the Stanford Encyclopedia entry, favours a modal reading: Parmenides distinguishes what must be, what must not be, and what is but need not be, and the second part is his account of the things that change.",
+        {
+          "k": "think",
+          "q": "Which reading makes the second part of the poem easiest to explain? Which makes the first part most powerful?",
+          "a": "The strict monist reading gives the first part its full force and leaves the second part a puzzle: why describe in detail a world that is a deception? The meta-principle and modal readings explain why the cosmology is there, at the cost of making the argument claim less. Weighing that trade-off is the work of interpretation."
+        }
+      ],
+      [
+        "Zeno: making motion impossible",
+        "Parmenides’ challenge was hard to answer, because it came as an argument. To insist that things obviously change is to repeat what Parmenides already granted about appearances. Anyone who wanted to save change had to say how something can come to be without coming from nothing. His follower Zeno sharpened the challenge with paradoxes, including the famous race in which swift Achilles can apparently never overtake a tortoise.",
+        "Zeno, also of Elea, was Parmenides’ younger associate. In Plato’s Parmenides he explains that his book defended Parmenides by turning the tables: those who say there are many things, he argues, land in absurdities worse than any they find in Parmenides. His arguments against motion survive through Aristotle, who tried to answer them. In the Achilles, the runner must always first reach the point where the one ahead started, and by then the one ahead has moved on. Aristotle names no tortoise; it comes from later retellings.",
+        {
+          "k": "passage",
+          "x": "The second is the so-called ‘Achilles’, and it amounts to this, that in a race the quickest runner can never overtake the slowest, since the pursuer must first reach the point whence the pursued started, so that the slower must always hold a lead.",
+          "cite": "Aristotle, Physics VI.9, trans. R. P. Hardie and R. K. Gaye",
+          "book": "classic-aristotle-physics",
+          "sec": 6,
+          "anchor": "The second is the so-called"
+        },
+        {
+          "k": "steps",
+          "t": "The Achilles, step by step",
+          "x": [
+            "The tortoise starts ahead.",
+            "To pass it, Achilles must first reach the point where it started.",
+            "By then the tortoise has moved a little further on.",
+            "So Achilles must then reach that new point, and by then it has moved again; this repeats without end.",
+            "No one can complete an endless series of tasks."
+          ],
+          "c": "Achilles never catches the tortoise."
+        },
+        {
+          "k": "think",
+          "q": "Before reading on: which step would you reject, and why?",
+          "a": "Most modern readers attack the last premise with the mathematics of infinite series. The distances Achilles must cover get smaller and smaller, and an endless series of shrinking distances can add up to a finite distance, covered in a finite time. Whether completing infinitely many steps is really possible is still debated, which is why Zeno is still taught."
+        },
+        "Aristotle answered Zeno’s arrow paradox, which claims that a flying arrow is at rest at every moment, by denying that time is made of indivisible moments. Modern mathematics answers the Achilles with the theory of infinite series: as Nick Huggett explains in the Stanford Encyclopedia, an infinite series of distances can have a finite sum. Whether an infinite series of tasks can actually be completed is a further question, and philosophers still argue about it."
       ],
       [
         "A problem handed to Athens",
         "Set the two side by side. Heraclitus says the world holds together through change: identity is a stable pattern in constant flow. Parmenides says real being cannot change at all, and that the world of coming-to-be is how things appear to mortals. Both reject the way most people talk about change, from opposite directions.",
-        "Parmenides’ challenge was the harder one to answer, because it came as an argument. To insist that things obviously change is to repeat what Parmenides already granted about appearances. Anyone who wanted to save change had to say how something can come to be without coming from nothing. His follower Zeno sharpened the challenge with paradoxes, including the famous race in which swift Achilles can apparently never overtake a tortoise.",
-        "The answers that came later shaped the rest of Greek philosophy. The atomists said that tiny unchanging bits of being rearrange themselves in empty space. Plato placed unchanging being in the Forms and left the changing world to the senses. Aristotle distinguished what a thing is from what it can become. In a dialogue named after him, Plato even imagines old Parmenides visiting Athens and questioning a very young Socrates. Socrates is where the course goes next."
+        "The answers that came later shaped the rest of Greek philosophy. The atomists said that tiny unchanging bits of being rearrange themselves in empty space. Plato placed unchanging being in the Forms and left the changing world to the senses. Aristotle distinguished what a thing is from what it can become. In a dialogue named after him, Plato even imagines old Parmenides visiting Athens and questioning Socrates, then quite young.",
+        "The next unit moves to the following decades, with two teachers whose questions turned toward how to live: the Buddha in northern India and Socrates in Athens."
       ]
     ],
     "refs": [
       [
         [
-          "Stanford Encyclopedia of Philosophy · Heraclitus",
-          "https://plato.stanford.edu/entries/heraclitus/"
-        ],
-        [
-          "Stanford Encyclopedia of Philosophy · Presocratic Philosophy",
-          "https://plato.stanford.edu/entries/presocratics/"
-        ]
-      ],
-      [
-        [
-          "Stanford Encyclopedia of Philosophy · Heraclitus",
-          "https://plato.stanford.edu/entries/heraclitus/"
-        ]
-      ],
-      [
-        [
-          "Stanford Encyclopedia of Philosophy · Parmenides",
-          "https://plato.stanford.edu/entries/parmenides/"
-        ]
-      ],
-      [
-        [
-          "Stanford Encyclopedia of Philosophy · Parmenides",
+          "Stanford Encyclopedia of Philosophy · John Palmer, Parmenides",
           "https://plato.stanford.edu/entries/parmenides/"
         ],
         [
-          "Stanford Encyclopedia of Philosophy · Presocratic Philosophy",
-          "https://plato.stanford.edu/entries/presocratics/"
+          "John Burnet · Early Greek Philosophy, chapter IV, Parmenides of Elea",
+          "https://www.gutenberg.org/ebooks/53693"
         ]
       ],
       [
         [
-          "Stanford Encyclopedia of Philosophy · Heraclitus",
-          "https://plato.stanford.edu/entries/heraclitus/"
+          "Stanford Encyclopedia of Philosophy · John Palmer, Parmenides",
+          "https://plato.stanford.edu/entries/parmenides/"
         ],
         [
-          "Stanford Encyclopedia of Philosophy · Parmenides",
+          "John Burnet · Early Greek Philosophy, chapter IV, Parmenides of Elea",
+          "https://www.gutenberg.org/ebooks/53693"
+        ]
+      ],
+      [
+        [
+          "Stanford Encyclopedia of Philosophy · John Palmer, Parmenides",
+          "https://plato.stanford.edu/entries/parmenides/"
+        ],
+        [
+          "John Burnet · Early Greek Philosophy, chapter IV, Parmenides of Elea",
+          "https://www.gutenberg.org/ebooks/53693"
+        ]
+      ],
+      [
+        [
+          "Stanford Encyclopedia of Philosophy · John Palmer, Parmenides",
           "https://plato.stanford.edu/entries/parmenides/"
         ],
         [
           "Stanford Encyclopedia of Philosophy · Presocratic Philosophy",
           "https://plato.stanford.edu/entries/presocratics/"
         ]
+      ],
+      [
+        [
+          "Stanford Encyclopedia of Philosophy · Nick Huggett, Zeno’s Paradoxes",
+          "https://plato.stanford.edu/entries/paradox-zeno/"
+        ],
+        [
+          "Aristotle · Physics VI.9, trans. R. P. Hardie and R. K. Gaye",
+          "https://classics.mit.edu/Aristotle/physics.6.vi.html"
+        ],
+        [
+          "Stanford Encyclopedia of Philosophy · John Palmer, Parmenides",
+          "https://plato.stanford.edu/entries/parmenides/"
+        ]
+      ],
+      [
+        [
+          "Stanford Encyclopedia of Philosophy · Presocratic Philosophy",
+          "https://plato.stanford.edu/entries/presocratics/"
+        ],
+        [
+          "Stanford Encyclopedia of Philosophy · John Palmer, Parmenides",
+          "https://plato.stanford.edu/entries/parmenides/"
+        ]
+      ]
+    ],
+    "unit": "beginnings",
+    "short": "Parmenides and Zeno",
+    "era": "c. 480–440 BCE",
+    "year": -480,
+    "region": "Greece",
+    "place": "Elea, a Greek colony in southern Italy",
+    "people": [
+      [
+        "Parmenides",
+        "born c. 515 BCE"
+      ],
+      [
+        "Zeno of Elea",
+        "his younger associate"
+      ]
+    ]
+  },
+  {
+    "id": "buddhism",
+    "title": "Early Buddhism: what can I call my self?",
+    "tags": [
+      "Indian",
+      "Buddhist",
+      "Mind",
+      "Ethics",
+      "Metaphysics"
+    ],
+    "period": "Ancient",
+    "book": "course-notself",
+    "sec": 1,
+    "anchor": "form is not-self",
+    "citation": "Linked Discourses 22.59 · Bhikkhu Sujato’s translation",
+    "read": "Read the discourse in Bhikkhu Sujato’s translation. It contains two arguments: first one about control, then one about impermanence. Notice that each gives a different reason for the same conclusion.",
+    "terms": [
+      "anatman",
+      "substance"
+    ],
+    "sources": [
+      [
+        "Stanford Encyclopedia of Philosophy · Buddha",
+        "https://plato.stanford.edu/entries/buddha/"
+      ],
+      [
+        "Stanford Encyclopedia of Philosophy · Mind Indian Buddhism",
+        "https://plato.stanford.edu/entries/mind-indian-buddhism/"
+      ],
+      [
+        "Stanford Encyclopedia of Philosophy · Ethics Indian Buddhism",
+        "https://plato.stanford.edu/entries/ethics-indian-buddhism/"
+      ]
+    ],
+    "sections": [
+      [
+        "The teacher in the deer park",
+        "In northern India, at roughly the time Socrates was questioning Athenians, a young man from the Sakya clan left a comfortable home to find an end to suffering. His name was Siddhattha Gotama. His dates are uncertain; many scholars now place his death around 400 BCE. According to the traditional accounts, he studied with meditation teachers and then practised such severe fasting that he nearly died. He gave that up too, choosing a middle way between indulgence and self-torture, and after a night of meditation under a tree at Bodh Gaya he attained awakening. From then on he was called the Buddha, the awakened one.",
+        "His first teaching took place in a deer park at Isipatana, near the city of Varanasi, to five former companions from his years of fasting. According to tradition, the discourse you will read was among the first, given to those same five. The Buddha wrote nothing. His teachings were memorized, recited and passed down orally for centuries before being written down. The Pali discourses you are reading were set down in Sri Lanka around the first century BCE.",
+        "India in the Buddha’s time was full of rival teachers, and one widely held view, found in the Upanishads, was that each person has an atman, a true self: permanent, unchanging and, in some versions, identical with the ultimate reality of the universe. The Buddha’s teaching about the self takes aim at ideas like this."
+      ],
+      [
+        "A diagnosis and a cure",
+        "The Buddha’s teaching is usually summed up in four noble truths. There is dukkha, a word translated as suffering but covering every kind of unsatisfactoriness, from pain and grief to the quiet sense that nothing lasts. Dukkha has an origin: craving, the thirst for pleasure, for existence and for non-existence. Dukkha can end, and its ending is called nirvana. And there is a path to that end, the noble eightfold path of right understanding, conduct and meditation.",
+        "Scholars often point out that the four truths follow the pattern of a doctor’s reasoning: here is the illness, here is its cause, it can be cured, and here is the treatment. The Buddha presented his teaching as medicine and judged ideas by whether they help end suffering.",
+        "He was impatient with questions that do not. In a famous parable, a man shot with a poisoned arrow refuses to let the surgeon remove it until he knows who shot it, what clan the archer came from, and what the bow was made of. He will die before he finds out. Questions about whether the world is eternal, the Buddha said, are like that. His questions about the self were asked for a practical reason: he held that clinging to a false idea of self is a root of suffering."
+      ],
+      [
+        "Five heaps",
+        "To examine the self, the Buddha first lists what a person is made of. Early Buddhism divides a person into five khandhas, literally heaps or bundles, usually called aggregates. The first is form: the physical body. The second is feeling: the pleasant, painful or neutral tone of each experience. The third is perception: recognizing and labelling things. The fourth is choices, sometimes translated as volitional formations: intentions, impulses and habits of will. The fifth is consciousness: awareness itself.",
+        "That list is meant to be complete. Everything you can find when you look at yourself, body or mind, belongs to one of the five heaps. So if there is a self, it should turn up in one of them. The discourse goes through the heaps one by one and asks of each whether it is the self.",
+        "Notice the method. The Buddha starts with a narrow question about each item on a list and lets the answers add up to a conclusion."
+      ],
+      [
+        "The argument from control",
+        "The first argument appears at the very start of the discourse. Form is not-self, the Buddha tells the five mendicants. If form were self, it would not lead to affliction, and you could command it: let my body be like this, let it not be like that. But you cannot. The body gets sick, ages and fails whatever you want. So form is not-self. Then the same argument is applied to feeling, perception, choices and consciousness.",
+        "The argument relies on an assumption about what a self would be. A self, if there were one, would be in charge: something that is truly yours would be under your control and would never turn against you. Each aggregate fails that test. Even consciousness cannot be ordered to be otherwise.",
+        "This is worth comparing with Epictetus. The Stoic also drew a line around what is up to us, and placed the body, property and reputation outside it. But Epictetus kept judgment and choice inside the line: they are our own, he said, and nothing can take them from us. The Buddha’s list puts choices and consciousness among the heaps that cannot be commanded. Among the five heaps, nothing is left inside the line to be the controller."
+      ],
+      [
+        "The argument from impermanence",
+        "The second argument comes as a dialogue. Is form permanent or impermanent, the Buddha asks. Impermanent, the mendicants answer. And is what is impermanent suffering or happiness? Suffering. Then is it fit to regard what is impermanent, suffering and liable to change as this is mine, this I am, this is my self? No. The same questions follow for each of the other four heaps.",
+        "This argument relies on a different assumption: that a self, if there were one, would be permanent and a source of lasting satisfaction. The aggregates are neither, so none of them can be what you are. The conclusion is a practice. You should see every kind of form, feeling, perception, choice and consciousness, past, future or present, near or far, with the thought: this is not mine, I am not this, this is not my self.",
+        "Does the Buddha deny that any self exists, or only that any of the five heaps is the self? Scholars disagree. The discourse itself makes the narrower claim about each heap. Later Buddhist philosophers drew the stronger conclusion. In a well-known later text, the monk Nagasena compares a person to a chariot: the word chariot names an arrangement of wheels, axle and frame, and there is no extra thing, the chariot itself, beyond the parts. In the same way, he argues, a person’s name refers to the aggregates and nothing more."
+      ],
+      [
+        "Looking back, and ahead",
+        "This module connects back to the first unit. The Upanishad teachers looked for a lasting Self beneath the changing person. The Milesians looked for something permanent beneath the world’s changes. Heraclitus said identity is a pattern sustained by change, like a river. Parmenides argued that real being cannot change at all. The Buddha turns the same question inward: if every part of you is changing, what, if anything, is the you that persists?",
+        "Some twenty-two centuries later, the Scottish philosopher David Hume would look inward for his self and report that he found only a bundle of perceptions, with no self beneath them. Whether he and the Buddha were saying the same thing, and whether their reasons were the same, is a comparison you can take up if you continue past the Ancient period.",
+        "In Athens, in the same years, a stonemason’s son was stopping his fellow citizens in the market to ask what courage, piety and justice are. Socrates is the next module."
+      ]
+    ],
+    "refs": [
+      [
+        [
+          "Stanford Encyclopedia of Philosophy · Buddha",
+          "https://plato.stanford.edu/entries/buddha/"
+        ]
+      ],
+      [
+        [
+          "Stanford Encyclopedia of Philosophy · Buddha",
+          "https://plato.stanford.edu/entries/buddha/"
+        ],
+        [
+          "Stanford Encyclopedia of Philosophy · Ethics in Indian Buddhism",
+          "https://plato.stanford.edu/entries/ethics-indian-buddhism/"
+        ]
+      ],
+      [
+        [
+          "Stanford Encyclopedia of Philosophy · Mind in Indian Buddhist Philosophy",
+          "https://plato.stanford.edu/entries/mind-indian-buddhism/"
+        ],
+        [
+          "Stanford Encyclopedia of Philosophy · Buddha",
+          "https://plato.stanford.edu/entries/buddha/"
+        ]
+      ],
+      [
+        [
+          "Stanford Encyclopedia of Philosophy · Buddha",
+          "https://plato.stanford.edu/entries/buddha/"
+        ],
+        [
+          "Stanford Encyclopedia of Philosophy · Mind in Indian Buddhist Philosophy",
+          "https://plato.stanford.edu/entries/mind-indian-buddhism/"
+        ]
+      ],
+      [
+        [
+          "Stanford Encyclopedia of Philosophy · Mind in Indian Buddhist Philosophy",
+          "https://plato.stanford.edu/entries/mind-indian-buddhism/"
+        ],
+        [
+          "Stanford Encyclopedia of Philosophy · Buddha",
+          "https://plato.stanford.edu/entries/buddha/"
+        ]
+      ],
+      [
+        [
+          "Stanford Encyclopedia of Philosophy · Buddha",
+          "https://plato.stanford.edu/entries/buddha/"
+        ],
+        [
+          "Stanford Encyclopedia of Philosophy · Presocratic Philosophy",
+          "https://plato.stanford.edu/entries/presocratics/"
+        ]
+      ]
+    ],
+    "unit": "athens",
+    "era": "c. 480–400 BCE",
+    "year": -480,
+    "region": "India",
+    "place": "Northern India, near Varanasi",
+    "short": "The Buddha",
+    "people": [
+      [
+        "Siddhattha Gotama, the Buddha",
+        "died c. 400 BCE"
       ]
     ]
   },
@@ -580,6 +1826,22 @@ const COURSE = [
           "https://plato.stanford.edu/entries/socrates/"
         ]
       ]
+    ],
+    "unit": "athens",
+    "era": "399 BCE",
+    "year": -399,
+    "region": "Greece",
+    "place": "Athens",
+    "short": "Socrates",
+    "people": [
+      [
+        "Socrates",
+        "469–399 BCE"
+      ],
+      [
+        "Plato",
+        "c. 428–348 BCE"
+      ]
     ]
   },
   {
@@ -689,6 +1951,18 @@ const COURSE = [
           "Stanford Encyclopedia of Philosophy · Plato",
           "https://plato.stanford.edu/entries/plato/"
         ]
+      ]
+    ],
+    "unit": "athens",
+    "era": "c. 375 BCE",
+    "year": -375,
+    "region": "Greece",
+    "place": "Athens",
+    "short": "Plato on justice",
+    "people": [
+      [
+        "Plato",
+        "c. 428–348 BCE"
       ]
     ]
   },
@@ -804,6 +2078,18 @@ const COURSE = [
           "https://plato.stanford.edu/entries/plato/"
         ]
       ]
+    ],
+    "unit": "athens",
+    "era": "c. 375 BCE",
+    "year": -374,
+    "region": "Greece",
+    "place": "Athens",
+    "short": "Plato’s cave",
+    "people": [
+      [
+        "Plato",
+        "c. 428–348 BCE"
+      ]
     ]
   },
   {
@@ -910,6 +2196,18 @@ const COURSE = [
           "https://plato.stanford.edu/entries/teleology-biology/"
         ]
       ]
+    ],
+    "unit": "aristotle",
+    "era": "c. 335 BCE",
+    "year": -335,
+    "region": "Greece",
+    "place": "Athens, the Lyceum",
+    "short": "Aristotle on causes",
+    "people": [
+      [
+        "Aristotle",
+        "384–322 BCE"
+      ]
     ]
   },
   {
@@ -967,7 +2265,7 @@ const COURSE = [
         "When rules run out",
         "If the right action depends on so many particulars, no rulebook can say what to do in every case. Aristotle accepts this. Ethics, he warns at the start of the book, cannot be as precise as mathematics, and an educated person looks for only as much precision as the subject allows.",
         "What fills the gap is practical wisdom, in Greek phronēsis: the ability to see what a particular situation calls for and to act on it. The person of practical wisdom is Aristotle’s final standard. The mean is defined as what such a person would choose. Practical wisdom comes from experience, which is why, Aristotle observes, the young can be brilliant at mathematics while lacking good judgment about how to live.",
-        "Practical wisdom and good character need each other. Without good habits, cleverness serves whatever ends you happen to have, and Aristotle calls it mere cunning. Without practical wisdom, good habits can misfire in situations they were never trained for. This picture of ethics, centred on character, habit and judgment, is the ancestor of what philosophers now call virtue ethics. Later schools took up Aristotle’s question of how to live well and gave very different answers. The next module visits one of them: Epicurus, who thought the key was learning how little you need."
+        "Practical wisdom and good character need each other. Without good habits, cleverness serves whatever ends you happen to have, and Aristotle calls it mere cunning. Without practical wisdom, good habits can misfire in situations they were never trained for. This picture of ethics, centred on character, habit and judgment, is the ancestor of what philosophers now call virtue ethics. The next module goes back to China, where a short, strange book, the Daodejing, answered Confucius. After it come the schools that took up Aristotle’s question of how to live well, beginning with Epicurus."
       ]
     ],
     "refs": [
@@ -1000,6 +2298,145 @@ const COURSE = [
           "Stanford Encyclopedia of Philosophy · Aristotle’s Ethics",
           "https://plato.stanford.edu/entries/aristotle-ethics/"
         ]
+      ]
+    ],
+    "unit": "aristotle",
+    "era": "c. 330 BCE",
+    "year": -330,
+    "region": "Greece",
+    "place": "Athens, the Lyceum",
+    "short": "Aristotle on character",
+    "people": [
+      [
+        "Aristotle",
+        "384–322 BCE"
+      ]
+    ]
+  },
+  {
+    "id": "way",
+    "title": "Confucius and Laozi: how should a ruler act?",
+    "tags": [
+      "Chinese",
+      "Ethics",
+      "Politics",
+      "Language"
+    ],
+    "period": "Ancient",
+    "book": "course-laozi",
+    "sec": 1,
+    "anchor": "In the highest antiquity",
+    "citation": "Daodejing XVII · James Legge’s translation",
+    "read": "Read chapter XVII of the Daodejing in Legge’s translation. It ranks four kinds of ruler from best to worst. Notice who gets the credit for the good outcome in its last sentence.",
+    "terms": [
+      "ren",
+      "dao"
+    ],
+    "sources": [
+      [
+        "Stanford Encyclopedia of Philosophy · Confucius",
+        "https://plato.stanford.edu/entries/confucius/"
+      ],
+      [
+        "Stanford Encyclopedia of Philosophy · Laozi",
+        "https://plato.stanford.edu/entries/laozi/"
+      ],
+      [
+        "Stanford Encyclopedia of Philosophy · Ethics Chinese",
+        "https://plato.stanford.edu/entries/ethics-chinese/"
+      ]
+    ],
+    "sections": [
+      [
+        "Wind and grass",
+        "You met Confucius in the first unit. This module sets him beside a second Chinese classic, one that is often read as a reply to him, and it starts from a saying of his you have already met. A powerful minister of Lu, Ji Kangzi, asked whether he should simply execute people who had no principles, to help those who did. Confucius answered with a question: why use killing to govern at all? If you desire good, the people will be good. The virtue of a ruler is like the wind, and the virtue of the common people like grass. When the wind blows over the grass, the grass bends.",
+        "In the centuries after Confucius, China was divided among warring states, and rival schools offered rulers advice on how to govern. The Confucians were among the best known, and several rival schools, the Mohists among them, defined their teaching partly against them.",
+        "You also met Confucius’ case against government by force. Lead the people with regulations and keep them in line with punishments, and they will stay out of trouble but have no sense of shame. Lead them with virtue and keep them in line with ritual, and they will have a sense of shame and will correct themselves. Punishment teaches people how to avoid being caught. Example and custom change what they want to do. Keep both sayings in mind. The Daodejing agrees that force fails, and disagrees about what should replace it."
+      ],
+      [
+        "Becoming fully human",
+        "Recall the two ideas at the centre of Confucius’ teaching. The first is ren, often translated as humaneness or benevolence: the full development of a person’s capacity to care for others. Asked what ren is, Confucius once answered simply: love people. Asked for a single rule to live by, he offered one that resembles the golden rule: do not impose on others what you would not want for yourself.",
+        "The second is li, ritual propriety. Li covers everything from sacrifices to the ancestors to the right way to greet a guest, mourn a parent or address a superior. Confucius thought these forms are how humaneness takes shape in a life. Practising them, attentively and sincerely, trains a person’s feelings, as practice trains a musician. Empty ritual, performed without care, is worthless, and Confucius said so sharply.",
+        "The person who has developed both is a junzi, an exemplary person. The word once meant the son of a ruler, a matter of birth. Confucius made it a matter of character, open to anyone who learns. Learning, for him, meant study of the old texts combined with constant self-examination. Order in the state, he thought, starts with people who know how to fill their roles well, as son, parent, friend, minister or ruler.",
+        "These are the ideas the Daodejing questions. For Confucius, humaneness and ritual are how a person becomes fully human. The Daodejing treats talk of them as a sign that the way has already been lost."
+      ],
+      [
+        "A father who stole a sheep",
+        "Recall the passage about the stolen sheep, a sharp test case. The Duke of She boasts to Confucius that in his country there is a man so upright that when his father stole a sheep, he testified against him. Confucius replies that uprightness in his own community is different. Fathers cover for their sons, and sons cover for their fathers. Uprightness, he says, is found in this.",
+        "Compare Euthyphro, prosecuting his own father in Athens. Socrates’ question was what piety is, and the dialogue left Euthyphro’s confidence in ruins. Confucius has no doubt that something has gone wrong when a son turns on his father. In the Analects, his disciple Youzi calls the bond between parent and child, xiao or filial piety, the root of humaneness. A person who will betray their own father for the sake of an abstract rule has cut the root.",
+        "Readers ever since have argued about this passage. Does Confucius think theft should go unpunished? Many interpreters say no: the passage concerns what a son owes his father, and leaves the state with its own work to do. But it shows clearly how Confucian ethics differs from an ethics of impartial rules. Your duties depend on who you are to the other person. That is a serious position, and philosophers in many traditions have defended versions of it."
+      ],
+      [
+        "The Daodejing and doing nothing",
+        "The Daodejing, the classic of the way and its power, is traditionally credited to Laozi, the old master. An ancient biography written around 100 BCE says he was an archivist at the Zhou court, an older contemporary of Confucius, who wrote the book at the request of a gatekeeper as he left China for the west and was never seen again. Modern scholars doubt most of this. The text looks like a collection that grew over time, and bamboo manuscripts buried around 300 BCE, found at Guodian in 1993, contain early versions of parts of it.",
+        "Its central word is dao, the way: the source and pattern of everything, which the book’s famous opening says cannot be captured in words. The person who follows the way practises wuwei, often translated as non-action. It means acting without forcing: the effortless, unforced action of water, which yields to everything and still wears away rock. Govern a large state, one chapter advises, as you would cook a small fish, which falls apart if you keep stirring it.",
+        "The Daodejing is often read as a reply to the Confucians. When the great way is abandoned, one chapter says, then benevolence and righteousness appear. On this view, talk of humaneness and ritual is a symptom of a world that has already lost its way, and more moral rules only make people more calculating."
+      ],
+      [
+        "Two kinds of quiet influence",
+        "Chapter XVII, the one you will read, ranks rulers. The best are those the people barely know exist. Next come rulers the people love and praise. After them come rulers the people fear, and worst are rulers the people despise. When the best ruler’s work is done, the people all say that it happened of itself, by their own doing.",
+        "Set this beside the wind and the grass. Both traditions reject rule by force and punishment. Both imagine a ruler whose influence works without commands. But they disagree about how. The Confucian ruler is visible: an example everyone can see, whose virtue spreads through ritual and imitation, and the people may well love and praise him, the Daodejing’s second rank. The Daoist ruler withdraws. His success is measured by how little anyone notices him.",
+        "Each position has a cost. The Confucian must explain why ritual carries real moral weight and how the ruler’s example reaches people who never see him. The Daoist must explain how a state can run with so little action, and what to do when a neighbour invades. The two traditions argued with each other for two thousand years and shaped Chinese political thought between them. The next unit returns to Athens, where Epicurus opened a school in a garden and taught that a good life needs very little."
+      ]
+    ],
+    "refs": [
+      [
+        [
+          "Stanford Encyclopedia of Philosophy · Confucius",
+          "https://plato.stanford.edu/entries/confucius/"
+        ],
+        [
+          "Stanford Encyclopedia of Philosophy · Chinese Ethics",
+          "https://plato.stanford.edu/entries/ethics-chinese/"
+        ]
+      ],
+      [
+        [
+          "Stanford Encyclopedia of Philosophy · Confucius",
+          "https://plato.stanford.edu/entries/confucius/"
+        ]
+      ],
+      [
+        [
+          "Stanford Encyclopedia of Philosophy · Confucius",
+          "https://plato.stanford.edu/entries/confucius/"
+        ],
+        [
+          "Stanford Encyclopedia of Philosophy · Chinese Ethics",
+          "https://plato.stanford.edu/entries/ethics-chinese/"
+        ]
+      ],
+      [
+        [
+          "Stanford Encyclopedia of Philosophy · Laozi",
+          "https://plato.stanford.edu/entries/laozi/"
+        ]
+      ],
+      [
+        [
+          "Stanford Encyclopedia of Philosophy · Laozi",
+          "https://plato.stanford.edu/entries/laozi/"
+        ],
+        [
+          "Stanford Encyclopedia of Philosophy · Confucius",
+          "https://plato.stanford.edu/entries/confucius/"
+        ],
+        [
+          "Stanford Encyclopedia of Philosophy · Chinese Ethics",
+          "https://plato.stanford.edu/entries/ethics-chinese/"
+        ]
+      ]
+    ],
+    "unit": "aristotle",
+    "era": "c. 4th–3rd century BCE",
+    "year": -300,
+    "region": "China",
+    "place": "China, in the Warring States period",
+    "short": "The Daodejing",
+    "people": [
+      [
+        "Laozi, traditional author",
+        "dates unknown"
       ]
     ]
   },
@@ -1107,6 +2544,22 @@ const COURSE = [
           "https://plato.stanford.edu/entries/death/"
         ]
       ]
+    ],
+    "unit": "hellenistic",
+    "era": "c. 307 BCE – 50 BCE",
+    "year": -307,
+    "region": "Greece",
+    "place": "Athens; later Rome",
+    "short": "Epicurus",
+    "people": [
+      [
+        "Epicurus",
+        "341–270 BCE"
+      ],
+      [
+        "Lucretius",
+        "c. 99–55 BCE"
+      ]
     ]
   },
   {
@@ -1172,7 +2625,8 @@ const COURSE = [
         "Why a Stoic still owes others",
         "All this can sound cold. Epictetus tells his students that when they kiss their child, they should remind themselves that the child is mortal, so that its death will not overturn them. Many readers recoil. If everything outside our own choices is indifferent, why should a Stoic care about anyone?",
         "The Stoics had an answer, and Marcus’s morning note shows it. Caring for others is itself part of acting well, which is up to us. Epictetus taught that each of us has roles, as a child, a parent, a citizen, a human being, and each role brings duties. The Stoics also held that every human being shares in reason, which makes all people kin and the whole world a single city. Marcus cannot be harmed by the busybody, and he still owes the busybody cooperation.",
-        "Cicero, explaining Stoic ethics, used the image of an archer. The archer does everything in his power to hit the target, and that effort is his whole task; whether the arrow lands depends partly on things outside his control. A Stoic works as hard as anyone for good outcomes, and stakes his happiness only on the effort. The next module leaves the Greek and Roman world for China, where Confucius and the Daodejing asked how a person, and above all a ruler, should act."
+        "Cicero, explaining Stoic ethics, used the image of an archer. The archer does everything in his power to hit the target, and that effort is his whole task; whether the arrow lands depends partly on things outside his control. A Stoic works as hard as anyone for good outcomes, and stakes his happiness only on the effort.",
+        "This is the last module of the Ancient period. You have now met the questions that the rest of philosophy keeps returning to: what lies beneath everything, how anything can change and stay the same, what a self is, what a definition is, why be just, what knowledge is, what explains a thing, how to live well, how to face death, and how to rule. Pass this test and the Ancient assignment will open, your chance to put one of these arguments into your own words."
       ]
     ],
     "refs": [
@@ -1230,250 +2684,25 @@ const COURSE = [
           "https://plato.stanford.edu/entries/stoicism/"
         ]
       ]
-    ]
-  },
-  {
-    "id": "way",
-    "title": "Confucius and Laozi: how should a ruler act?",
-    "tags": [
-      "Chinese",
-      "Ethics",
-      "Politics",
-      "Language"
     ],
-    "period": "Ancient",
-    "book": "course-laozi",
-    "sec": 1,
-    "anchor": "In the highest antiquity",
-    "citation": "Daodejing XVII · James Legge’s translation",
-    "read": "Read chapter XVII of the Daodejing in Legge’s translation. It ranks four kinds of ruler from best to worst. Notice who gets the credit for the good outcome in its last sentence.",
-    "terms": [
-      "ren",
-      "dao"
-    ],
-    "sources": [
+    "unit": "hellenistic",
+    "era": "c. 300 BCE – 180 CE",
+    "year": -300,
+    "region": "Rome",
+    "place": "Athens, then Rome",
+    "short": "The Stoics",
+    "people": [
       [
-        "Stanford Encyclopedia of Philosophy · Confucius",
-        "https://plato.stanford.edu/entries/confucius/"
+        "Zeno of Citium",
+        "c. 334–262 BCE"
       ],
       [
-        "Stanford Encyclopedia of Philosophy · Laozi",
-        "https://plato.stanford.edu/entries/laozi/"
+        "Epictetus",
+        "c. 50–135 CE"
       ],
       [
-        "Stanford Encyclopedia of Philosophy · Ethics Chinese",
-        "https://plato.stanford.edu/entries/ethics-chinese/"
-      ]
-    ],
-    "sections": [
-      [
-        "Wind and grass",
-        "In the state of Lu, in eastern China, early in the fifth century BCE, a powerful minister named Ji Kangzi asked a teacher for advice. What if he simply executed people who had no principles, to help those who did? The teacher was Kong Qiu, known to later generations as Kongzi, Master Kong, and in the West as Confucius. His answer is recorded in the Analects. Why use killing to govern at all? If you desire good, the people will be good. The virtue of a ruler is like the wind, and the virtue of the common people like grass. When the wind blows over the grass, the grass bends.",
-        "Confucius lived from about 551 to 479 BCE, during a long period when the Zhou dynasty’s authority had collapsed and rival states fought for power. He held office in Lu, though early sources disagree about how high he rose, and spent years travelling between courts looking for a ruler who would put his ideas into practice, and never found one. What he did establish was a way of teaching. By the traditional account, his students and their students collected his sayings and conversations into the Analects over several generations after his death. Some scholars think the text took its present shape centuries later.",
-        "Another saying states his case against government by force. Lead the people with regulations and keep them in line with punishments, and they will stay out of trouble but have no sense of shame. Lead them with virtue and keep them in line with ritual, and they will have a sense of shame and will correct themselves. Punishment teaches people how to avoid being caught. Example and custom change what they want to do."
-      ],
-      [
-        "Becoming fully human",
-        "Two ideas sit at the centre of Confucius’ teaching. The first is ren, often translated as humaneness or benevolence: the full development of a person’s capacity to care for others. Asked what ren is, Confucius once answered simply: love people. Asked for a single rule to live by, he offered one that resembles the golden rule: do not impose on others what you would not want for yourself.",
-        "The second is li, ritual propriety. Li covers everything from sacrifices to the ancestors to the right way to greet a guest, mourn a parent or address a superior. Confucius thought these forms are how humaneness takes shape in a life. Practising them, attentively and sincerely, trains a person’s feelings, as practice trains a musician. Empty ritual, performed without care, is worthless, and Confucius said so sharply.",
-        "The person who has developed both is a junzi, an exemplary person. The word once meant the son of a ruler, a matter of birth. Confucius made it a matter of character, open to anyone who learns. Learning, for him, meant study of the old texts combined with constant self-examination. Order in the state, he thought, starts with people who know how to fill their roles well, as son, parent, friend, minister or ruler."
-      ],
-      [
-        "A father who stole a sheep",
-        "One passage of the Analects makes a sharp test case. The Duke of She boasts to Confucius that in his country there is a man so upright that when his father stole a sheep, he testified against him. Confucius replies that uprightness in his own community is different. Fathers cover for their sons, and sons cover for their fathers. Uprightness, he says, is found in this.",
-        "Compare Euthyphro, prosecuting his own father in Athens. Socrates’ question was what piety is, and the dialogue left Euthyphro’s confidence in ruins. Confucius has no doubt that something has gone wrong when a son turns on his father. In the Analects, his disciple Youzi calls the bond between parent and child, xiao or filial piety, the root of humaneness. A person who will betray their own father for the sake of an abstract rule has cut the root.",
-        "Readers ever since have argued about this passage. Does Confucius think theft should go unpunished? Many interpreters say no: the passage concerns what a son owes his father, and leaves the state with its own work to do. But it shows clearly how Confucian ethics differs from an ethics of impartial rules. Your duties depend on who you are to the other person. That is a serious position, and philosophers in many traditions have defended versions of it."
-      ],
-      [
-        "The Daodejing and doing nothing",
-        "The Daodejing, the classic of the way and its power, is traditionally credited to Laozi, the old master. An ancient biography written around 100 BCE says he was an archivist at the Zhou court, an older contemporary of Confucius, who wrote the book at the request of a gatekeeper as he left China for the west and was never seen again. Modern scholars doubt most of this. The text looks like a collection that grew over time, and bamboo manuscripts buried around 300 BCE, found at Guodian in 1993, contain early versions of parts of it.",
-        "Its central word is dao, the way: the source and pattern of everything, which the book’s famous opening says cannot be captured in words. The person who follows the way practises wuwei, often translated as non-action. It means acting without forcing: the effortless, unforced action of water, which yields to everything and still wears away rock. Govern a large state, one chapter advises, as you would cook a small fish, which falls apart if you keep stirring it.",
-        "The Daodejing is often read as a reply to the Confucians. When the great way is abandoned, one chapter says, then benevolence and righteousness appear. On this view, talk of humaneness and ritual is a symptom of a world that has already lost its way, and more moral rules only make people more calculating."
-      ],
-      [
-        "Two kinds of quiet influence",
-        "Chapter XVII, the one you will read, ranks rulers. The best are those the people barely know exist. Next come rulers the people love and praise. After them come rulers the people fear, and worst are rulers the people despise. When the best ruler’s work is done, the people all say that it happened of itself, by their own doing.",
-        "Set this beside the wind and the grass. Both traditions reject rule by force and punishment. Both imagine a ruler whose influence works without commands. But they disagree about how. The Confucian ruler is visible: an example everyone can see, whose virtue spreads through ritual and imitation, and the people may well love and praise him, the Daodejing’s second rank. The Daoist ruler withdraws. His success is measured by how little anyone notices him.",
-        "Each position has a cost. The Confucian must explain why ritual carries real moral weight and how the ruler’s example reaches people who never see him. The Daoist must explain how a state can run with so little action, and what to do when a neighbour invades. The two traditions argued with each other for two thousand years and shaped Chinese political thought between them. The last module of the Ancient period turns to India and a teacher who asked a question beneath all of these: who, exactly, is the self that is trying to live well?"
-      ]
-    ],
-    "refs": [
-      [
-        [
-          "Stanford Encyclopedia of Philosophy · Confucius",
-          "https://plato.stanford.edu/entries/confucius/"
-        ],
-        [
-          "Stanford Encyclopedia of Philosophy · Chinese Ethics",
-          "https://plato.stanford.edu/entries/ethics-chinese/"
-        ]
-      ],
-      [
-        [
-          "Stanford Encyclopedia of Philosophy · Confucius",
-          "https://plato.stanford.edu/entries/confucius/"
-        ]
-      ],
-      [
-        [
-          "Stanford Encyclopedia of Philosophy · Confucius",
-          "https://plato.stanford.edu/entries/confucius/"
-        ],
-        [
-          "Stanford Encyclopedia of Philosophy · Chinese Ethics",
-          "https://plato.stanford.edu/entries/ethics-chinese/"
-        ]
-      ],
-      [
-        [
-          "Stanford Encyclopedia of Philosophy · Laozi",
-          "https://plato.stanford.edu/entries/laozi/"
-        ]
-      ],
-      [
-        [
-          "Stanford Encyclopedia of Philosophy · Laozi",
-          "https://plato.stanford.edu/entries/laozi/"
-        ],
-        [
-          "Stanford Encyclopedia of Philosophy · Confucius",
-          "https://plato.stanford.edu/entries/confucius/"
-        ],
-        [
-          "Stanford Encyclopedia of Philosophy · Chinese Ethics",
-          "https://plato.stanford.edu/entries/ethics-chinese/"
-        ]
-      ]
-    ]
-  },
-  {
-    "id": "buddhism",
-    "title": "Early Buddhism: what can I call my self?",
-    "tags": [
-      "Indian",
-      "Buddhist",
-      "Mind",
-      "Ethics",
-      "Metaphysics"
-    ],
-    "period": "Ancient",
-    "book": "course-notself",
-    "sec": 1,
-    "anchor": "form is not-self",
-    "citation": "Linked Discourses 22.59 · Bhikkhu Sujato’s translation",
-    "read": "Read the discourse in Bhikkhu Sujato’s translation. It contains two arguments: first one about control, then one about impermanence. Notice that each gives a different reason for the same conclusion.",
-    "terms": [
-      "anatman",
-      "substance"
-    ],
-    "sources": [
-      [
-        "Stanford Encyclopedia of Philosophy · Buddha",
-        "https://plato.stanford.edu/entries/buddha/"
-      ],
-      [
-        "Stanford Encyclopedia of Philosophy · Mind Indian Buddhism",
-        "https://plato.stanford.edu/entries/mind-indian-buddhism/"
-      ],
-      [
-        "Stanford Encyclopedia of Philosophy · Ethics Indian Buddhism",
-        "https://plato.stanford.edu/entries/ethics-indian-buddhism/"
-      ]
-    ],
-    "sections": [
-      [
-        "The teacher in the deer park",
-        "In northern India, at roughly the time Socrates was questioning Athenians, a young man from the Sakya clan left a comfortable home to find an end to suffering. His name was Siddhattha Gotama. His dates are uncertain; many scholars now place his death around 400 BCE. According to the traditional accounts, he studied with meditation teachers and then practised such severe fasting that he nearly died. He gave that up too, choosing a middle way between indulgence and self-torture, and after a night of meditation under a tree at Bodh Gaya he attained awakening. From then on he was called the Buddha, the awakened one.",
-        "His first teaching took place in a deer park at Isipatana, near the city of Varanasi, to five former companions from his years of fasting. According to tradition, the discourse you will read was among the first, given to those same five. The Buddha wrote nothing. His teachings were memorized, recited and passed down orally for centuries before being written down. The Pali discourses you are reading were set down in Sri Lanka around the first century BCE.",
-        "India in the Buddha’s time was full of rival teachers, and one widely held view, found in the Upanishads, was that each person has an atman, a true self: permanent, unchanging and, in some versions, identical with the ultimate reality of the universe. The Buddha’s teaching about the self takes aim at ideas like this."
-      ],
-      [
-        "A diagnosis and a cure",
-        "The Buddha’s teaching is usually summed up in four noble truths. There is dukkha, a word translated as suffering but covering every kind of unsatisfactoriness, from pain and grief to the quiet sense that nothing lasts. Dukkha has an origin: craving, the thirst for pleasure, for existence and for non-existence. Dukkha can end, and its ending is called nirvana. And there is a path to that end, the noble eightfold path of right understanding, conduct and meditation.",
-        "Scholars often point out that the four truths follow the pattern of a doctor’s reasoning: here is the illness, here is its cause, it can be cured, and here is the treatment. The Buddha presented his teaching as medicine and judged ideas by whether they help end suffering.",
-        "He was impatient with questions that do not. In a famous parable, a man shot with a poisoned arrow refuses to let the surgeon remove it until he knows who shot it, what clan the archer came from, and what the bow was made of. He will die before he finds out. Questions about whether the world is eternal, the Buddha said, are like that. His questions about the self were asked for a practical reason: he held that clinging to a false idea of self is a root of suffering."
-      ],
-      [
-        "Five heaps",
-        "To examine the self, the Buddha first lists what a person is made of. Early Buddhism divides a person into five khandhas, literally heaps or bundles, usually called aggregates. The first is form: the physical body. The second is feeling: the pleasant, painful or neutral tone of each experience. The third is perception: recognizing and labelling things. The fourth is choices, sometimes translated as volitional formations: intentions, impulses and habits of will. The fifth is consciousness: awareness itself.",
-        "That list is meant to be complete. Everything you can find when you look at yourself, body or mind, belongs to one of the five heaps. So if there is a self, it should turn up in one of them. The discourse goes through the heaps one by one and asks of each whether it is the self.",
-        "Notice the method. The Buddha starts with a narrow question about each item on a list and lets the answers add up to a conclusion."
-      ],
-      [
-        "The argument from control",
-        "The first argument appears at the very start of the discourse. Form is not-self, the Buddha tells the five mendicants. If form were self, it would not lead to affliction, and you could command it: let my body be like this, let it not be like that. But you cannot. The body gets sick, ages and fails whatever you want. So form is not-self. Then the same argument is applied to feeling, perception, choices and consciousness.",
-        "The argument relies on an assumption about what a self would be. A self, if there were one, would be in charge: something that is truly yours would be under your control and would never turn against you. Each aggregate fails that test. Even consciousness cannot be ordered to be otherwise.",
-        "This is worth comparing with Epictetus. The Stoic also drew a line around what is up to us, and placed the body, property and reputation outside it. But Epictetus kept judgment and choice inside the line: they are our own, he said, and nothing can take them from us. The Buddha’s list puts choices and consciousness among the heaps that cannot be commanded. Among the five heaps, nothing is left inside the line to be the controller."
-      ],
-      [
-        "The argument from impermanence",
-        "The second argument comes as a dialogue. Is form permanent or impermanent, the Buddha asks. Impermanent, the mendicants answer. And is what is impermanent suffering or happiness? Suffering. Then is it fit to regard what is impermanent, suffering and liable to change as this is mine, this I am, this is my self? No. The same questions follow for each of the other four heaps.",
-        "This argument relies on a different assumption: that a self, if there were one, would be permanent and a source of lasting satisfaction. The aggregates are neither, so none of them can be what you are. The conclusion is a practice. You should see every kind of form, feeling, perception, choice and consciousness, past, future or present, near or far, with the thought: this is not mine, I am not this, this is not my self.",
-        "Does the Buddha deny that any self exists, or only that any of the five heaps is the self? Scholars disagree. The discourse itself makes the narrower claim about each heap. Later Buddhist philosophers drew the stronger conclusion. In a well-known later text, the monk Nagasena compares a person to a chariot: the word chariot names an arrangement of wheels, axle and frame, and there is no extra thing, the chariot itself, beyond the parts. In the same way, he argues, a person’s name refers to the aggregates and nothing more."
-      ],
-      [
-        "Looking back over the Ancient period",
-        "This module ends the Ancient period, and it connects back to where the course began. The Milesians looked for something permanent beneath the world’s changes. Heraclitus said identity is a pattern sustained by change, like a river. Parmenides argued that real being cannot change at all. The Buddha turns the same question inward: if every part of you is changing, what, if anything, is the you that persists?",
-        "Some twenty-two centuries later, the Scottish philosopher David Hume would look inward for his self and report that he found only a bundle of perceptions, with no self beneath them. Whether he and the Buddha were saying the same thing, and whether their reasons were the same, is one of the comparisons you will be able to make later in this course.",
-        "You have now met the questions that the rest of philosophy keeps returning to: what the world is made of, how anything can change and stay the same, what a definition is, why be just, what knowledge is, what explains a thing, how to live well, how to face death, how to rule, and who the self is. Pass this test and the Ancient assignment will open, your chance to put one of these arguments into your own words."
-      ]
-    ],
-    "refs": [
-      [
-        [
-          "Stanford Encyclopedia of Philosophy · Buddha",
-          "https://plato.stanford.edu/entries/buddha/"
-        ]
-      ],
-      [
-        [
-          "Stanford Encyclopedia of Philosophy · Buddha",
-          "https://plato.stanford.edu/entries/buddha/"
-        ],
-        [
-          "Stanford Encyclopedia of Philosophy · Ethics in Indian Buddhism",
-          "https://plato.stanford.edu/entries/ethics-indian-buddhism/"
-        ]
-      ],
-      [
-        [
-          "Stanford Encyclopedia of Philosophy · Mind in Indian Buddhist Philosophy",
-          "https://plato.stanford.edu/entries/mind-indian-buddhism/"
-        ],
-        [
-          "Stanford Encyclopedia of Philosophy · Buddha",
-          "https://plato.stanford.edu/entries/buddha/"
-        ]
-      ],
-      [
-        [
-          "Stanford Encyclopedia of Philosophy · Buddha",
-          "https://plato.stanford.edu/entries/buddha/"
-        ],
-        [
-          "Stanford Encyclopedia of Philosophy · Mind in Indian Buddhist Philosophy",
-          "https://plato.stanford.edu/entries/mind-indian-buddhism/"
-        ]
-      ],
-      [
-        [
-          "Stanford Encyclopedia of Philosophy · Mind in Indian Buddhist Philosophy",
-          "https://plato.stanford.edu/entries/mind-indian-buddhism/"
-        ],
-        [
-          "Stanford Encyclopedia of Philosophy · Buddha",
-          "https://plato.stanford.edu/entries/buddha/"
-        ]
-      ],
-      [
-        [
-          "Stanford Encyclopedia of Philosophy · Buddha",
-          "https://plato.stanford.edu/entries/buddha/"
-        ],
-        [
-          "Stanford Encyclopedia of Philosophy · Presocratic Philosophy",
-          "https://plato.stanford.edu/entries/presocratics/"
-        ]
+        "Marcus Aurelius",
+        "121–180 CE"
       ]
     ]
   }
@@ -1963,6 +3192,248 @@ const COURSE_BANK = {
       "target": "comparing dreams with waking life seems to require telling them apart"
     }
   ],
+  "upanishads": [
+    {
+      "s": 0,
+      "q": "What does Uddalaka ask his proud son?",
+      "options": [
+        "Whether he has asked for the teaching by which what cannot be known becomes known",
+        "Whether he can recite every hymn of the Vedas from memory",
+        "Which of his teachers taught him the most important rituals",
+        "Why he stayed away from home for twelve whole years"
+      ],
+      "e": "Svetaketu knows the Vedas. His father asks about the one teaching that makes everything known.",
+      "target": "Uddalaka wants the one thing that, once known, makes everything else known."
+    },
+    {
+      "s": 0,
+      "q": "What does the example of the clay show?",
+      "options": [
+        "Know the material, and you know what all the things made from it are.",
+        "Clay is the most valuable material in the world.",
+        "Pots and bricks are only words, and do not exist at all.",
+        "Everything in the world is literally made of clay."
+      ],
+      "e": "A pot and a brick differ in shape and name; knowing clay tells you what both are.",
+      "target": "know clay and you know what all of them are"
+    },
+    {
+      "s": 0,
+      "q": "When were the oldest Upanishads probably composed?",
+      "options": [
+        "Between about 700 and 500 BCE, earlier than the Buddha",
+        "Around 300 CE, under the Gupta kings",
+        "In the eighth century CE, in Shankara’s time",
+        "In the nineteenth century, when Müller translated them"
+      ],
+      "e": "The Brihadaranyaka and the Chandogya are generally dated between about 700 and 500 BCE.",
+      "target": "are generally dated between about 700 and 500 BCE"
+    },
+    {
+      "s": 0,
+      "q": "How were the Upanishads composed and handed down?",
+      "options": [
+        "Orally, in Sanskrit, probably by many authors",
+        "In writing, by a single author, on palm leaves",
+        "Carved on temple walls by royal priests",
+        "In Greek, and later translated into Sanskrit"
+      ],
+      "e": "They were composed and passed on orally, and collect many voices.",
+      "target": "They were composed and handed down orally, in Sanskrit, probably by many authors"
+    },
+    {
+      "s": 1,
+      "q": "What does Svetaketu see inside the broken banyan seed?",
+      "options": [
+        "Nothing at all",
+        "A tiny tree",
+        "A drop of water",
+        "Grains of salt"
+      ],
+      "e": "He sees nothing, and yet the tree grows from that invisible essence.",
+      "target": "sees nothing inside"
+    },
+    {
+      "s": 1,
+      "q": "What do both the seed and the salt demonstrations show?",
+      "options": [
+        "Something real can be present where the eye cannot find it.",
+        "Salt is the essence of all things.",
+        "The senses can never be trusted about anything.",
+        "Water turns everything it touches into itself."
+      ],
+      "e": "In both cases something is there that cannot be seen: the essence of the tree, the dissolved salt.",
+      "target": "In both, something real is present that the eye cannot find."
+    },
+    {
+      "s": 1,
+      "q": "Which step of the salt argument carries the most weight?",
+      "options": [
+        "That the finest essence of the world is like the salt",
+        "That the salt cannot be seen in the water",
+        "That the water tastes salty at the top and the bottom",
+        "That the son did as his father told him"
+      ],
+      "e": "The other steps are observations; the comparison with the world’s essence is what does the work.",
+      "target": "Notice that step 4 carries the weight."
+    },
+    {
+      "s": 1,
+      "q": "What can an analogy such as the salt do by itself?",
+      "options": [
+        "Show what a claim means, leaving its truth to be supported further",
+        "Prove the claim beyond any reasonable doubt",
+        "Show that the claim is false",
+        "Remove the need for any further argument"
+      ],
+      "e": "An analogy clarifies a claim; whether the claim is true needs further support.",
+      "target": "An analogy shows what a claim means"
+    },
+    {
+      "s": 2,
+      "q": "What are the Sanskrit words of the refrain Müller translates “thou art it”?",
+      "options": [
+        "tat tvam asi",
+        "neti neti",
+        "atman brahman",
+        "om shanti"
+      ],
+      "e": "Tat tvam asi: you are that.",
+      "target": "In Sanskrit the last words are tat tvam asi, you are that."
+    },
+    {
+      "s": 2,
+      "q": "How did Shankara read tat tvam asi?",
+      "options": [
+        "As a strict identity: your true self is brahman",
+        "As a comparison: you are like the salt water",
+        "As an instruction about how to perform rituals",
+        "As a statement that no self exists at all"
+      ],
+      "e": "For Advaita, atman and brahman are one and the same.",
+      "target": "Shankara took the sentence as a strict identity"
+    },
+    {
+      "s": 2,
+      "q": "How does Patrick Olivelle translate tat tvam asi?",
+      "options": [
+        "And that’s how you are, Svetaketu.",
+        "You alone exist, Svetaketu.",
+        "That is your father, Svetaketu.",
+        "You are the whole universe, Svetaketu."
+      ],
+      "e": "Olivelle’s translation reads the sentence as a description: the son shares the fine essence of everything.",
+      "target": "Patrick Olivelle translates it"
+    },
+    {
+      "s": 2,
+      "q": "What does Brian Black say about tat tvam asi?",
+      "options": [
+        "It links part and whole, and it was Shankara who read it as identity.",
+        "It was added to the text by Müller.",
+        "It means that the self does not exist.",
+        "It is a ritual formula with no philosophical content."
+      ],
+      "e": "Black reads it as linking part and whole and credits the identity reading to Shankara.",
+      "target": "reads it as linking the part to the whole"
+    },
+    {
+      "s": 3,
+      "q": "Why does Maitreyi turn down her share of the wealth?",
+      "options": [
+        "Wealth cannot make her immortal.",
+        "She wants the whole estate for herself.",
+        "She plans to leave for the forest first.",
+        "Yajnavalkya’s other wife needs it more."
+      ],
+      "e": "No, says Yajnavalkya: there is no hope of immortality by wealth. So she asks for what he knows.",
+      "target": "She has seen what wealth cannot do"
+    },
+    {
+      "s": 3,
+      "q": "On the lesson’s reading, why is anything dear, according to Yajnavalkya?",
+      "options": [
+        "Because of the Self in it, the Self in which all is known",
+        "Because it is useful to the person who loves it",
+        "Because the gods command people to love it",
+        "Because love is a feeling that needs no reason"
+      ],
+      "e": "The Self he means is the one in which all this is known; what we love, we love because of it.",
+      "target": "whatever you love, you love because of the Self in it"
+    },
+    {
+      "s": 4,
+      "q": "Why, according to Yajnavalkya, can the Self not be known as an object?",
+      "options": [
+        "It is always the knower, with no further knower behind it.",
+        "It is too small for anyone to perceive.",
+        "It exists only after a person dies.",
+        "It changes too quickly to be grasped."
+      ],
+      "e": "Knowing it as an object would need another knower behind it, and the question would repeat.",
+      "target": "If the Self is what does all the knowing, it is always on the knower’s side."
+    },
+    {
+      "s": 4,
+      "q": "What does Yajnavalkya tell Ushasta?",
+      "options": [
+        "You could not see the seer of sight.",
+        "The Self is whatever the eye can see.",
+        "The Self is visible to anyone who is wise.",
+        "The Self is the king of Videha."
+      ],
+      "e": "The seer of sight is what does the seeing, so it is never among the things seen.",
+      "target": "His answer: you could not see the seer of sight."
+    },
+    {
+      "s": 4,
+      "q": "Which later philosopher argued that the “I” that thinks is presupposed by experience and never appears in it as an object?",
+      "options": [
+        "Immanuel Kant",
+        "Shankara",
+        "Thales",
+        "Ramanuja"
+      ],
+      "e": "Kant held that the thinking ‘I’ accompanies experience without ever appearing in it as an object.",
+      "target": "Immanuel Kant argued that the ‘I’ that thinks is presupposed by experience"
+    },
+    {
+      "s": 4,
+      "q": "On what question will the Upanishads and the Buddha disagree?",
+      "options": [
+        "Whether there is a Self to find at all",
+        "Whether the gods exist",
+        "Whether the world is made of water",
+        "Whether rituals should be performed in Sanskrit"
+      ],
+      "e": "The Upanishads seek the Self; the Buddha denies that any lasting self can be found.",
+      "target": "whether there is a Self to find at all"
+    },
+    {
+      "s": 5,
+      "q": "What makes these Upanishad passages philosophy, according to the lesson?",
+      "options": [
+        "They give reasons, and answer challenges to them.",
+        "They were written by trained philosophers.",
+        "They avoid every mention of gods and ritual.",
+        "They were the first texts ever written down in India."
+      ],
+      "e": "Uddalaka and Yajnavalkya argue, and Maitreyi presses for answers.",
+      "target": "These passages are philosophy because they argue."
+    },
+    {
+      "s": 5,
+      "q": "Who challenges Yajnavalkya in public debate at Janaka’s court, as the lesson mentions?",
+      "options": [
+        "Gargi",
+        "Svetaketu’s mother",
+        "The Buddha",
+        "Shankara"
+      ],
+      "e": "Gargi, a woman, debates Yajnavalkya in public.",
+      "target": "Gargi, who challenges Yajnavalkya in public debate"
+    }
+  ],
   "milesians": [
     {
       "s": 0,
@@ -2033,8 +3504,8 @@ const COURSE_BANK = {
         "Thales accepted Hesiod’s genealogy of the gods in full.",
         "Thales gave up looking for a natural principle of things."
       ],
-      "e": "What changed was the form of explanation, a natural principle with reasons, while the gods stayed in the picture.",
-      "target": "They did not simply throw the gods away."
+      "e": "The shape of the explanation changed, to a natural principle with reasons, while the gods stayed in the picture.",
+      "target": "They kept the gods: Aristotle reports that Thales said all things are full of gods."
     },
     {
       "s": 2,
@@ -2142,7 +3613,7 @@ const COURSE_BANK = {
         "The proof that the earth floats on a great ocean of water"
       ],
       "e": "Anaximander left the separation of opposites unexplained; Anaximenes made one process do all the work.",
-      "target": "His real contribution was a mechanism."
+      "target": "His contribution was a mechanism."
     },
     {
       "s": 4,
@@ -2205,7 +3676,249 @@ const COURSE_BANK = {
       "target": "We know their views through later writers"
     }
   ],
-  "change": [
+  "confucius": [
+    {
+      "s": 0,
+      "q": "When and where did Confucius live?",
+      "options": [
+        "551–479 BCE, in the state of Lu in eastern China",
+        "c. 700 BCE, on the Ganges plain",
+        "c. 500 BCE, in Ephesus",
+        "221 BCE, at the court of the first emperor"
+      ],
+      "e": "By the traditional dates; he lived in Lu, in what is now Shandong, while the Zhou royal house had lost real power.",
+      "target": "he lived from 551 to 479 BCE"
+    },
+    {
+      "s": 0,
+      "q": "What does Confucius’s account of his life, from fifteen to seventy, end with?",
+      "options": [
+        "What he wanted and what was right had become the same.",
+        "He had finally been given high office.",
+        "He had stopped learning, since he knew enough.",
+        "He had written the Analects himself."
+      ],
+      "e": "At seventy he could follow his heart’s desire without transgressing what was right.",
+      "target": "what he wants and what is right have become the same thing"
+    },
+    {
+      "s": 0,
+      "q": "By the traditional account, how was the Analects put together?",
+      "options": [
+        "His students and their students collected his sayings and conversations.",
+        "Confucius wrote it himself as a single treatise.",
+        "A ruler of Lu commissioned it as a law code.",
+        "Legge assembled it from scattered inscriptions."
+      ],
+      "e": "By the traditional account, the Analects is a collection gathered after his death; some scholars date its present shape centuries later.",
+      "target": "By the traditional account, his students and their students collected his sayings and conversations into the Analects"
+    },
+    {
+      "s": 0,
+      "q": "How does Confucius describe himself in Analects VII.1?",
+      "options": [
+        "As a transmitter and not a maker, who loves the ancients",
+        "As the inventor of a new philosophy",
+        "As a prophet who speaks for Heaven",
+        "As a ruler who governs by example"
+      ],
+      "e": "He presents himself as handing on the ways of the early Zhou, though scholars note he changed what he handed on.",
+      "target": "Confucius presents himself as handing on the ways of the early Zhou rulers."
+    },
+    {
+      "s": 1,
+      "q": "What is knowledge, according to Analects II.17?",
+      "options": [
+        "Holding that you know what you know, and allowing that you do not know what you do not",
+        "Memorizing the old texts and rites",
+        "Being certain of everything you claim",
+        "Knowing the decrees of Heaven"
+      ],
+      "e": "Knowledge includes an honest account of its own limits.",
+      "target": "Confucius defines knowledge partly as admitting what you do not know."
+    },
+    {
+      "s": 1,
+      "q": "What does learning involve, for Confucius?",
+      "options": [
+        "Study of the old texts and rites with constant reflection on your own conduct",
+        "Debating opponents until they contradict themselves",
+        "Retreating alone to meditate in the forest",
+        "Observing nature to find what everything is made of"
+      ],
+      "e": "Study and self-examination together aim at becoming a better person.",
+      "target": "learning means study of the old texts and rites combined with constant reflection on your own conduct"
+    },
+    {
+      "s": 2,
+      "q": "How did Confucius answer Fan Ch’ih’s question about benevolence?",
+      "options": [
+        "It is to love all men.",
+        "It is to obey the ruler.",
+        "It is to perform every rite exactly.",
+        "It is to know yourself."
+      ],
+      "e": "Ren is care for others developed into character.",
+      "target": "Ren is care for others developed into a settled character."
+    },
+    {
+      "s": 2,
+      "q": "Which single word did Confucius offer as a rule for all of life?",
+      "options": [
+        "Reciprocity: what you do not want done to yourself, do not do to others",
+        "Obedience: do what your superiors command",
+        "Courage: never retreat in battle",
+        "Moderation: nothing in excess"
+      ],
+      "e": "Shu, reciprocity, asks you to picture yourself in the other person’s place.",
+      "target": "Confucius chose shu, which Legge translates as reciprocity"
+    },
+    {
+      "s": 2,
+      "q": "How did Confucius change the meaning of junzi?",
+      "options": [
+        "From a matter of birth to a matter of character",
+        "From a matter of character to a matter of birth",
+        "From a soldier’s rank to a priest’s title",
+        "From a teacher to a student"
+      ],
+      "e": "Junzi once meant a ruler’s son; Confucius made it an achievement open to anyone who learns.",
+      "target": "Confucius made it a matter of character, open to anyone who learns."
+    },
+    {
+      "s": 2,
+      "q": "Why does following the rule of reciprocity require imagination?",
+      "options": [
+        "You have to picture yourself in the other person’s place.",
+        "You have to invent new rites for each case.",
+        "You have to predict what the ruler will decide.",
+        "You have to remember every rule of the ancients."
+      ],
+      "e": "To know what not to impose, you must see the situation from the other side.",
+      "target": "you have to picture yourself in the other person’s place"
+    },
+    {
+      "s": 3,
+      "q": "What is li?",
+      "options": [
+        "Ritual propriety: the shared forms of sacrifice, greeting, mourning and address",
+        "Humaneness: care for others developed into character",
+        "Filial piety: the bond of parent and child",
+        "The ruler’s power to punish"
+      ],
+      "e": "Legge renders li as propriety or the rules of propriety.",
+      "target": "The second key word is li, ritual propriety"
+    },
+    {
+      "s": 3,
+      "q": "How, according to the lesson, does practising ritual change a person?",
+      "options": [
+        "It trains feeling, as scales train a musician’s hands.",
+        "It replaces feeling with habit.",
+        "It makes a person fear punishment.",
+        "It changes nothing, since only intentions matter."
+      ],
+      "e": "Done with care, a form makes respect visible and teaches the person to feel it.",
+      "target": "Practising the forms attentively trains a person’s feelings"
+    },
+    {
+      "s": 3,
+      "q": "What did Confucius think of ritual performed without ren?",
+      "options": [
+        "It is worthless.",
+        "It is still fully virtuous.",
+        "It is the highest form of ritual.",
+        "It is better than none, since the form still trains the body."
+      ],
+      "e": "Analects III.3: without the virtues proper to humanity, what has a man to do with the rites?",
+      "target": "Ritual without ren is worthless"
+    },
+    {
+      "s": 3,
+      "q": "On the lesson’s account, how are ren and li related?",
+      "options": [
+        "They grow together: ren needs a form, and the forms need ren.",
+        "Li is a later corruption of ren.",
+        "Ren belongs to rulers and li to the people.",
+        "They are two names for the same rule."
+      ],
+      "e": "Each without the other falls short.",
+      "target": "The two are meant to grow together."
+    },
+    {
+      "s": 4,
+      "q": "What did Confucius say must come first in government?",
+      "options": [
+        "Rectifying names",
+        "Raising an army",
+        "Writing clear laws",
+        "Building ancestral temples"
+      ],
+      "e": "If names are not correct, language does not match things, and affairs fail.",
+      "target": "Confucius said he would rectify names"
+    },
+    {
+      "s": 4,
+      "q": "What does “when the father is father, and the son is son” mean?",
+      "options": [
+        "Each person should live up to the name of their role.",
+        "Fathers should always obey their sons.",
+        "Names of family members should never change.",
+        "Only fathers should hold office."
+      ],
+      "e": "A role is a name, and it carries duties.",
+      "target": "wears a name he does not live up to"
+    },
+    {
+      "s": 4,
+      "q": "How does Confucius answer the Duke of She’s praise of a son who testified against his father?",
+      "options": [
+        "Uprightness lies in father and son concealing each other’s misconduct.",
+        "He praises the son for his honesty.",
+        "He says the father should be executed.",
+        "He says the son should testify and then ask for mercy."
+      ],
+      "e": "Confucius sets the bond of parent and child above impartial testimony.",
+      "target": "Confucius locates uprightness in father and son covering for each other."
+    },
+    {
+      "s": 4,
+      "q": "What does the stolen-sheep passage show about Confucian ethics?",
+      "options": [
+        "Your duties depend on who you are to the other person.",
+        "All duties are the same for everyone.",
+        "Family bonds do not matter to the state.",
+        "Telling the truth outranks every other duty."
+      ],
+      "e": "Confucian ethics is role-based, which sets it apart from an ethics of impartial rules.",
+      "target": "Your duties depend on who you are to the other person."
+    },
+    {
+      "s": 5,
+      "q": "What happens when people are led by laws and punishments, according to Confucius?",
+      "options": [
+        "They avoid punishment but have no sense of shame.",
+        "They become good of their own accord.",
+        "They rebel at once against the ruler.",
+        "They learn to love the laws."
+      ],
+      "e": "Punishment teaches avoidance; virtue and ritual change what people want.",
+      "target": "Punishment teaches people how to avoid being caught."
+    },
+    {
+      "s": 5,
+      "q": "How should injury be repaid, according to Confucius?",
+      "options": [
+        "With justice, keeping kindness to repay kindness",
+        "With kindness, always",
+        "With an equal injury",
+        "With silence and forgetting"
+      ],
+      "e": "If you repay injury with kindness, he asks, what is left to repay kindness?",
+      "target": "Recompense injury with justice"
+    }
+  ],
+  "heraclitus": [
     {
       "s": 0,
       "q": "Why did later Greeks call Heraclitus the Obscure?",
@@ -2220,6 +3933,42 @@ const COURSE_BANK = {
     },
     {
       "s": 0,
+      "q": "What do ancient biographers report about Heraclitus’ book?",
+      "options": [
+        "He deposited it in the temple of Artemis at Ephesus.",
+        "He burned it before he died.",
+        "He wrote it in Egypt.",
+        "He gave it to Plato’s Academy."
+      ],
+      "e": "The report cannot be checked, but it is part of the ancient tradition about him.",
+      "target": "he deposited his book in the great temple of Artemis at Ephesus"
+    },
+    {
+      "s": 0,
+      "q": "What does Heraclitus mean by the logos?",
+      "options": [
+        "An underlying order that holds for everything",
+        "The words the gods spoke to the people of Ephesus",
+        "A rule of grammar for building correct sentences",
+        "A secret name for Zeus known only to priests"
+      ],
+      "e": "The logos is the account or order behind things, which most people fail to grasp.",
+      "target": "there is a logos, an account or underlying order, which holds for everything"
+    },
+    {
+      "s": 0,
+      "q": "What does Burnet’s word “Word” translate in Heraclitus’ first fragment?",
+      "options": [
+        "logos",
+        "archē",
+        "apeiron",
+        "eidos"
+      ],
+      "e": "Logos can mean a word, an account, a reckoning or a proportion.",
+      "target": "Burnet’s ‘Word’ translates logos"
+    },
+    {
+      "s": 0,
       "q": "Sea water is drinkable for fish and deadly for people. What is Heraclitus illustrating?",
       "options": [
         "Opposites can belong to one and the same thing.",
@@ -2231,31 +3980,31 @@ const COURSE_BANK = {
       "target": "Sea water is the purest and the foulest"
     },
     {
-      "s": 0,
-      "q": "What does Heraclitus mean by the logos?",
+      "s": 1,
+      "q": "Sea water is good for fish and deadly for people. Which kind of unity of opposites is this?",
       "options": [
-        "An underlying order that holds for everything",
-        "The words the gods spoke to the people of Ephesus",
-        "A rule of grammar for building correct sentences",
-        "The fire into which all things eventually return"
+        "One thing with opposite properties for different creatures",
+        "One thing described in opposite ways from different viewpoints",
+        "A thing held together by opposing tensions",
+        "Opposites that follow one another in time"
       ],
-      "e": "The logos is the account or order behind things, which most people fail to grasp.",
-      "target": "there is a logos, an account or underlying order, which holds for everything"
+      "e": "The same water has opposite effects on fish and on people.",
+      "target": "one thing has opposite properties for different creatures"
     },
     {
-      "s": 0,
-      "q": "Why is fire a good emblem for Heraclitus’ view?",
+      "s": 1,
+      "q": "A strung bow holds together because its parts pull against one another. Which point of Heraclitus does it illustrate?",
       "options": [
-        "A flame stays one thing only by constantly consuming fuel.",
-        "Fire was the most valuable thing in Ephesus.",
-        "Fire never changes, however long it burns or whatever fuel is put on it.",
-        "Fire destroys everything and leaves nothing behind."
+        "Opposition can be what holds a thing together.",
+        "One thing can be good for fish and bad for people.",
+        "The road up and the road down are one road.",
+        "Everything is made of fire in different measures."
       ],
-      "e": "The flame’s stability is a pattern sustained by exchange, which is how Heraclitus sees the world.",
-      "target": "Its stability is a pattern in constant exchange."
+      "e": "Slacken the string and the bow stops working: its unity is made of opposing tensions.",
+      "target": "On this picture, opposition is what holds a thing together."
     },
     {
-      "s": 0,
+      "s": 2,
       "q": "According to Heraclitus, what would happen if the strife between opposites stopped?",
       "options": [
         "The world would fall apart.",
@@ -2267,7 +4016,31 @@ const COURSE_BANK = {
       "target": "Take away the struggle between them and the world would fall apart"
     },
     {
-      "s": 1,
+      "s": 2,
+      "q": "Why is fire a good emblem for Heraclitus’ view?",
+      "options": [
+        "A flame stays one thing only by constantly consuming fuel.",
+        "Fire was the most valuable thing in Ephesus.",
+        "Fire never changes, however long it burns or whatever fuel is put on it.",
+        "Fire destroys everything and leaves nothing behind."
+      ],
+      "e": "The flame’s stability is a pattern sustained by exchange, which is how Heraclitus sees the world.",
+      "target": "Its stability is a pattern in constant exchange."
+    },
+    {
+      "s": 2,
+      "q": "Why does Heraclitus compare the exchange of fire and all things with gold and wares?",
+      "options": [
+        "Things change hands while the measure is conserved.",
+        "Fire is as valuable as gold.",
+        "Merchants worship fire in Ephesus.",
+        "Gold never changes, unlike fire."
+      ],
+      "e": "In trade, goods change hands and value is kept; in nature, fire and all things exchange in measures.",
+      "target": "the value is conserved"
+    },
+    {
+      "s": 3,
       "q": "Who reports that Heraclitus said all things pass and you cannot step into the same river twice?",
       "options": [
         "Plato",
@@ -2279,31 +4052,7 @@ const COURSE_BANK = {
       "target": "Plato reports it as Heraclitus’ view"
     },
     {
-      "s": 1,
-      "q": "On the reading Graham favours, what keeps a river one river?",
-      "options": [
-        "Its water keeps moving.",
-        "Its water never changes.",
-        "People keep stepping into it.",
-        "Its banks stay in the same place."
-      ],
-      "e": "Read this way, the fragment says the river stays the same because the waters change.",
-      "target": "a river stays one river because its water keeps moving"
-    },
-    {
-      "s": 1,
-      "q": "What is the difference between a fragment and a testimony?",
-      "options": [
-        "A fragment quotes the author; a testimony reports what the author thought.",
-        "A fragment is a damaged papyrus; a testimony is a court record.",
-        "A fragment is a paraphrase; a testimony gives the author’s exact words.",
-        "There is no difference; scholars use the two words interchangeably."
-      ],
-      "e": "Fragments preserve words; testimonies paraphrase or describe, and paraphrases can drift.",
-      "target": "A fragment is a quotation preserved by a later author; a testimony is a report about what someone thought."
-    },
-    {
-      "s": 1,
+      "s": 3,
       "q": "Why does the wording of the river saying matter so much?",
       "options": [
         "One version denies any stability; the other explains stability through change.",
@@ -2315,7 +4064,105 @@ const COURSE_BANK = {
       "target": "Plato’s version says the river is never the same, so nothing is stable."
     },
     {
-      "s": 2,
+      "s": 3,
+      "q": "On the reading Graham favours, what keeps a river one river?",
+      "options": [
+        "Its water keeps moving.",
+        "Its water never changes.",
+        "People keep stepping into it.",
+        "Its banks stay in the same place."
+      ],
+      "e": "Read this way, the fragment says the river stays the same because the waters change.",
+      "target": "a river stays one river because its water keeps moving"
+    },
+    {
+      "s": 3,
+      "q": "What did Cratylus say, going further than Heraclitus?",
+      "options": [
+        "You cannot step into the same river even once.",
+        "You can step into the same river as often as you like.",
+        "Rivers are made of fire.",
+        "Only Heraclitus could understand the river."
+      ],
+      "e": "Cratylus pushed the flux reading to the point of refusing to speak.",
+      "target": "you cannot step into the same river even once"
+    },
+    {
+      "s": 3,
+      "q": "What is the difference between a fragment and a testimony?",
+      "options": [
+        "A fragment quotes the author; a testimony reports what the author thought.",
+        "A fragment is a damaged papyrus; a testimony is a court record.",
+        "A fragment is a paraphrase; a testimony gives the author’s exact words.",
+        "There is no difference; scholars use the two words interchangeably."
+      ],
+      "e": "Fragments preserve words; testimonies paraphrase or describe, and paraphrases can drift.",
+      "target": "A fragment is a quotation preserved by a later author; a testimony is a report about what someone thought."
+    },
+    {
+      "s": 3,
+      "q": "Before arguing with a saying attributed to Heraclitus, what should you ask first?",
+      "options": [
+        "Whether it quotes his words or reports his view in someone else’s",
+        "Whether it rhymes in the original Greek",
+        "Whether Plato agreed with it",
+        "Whether it mentions fire or water"
+      ],
+      "e": "Paraphrases can drift; a quotation and a report carry different weight.",
+      "target": "it is worth asking which of the two you are holding"
+    },
+    {
+      "s": 4,
+      "q": "Why does Heraclitus say the learning of many things does not teach understanding?",
+      "options": [
+        "Understanding means grasping the pattern that connects the facts.",
+        "Learning is useless, so nobody should study.",
+        "Only the gods can understand anything.",
+        "Hesiod and Pythagoras knew too little."
+      ],
+      "e": "Understanding needs the logos, the account that connects the facts.",
+      "target": "Understanding means grasping the pattern that connects the facts"
+    },
+    {
+      "s": 4,
+      "q": "What contrast does Heraclitus draw between the waking and the sleeping?",
+      "options": [
+        "The waking share one common world; sleepers each turn to a world of their own.",
+        "The waking see fire; sleepers see water.",
+        "Only the sleeping can grasp the logos.",
+        "The waking are gods; the sleeping are mortals."
+      ],
+      "e": "The truth is common, and people retreat into private worlds as if dreaming.",
+      "target": "The truth is common, open to anyone awake"
+    },
+    {
+      "s": 5,
+      "q": "How does Parmenides’ view relate to Heraclitus’?",
+      "options": [
+        "He argues almost the reverse: real being cannot change at all.",
+        "He agrees that the world is an ever-living fire.",
+        "He says the river is the same because its waters change.",
+        "He holds that strife is the father of all."
+      ],
+      "e": "Heraclitus makes change hold the world together; Parmenides denies that real being changes.",
+      "target": "Real being, he says, cannot change at all."
+    },
+    {
+      "s": 5,
+      "q": "Is Parmenides’ complaint about “two-headed” mortals aimed at Heraclitus?",
+      "options": [
+        "Scholars disagree: some hear Heraclitus in it, others doubt he meant anyone in particular.",
+        "Yes, Parmenides names Heraclitus in the poem.",
+        "No, it is aimed at Thales.",
+        "No, Parmenides wrote long before Heraclitus."
+      ],
+      "e": "The lesson records both views.",
+      "target": "Some scholars have heard Heraclitus in that complaint"
+    }
+  ],
+  "parmenides": [
+    {
+      "s": 0,
       "q": "In what form did Parmenides write his philosophy?",
       "options": [
         "An epic poem",
@@ -2327,19 +4174,31 @@ const COURSE_BANK = {
       "target": "He wrote philosophy in the form of an epic poem."
     },
     {
-      "s": 2,
-      "q": "Why does the goddess close the road of “it is not”?",
+      "s": 0,
+      "q": "How much of Parmenides’ poem survives?",
       "options": [
-        "Nothing that is not can be known or pointed out.",
-        "It leads down into the underworld.",
-        "It is too long for any mortal to travel.",
-        "It is the road the senses travel, and the senses always deceive."
+        "About 160 lines, from a poem that may have run to some 800",
+        "The whole poem, in a single papyrus",
+        "Three words, quoted by Plato",
+        "Nothing: we know it only from summaries"
       ],
-      "e": "Pure nothing gives thought no object, so no inquiry can follow that road.",
-      "target": "You could never come to know what is not, she says, and you could never point it out."
+      "e": "Later writers quoted about 160 lines.",
+      "target": "Roughly 160 lines of the poem survive"
     },
     {
-      "s": 2,
+      "s": 0,
+      "q": "On the evidence of Plato’s dialogue, when was Parmenides born?",
+      "options": [
+        "About 515 BCE",
+        "About 624 BCE",
+        "About 469 BCE",
+        "About 384 BCE"
+      ],
+      "e": "Plato makes him about sixty-five when Socrates is about twenty; Socrates died in 399 BCE at about seventy.",
+      "target": "puts Parmenides’ birth at about 515 BCE"
+    },
+    {
+      "s": 1,
       "q": "What does the goddess say most mortals do?",
       "options": [
         "Wander a confused road on which things both are and are not",
@@ -2351,7 +4210,31 @@ const COURSE_BANK = {
       "target": "Ordinary thinking, the goddess says, wanders along a third road that mixes the two"
     },
     {
-      "s": 3,
+      "s": 1,
+      "q": "Why does the goddess close the road of “it is not”?",
+      "options": [
+        "Nothing that is not can be known or pointed out.",
+        "It leads down into the underworld.",
+        "It is too long for any mortal to travel.",
+        "It is the road the senses travel, and the senses always deceive."
+      ],
+      "e": "Pure nothing gives thought no object, so no inquiry can follow that road.",
+      "target": "You could never come to know what is not, she says, and you could never point it out."
+    },
+    {
+      "s": 1,
+      "q": "According to the goddess, how are thinking and being related?",
+      "options": [
+        "It is the same thing that can be thought and that can be.",
+        "Whatever is thought is false.",
+        "Being comes first, and thought copies it badly.",
+        "Thinking creates whatever it thinks about."
+      ],
+      "e": "What can be thought must be; what is not cannot be thought.",
+      "target": "Pure nothing gives thought nothing to think about."
+    },
+    {
+      "s": 2,
       "q": "What is the core of Parmenides’ argument against coming into being?",
       "options": [
         "It would have to come from what is not, which cannot be thought.",
@@ -2363,7 +4246,7 @@ const COURSE_BANK = {
       "target": "It cannot have come from what is not, because what is not cannot be thought or spoken of."
     },
     {
-      "s": 3,
+      "s": 2,
       "q": "“What need would have made it start at one moment instead of another?” What is this question for?",
       "options": [
         "To show nothing could have prompted a beginning at one time over another",
@@ -2375,7 +4258,7 @@ const COURSE_BANK = {
       "target": "And what need would have made it start at one moment instead of another?"
     },
     {
-      "s": 3,
+      "s": 2,
       "q": "Why does Parmenides rule out motion?",
       "options": [
         "To move, a thing would have to go where it is not.",
@@ -2399,16 +4282,28 @@ const COURSE_BANK = {
       "target": "gives an account of the world as mortals experience it, built from two forms, light and night"
     },
     {
-      "s": 4,
-      "q": "How do Heraclitus and Parmenides differ on change?",
+      "s": 3,
+      "q": "What does the strict monist reading say Parmenides holds?",
       "options": [
-        "Heraclitus makes change hold the world together; Parmenides argues real being cannot change.",
-        "Both deny that anything really changes.",
-        "Both say that change is the only reality.",
-        "Parmenides makes change hold the world together; Heraclitus argues real being cannot change."
+        "Only one unchanging thing exists, and the world of change is a deception.",
+        "Many unchanging things exist, each like a sphere.",
+        "Everything changes, so nothing can be known.",
+        "The world of change is the only reality."
       ],
-      "e": "They reject ordinary talk of change from opposite directions.",
-      "target": "Heraclitus says the world holds together through change"
+      "e": "Strict monism takes the first part at full strength.",
+      "target": "On the strict monist reading, Parmenides holds that only one unchanging thing exists"
+    },
+    {
+      "s": 3,
+      "q": "Which reading does John Palmer favour in the Stanford Encyclopedia?",
+      "options": [
+        "A modal reading, on which Parmenides separates what must be from what is but need not be.",
+        "The strict monist reading",
+        "A reading on which the poem is a parody of philosophy",
+        "The atomist reading of the poem"
+      ],
+      "e": "On Palmer’s reading the second part is an account of the things that change.",
+      "target": "John Palmer, who wrote the Stanford Encyclopedia entry, favours a modal reading"
     },
     {
       "s": 4,
@@ -2436,6 +4331,66 @@ const COURSE_BANK = {
     },
     {
       "s": 4,
+      "q": "How, according to Plato’s Parmenides, did Zeno defend Parmenides?",
+      "options": [
+        "By showing that the view that there are many things leads to worse absurdities",
+        "By proving that the moon borrows its light from the sun",
+        "By travelling to Athens to teach Socrates the poem",
+        "By writing a second poem in Parmenides’ name"
+      ],
+      "e": "Zeno turned the tables on the pluralists.",
+      "target": "those who say there are many things, he argues, land in absurdities worse than any they find in Parmenides"
+    },
+    {
+      "s": 4,
+      "q": "Why, in the Achilles, can the runner apparently never catch the tortoise?",
+      "options": [
+        "He must first reach where it was, and by then it has moved on, without end.",
+        "The tortoise is secretly faster than Achilles.",
+        "Achilles stops to rest at every point.",
+        "The race track is infinitely long."
+      ],
+      "e": "Each time Achilles reaches the tortoise’s last position, it is a little further on.",
+      "target": "the runner must always first reach the point where the one ahead started"
+    },
+    {
+      "s": 4,
+      "q": "How does Aristotle answer the paradox of the flying arrow?",
+      "options": [
+        "Time is not made of indivisible moments.",
+        "Arrows are never really at rest.",
+        "Motion is an illusion, as Zeno says.",
+        "The arrow moves only between moments, never at one."
+      ],
+      "e": "The arrow paradox assumes time is composed of moments; Aristotle denies it.",
+      "target": "by denying that time is made of indivisible moments"
+    },
+    {
+      "s": 4,
+      "q": "What does the theory of infinite series show about the Achilles?",
+      "options": [
+        "An infinite series of distances can add up to a finite distance.",
+        "Achilles really never catches the tortoise.",
+        "Space is made of indivisible points.",
+        "Zeno’s premises are all true and his conclusion false."
+      ],
+      "e": "The shrinking distances have a finite sum; whether infinitely many tasks can be completed is a further question.",
+      "target": "an infinite series of distances can have a finite sum"
+    },
+    {
+      "s": 5,
+      "q": "How do Heraclitus and Parmenides differ on change?",
+      "options": [
+        "Heraclitus makes change hold the world together; Parmenides argues real being cannot change.",
+        "Both deny that anything really changes.",
+        "Both say that change is the only reality.",
+        "Parmenides makes change hold the world together; Heraclitus argues real being cannot change."
+      ],
+      "e": "They reject ordinary talk of change from opposite directions.",
+      "target": "Heraclitus says the world holds together through change"
+    },
+    {
+      "s": 5,
       "q": "How did the atomists try to save change?",
       "options": [
         "Tiny unchanging bits of being rearrange themselves in empty space.",
@@ -2445,6 +4400,248 @@ const COURSE_BANK = {
       ],
       "e": "Each atom keeps Parmenides’ unchanging being; change becomes rearrangement.",
       "target": "The atomists said that tiny unchanging bits of being rearrange themselves in empty space."
+    }
+  ],
+  "buddhism": [
+    {
+      "s": 0,
+      "q": "Why did Siddhattha Gotama abandon severe fasting?",
+      "options": [
+        "He chose a middle way between indulgence and self-torture.",
+        "He reached awakening by fasting.",
+        "He decided that pleasure was the true path after all.",
+        "He decided the body must be fed so that the soul could leave it."
+      ],
+      "e": "After nearly dying of fasting, he rejected both extremes.",
+      "target": "choosing a middle way between indulgence and self-torture"
+    },
+    {
+      "s": 0,
+      "q": "To whom was the discourse on not-self traditionally given?",
+      "options": [
+        "Five former companions from his years of fasting",
+        "A king of Varanasi",
+        "The monks of a monastery he had founded",
+        "The teachers he had studied meditation with"
+      ],
+      "e": "The Buddha’s first teachings at Isipatana were given to five companions.",
+      "target": "According to tradition, the discourse you will read was among the first, given to those same five."
+    },
+    {
+      "s": 0,
+      "q": "How were the Buddha’s teachings preserved before they were written down?",
+      "options": [
+        "They were memorized and recited orally.",
+        "The Buddha wrote them on palm leaves.",
+        "Students copied them into books as he spoke.",
+        "Each monastery kept its own written copy."
+      ],
+      "e": "The Pali discourses were written down in Sri Lanka around the first century BCE.",
+      "target": "His teachings were memorized, recited and passed down orally for centuries"
+    },
+    {
+      "s": 0,
+      "q": "What view of the self was the Buddha’s teaching aimed at?",
+      "options": [
+        "A permanent, unchanging true self, or atman",
+        "The view that the gods give each person a self at birth",
+        "The view that a person is a bundle of perceptions",
+        "The view that the self is made of atoms"
+      ],
+      "e": "Upanishadic thought held that each person has a permanent atman.",
+      "target": "each person has an atman, a true self: permanent, unchanging"
+    },
+    {
+      "s": 1,
+      "q": "What does dukkha cover?",
+      "options": [
+        "Every kind of unsatisfactoriness, from pain to the sense that nothing lasts",
+        "Only physical pain",
+        "Only the pain of illness and old age",
+        "The punishment that comes from wrongs done in earlier lives, and nothing else"
+      ],
+      "e": "Dukkha is broader than the English word suffering.",
+      "target": "covering every kind of unsatisfactoriness"
+    },
+    {
+      "s": 1,
+      "q": "According to the four noble truths, what is the origin of dukkha?",
+      "options": [
+        "Craving",
+        "The gods",
+        "Bad luck",
+        "Having a body"
+      ],
+      "e": "The second truth identifies craving, the thirst for pleasure and existence, as the cause.",
+      "target": "Dukkha has an origin: craving"
+    },
+    {
+      "s": 1,
+      "q": "Why do scholars compare the four noble truths to a doctor’s reasoning?",
+      "options": [
+        "They give the illness, its cause, its cure and the treatment.",
+        "The Buddha trained as a doctor.",
+        "They treat suffering as a disease of the body.",
+        "They promise to cure bodily illness as well as suffering."
+      ],
+      "e": "The structure mirrors diagnosis, cause, prognosis and treatment.",
+      "target": "here is the illness, here is its cause, it can be cured, and here is the treatment"
+    },
+    {
+      "s": 1,
+      "q": "What is the point of the parable of the poisoned arrow?",
+      "options": [
+        "Some questions do nothing to end suffering and can wait forever.",
+        "The Buddha did not know the answers, so he set the questions aside.",
+        "Before curing suffering you must learn exactly where it came from.",
+        "Every question has an answer if you look hard enough."
+      ],
+      "e": "The wounded man dies before his idle questions are answered.",
+      "target": "He will die before he finds out."
+    },
+    {
+      "s": 2,
+      "q": "What are the five khandhas?",
+      "options": [
+        "Form, feeling, perception, choices and consciousness",
+        "Earth, water, air, fire and the space in which they move",
+        "Five stages of meditation",
+        "Body, mind, soul, will and memory"
+      ],
+      "e": "These five heaps are everything a person is made of.",
+      "target": "The first is form: the physical body."
+    },
+    {
+      "s": 2,
+      "q": "Why go through the five heaps one by one?",
+      "options": [
+        "The list is meant to be complete, so a self should turn up in one of them.",
+        "To show that some heaps are holy",
+        "To find the heap a person should care for most",
+        "To show that each heap is permanent, so that one of them could serve as a lasting self"
+      ],
+      "e": "If the self is anywhere, it should be in one of the heaps.",
+      "target": "So if there is a self, it should turn up in one of them."
+    },
+    {
+      "s": 3,
+      "q": "What does the argument from control assume a self would be?",
+      "options": [
+        "Something under your control that never turns against you",
+        "Something permanent",
+        "Something that feels whatever happens to you",
+        "Something you can always find and observe whenever you look inward at your mind"
+      ],
+      "e": "A self would be in charge; each aggregate fails that test.",
+      "target": "something that is truly yours would be under your control and would never turn against you"
+    },
+    {
+      "s": 3,
+      "q": "Why is form not-self, according to the first argument?",
+      "options": [
+        "You cannot command your body to be as you wish.",
+        "The body is impermanent.",
+        "The body is the one thing outside the five heaps.",
+        "The body is made by your parents, so it belongs to them more than to you."
+      ],
+      "e": "The body sickens and ages whatever you want, so it is not under your control.",
+      "target": "If form were self, it would not lead to affliction, and you could command it"
+    },
+    {
+      "s": 3,
+      "q": "How does the Buddha’s line around control differ from Epictetus’?",
+      "options": [
+        "The Buddha places choices and consciousness outside it too.",
+        "The Buddha places the body inside it.",
+        "Both place everything outside it except the body.",
+        "Epictetus places judgments outside it; the Buddha keeps them inside."
+      ],
+      "e": "Epictetus kept judgment and choice as our own; the Buddha’s list leaves nothing inside to be the controller.",
+      "target": "The Buddha’s list puts choices and consciousness among the heaps that cannot be commanded."
+    },
+    {
+      "s": 4,
+      "q": "What assumption does the argument from impermanence rely on?",
+      "options": [
+        "A self would be permanent and a source of lasting satisfaction.",
+        "A self would be under our control.",
+        "A self would be what others see when they look at you.",
+        "A self would have to be all five heaps taken together, never any single one of them."
+      ],
+      "e": "The aggregates are impermanent and unsatisfactory, so none can be the self.",
+      "target": "a self, if there were one, would be permanent and a source of lasting satisfaction"
+    },
+    {
+      "s": 4,
+      "q": "What do the mendicants answer when asked whether form is permanent?",
+      "options": [
+        "Impermanent",
+        "Permanent",
+        "Neither",
+        "Both"
+      ],
+      "e": "The dialogue secures agreement step by step.",
+      "target": "Impermanent, the mendicants answer."
+    },
+    {
+      "s": 4,
+      "q": "What practice does the discourse recommend?",
+      "options": [
+        "Regarding every aggregate with the thought: this is not mine, I am not this, this is not my self",
+        "Training each heap until it is under your control",
+        "Praying to the atman",
+        "Regarding one aggregate, consciousness, as the true self that the others belong to, and the rest as not-self"
+      ],
+      "e": "The conclusion is a way of seeing applied to all five heaps.",
+      "target": "this is not mine, I am not this, this is not my self"
+    },
+    {
+      "s": 4,
+      "q": "What does the discourse itself claim about the self?",
+      "options": [
+        "That none of the five heaps is the self",
+        "That no self exists anywhere",
+        "That the self is the body",
+        "That the self is all five heaps together"
+      ],
+      "e": "The discourse makes the narrower claim; later thinkers drew the stronger conclusion.",
+      "target": "The discourse itself makes the narrower claim about each heap."
+    },
+    {
+      "s": 4,
+      "q": "What does Nagasena’s chariot comparison argue?",
+      "options": [
+        "A name refers to an arrangement of parts, with no extra thing beyond them.",
+        "A person is the driver who controls the chariot of the body.",
+        "Since the word chariot names nothing extra, the parts do not exist either.",
+        "A chariot is something over and above its wheels, axle and frame."
+      ],
+      "e": "As “chariot” names wheels, axle and frame, a person’s name refers to the aggregates.",
+      "target": "there is no extra thing, the chariot itself, beyond the parts"
+    },
+    {
+      "s": 5,
+      "q": "How does the Buddha’s question connect to Heraclitus and Parmenides?",
+      "options": [
+        "He turns their question about change and permanence inward, to the self.",
+        "He agrees with Parmenides that nothing changes.",
+        "He borrows their arguments from Greek travellers in India.",
+        "He agrees with Heraclitus that a single logos orders everything that changes in the world."
+      ],
+      "e": "If every part of you changes, what is the you that persists?",
+      "target": "The Buddha turns the same question inward"
+    },
+    {
+      "s": 5,
+      "q": "What did David Hume report finding when he looked inward?",
+      "options": [
+        "Only a bundle of perceptions, with no self beneath them",
+        "A permanent soul",
+        "A self that stays the same beneath every perception",
+        "A self that thinks, and so certainly exists"
+      ],
+      "e": "Hume’s report invites comparison with the Buddha’s argument.",
+      "target": "he found only a bundle of perceptions, with no self beneath them"
     }
   ],
   "socrates": [
@@ -3657,6 +5854,248 @@ const COURSE_BANK = {
       "target": "Aristotle calls it mere cunning"
     }
   ],
+  "way": [
+    {
+      "s": 0,
+      "q": "In Confucius’ image, what is the ruler’s virtue like?",
+      "options": [
+        "The wind, which the grass bends under",
+        "A sword that cuts down the wicked",
+        "A father who punishes a disobedient son",
+        "Water that wears away the hardest rock"
+      ],
+      "e": "The people respond to the ruler’s example as grass bends in the wind.",
+      "target": "The virtue of a ruler is like the wind, and the virtue of the common people like grass."
+    },
+    {
+      "s": 0,
+      "q": "How did Confucius reply to the idea of executing people without principles?",
+      "options": [
+        "If the ruler desires good, the people will be good.",
+        "He agreed, if the law allowed it.",
+        "He said to exile them instead.",
+        "He said to punish them so that others would learn."
+      ],
+      "e": "Confucius rejects killing as a method of government and points to the ruler’s example.",
+      "target": "If you desire good, the people will be good."
+    },
+    {
+      "s": 0,
+      "q": "What do Confucius and the Daodejing agree about, according to this lesson?",
+      "options": [
+        "Government by force and punishment fails.",
+        "Ritual is the root of good government.",
+        "The best ruler is loved and praised by the people.",
+        "Laws should be written down and published for all."
+      ],
+      "e": "Both reject rule by force; they disagree about what should replace it.",
+      "target": "The Daodejing agrees that force fails"
+    },
+    {
+      "s": 0,
+      "q": "What happens when people are led by regulations and punishments, according to Confucius?",
+      "options": [
+        "They stay out of trouble but have no sense of shame.",
+        "They become virtuous.",
+        "They come to feel shame and correct themselves.",
+        "They learn to love the laws that guide them."
+      ],
+      "e": "Punishment teaches avoidance, while virtue and ritual change what people want.",
+      "target": "they will stay out of trouble but have no sense of shame"
+    },
+    {
+      "s": 1,
+      "q": "How did Confucius once define ren?",
+      "options": [
+        "Love people.",
+        "Obey the ruler.",
+        "Perform every ritual.",
+        "Know yourself."
+      ],
+      "e": "Ren is humaneness, the full development of care for others.",
+      "target": "Asked what ren is, Confucius once answered simply: love people."
+    },
+    {
+      "s": 1,
+      "q": "Which rule did Confucius offer as one to live by?",
+      "options": [
+        "Do not impose on others what you would not want for yourself.",
+        "Always repay harm with harm, so that others learn not to wrong you.",
+        "Follow your desires.",
+        "Repay harm with kindness."
+      ],
+      "e": "This rule resembles the golden rule.",
+      "target": "do not impose on others what you would not want for yourself"
+    },
+    {
+      "s": 1,
+      "q": "What is li?",
+      "options": [
+        "Ritual propriety, the forms through which humaneness takes shape",
+        "Humaneness, the care a person feels for others",
+        "The respect a child owes its parents",
+        "Effortless action that follows the way without forcing anything"
+      ],
+      "e": "Li covers sacrifices, greetings, mourning and manners.",
+      "target": "The second is li, ritual propriety."
+    },
+    {
+      "s": 1,
+      "q": "What did Confucius think of ritual performed without care?",
+      "options": [
+        "It is worthless.",
+        "It is still fully virtuous.",
+        "It is the highest form of li.",
+        "It is better than none, since the form still trains the body."
+      ],
+      "e": "Ritual matters because it trains feeling; done emptily, it does nothing.",
+      "target": "Empty ritual, performed without care, is worthless"
+    },
+    {
+      "s": 1,
+      "q": "For Confucius, what are humaneness and ritual?",
+      "options": [
+        "How a person becomes fully human",
+        "Signs that the way has already been lost",
+        "Duties owed only by rulers",
+        "Rules imposed on the people by force"
+      ],
+      "e": "The Daodejing treats talk of them as a symptom of loss; for Confucius they are the path to full humanity.",
+      "target": "For Confucius, humaneness and ritual are how a person becomes fully human."
+    },
+    {
+      "s": 2,
+      "q": "Which dialogue does this lesson set beside the stolen-sheep passage?",
+      "options": [
+        "Plato’s Euthyphro, in which a son prosecutes his own father",
+        "Plato’s Republic, on the guardians’ shared families",
+        "The Chandogya Upanishad, on Svetaketu and his father",
+        "Plato’s Apology, in which Socrates answers his accusers"
+      ],
+      "e": "Euthyphro prosecutes his father; Confucius holds that father and son cover for each other.",
+      "target": "Compare Euthyphro, prosecuting his own father in Athens."
+    },
+    {
+      "s": 2,
+      "q": "What is xiao?",
+      "options": [
+        "Filial piety, the bond between parent and child",
+        "Non-action",
+        "The way",
+        "Ritual propriety, the forms of greeting, mourning and sacrifice"
+      ],
+      "e": "In the Analects, the disciple Youzi calls filial piety the root of humaneness.",
+      "target": "xiao or filial piety, the root of humaneness"
+    },
+    {
+      "s": 2,
+      "q": "How do many interpreters read the passage about the stolen sheep?",
+      "options": [
+        "It concerns what a son owes his father, leaving punishment to the state.",
+        "Sons should help their fathers escape justice in every case.",
+        "A son owes his father nothing once the father breaks the law.",
+        "The state should never interfere in family matters, even when a crime has been committed."
+      ],
+      "e": "The passage is about family duty and leaves the state its own work.",
+      "target": "the passage concerns what a son owes his father, and leaves the state with its own work to do"
+    },
+    {
+      "s": 2,
+      "q": "What does the stolen-sheep passage show about Confucian ethics?",
+      "options": [
+        "Duties depend on who you are to the other person.",
+        "All duties are the same for everyone.",
+        "Duties to the state always come before duties to the family.",
+        "Telling the truth outranks every other duty."
+      ],
+      "e": "Confucian ethics is role-based, which sets it apart from impartial rules.",
+      "target": "Your duties depend on who you are to the other person."
+    },
+    {
+      "s": 3,
+      "q": "Why do modern scholars doubt the traditional story of Laozi?",
+      "options": [
+        "The Daodejing looks like a collection that grew over time.",
+        "The ancient biography was written by Laozi himself.",
+        "Nobody in China read the Daodejing until modern times.",
+        "No early Chinese text mentions Laozi or his book at all."
+      ],
+      "e": "The Guodian manuscripts show early versions of parts of the text.",
+      "target": "The text looks like a collection that grew over time"
+    },
+    {
+      "s": 3,
+      "q": "What does wuwei mean?",
+      "options": [
+        "Acting without forcing",
+        "Doing nothing at all, ever",
+        "Following ritual exactly",
+        "Ruling through fear of punishment"
+      ],
+      "e": "Wuwei is effortless action, like water wearing away rock.",
+      "target": "It means acting without forcing"
+    },
+    {
+      "s": 3,
+      "q": "Why compare governing a large state to cooking a small fish?",
+      "options": [
+        "Too much stirring makes it fall apart.",
+        "A large state, like a fish, needs constant attention to come out right.",
+        "Small matters deserve as much care as large ones.",
+        "Both must be done quickly before they spoil."
+      ],
+      "e": "Constant intervention ruins what it means to help.",
+      "target": "which falls apart if you keep stirring it"
+    },
+    {
+      "s": 3,
+      "q": "According to the Daodejing, when do benevolence and righteousness appear?",
+      "options": [
+        "When the great way is abandoned",
+        "When a sage becomes ruler",
+        "When the people learn to read the classics",
+        "When rituals are performed with care"
+      ],
+      "e": "Moral rules are a symptom of a world that has lost its way.",
+      "target": "When the great way is abandoned, one chapter says, then benevolence and righteousness appear."
+    },
+    {
+      "s": 4,
+      "q": "In Daodejing XVII, what is the best kind of ruler?",
+      "options": [
+        "One the people barely know exists",
+        "One the people love and praise",
+        "One the people fear",
+        "One who leads by a visible example"
+      ],
+      "e": "The ranking runs from the barely noticed, through loved, feared and despised.",
+      "target": "The best are those the people barely know exist."
+    },
+    {
+      "s": 4,
+      "q": "When the best ruler’s work is done, what do the people say?",
+      "options": [
+        "That it happened of itself, by their own doing",
+        "That the ruler saved them",
+        "That they had obeyed the laws well",
+        "That the ruler’s example showed them the way"
+      ],
+      "e": "The best ruler leaves the people feeling they did it themselves.",
+      "target": "the people all say that it happened of itself, by their own doing"
+    },
+    {
+      "s": 4,
+      "q": "How does the Confucian ruler differ from the Daoist ruler?",
+      "options": [
+        "The Confucian is a visible example; the Daoist withdraws.",
+        "The Confucian rules by force; the Daoist by ritual.",
+        "Both rule mainly through clear laws and punishments.",
+        "The Daoist is a visible example; the Confucian withdraws."
+      ],
+      "e": "Both reject force, but one leads by example and the other by not being noticed.",
+      "target": "The Confucian ruler is visible"
+    }
+  ],
   "garden": [
     {
       "s": 0,
@@ -3952,7 +6391,7 @@ const COURSE_BANK = {
       "s": 1,
       "q": "Where does the name Stoic come from?",
       "options": [
-        "The Painted Porch in Athens where Zeno taught",
+        "The Painted Porch in Athens where Zeno of Citium taught",
         "A Greek word meaning endurance of pain",
         "The founder’s family name",
         "The island where the school began"
@@ -4140,490 +6579,6 @@ const COURSE_BANK = {
       "e": "The archer’s task is the effort; where the arrow lands depends partly on things outside his control.",
       "target": "The archer does everything in his power to hit the target, and that effort is his whole task"
     }
-  ],
-  "way": [
-    {
-      "s": 0,
-      "q": "In Confucius’ image, what is the ruler’s virtue like?",
-      "options": [
-        "The wind, which the grass bends under",
-        "A sword that cuts down the wicked",
-        "A father who punishes a disobedient son",
-        "Water that wears away the hardest rock"
-      ],
-      "e": "The people respond to the ruler’s example as grass bends in the wind.",
-      "target": "The virtue of a ruler is like the wind, and the virtue of the common people like grass."
-    },
-    {
-      "s": 0,
-      "q": "How did Confucius reply to the idea of executing people without principles?",
-      "options": [
-        "If the ruler desires good, the people will be good.",
-        "He agreed, if the law allowed it.",
-        "He said to exile them instead.",
-        "He said to punish them so that others would learn."
-      ],
-      "e": "Confucius rejects killing as a method of government and points to the ruler’s example.",
-      "target": "If you desire good, the people will be good."
-    },
-    {
-      "s": 0,
-      "q": "By the traditional account, how was the Analects composed?",
-      "options": [
-        "Students and their students collected his sayings after his death.",
-        "Confucius wrote it himself, late in life, as a single treatise on government.",
-        "A ruler of Lu commissioned it.",
-        "Laozi recorded their conversations."
-      ],
-      "e": "By the traditional account, the Analects is a collection gathered over several generations; some scholars date its present shape centuries later.",
-      "target": "By the traditional account, his students and their students collected his sayings and conversations into the Analects over several generations after his death."
-    },
-    {
-      "s": 0,
-      "q": "What happens when people are led by regulations and punishments, according to Confucius?",
-      "options": [
-        "They stay out of trouble but have no sense of shame.",
-        "They become virtuous.",
-        "They come to feel shame and correct themselves.",
-        "They learn to love the laws that guide them."
-      ],
-      "e": "Punishment teaches avoidance, while virtue and ritual change what people want.",
-      "target": "they will stay out of trouble but have no sense of shame"
-    },
-    {
-      "s": 1,
-      "q": "How did Confucius once define ren?",
-      "options": [
-        "Love people.",
-        "Obey the ruler.",
-        "Perform every ritual.",
-        "Know yourself."
-      ],
-      "e": "Ren is humaneness, the full development of care for others.",
-      "target": "Asked what ren is, Confucius once answered simply: love people."
-    },
-    {
-      "s": 1,
-      "q": "Which rule did Confucius offer as one to live by?",
-      "options": [
-        "Do not impose on others what you would not want for yourself.",
-        "Always repay harm with harm, so that others learn not to wrong you.",
-        "Follow your desires.",
-        "Repay harm with kindness."
-      ],
-      "e": "This rule resembles the golden rule.",
-      "target": "do not impose on others what you would not want for yourself"
-    },
-    {
-      "s": 1,
-      "q": "What is li?",
-      "options": [
-        "Ritual propriety, the forms through which humaneness takes shape",
-        "Humaneness, the care a person feels for others",
-        "The respect a child owes its parents",
-        "Effortless action that follows the way without forcing anything"
-      ],
-      "e": "Li covers sacrifices, greetings, mourning and manners.",
-      "target": "The second is li, ritual propriety."
-    },
-    {
-      "s": 1,
-      "q": "What did Confucius think of ritual performed without care?",
-      "options": [
-        "It is worthless.",
-        "It is still fully virtuous.",
-        "It is the highest form of li.",
-        "It is better than none, since the form still trains the body."
-      ],
-      "e": "Ritual matters because it trains feeling; done emptily, it does nothing.",
-      "target": "Empty ritual, performed without care, is worthless"
-    },
-    {
-      "s": 1,
-      "q": "How did Confucius change the meaning of junzi?",
-      "options": [
-        "From a matter of birth to a matter of character",
-        "From a matter of wealth to a matter of rank",
-        "From a sage to anyone who obeys the law",
-        "From a matter of character to a matter of birth"
-      ],
-      "e": "Junzi once meant a ruler’s son; Confucius made it an achievement open to anyone who learns.",
-      "target": "Confucius made it a matter of character, open to anyone who learns."
-    },
-    {
-      "s": 2,
-      "q": "In the Analects, how does Confucius respond to the son who testified against his father?",
-      "options": [
-        "Uprightness is found in fathers and sons covering for each other.",
-        "He praises the son’s honesty.",
-        "He says the son should report it, since theft harms the state.",
-        "He says the son should testify, then ask the ruler for mercy."
-      ],
-      "e": "Confucius places the bond between parent and child above impartial testimony.",
-      "target": "Fathers cover for their sons, and sons cover for their fathers."
-    },
-    {
-      "s": 2,
-      "q": "What is xiao?",
-      "options": [
-        "Filial piety, the bond between parent and child",
-        "Non-action",
-        "The way",
-        "Ritual propriety, the forms of greeting, mourning and sacrifice"
-      ],
-      "e": "In the Analects, the disciple Youzi calls filial piety the root of humaneness.",
-      "target": "xiao or filial piety, the root of humaneness"
-    },
-    {
-      "s": 2,
-      "q": "How do many interpreters read the passage about the stolen sheep?",
-      "options": [
-        "It concerns what a son owes his father, leaving punishment to the state.",
-        "Sons should help their fathers escape justice in every case.",
-        "A son owes his father nothing once the father breaks the law.",
-        "The state should never interfere in family matters, even when a crime has been committed."
-      ],
-      "e": "The passage is about family duty and leaves the state its own work.",
-      "target": "the passage concerns what a son owes his father, and leaves the state with its own work to do"
-    },
-    {
-      "s": 2,
-      "q": "What does the stolen-sheep passage show about Confucian ethics?",
-      "options": [
-        "Duties depend on who you are to the other person.",
-        "All duties are the same for everyone.",
-        "Duties to the state always come before duties to the family.",
-        "Telling the truth outranks every other duty."
-      ],
-      "e": "Confucian ethics is role-based, which sets it apart from impartial rules.",
-      "target": "Your duties depend on who you are to the other person."
-    },
-    {
-      "s": 3,
-      "q": "Why do modern scholars doubt the traditional story of Laozi?",
-      "options": [
-        "The Daodejing looks like a collection that grew over time.",
-        "The ancient biography was written by Laozi himself.",
-        "Nobody in China read the Daodejing until modern times.",
-        "No early Chinese text mentions Laozi or his book at all."
-      ],
-      "e": "The Guodian manuscripts show early versions of parts of the text.",
-      "target": "The text looks like a collection that grew over time"
-    },
-    {
-      "s": 3,
-      "q": "What does wuwei mean?",
-      "options": [
-        "Acting without forcing",
-        "Doing nothing at all, ever",
-        "Following ritual exactly",
-        "Ruling through fear of punishment"
-      ],
-      "e": "Wuwei is effortless action, like water wearing away rock.",
-      "target": "It means acting without forcing"
-    },
-    {
-      "s": 3,
-      "q": "Why compare governing a large state to cooking a small fish?",
-      "options": [
-        "Too much stirring makes it fall apart.",
-        "A large state, like a fish, needs constant attention to come out right.",
-        "Small matters deserve as much care as large ones.",
-        "Both must be done quickly before they spoil."
-      ],
-      "e": "Constant intervention ruins what it means to help.",
-      "target": "which falls apart if you keep stirring it"
-    },
-    {
-      "s": 3,
-      "q": "According to the Daodejing, when do benevolence and righteousness appear?",
-      "options": [
-        "When the great way is abandoned",
-        "When a sage becomes ruler",
-        "When the people learn to read the classics",
-        "When rituals are performed with care"
-      ],
-      "e": "Moral rules are a symptom of a world that has lost its way.",
-      "target": "When the great way is abandoned, one chapter says, then benevolence and righteousness appear."
-    },
-    {
-      "s": 4,
-      "q": "In Daodejing XVII, what is the best kind of ruler?",
-      "options": [
-        "One the people barely know exists",
-        "One the people love and praise",
-        "One the people fear",
-        "One who leads by a visible example"
-      ],
-      "e": "The ranking runs from the barely noticed, through loved, feared and despised.",
-      "target": "The best are those the people barely know exist."
-    },
-    {
-      "s": 4,
-      "q": "When the best ruler’s work is done, what do the people say?",
-      "options": [
-        "That it happened of itself, by their own doing",
-        "That the ruler saved them",
-        "That they had obeyed the laws well",
-        "That the ruler’s example showed them the way"
-      ],
-      "e": "The best ruler leaves the people feeling they did it themselves.",
-      "target": "the people all say that it happened of itself, by their own doing"
-    },
-    {
-      "s": 4,
-      "q": "How does the Confucian ruler differ from the Daoist ruler?",
-      "options": [
-        "The Confucian is a visible example; the Daoist withdraws.",
-        "The Confucian rules by force; the Daoist by ritual.",
-        "Both rule mainly through clear laws and punishments.",
-        "The Daoist is a visible example; the Confucian withdraws."
-      ],
-      "e": "Both reject force, but one leads by example and the other by not being noticed.",
-      "target": "The Confucian ruler is visible"
-    }
-  ],
-  "buddhism": [
-    {
-      "s": 0,
-      "q": "Why did Siddhattha Gotama abandon severe fasting?",
-      "options": [
-        "He chose a middle way between indulgence and self-torture.",
-        "He reached awakening by fasting.",
-        "He decided that pleasure was the true path after all.",
-        "He decided the body must be fed so that the soul could leave it."
-      ],
-      "e": "After nearly dying of fasting, he rejected both extremes.",
-      "target": "choosing a middle way between indulgence and self-torture"
-    },
-    {
-      "s": 0,
-      "q": "To whom was the discourse on not-self traditionally given?",
-      "options": [
-        "Five former companions from his years of fasting",
-        "A king of Varanasi",
-        "The monks of a monastery he had founded",
-        "The teachers he had studied meditation with"
-      ],
-      "e": "The Buddha’s first teachings at Isipatana were given to five companions.",
-      "target": "According to tradition, the discourse you will read was among the first, given to those same five."
-    },
-    {
-      "s": 0,
-      "q": "How were the Buddha’s teachings preserved before they were written down?",
-      "options": [
-        "They were memorized and recited orally.",
-        "The Buddha wrote them on palm leaves.",
-        "Students copied them into books as he spoke.",
-        "Each monastery kept its own written copy."
-      ],
-      "e": "The Pali discourses were written down in Sri Lanka around the first century BCE.",
-      "target": "His teachings were memorized, recited and passed down orally for centuries"
-    },
-    {
-      "s": 0,
-      "q": "What view of the self was the Buddha’s teaching aimed at?",
-      "options": [
-        "A permanent, unchanging true self, or atman",
-        "The view that the gods give each person a self at birth",
-        "The view that a person is a bundle of perceptions",
-        "The view that the self is made of atoms"
-      ],
-      "e": "Upanishadic thought held that each person has a permanent atman.",
-      "target": "each person has an atman, a true self: permanent, unchanging"
-    },
-    {
-      "s": 1,
-      "q": "What does dukkha cover?",
-      "options": [
-        "Every kind of unsatisfactoriness, from pain to the sense that nothing lasts",
-        "Only physical pain",
-        "Only the pain of illness and old age",
-        "The punishment that comes from wrongs done in earlier lives, and nothing else"
-      ],
-      "e": "Dukkha is broader than the English word suffering.",
-      "target": "covering every kind of unsatisfactoriness"
-    },
-    {
-      "s": 1,
-      "q": "According to the four noble truths, what is the origin of dukkha?",
-      "options": [
-        "Craving",
-        "The gods",
-        "Bad luck",
-        "Having a body"
-      ],
-      "e": "The second truth identifies craving, the thirst for pleasure and existence, as the cause.",
-      "target": "Dukkha has an origin: craving"
-    },
-    {
-      "s": 1,
-      "q": "Why do scholars compare the four noble truths to a doctor’s reasoning?",
-      "options": [
-        "They give the illness, its cause, its cure and the treatment.",
-        "The Buddha trained as a doctor.",
-        "They treat suffering as a disease of the body.",
-        "They promise to cure bodily illness as well as suffering."
-      ],
-      "e": "The structure mirrors diagnosis, cause, prognosis and treatment.",
-      "target": "here is the illness, here is its cause, it can be cured, and here is the treatment"
-    },
-    {
-      "s": 1,
-      "q": "What is the point of the parable of the poisoned arrow?",
-      "options": [
-        "Some questions do nothing to end suffering and can wait forever.",
-        "The Buddha did not know the answers, so he set the questions aside.",
-        "Before curing suffering you must learn exactly where it came from.",
-        "Every question has an answer if you look hard enough."
-      ],
-      "e": "The wounded man dies before his idle questions are answered.",
-      "target": "He will die before he finds out."
-    },
-    {
-      "s": 2,
-      "q": "What are the five khandhas?",
-      "options": [
-        "Form, feeling, perception, choices and consciousness",
-        "Earth, water, air, fire and the space in which they move",
-        "Five stages of meditation",
-        "Body, mind, soul, will and memory"
-      ],
-      "e": "These five heaps are everything a person is made of.",
-      "target": "The first is form: the physical body."
-    },
-    {
-      "s": 2,
-      "q": "Why go through the five heaps one by one?",
-      "options": [
-        "The list is meant to be complete, so a self should turn up in one of them.",
-        "To show that some heaps are holy",
-        "To find the heap a person should care for most",
-        "To show that each heap is permanent, so that one of them could serve as a lasting self"
-      ],
-      "e": "If the self is anywhere, it should be in one of the heaps.",
-      "target": "So if there is a self, it should turn up in one of them."
-    },
-    {
-      "s": 3,
-      "q": "What does the argument from control assume a self would be?",
-      "options": [
-        "Something under your control that never turns against you",
-        "Something permanent",
-        "Something that feels whatever happens to you",
-        "Something you can always find and observe whenever you look inward at your mind"
-      ],
-      "e": "A self would be in charge; each aggregate fails that test.",
-      "target": "something that is truly yours would be under your control and would never turn against you"
-    },
-    {
-      "s": 3,
-      "q": "Why is form not-self, according to the first argument?",
-      "options": [
-        "You cannot command your body to be as you wish.",
-        "The body is impermanent.",
-        "The body is the one thing outside the five heaps.",
-        "The body is made by your parents, so it belongs to them more than to you."
-      ],
-      "e": "The body sickens and ages whatever you want, so it is not under your control.",
-      "target": "If form were self, it would not lead to affliction, and you could command it"
-    },
-    {
-      "s": 3,
-      "q": "How does the Buddha’s line around control differ from Epictetus’?",
-      "options": [
-        "The Buddha places choices and consciousness outside it too.",
-        "The Buddha places the body inside it.",
-        "Both place everything outside it except the body.",
-        "Epictetus places judgments outside it; the Buddha keeps them inside."
-      ],
-      "e": "Epictetus kept judgment and choice as our own; the Buddha’s list leaves nothing inside to be the controller.",
-      "target": "The Buddha’s list puts choices and consciousness among the heaps that cannot be commanded."
-    },
-    {
-      "s": 4,
-      "q": "What assumption does the argument from impermanence rely on?",
-      "options": [
-        "A self would be permanent and a source of lasting satisfaction.",
-        "A self would be under our control.",
-        "A self would be what others see when they look at you.",
-        "A self would have to be all five heaps taken together, never any single one of them."
-      ],
-      "e": "The aggregates are impermanent and unsatisfactory, so none can be the self.",
-      "target": "a self, if there were one, would be permanent and a source of lasting satisfaction"
-    },
-    {
-      "s": 4,
-      "q": "What do the mendicants answer when asked whether form is permanent?",
-      "options": [
-        "Impermanent",
-        "Permanent",
-        "Neither",
-        "Both"
-      ],
-      "e": "The dialogue secures agreement step by step.",
-      "target": "Impermanent, the mendicants answer."
-    },
-    {
-      "s": 4,
-      "q": "What practice does the discourse recommend?",
-      "options": [
-        "Regarding every aggregate with the thought: this is not mine, I am not this, this is not my self",
-        "Training each heap until it is under your control",
-        "Praying to the atman",
-        "Regarding one aggregate, consciousness, as the true self that the others belong to, and the rest as not-self"
-      ],
-      "e": "The conclusion is a way of seeing applied to all five heaps.",
-      "target": "this is not mine, I am not this, this is not my self"
-    },
-    {
-      "s": 4,
-      "q": "What does the discourse itself claim about the self?",
-      "options": [
-        "That none of the five heaps is the self",
-        "That no self exists anywhere",
-        "That the self is the body",
-        "That the self is all five heaps together"
-      ],
-      "e": "The discourse makes the narrower claim; later thinkers drew the stronger conclusion.",
-      "target": "The discourse itself makes the narrower claim about each heap."
-    },
-    {
-      "s": 4,
-      "q": "What does Nagasena’s chariot comparison argue?",
-      "options": [
-        "A name refers to an arrangement of parts, with no extra thing beyond them.",
-        "A person is the driver who controls the chariot of the body.",
-        "Since the word chariot names nothing extra, the parts do not exist either.",
-        "A chariot is something over and above its wheels, axle and frame."
-      ],
-      "e": "As “chariot” names wheels, axle and frame, a person’s name refers to the aggregates.",
-      "target": "there is no extra thing, the chariot itself, beyond the parts"
-    },
-    {
-      "s": 5,
-      "q": "How does the Buddha’s question connect to Heraclitus and Parmenides?",
-      "options": [
-        "He turns their question about change and permanence inward, to the self.",
-        "He agrees with Parmenides that nothing changes.",
-        "He borrows their arguments from Greek travellers in India.",
-        "He agrees with Heraclitus that a single logos orders everything that changes in the world."
-      ],
-      "e": "If every part of you changes, what is the you that persists?",
-      "target": "The Buddha turns the same question inward"
-    },
-    {
-      "s": 5,
-      "q": "What did David Hume report finding when he looked inward?",
-      "options": [
-        "Only a bundle of perceptions, with no self beneath them",
-        "A permanent soul",
-        "A self that stays the same beneath every perception",
-        "A self that thinks, and so certainly exists"
-      ],
-      "e": "Hume’s report invites comparison with the Buddha’s argument.",
-      "target": "he found only a bundle of perceptions, with no self beneath them"
-    }
   ]
 };
 
@@ -4672,6 +6627,26 @@ const COURSE_CLOZE = {
    ]
   }
  ],
+ "upanishads": [
+  {
+   "s": 1,
+   "p": 3,
+   "blanks": [
+    "nyagrodha",
+    "subtile essence",
+    "the True"
+   ]
+  },
+  {
+   "s": 4,
+   "p": 2,
+   "blanks": [
+    "self-knowledge",
+    "the knower’s side",
+    "a second knower"
+   ]
+  }
+ ],
  "milesians": [
   {
    "s": 1,
@@ -4685,7 +6660,7 @@ const COURSE_CLOZE = {
   },
   {
    "s": 3,
-   "p": 1,
+   "p": 3,
    "blanks": [
     "Thales’ water",
     "apeiron",
@@ -4694,25 +6669,87 @@ const COURSE_CLOZE = {
    ]
   }
  ],
- "change": [
+ "confucius": [
   {
-   "s": 0,
-   "p": 1,
+   "s": 2,
+   "p": 4,
    "blanks": [
-    "logos",
-    "opposites",
-    "in tension",
-    "strife"
+    "golden rule",
+    "a restriction",
+    "imagination"
+   ]
+  },
+  {
+   "s": 5,
+   "p": 3,
+   "blanks": [
+    "avoid being caught",
+    "Example and custom",
+    "wind moves through grass"
+   ]
+  }
+ ],
+ "heraclitus": [
+  {
+   "s": 3,
+   "p": 2,
+   "blanks": [
+    "never the same",
+    "the waters keep changing",
+    "a pond"
+   ]
+  },
+  {
+   "s": 1,
+   "p": 4,
+   "blanks": [
+    "different creatures",
+    "points of view",
+    "pull against one another"
+   ]
+  }
+ ],
+ "parmenides": [
+  {
+   "s": 2,
+   "p": 2,
+   "blanks": [
+    "change, motion and division",
+    "where it is not",
+    "gaps of nothing",
+    "unmoving"
+   ]
+  },
+  {
+   "s": 1,
+   "p": 0,
+   "blanks": [
+    "two roads",
+    "what is not",
+    "point it out"
+   ]
+  }
+ ],
+ "buddhism": [
+  {
+   "s": 1,
+   "p": 0,
+   "blanks": [
+    "four noble truths",
+    "dukkha",
+    "craving",
+    "nirvana",
+    "eightfold path"
    ]
   },
   {
    "s": 3,
    "p": 1,
    "blanks": [
-    "change, motion and division",
-    "where it is not",
-    "gaps of nothing",
-    "unmoving"
+    "in charge",
+    "under your control",
+    "turn against you",
+    "consciousness"
    ]
   }
  ],
@@ -4828,6 +6865,28 @@ const COURSE_CLOZE = {
    ]
   }
  ],
+ "way": [
+  {
+   "s": 1,
+   "p": 0,
+   "blanks": [
+    "humaneness or benevolence",
+    "care for others",
+    "love people",
+    "golden rule"
+   ]
+  },
+  {
+   "s": 3,
+   "p": 1,
+   "blanks": [
+    "dao",
+    "wuwei",
+    "non-action",
+    "without forcing"
+   ]
+  }
+ ],
  "garden": [
   {
    "s": 2,
@@ -4869,51 +6928,6 @@ const COURSE_CLOZE = {
     "the only evil",
     "indifferents",
     "naturally preferred"
-   ]
-  }
- ],
- "way": [
-  {
-   "s": 1,
-   "p": 0,
-   "blanks": [
-    "humaneness or benevolence",
-    "care for others",
-    "love people",
-    "golden rule"
-   ]
-  },
-  {
-   "s": 3,
-   "p": 1,
-   "blanks": [
-    "dao",
-    "wuwei",
-    "non-action",
-    "without forcing"
-   ]
-  }
- ],
- "buddhism": [
-  {
-   "s": 1,
-   "p": 0,
-   "blanks": [
-    "four noble truths",
-    "dukkha",
-    "craving",
-    "nirvana",
-    "eightfold path"
-   ]
-  },
-  {
-   "s": 3,
-   "p": 1,
-   "blanks": [
-    "in charge",
-    "under your control",
-    "turn against you",
-    "consciousness"
    ]
   }
  ]

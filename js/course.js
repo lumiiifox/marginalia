@@ -70,21 +70,34 @@ const COURSE_ICONS = {
   passed: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5" stroke-width="1.6"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>',
   open: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/></svg>'
 };
-const courseRow = (state, attr, title, status, tags = "") => `<button class="course-row mod is-${state}" ${attr} ${state === "locked" ? "disabled" : ""}><span class="cr-ic" aria-hidden="true">${COURSE_ICONS[state]}</span><strong>${esc(title)}</strong><span class="cr-st">${esc(status)}</span>${tags ? `<small>${esc(tags)}</small>` : ""}</button>`;
+const courseRow = (state, attr, title, status, meta = "") => `<button class="course-row mod is-${state}" ${attr} ${state === "locked" ? "disabled" : ""}><span class="cr-ic" aria-hidden="true">${COURSE_ICONS[state]}</span>${meta ? `<span class="cr-when">${meta}</span>` : ""}<strong>${esc(title)}</strong><span class="cr-st">${esc(status)}</span></button>`;
+/* Where and when a module sits: its tradition as a labelled chip (each its own colour, the name always written out), its dates
+   and its place. COURSE_UNITS (data/course.js) groups a period's modules into stretches of time, each with its dates. */
+const REGION_KEY = { India: "in", Greece: "gr", China: "cn", Rome: "ro" };
+const regionChip = r => r ? `<span class="rg rg-${REGION_KEY[r] || "x"}">${esc(r)}</span>` : "";
+const courseMeta = m => [regionChip(m.region), m.era ? esc(m.era) : ""].filter(Boolean).join(" ");
+const courseState = m => coursePassed(m) ? "passed" : courseAvailable(m) ? "open" : "locked";
+const courseStatus = m => coursePassed(m) ? "Test passed" : courseAvailable(m) ? (courseHas(m,"learn") ? "Continue to the test" : "Begin the lesson") : "Locked";
+const courseModRow = m => courseRow(courseState(m), `data-course-module="${m.id}"`, m.title, courseStatus(m), courseMeta(m));
 function courseOverview() {
   const filterOptions = [...new Set(COURSE.flatMap(m => m.tags))].sort();
-  return `<h1>Learning</h1><p>Begin with the branches of philosophy. Follow the questions through history, one argument at a time.</p>
+  const match = m => !courseFilter || m.tags.includes(courseFilter);
+  const units = typeof COURSE_UNITS === "undefined" ? [] : COURSE_UNITS;
+  const later = COURSE_PERIODS.filter(p => !COURSE.some(m => m.period === p));
+  return `<h1>Learning</h1><p>Philosophy from its beginnings, in the order it happened. India, Greece and China appear side by side, so you meet thinkers who lived at the same time together.</p>
     <label>Follow a branch or tradition <select id="course-filter"><option value="">All modules</option>${filterOptions.map(t => `<option ${t === courseFilter ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></label>
-    ${COURSE_PERIODS.map(period => {
-      const all = COURSE.filter(m => m.period === period);
-      const rows = all.filter(m => !courseFilter || m.tags.includes(courseFilter)).map(m => {
-        const open = courseAvailable(m), previous = COURSE[COURSE.indexOf(m)-1];
-        const passed = coursePassed(m), state = passed ? "passed" : open ? "open" : "locked";
-        const status = passed ? "Test passed" : open ? (courseHas(m,"learn") ? "Continue to the test" : "Begin the lesson") : "Opens after " + previous.title;
-        return courseRow(state, `data-course-module="${m.id}"`, m.title, status, m.tags.join(" · "));
+    ${COURSE_PERIODS.filter(p => !later.includes(p)).map(period => {
+      const all = COURSE.filter(m => m.period === period), groups = [];
+      for (const u of units.filter(u => u.period === period)) groups.push([u, all.filter(m => m.unit === u.id)]);
+      const loose = all.filter(m => !units.some(u => u.id === m.unit)); if (loose.length) groups.unshift([null, loose]);
+      const body = groups.map(([u, ms]) => {
+        const rows = ms.filter(match).map(courseModRow).join("");
+        if (!u) return rows;
+        return `<div class="cunit"><h3>${esc(u.title)}</h3><p class="cu-when">${esc(u.when)} · ${ms.filter(coursePassed).length} of ${ms.length} passed</p><p class="cu-intro">${esc(u.intro)}</p>${rows || "<p>No modules here match this filter.</p>"}</div>`;
       }).join("");
-      return `<section><h2>${period}</h2><p>${all.length ? all.filter(coursePassed).length + " of " + all.length + " passed" : "Planned after the Ancient pilot review"}</p>${rows || (all.length ? "<p>No modules match this filter.</p>" : "")}${period === "Ancient" ? courseRow(courseNext() ? "locked" : "open", 'data-course-act="assignment"', "Ancient period assignment", courseNext() ? "Opens after every Ancient test is passed" : "Write the assignment") : ""}</section>`;
+      return `<section><h2>${period}</h2><p>${all.filter(coursePassed).length} of ${all.length} passed</p>${body}${period === "Ancient" ? courseRow(courseNext() && ancientModules().some(m => !coursePassed(m)) ? "locked" : "open", 'data-course-act="assignment"', "Ancient period assignment", courseNext() ? "Opens after every Ancient test is passed" : "Write the assignment") : ""}</section>`;
     }).join("")}
+    ${later.length ? `<section><h2>Still to come</h2><p>${esc(later.join(" · "))}. These periods are planned once the Ancient period is finished.</p></section>` : ""}
     <section><h2>Optional research track</h2><p>After the course, develop an annotated bibliography, referee report and research paper.</p>${researchLessons.map(l => `<button class="course-row" data-lesson="${l.id}">${esc(l.title)}</button>`).join("")}</section>
     <details><summary>Previous learning portfolio</summary><p>Revisit the earlier exercises and your saved responses.</p><button class="btn" id="openlearning">Open portfolio</button></details>`;
 }
@@ -94,12 +107,43 @@ function courseTools(m) {
   if (!terms.length && !logic) return "";
   return `<details><summary>Glossary and practice</summary>${terms.map(t => `<button class="btn" data-term="${esc(t.id)}">${esc(t.t)}</button>`).join(" ")} ${logic}</details>`;
 }
-function courseLesson(m, evidence) {
-  const target = COURSE_BANK[m.id][evidence]?.target;
-  return m.sections.map(([title,...ps],i) => `<section><h2>${esc(title)}</h2>${ps.map(p => {
+/* A lesson section is [title, ...items]. An item is a paragraph (a string) or a block: { k: "passage", x, cite, book?, sec?,
+   anchor? } a primary text quoted at length (paragraphs split on blank lines), with a link to it in your books; { k: "think", q, a }
+   a question to answer before reading on, with an answer to compare against; { k: "steps", t?, x: [premises], c } an argument laid
+   out step by step; { k: "aside", t, x } a box of context. Targets, blanks and notes use paragraphs only (secText). */
+const secText = sec => sec.slice(1).filter(x => typeof x === "string").join(" ");
+const paras = x => String(x).split(/\n\s*\n/).map(p => `<p>${esc(p.trim())}</p>`).join("");
+function lessonItem(p, target) {
+  if (typeof p === "string") {
     const at = target ? p.indexOf(target) : -1;
     return "<p>" + (at < 0 ? esc(p) : esc(p.slice(0,at)) + '<mark id="course-evidence" tabindex="-1">' + esc(target) + "</mark>" + esc(p.slice(at+target.length))) + "</p>";
-  }).join("")}<footer>Sources · ${m.refs[i].map(([name,url]) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(name)}</a>`).join(" · ")}</footer></section>`).join("") + courseTools(m) + courseButton("notes", notesDraft(m) ? "Continue your lesson notes" : "Write lesson notes");
+  }
+  if (p.k === "passage") return `<figure class="lp lp-passage"><blockquote>${paras(p.x)}</blockquote><figcaption>${esc(p.cite)}${p.book ? ` <button class="linkish" data-course-act="passage" data-book="${esc(p.book)}" data-sec="${esc(p.sec)}" data-anchor="${esc(p.anchor)}">Read it in your books</button>` : ""}</figcaption></figure>`;
+  if (p.k === "think") return `<div class="lp lp-think"><p class="lp-label">Stop and think</p><p class="lp-q">${esc(p.q)}</p><details><summary>Then compare your answer</summary>${paras(p.a)}</details></div>`;
+  if (p.k === "steps") return `<div class="lp lp-steps"><p class="lp-label">${esc(p.t || "The argument, step by step")}</p><ol>${p.x.map(x => `<li>${esc(x)}</li>`).join("")}</ol><p class="lp-c"><span>So</span> ${esc(p.c)}</p></div>`;
+  if (p.k === "aside") return `<aside class="lp lp-aside"><p class="lp-label">${esc(p.t)}</p>${paras(p.x)}</aside>`;
+  return "";
+}
+// the module's place: tradition, dates and place, the people it is about, and the rest of its stretch of time with this module marked
+function courseWhere(m) {
+  const u = typeof COURSE_UNITS === "undefined" ? null : COURSE_UNITS.find(x => x.id === m.unit), mates = u ? COURSE.filter(x => x.unit === u.id) : [];
+  const line = [m.period, u && u.title].filter(Boolean).map(esc).join(" · ");
+  return `<p class="course-kicker">${line}</p>${m.era || m.region ? `<p class="cw-meta">${courseMeta(m)}${m.place ? ` <span class="cw-place">${esc(m.place)}</span>` : ""}</p>` : ""}
+    ${m.people ? `<p class="cw-people">${m.people.map(([n, d]) => `<span><b>${esc(n)}</b> ${esc(d)}</span>`).join("")}</p>` : ""}
+    ${mates.length > 1 ? `<ol class="cu-line" aria-label="${esc(u.title)}, in order of time">${mates.map(x => `<li class="${x === m ? "here" : ""}"${x === m ? ' aria-current="true"' : ""}><span class="cl-era">${esc(x.era || "")}</span> ${esc(x.short || x.title)}</li>`).join("")}</ol>` : ""}`;
+}
+function courseLesson(m, evidence) {
+  const target = COURSE_BANK[m.id][evidence]?.target;
+  const toc = m.sections.length > 2 ? `<nav class="lesson-toc" aria-label="In this lesson"><p class="lp-label">In this lesson</p><ol>${m.sections.map(([title], i) => `<li><button class="linkish" data-course-act="jump" data-sec="${i}">${esc(title)}</button></li>`).join("")}</ol></nav>` : "";
+  return toc + m.sections.map(([title,...ps],i) => `<section id="ls-${i}"><p class="ls-n">${i + 1} of ${m.sections.length}</p><h2>${esc(title)}</h2>${ps.map(p => lessonItem(p, target)).join("")}<footer>Sources · ${m.refs[i].map(([name,url]) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(name)}</a>`).join(" · ")}</footer></section>`).join("") + courseTools(m) + courseButton("notes", notesDraft(m) ? "Continue your lesson notes" : "Write lesson notes");
+}
+// a passage of a primary text, opened in the reader: the book (bundled), its section and the paragraph holding anchor
+async function openCoursePassage(book, sec, anchor) {
+  if (!S.texts.has(book) && !await putClassic(book,Date.now(),!book.startsWith("course-"))) return toast("The passage could not be downloaded. Try again when connected.");
+  const blocks = await loadContent(book), range = blocks && stepRange(blocks,[book+"-s"+sec]);
+  const at = range && blocks.findIndex((b,i) => i>=range[0] && i<range[1] && plain(b.x).includes(anchor));
+  if (at == null || at < 0) return toast("This edition does not contain the marked paragraph.");
+  return go({screen:"reader",textId:book,at,flash:true});
 }
 /* Lesson notes: an outline of the lesson, one section a heading, each with a prompt for your own words and the multiple-choice
    questions on that section (the second of each pair in COURSE_BANK). A right answer goes into the notes under its heading; a
@@ -108,7 +152,7 @@ function courseLesson(m, evidence) {
 const notesID = m => "course-notes-" + m.id;
 const notesDraft = m => S.drafts.get(notesID(m));
 const notesQs = m => COURSE_BANK[m.id].map((q, i) => [q, i]).filter(([, i]) => i % 2 === 1);
-const notesSec = (m, q) => Number.isInteger(q.s) ? q.s : Math.max(0, m.sections.findIndex(s => q.target && s.slice(1).join(" ").includes(q.target)));
+const notesSec = (m, q) => Number.isInteger(q.s) ? q.s : Math.max(0, m.sections.findIndex(s => q.target && secText(s).includes(q.target)));
 const NOTE_MARK = "✓ ", NOTES_WRONG = new Map(), NOTES_ORDER = new Map();
 // Study → Lesson notes: each module's notes in course order, marked Finished once the lesson is done; each row opens its draft.
 function lessonNotesView() {
@@ -233,7 +277,7 @@ function courseView() {
     const step = courseHas(m,"learn") ? (v.step || "learn") : v.step === "notes" ? "notes" : "learn";
     const next = COURSE[COURSE.indexOf(m)+1];
     const read = `<h2>Optional primary passage</h2><p>${esc(m.read)}</p>${courseButton("read",m.citation)} ${courseButton("test","Continue to test")}`;
-    body = `<p class="course-kicker">${esc(m.period)} · ${esc(m.tags.join(" · "))}</p><h1>${esc(m.title)}</h1><nav aria-label="Module steps">${[["learn","1 Learn"],["notes","2 Notes"],["passage","3 Read","optional"],["test","4 Test"]].map(([s,label,sub],i) => `<button class="btn" data-course-step="${s}" ${s===step ? 'aria-current="step"' : ""} ${i > 1 && !courseHas(m,"learn") ? "disabled" : ""}>${label}${sub ? `<span class="step-sub">${sub}</span>` : ""}</button>`).join("")}</nav>
+    body = `${courseWhere(m)}<h1>${esc(m.title)}</h1><nav aria-label="Module steps">${[["learn","1 Learn"],["notes","2 Notes"],["passage","3 Read","optional"],["test","4 Test"]].map(([s,label,sub],i) => `<button class="btn" data-course-step="${s}" ${s===step ? 'aria-current="step"' : ""} ${i > 1 && !courseHas(m,"learn") ? "disabled" : ""}>${label}${sub ? `<span class="step-sub">${sub}</span>` : ""}</button>`).join("")}</nav>
       ${step === "test" ? courseTest(m) : step === "passage" ? read : step === "notes" ? courseNotes(m) : courseLesson(m,v.evidence)}
       ${coursePassed(m) ? `<div class="course-next">${courseButton("next",next ? "Next · "+next.title : "Ancient period assignment")}</div>` : ""}`;
   }
@@ -265,6 +309,8 @@ async function courseAction(b) {
   }
   if (!m || !courseAvailable(m)) return;
   if (act === "notes") return route(m,"notes");
+  if (act === "jump") { const el = document.getElementById("ls-" + b.dataset.sec); el?.scrollIntoView({block:"start"}); el?.querySelector("h2")?.setAttribute("tabindex","-1"); el?.querySelector("h2")?.focus({preventScroll:true}); return; }
+  if (act === "passage") return openCoursePassage(b.dataset.book, b.dataset.sec, b.dataset.anchor);
   if (act === "lesson") { await saveNotes(m, notesTyped(m)); return route(m,"learn"); }
   if (act === "noteq") {
     const i = +b.dataset.notesQ, n = +b.dataset.notesOpt, q = COURSE_BANK[m.id][i], mine = notesTyped(m);
@@ -282,13 +328,7 @@ async function courseAction(b) {
   if (!courseHas(m,"learn")) return;
   if (b.dataset.courseStep) return route(m,b.dataset.courseStep);
   if (act === "test") return route(m,"test");
-  if (act === "read") {
-    if (!S.texts.has(m.book) && !await putClassic(m.book,Date.now(),!m.book.startsWith("course-"))) return toast("The passage could not be downloaded. Try again when connected.");
-    const blocks = await loadContent(m.book), range = blocks && stepRange(blocks,[m.book+"-s"+m.sec]);
-    const at = range && blocks.findIndex((b,i) => i>=range[0] && i<range[1] && plain(b.x).includes(m.anchor));
-    if (at == null || at < 0) return toast("This edition does not contain the marked paragraph.");
-    return go({screen:"reader",textId:m.book,at,flash:true});
-  }
+  if (act === "read") return openCoursePassage(m.book, m.sec, m.anchor);
   if (act === "next" && coursePassed(m)) {
     const next = COURSE[COURSE.indexOf(m)+1];
     return next ? route(next,"learn") : go({screen:"course",assignment:true});

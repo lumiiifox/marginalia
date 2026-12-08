@@ -1552,3 +1552,49 @@ button.src::after { content: ""; position: absolute; inset: -8px -2px; }
 .checkline:empty { display: none; }
 /* A composed opening precedes the source blocks without taking a passage index. */
 #reader.paged-reader :is(#book,#flipbook) .opening:not([data-i]) + [data-i] { break-before: column; }
+
+/* Learning as a timeline: each tradition a labelled chip in its own colour (the name always written out, bright in the dark
+   theme), units with their dates, and lesson blocks that vary the page: a primary text at length, a question to answer before
+   reading on, an argument step by step, a box of context. */
+.course-page .rg { display: inline-block; font: 700 0.92rem/1.2 var(--f-ui); letter-spacing: 0.02em; padding: 2px 8px; border-radius: 999px; border: 2px solid currentColor; margin-right: 4px; }
+.course-page .rg-in { color: var(--s2); } .course-page .rg-gr { color: var(--s3); } .course-page .rg-cn { color: var(--s1); } .course-page .rg-ro { color: var(--s4); } .course-page .rg-x { color: var(--s-own); }
+.course-row .cr-when { font: 500 0.98rem/1.35 var(--f-ui); color: var(--ink); }
+.course-page .cunit { margin: 18px 0 8px; padding: 2px 0 2px 14px; border-left: 3px solid var(--brass); }
+.course-page .cunit h3 { font-size: 1.3rem; margin: 4px 0 2px; }
+.course-page .cu-when { margin: 0; font: 600 1rem/1.35 var(--f-ui); color: var(--ink); }
+.course-page .cu-intro { margin: 6px 0 4px; }
+.course-page .cw-meta { margin: 8px 0 0; font: 500 1.02rem/1.6 var(--f-ui); }
+.course-page .cw-place { color: var(--ink); }
+.course-page .cw-people { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 6px 0 0; font: 400 1rem/1.4 var(--f-ui); }
+.course-page { min-width: 0; width: 100%; }
+.course-page .cw-place { display: inline-block; }
+.course-page .cu-line { list-style: none; display: flex; gap: 6px; overflow-x: auto; max-width: 100%; min-width: 0; contain: inline-size; padding: 6px 0 10px; margin: 12px 0 0; scrollbar-width: thin; }
+.course-page .cu-line li { flex: 0 0 auto; display: grid; gap: 1px; padding: 6px 10px; border: 1px solid var(--rule); border-radius: 10px; background: var(--field); font: 500 0.98rem/1.25 var(--f-ui); max-width: 13rem; }
+.course-page .cu-line .cl-era { font-size: 0.88rem; color: var(--muted); }
+.course-page .cu-line li.here { border: 2px solid var(--brass); background: color-mix(in srgb, var(--brass) 18%, var(--field)); font-weight: 700; }
+.course-page .cu-line li.here .cl-era { color: var(--ink); }
+.course-page .linkish { background: none; border: 0; padding: 4px 0; min-height: 44px; color: var(--link); text-decoration: underline; text-underline-offset: 2px; font: 600 1.02rem/1.3 var(--f-ui); text-align: left; }
+.course-page .lesson-toc { display: block; margin: 8px 0 0; padding: 10px 14px; border: 1px solid var(--rule); border-radius: 10px; background: var(--field); }
+.course-page .lesson-toc ol { margin: 4px 0 0; padding-left: 1.4em; }
+.course-page .lesson-toc li { margin: 0; }
+.course-page .lesson-toc li .linkish { vertical-align: top; text-align: left; }
+.course-page .ls-n { margin: 0; font: 600 0.95rem/1.3 var(--f-ui); color: var(--muted); }
+.course-page .lp { margin: 18px 0; border-radius: 10px; }
+.course-page .lp-label { margin: 0 0 6px; font: 700 0.98rem/1.3 var(--f-ui); letter-spacing: 0.03em; color: color-mix(in srgb, var(--brass) 70%, var(--ink)); }
+.course-page .lp-passage { padding: 14px 16px 10px; background: var(--field); border-left: 5px solid var(--brass); }
+.course-page .lp-passage blockquote { margin: 0; font: 400 1.12rem/1.6 var(--f-text); }
+.course-page .lp-passage blockquote p { margin: 0 0 10px; }
+.course-page .lp-passage figcaption { font: 500 0.98rem/1.4 var(--f-ui); color: var(--ink); }
+.course-page .lp-think { padding: 12px 16px; border: 2px dashed var(--link); }
+.course-page .lp-think .lp-label { color: var(--link); }
+.course-page .lp-think .lp-q { font-weight: 600; }
+.course-page .lp-think details { margin-top: 8px; }
+.course-page .lp-think summary { color: var(--link); font-weight: 600; cursor: pointer; min-height: 44px; display: flex; align-items: center; }
+.course-page .lp-steps { padding: 12px 16px; border: 1px solid var(--rule); background: var(--field); }
+.course-page .lp-steps ol { margin: 0; padding-left: 1.5em; }
+.course-page .lp-steps li { margin: 4px 0; }
+.course-page .lp-c { margin: 8px 0 0; padding-top: 8px; border-top: 1px solid var(--rule); font-weight: 600; }
+.course-page .lp-c span { font: 700 0.98rem/1 var(--f-ui); letter-spacing: 0.04em; text-transform: uppercase; color: color-mix(in srgb, var(--brass) 70%, var(--ink)); margin-right: 4px; }
+.course-page .lp-aside { padding: 12px 16px; background: color-mix(in srgb, var(--s3) 10%, var(--field)); border: 1px solid color-mix(in srgb, var(--s3) 45%, var(--rule)); }
+.course-page .lp-aside .lp-label { color: var(--s3); }
+.course-page .lp-aside p:last-child { margin-bottom: 0; }

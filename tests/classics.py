@@ -144,7 +144,20 @@ async def main():
         await page.evaluate("go({screen:'study'})")
         check(await page.locator('.studycards button').first.get_attribute('id') == 'opencourse', "Learning leads the Study screen")
         await page.click('#opencourse')
-        check(await page.locator('[data-course-module="milesians"]').is_disabled(), "Ancient begins locked")
+        check(await page.locator('[data-course-module="upanishads"]').is_disabled(), "Ancient begins locked")
+        # the course map: Ancient in the order it happened, grouped into stretches of time, each module with its place and date
+        tl = await page.evaluate("""[[...document.querySelectorAll('.cunit h3')].map((h) => h.textContent), COURSE.filter((m) => m.unit).every((m) => COURSE_UNITS.some((u) => u.id === m.unit) && m.era && m.region),
+          COURSE.filter((m) => m.unit).every((m, i, a) => !i || COURSE_UNITS.findIndex((u) => u.id === a[i - 1].unit) <= COURSE_UNITS.findIndex((u) => u.id === m.unit)),
+          [...document.querySelectorAll('[data-course-module="confucius"] .cr-when')].map((e) => e.textContent.includes('China')), !!document.querySelector('.course-page')?.textContent.includes('Still to come')]""")
+        check(tl[0] == [u for u in await page.evaluate("COURSE_UNITS.map((u) => u.title)")] and tl[1] and tl[2] and tl[3] == [True] and tl[4],
+              f"the course map groups the Ancient modules by stretch of time, in order, each with its place and date; later periods wait below ({tl})")
+        # every passage quoted in a lesson is found in its book, in the section named, once
+        pm = await page.evaluate("""(async () => { const bad = [];
+          for (const m of COURSE) for (const sec of m.sections) for (const x of sec.slice(1)) if (x && x.k === 'passage' && x.book) {
+            const r0 = await fetch('data/books/' + x.book + '.json'), B = (await r0.json()).content, r = stepRange(B, [x.book + '-s' + x.sec]);
+            if (!r || B.slice(...r).filter((b) => plain(b.x).includes(x.anchor)).length !== 1) bad.push(m.id + ': ' + x.anchor); }
+          return bad; })()""")
+        check(pm == [], f"every passage in a lesson points at one paragraph of its book ({pm})")
         await page.click('[data-course-module="foundations"]')
         # the lesson ends in lesson notes: an outline with a prompt per section and questions whose right answers join the notes
         await page.click('[data-course-act="notes"]')
@@ -215,19 +228,30 @@ async def main():
         steps = await page.evaluate("[[...document.querySelectorAll('nav[aria-label=\"Module steps\"] .btn')].map((b) => [b.textContent, b.disabled]), !!document.querySelector('.course-next'), courseAvailable(COURSE_BY('milesians'))]".replace("COURSE_BY('milesians')", "COURSE.find((m) => m.id === 'milesians')"))
         check(steps == [[["1 Learn", False], ["2 Notes", False], ["3 Readoptional", True], ["4 Test", True]], False, False],
               f"the step bar shows Learn, Notes, Read (optional) and Test, the later two closed until the notes are done; no Next before passing; the Milesians still locked ({steps})")
-        kept = await page.evaluate("""(async () => { const ml = COURSE.find((m) => m.id === 'milesians'), ch = COURSE.find((m) => m.id === 'change');
+        kept = await page.evaluate("""(async () => { const ml = COURSE.find((m) => m.id === 'milesians'), ch = COURSE.find((m) => m.id === 'confucius');
           await put('mastery', 'course:milesians:pass', { met: Date.now() }); const r = [courseAvailable(ml), courseAvailable(ch), courseNext().id];
           await del('mastery', 'course:milesians:pass'); return r; })()""")
         check(kept == [True, False, "arguments"], f"a module already passed stays open when a module before it is added and not yet passed ({kept})")
         check(set(await page.evaluate("COURSE_BANK.foundations.map((_, i) => i).filter((i) => courseHas(COURSE[0], 'q' + i))")) == got, f"Mastery records each question answered right once ({sorted(got)})")
         # a later module's test: eight of its own questions, one per concept, and two review questions from passed modules
-        rv = await page.evaluate("""(async () => { await put('mastery', 'course:arguments:pass', { met: Date.now() }); await put('mastery', 'course:milesians:learn', { met: Date.now() });
-          const ml = COURSE.find((m) => m.id === 'milesians'); startCourseTest(ml);
-          const o = courseAttempt(ml).order; go({ screen: 'course', module: 'milesians', step: 'test' });
-          const k = o.findIndex((x) => x[0] !== 'milesians'), a = courseAttempt(ml); a.cursor = k; render();
+        rv = await page.evaluate("""(async () => { await put('mastery', 'course:arguments:pass', { met: Date.now() }); await put('mastery', 'course:upanishads:learn', { met: Date.now() });
+          const ml = COURSE.find((m) => m.id === 'upanishads'); startCourseTest(ml);
+          const o = courseAttempt(ml).order; go({ screen: 'course', module: 'upanishads', step: 'test' });
+          const k = o.findIndex((x) => x[0] !== 'upanishads'), a = courseAttempt(ml); a.cursor = k; render();
           const title = COURSE.find((m) => m.id === o[k][0]).title;
-          return [o.filter((x) => x[0] === 'milesians').length, new Set(o.filter((x) => x[0] === 'milesians').map((x) => x[1] >> 1)).size, o.filter((x) => ['foundations', 'arguments'].includes(x[0])).length, document.querySelector('.course-review')?.textContent === 'Review · ' + title]; })()""")
+          return [o.filter((x) => x[0] === 'upanishads').length, new Set(o.filter((x) => x[0] === 'upanishads').map((x) => x[1] >> 1)).size, o.filter((x) => ['foundations', 'arguments'].includes(x[0])).length, document.querySelector('.course-review')?.textContent === 'Review · ' + title]; })()""")
         check(rv == [8, 8, 2, True], f"a later test asks eight of its own questions and two from passed modules, labelled ({rv})")
+        # a lesson page: where and when, a table of contents, primary passages that open in the reader
+        await page.evaluate("""(async () => { for (const id of ['foundations', 'arguments']) await put('mastery', 'course:' + id + ':pass', { met: Date.now() }); })()""")
+        await page.evaluate("go({ screen: 'course', module: 'upanishads', step: 'learn' })"); await page.wait_for_selector('.lesson-toc')
+        lp = await page.evaluate("""[document.querySelectorAll('.lesson-toc button').length === COURSE_BY_ID('upanishads').sections.length, document.querySelectorAll('.lp-passage').length > 3,
+          document.querySelectorAll('.lp-think').length > 0, !!document.querySelector('.cu-line [aria-current]'), document.querySelector('.cw-meta')?.textContent.includes('India')]""".replace("COURSE_BY_ID('upanishads')", "COURSE.find((m) => m.id === 'upanishads')"))
+        check(lp == [True] * 5, f"a lesson shows where and when, its contents, passages, questions to think about and its place in the unit ({lp})")
+        await page.click('.lesson-toc button >> nth=2'); await page.wait_for_timeout(300)
+        check(await page.evaluate("document.activeElement?.closest('section')?.id") == "ls-2", "the contents jump to a section")
+        await page.click('[data-course-act="passage"] >> nth=0'); await page.wait_for_selector('#book .bp')
+        check(await page.evaluate("R.tid") == "course-upanishads", "a lesson's passage opens its text in the reader")
+        await page.evaluate("back()")
         await page.evaluate("go({screen:'course'})")
         await page.click('summary:has-text("Previous learning portfolio")')
         await page.click('#openlearning')

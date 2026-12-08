@@ -1,0 +1,215 @@
+{
+ "audit": "Learning: the first Ancient unit rebuilt in time order (The first philosophers)",
+ "audited": "2026-12-08",
+ "scope": "Modules upanishads (new), milesians (enriched with primary passages), confucius (new), heraclitus and parmenides (new, replacing the module change, whose audited questions they reuse), the COURSE_UNITS constant, and the bridge paragraphs of foundations, arguments, buddhism, character, way and stoics changed for the new order (data/course.js). Also the opening sections of way, rewritten to refer back to the new Confucius module. Asked for by the owner (2026-12-08: the Learning section feels stiff, the progression doesn't make sense, and it lacks detail; answers: timeline with all traditions, depth per thinker, more primary text, more thinkers).",
+ "by": {
+  "draft": "Claude (thread session, 2026-12-08)",
+  "review": "Independent reviewer (a separate Claude agent with no part in the drafting), 2026-12-08, then a second look at the fixes"
+ },
+ "checked_against": [
+  "bundled texts, word for word, for every quoted passage: Müller, The Upanishads I and II (SBE 1, 1879; SBE 15, 1884) in data/books/course-upanishads.json; Legge, The Analects in data/books/course-analects.json; Burnet, Early Greek Philosophy (Milesians, Heraclitus, Parmenides); Aristotle, Physics VI.9 (Hardie and Gaye) and Metaphysics I.3 (Ross)",
+  "IEP: Brian Black, The Upaniṣads; Rāmānuja",
+  "SEP: Graham, Heraclitus; Palmer, Parmenides (rev. 4 Mar 2025); Huggett, Zeno’s Paradoxes; Confucius (archived Fall 2026 copy); Chinese Ethics",
+  "Plato, Parmenides 128c–d, for Zeno’s stated purpose"
+ ],
+ "texts": "course-upanishads.json and course-analects.json: Müller died 1900, Legge 1897; editions 1879, 1884, 1861/1893. Public domain in Canada and the US. Transcription slips in the source scans corrected against the printed text, as each edition line says.",
+ "fixes": [
+  {
+   "module": "foundations",
+   "where": "last paragraph",
+   "was": "Before the course goes back to the Greeks",
+   "now": "turns to its first philosophers, in India, Greece and China",
+   "why": "the next unit opens in India"
+  },
+  {
+   "module": "confucius",
+   "where": "§1 think",
+   "was": "Where else in this course have you met that idea? … opposite sides of Asia",
+   "now": "you will meet this idea again later … opposite ends of the known world",
+   "why": "Socrates now comes later; Athens is not in Asia"
+  },
+  {
+   "module": "way",
+   "where": "§0–2 and Q2, Q8, Q9",
+   "was": "Confucius introduced from scratch; two questions identical to the confucius module’s",
+   "now": "refers back to the first unit, keeps the sayings the comparison needs, new questions on what the two agree on, how the Daodejing treats humaneness and ritual, and the Euthyphro comparison",
+   "why": "the new confucius module teaches this first"
+  },
+  {
+   "module": "upanishads",
+   "where": "§0",
+   "was": "earlier than any Greek philosopher",
+   "now": "at least partly earlier than the first Greek philosophers",
+   "why": "c. 700–500 BCE overlaps Thales (fl. c. 585); IEP makes no claim about the Greeks"
+  },
+  {
+   "module": "confucius",
+   "where": "§0 and Q2",
+   "was": "His students and their students collected his sayings (stated as fact)",
+   "now": "By the traditional account … some scholars think the text took its present shape centuries later",
+   "why": "SEP Confucius: the account goes back to Ban Gu; Zhu Weizheng and Hunter dissent"
+  },
+  {
+   "module": "parmenides",
+   "where": "§1 cite",
+   "was": "fragment 4, 5",
+   "now": "fragments 4–5 in Burnet’s numbering (B2–B3 in Diels–Kranz)",
+   "why": "SEP uses Diels–Kranz; DK B4–B5 are other lines"
+  },
+  {
+   "module": "parmenides",
+   "where": "§3 and Q11",
+   "was": "meta-principle reading associated with Curd; what must be from what merely is",
+   "now": "Mourelatos and Curd; what must be, what must not be, and what is but need not be",
+   "why": "SEP Palmer §3.3 and §3.5"
+  },
+  {
+   "module": "confucius",
+   "where": "era, §0, Q0, XV.23 cite",
+   "was": "551–479 BCE; XV.23",
+   "now": "traditional dates; XV.23 (15.24 in some modern numberings)",
+   "why": "SEP gives the dates as traditional and numbers the passage 15.24"
+  },
+  {
+   "module": "parmenides",
+   "where": "§4",
+   "was": "the Achilles and the tortoise, unqualified",
+   "now": "Aristotle names no tortoise; it comes from later retellings",
+   "why": "Physics VI.9 239b14"
+  },
+  {
+   "module": "milesians",
+   "where": "§4 cite",
+   "was": "his one surviving fragment",
+   "now": "the one saying attributed to him, perhaps reworded by its reporter",
+   "why": "the wording is generally doubted to be Anaximenes’ own"
+  },
+  {
+   "module": "upanishads",
+   "where": "§0",
+   "was": "The oldest philosophy that survives from India begins as a family quarrel; Greek thinkers asked the same question in almost the same form",
+   "now": "One of the oldest philosophical dialogues from India begins at home; a similar question",
+   "why": "overstated; the parallel is unsourced"
+  },
+  {
+   "module": "upanishads",
+   "where": "§4; buddhism §5",
+   "was": "You will meet all three later in the course; later in this course",
+   "now": "the Buddha in the next unit; if you continue past the Ancient period",
+   "why": "Hume and Kant have no module yet"
+  },
+  {
+   "module": "upanishads",
+   "where": "§2",
+   "was": "Ramanuja, who held that the self is an aspect of brahman (unsourced)",
+   "now": "selves are real and distinct and yet belong to brahman as a body belongs to its soul; IEP Rāmānuja and Olivelle added to the sources",
+   "why": "contested readings are credited"
+  },
+  {
+   "module": "heraclitus",
+   "where": "read",
+   "was": "“on those who step into the same rivers” as a quotation",
+   "now": "paraphrased",
+   "why": "no named translation"
+  },
+  {
+   "module": "parmenides",
+   "where": "§5",
+   "was": "The next unit opens a generation later",
+   "now": "moves to the following decades",
+   "why": "Socrates was Zeno’s contemporary"
+  },
+  {
+   "module": "confucius",
+   "where": "Q6, Q16",
+   "was": "asked about ren; the son who testified",
+   "now": "Fan Ch’ih’s question; the Duke of She’s praise of a son who testified",
+   "why": "XII.1 gives another answer; XIII.18 is the Duke’s report"
+  },
+  {
+   "module": "upanishads",
+   "where": "Q15",
+   "was": "target without the answer",
+   "now": "His answer: you could not see the seer of sight.",
+   "why": "the target must support the answer"
+  },
+  {
+   "module": "heraclitus",
+   "where": "Q2",
+   "was": "distractor: the fire into which all things return",
+   "now": "a secret name for Zeus",
+   "why": "defensible on the Stoic reading"
+  },
+  {
+   "module": "stoics",
+   "where": "Q4",
+   "was": "where Zeno taught",
+   "now": "Zeno of Citium",
+   "why": "Zeno of Elea now comes earlier"
+  },
+  {
+   "module": "heraclitus, milesians, confucius, upanishads",
+   "where": "style",
+   "was": "contrastive negation (not enough; did not simply throw the gods away; built instead; seems to step backward; asks for … instead)",
+   "now": "stated directly",
+   "why": "house style"
+  },
+  {
+   "module": "way, milesians, confucius, upanishads",
+   "where": "second look",
+   "was": "a broken sentence in milesians §1; way §0 said it started from a new saying; ‘his’ unclear; an unsourced claim about rival schools; way Q8 near-duplicate of Q16; a Q9 distractor ruled out by wording; Madhva unsourced",
+   "now": "fixed; Mohists named (SEP Chinese Ethics); IEP Madhva (Stoker) added",
+   "why": "the reviewer’s second look at the fixes"
+  }
+ ],
+ "disputes": [
+  {
+   "module": "upanishads",
+   "where": "§2",
+   "claim": "Olivelle translates tat tvam asi ‘And that’s how you are, Svetaketu’ (following Brereton 1986)",
+   "status": "confirmed by the reviewer through a citation of Olivelle 1998, p. 152, not from the book itself"
+  },
+  {
+   "module": "confucius",
+   "where": "§2",
+   "claim": "junzi once meant the son of a ruler",
+   "status": "standard etymology; SEP Confucius does not give it, so it rests on no source in the module"
+  },
+  {
+   "module": "confucius",
+   "where": "§2",
+   "claim": "the reciprocity passage (XV.23 / 15.24)",
+   "status": "SEP reports that Brooks suspects interpolation; the lesson does not say so"
+  },
+  {
+   "module": "heraclitus",
+   "where": "§1–3",
+   "claim": "fire as the stuff of the world",
+   "status": "Aristotle’s reading, so marked in the lesson; Graham doubts Heraclitus was a material monist"
+  },
+  {
+   "module": "milesians",
+   "where": "§4 cite",
+   "claim": "Anaximenes’ saying perhaps reworded by its reporter",
+   "status": "rests on the reviewer’s recollection of Kirk, Raven and Schofield (2nd ed., 1983), not checked against the book"
+  }
+ ],
+ "unread": [
+  {
+   "part": "SEP Presocratic Philosophy",
+   "why": "not consulted by the reviewer",
+   "terms": "the Mourelatos and Curd attribution",
+   "effect": "rests on SEP Palmer §3.3, which was read"
+  },
+  {
+   "part": "SEP Confucius, live page",
+   "why": "fetch needed an approval that was not given",
+   "terms": "Confucius dates, the Analects, XV.23",
+   "effect": "checked against the archived Fall 2026 copy"
+  }
+ ],
+ "review": {
+  "verdict": "PASS once errors E1–E6 were fixed and the doubtful items recorded; the second look at the fixes passed after two further errors were fixed (milesians §1 sentence, way §0 ‘one more of his sayings’); all its recommended points applied",
+  "checked": "Every passage matches its book and every anchor is found in the named section; every question target and cloze blank occurs in its section; bridges follow the new order; no copyrighted quotation reaches 15 words."
+ }
+}
