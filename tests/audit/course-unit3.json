@@ -1,0 +1,173 @@
+{
+ "audit": "Learning: the third Ancient unit (Aristotle, Mencius and the Daoists)",
+ "audited": "2026-12-08",
+ "scope": "This audit covers the following, all in data/course.js unless named otherwise. New modules: mencius and zhuangzi. The way module, rebuilt as a lesson on the Daodejing alone. Passages, think and steps blocks added to causes and character. The aristotle unit's title, dates and intro, and the bridge at the end of character. Rebuilt passage book data/books/course-laozi.json (17 chapters). New passage books data/books/course-zhuangzi.json and data/books/course-mencius.json. In js/course.js, refreshCourseBook, which replaces an outdated stored copy of a course book. Asked for by the owner on 2026-12-08 ('go for it', after the second unit shipped).",
+ "by": {
+  "draft": "Claude (thread session, 2026-12-08)",
+  "review": "An independent reviewer (a separate Claude agent that took no part in the drafting) on 2026-12-08, followed by a second look at the fixes"
+ },
+ "checked_against": [
+  "Every new passage was checked word for word against its book: course-laozi against the Standard Ebooks XHTML of Legge’s Tao Te Ching; course-zhuangzi against the Project Gutenberg text of Giles (1889); course-mencius against Wilson’s Chinese Literature (1900), which labels its Mencius as Legge’s translation; the Physics (Hardie and Gaye) and the Ethics (Peters).",
+  "SEP entries: Van Norden, Mencius; Xunzi; Chan, Laozi; Zhuangzi; School of Names; Kraut, Aristotle’s Ethics. IEP entry: Zhuangzi.",
+  "Legge’s full Mencius (sacred-texts.com), for 2A2, 1B8 and 7B14."
+ ],
+ "texts": "Legge died in 1897, Giles in 1935 and Wilson in 1916. The editions date from 1891, 1889 and 1900. All pass both the Canada and the US tests. Giles’s commentary is omitted, as is his one bracketed interjection in the frog passage, which is marked with an ellipsis. One misprint in Wilson’s text is corrected: ‘used’ to ‘use’.",
+ "fixes": [
+  {
+   "module": "mencius",
+   "where": "§4",
+   "was": "most people neglect the sprouts",
+   "now": "most people try to force their growth; others neglect them",
+   "why": "Mencius 2A2"
+  },
+  {
+   "module": "mencius",
+   "where": "§0, Q3",
+   "was": "Mencius against the Mohists and the Daodejing",
+   "now": "against the followers of Yang Zhu and the Mohists",
+   "why": "Mencius 3B9; he never mentions Laozi"
+  },
+  {
+   "module": "mencius",
+   "where": "course book, §0 passage",
+   "was": "both book sections and the 1A1 passage ended mid-sentence",
+   "now": "both run to full sentences",
+   "why": "the text was truncated"
+  },
+  {
+   "module": "zhuangzi",
+   "where": "§0",
+   "was": "two passages from the later chapters",
+   "now": "three: the frog, the fishes and the wife’s death",
+   "why": "chapter XVII is an outer chapter"
+  },
+  {
+   "module": "causes",
+   "where": "§4 think",
+   "was": "Empedocles’ ox-faced creatures survived",
+   "now": "fitting combinations survived and misfits such as the man-faced ox-progeny perished",
+   "why": "Physics II.8, 198b"
+  },
+  {
+   "module": "zhuangzi",
+   "where": "Q12 explanation",
+   "was": "a good cook hacks less",
+   "now": "a good cook cuts; an ordinary cook hacks",
+   "why": "Giles’s text"
+  },
+  {
+   "module": "zhuangzi",
+   "where": "§1 passage and book",
+   "was": "Giles’s bracketed interjection inside the frog’s speech",
+   "now": "an ellipsis",
+   "why": "it is the translator’s aside"
+  },
+  {
+   "module": "mencius",
+   "where": "§5",
+   "was": "the founders of earlier dynasties had killed the last bad kings",
+   "now": "overthrown",
+   "why": "Tang banished Jie (1B8)"
+  },
+  {
+   "module": "mencius, way, zhuangzi",
+   "where": "question banks",
+   "was": "the right option was usually the longest",
+   "now": "option sets rewritten to similar lengths",
+   "why": "a question should need the lesson to answer"
+  },
+  {
+   "module": "causes",
+   "where": "§3 think",
+   "was": "potentiality breaks the first premise, as Aristotle shows in Physics I.8",
+   "now": "‘is’ and ‘is not’ are ambiguous; Physics I.8 mentions this reply alongside its main answer, and the Metaphysics works it out",
+   "why": "Physics I.8, 191b27–29"
+  },
+  {
+   "module": "zhuangzi",
+   "where": "dates",
+   "was": "c. 369–286 BCE; Hui Shi c. 370–310, ‘his friend’",
+   "now": "flourished in the late 4th century BCE; Hui Shi, 4th century, ‘whom the book presents as his friend’",
+   "why": "SEP and IEP give different dates; SEP warns that the friendship may be a narrative device"
+  },
+  {
+   "module": "way",
+   "where": "§2, §4, §5, Q6, Q12",
+   "was": "neighbouring villages; ‘prohibitions produce thieves’; no word on Guodian chapter XIX or on Legge’s reading of chapter XVII as ages of history",
+   "now": "neighbouring states; prohibitions and laws; both notes added",
+   "why": "Legge; SEP Laozi"
+  },
+  {
+   "module": "mencius",
+   "where": "§2, §3, §1 think, §5",
+   "was": "‘break off a branch for an elder’; sprouts grazed ‘each night … each morning’; Xunzi said to have argued about sudden responses; the Ming founder’s cuts",
+   "now": "follows Legge’s wording and 6A8; ‘a view in the spirit of Xunzi’; the Ming claim dropped because no source in the module supports it",
+   "why": "the reviewer’s points"
+  },
+  {
+   "module": "js/course.js",
+   "where": "refreshCourseBook",
+   "was": "guarded only by its caller; section done marks reset",
+   "now": "has its own guard limiting it to course- books; keeps done marks",
+   "why": "D12"
+  },
+  {
+   "module": "mencius, zhuangzi, way",
+   "where": "style",
+   "was": "contrastive negation in four places; unexplained Kung Tzŭ Mou; ‘the worst moment of his life’; a leftover opening to way §3",
+   "now": "fixed",
+   "why": "house style"
+  },
+  {
+   "module": "mencius, way, zhuangzi, causes, js/course.js",
+   "where": "second look",
+   "was": "absolute qualifiers that only the distractors carried; the Q6 answer missing chapter VIII’s point; Gongsun Long ‘boasts’; a doubled ‘So’ in Hui Shi’s steps; the unit ending at 280 BCE; ‘most modern translators’; a contrastive sentence; done marks matched by section id alone",
+   "now": "neutral distractors; ‘benefits all things’; he asks for Zhuangzi’s secret; a real premise; c. 384–289 BCE; ‘many’; restated; done marks matched by id and label",
+   "why": "the reviewer’s second look at the fixes"
+  }
+ ],
+ "disputes": [
+  {
+   "module": "zhuangzi",
+   "where": "§1",
+   "claim": "whether the Zhuangzi is sceptical or perspectival about right and wrong",
+   "status": "debated; the lesson gives both readings"
+  },
+  {
+   "module": "zhuangzi",
+   "where": "§4",
+   "claim": "the ‘from where’ reading of Zhuangzi’s last reply on the bridge",
+   "status": "a common reading, which the lesson presents as one of two"
+  },
+  {
+   "module": "mencius",
+   "where": "§4",
+   "claim": "the comparison of Mencius with Aristotle on cultivation",
+   "status": "Van Norden draws it; whether the difference is real or one of emphasis is presented as open"
+  },
+  {
+   "module": "way",
+   "where": "§4",
+   "claim": "the Daodejing as a reply to the Confucians",
+   "status": "the Guodian chapter XIX suggests the sharpest anti-Confucian lines were added later; the lesson says so"
+  },
+  {
+   "module": "causes",
+   "where": "passages",
+   "claim": "Hardie and Gaye transcription",
+   "status": "the bundled text uses hyphens where the print has dashes (‘wood-which’); the passages keep the bundled text as it is"
+  }
+ ],
+ "unread": [
+  {
+   "part": "Legge’s full Mencius in print",
+   "why": "only Book I, Part I is bundled",
+   "terms": "2A6, 2A2, 6A1–8, 7B14, 1B8, 3B9, which the lessons paraphrase",
+   "effect": "the paraphrases were checked against Legge’s text on sacred-texts.com and SEP"
+  }
+ ],
+ "review": {
+  "verdict": "PASS once errors E1–E9 were fixed; the second look passed after its further points were applied",
+  "checked": "Every passage matches its book; every question target and cloze blank occurs in its section; the bridges follow the new order; no modern quotation reaches 15 words."
+ }
+}

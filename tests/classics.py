@@ -252,6 +252,13 @@ async def main():
         await page.click('[data-course-act="passage"] >> nth=0'); await page.wait_for_selector('#book .bp')
         check(await page.evaluate("R.tid") == "course-upanishads", "a lesson's passage opens its text in the reader")
         await page.evaluate("back()")
+        # a course book added before its lessons grew is brought up to date when a passage it lacks is opened
+        await page.evaluate("""(async () => { const rec = { title: 'Daodejing · Chapter XVII', author: 'Laozi', lang: 'en', sections: [{ id: 'course-laozi-s1', label: 'Chapter XVII', done: false }], status: 'queued', hasContent: true, pos: 0, total: 2, createdAt: 1, updatedAt: 1 };
+          await idbTx(['content', 'texts'], (st) => { st('content').put([{ k: 'h', l: 2, s: 'course-laozi-s1', x: 'Chapter XVII' }, { k: 'p', x: 'An older copy.' }], 'course-laozi'); st('texts').put(rec, 'course-laozi'); });
+          S.texts.set('course-laozi', rec); S.content.delete('course-laozi'); openCoursePassage('course-laozi', 6, 'In the highest antiquity'); })()""")
+        await page.wait_for_function("R.tid === 'course-laozi'", timeout=8000)
+        check(await page.evaluate("S.texts.get('course-laozi').sections.length") > 1, "an outdated course book is refreshed when a lesson needs a passage it lacks")
+        await page.evaluate("back()")
         await page.evaluate("go({screen:'course'})")
         await page.click('summary:has-text("Previous learning portfolio")')
         await page.click('#openlearning')

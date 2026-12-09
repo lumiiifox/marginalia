@@ -18,9 +18,9 @@ const COURSE_UNITS = [
   {
     "id": "aristotle",
     "period": "Ancient",
-    "title": "Aristotle, and the Daodejing",
-    "when": "c. 384–300 BCE",
-    "intro": "Aristotle looks for explanation inside things themselves and asks how character is formed. In China the Daodejing answers Confucius with a philosophy of not forcing."
+    "title": "Aristotle, Mencius and the Daoists",
+    "when": "c. 384–289 BCE",
+    "intro": "In Athens, Aristotle looks for explanation inside things themselves and asks how character is formed. In China, Mencius argues that human nature is good, while the Daodejing and the Zhuangzi answer the Confucians with a philosophy of not forcing."
   },
   {
     "id": "hellenistic",
@@ -3034,25 +3034,98 @@ const COURSE = [
         "Four answers to “why?”",
         "Aristotle’s word for a cause is aitia, which means roughly the reason or explanation for something. English “cause” suggests one event pushing another. Aristotle has a wider idea in mind, and some scholars prefer to speak of his four becauses.",
         "Take a bronze statue. First, it is made of bronze: that is the material cause, what it is made from. Second, it has a certain shape, the form that makes it a statue of a particular figure: that is the formal cause, what it is. Third, a sculptor made it: that is the efficient cause, the source of the change that produced it. Fourth, it was made for some purpose, to honour a god perhaps: that is the final cause, that for the sake of which the thing exists.",
-        "Aristotle’s own examples range widely. The formal cause of an octave is a ratio of two to one. The efficient cause of a child is the father, and of an action the person who advised it. The final cause of someone’s walking after dinner is health: ask why he is walking, answer “to be healthy,” and you think you have explained it. A complete explanation, Aristotle holds, may need all four. The Milesians looked almost entirely at material causes, which is why, in his view, their accounts left so much unexplained."
+        {
+          "k": "passage",
+          "x": "In one sense, then, (1) that out of which a thing comes to be and which persists, is called ‘cause’, e.g. the bronze of the statue, the silver of the bowl, and the genera of which the bronze and the silver are species.\n\nIn another sense (2) the form or the archetype, i.e. the statement of the essence, and its genera, are called ‘causes’ (e.g. of the octave the relation of 2:1, and generally number), and the parts in the definition.\n\nAgain (3) the primary source of the change or coming to rest; e.g. the man who gave advice is a cause, the father is cause of the child, and generally what makes of what is made and what causes change of what is changed.\n\nAgain (4) in the sense of end or ‘that for the sake of which’ a thing is done, e.g. health is the cause of walking about. (‘Why is he walking about?’ we say. ‘To be healthy’, and, having said that, we think we have assigned the cause.) …",
+          "cite": "Aristotle, Physics II.3, 194b, trans. R. P. Hardie and R. K. Gaye",
+          "book": "classic-aristotle-physics",
+          "sec": 2,
+          "anchor": "In one sense, then, (1) that out of which a thing comes to be"
+        },
+        "Aristotle’s own examples range widely. The formal cause of an octave is a ratio of two to one. The efficient cause of a child is the father, and of an action the person who advised it. The final cause of someone’s walking after dinner is health: ask why he is walking, answer “to be healthy,” and you think you have explained it. A complete explanation, Aristotle holds, may need all four. The Milesians looked almost entirely at material causes, which is why, in his view, their accounts left so much unexplained.",
+        {
+          "k": "think",
+          "q": "Pick an object near you, a mug, say, and give its four causes.",
+          "a": "Material: the clay it is made of. Formal: the shape and structure that make it a mug, a hollow with a handle. Efficient: the potter, or the factory, that shaped it. Final: holding a drink. Notice that the final cause explains the formal one here: a mug has its shape because of what it is for."
+        }
       ],
       [
         "What makes a thing natural",
         "Aristotle distinguishes natural things, such as animals, plants and the elements, from things made by craft, such as beds and coats. A natural thing has within itself a source of change and of rest. An acorn grows into an oak by its own nature. A bed has no tendency to become anything; a carpenter has to make it.",
+        {
+          "k": "passage",
+          "x": "… Each of them has within itself a principle of motion and of stationariness (in respect of place, or of growth and decrease, or by way of alteration). …\n\n… nature is a source or cause of being moved and of being at rest in that to which it belongs primarily, in virtue of itself and not in virtue of a concomitant attribute.",
+          "cite": "Aristotle, Physics II.1, 192b, trans. R. P. Hardie and R. K. Gaye",
+          "book": "classic-aristotle-physics",
+          "sec": 2,
+          "anchor": "All the things mentioned present a feature in which they differ"
+        },
         "He discusses a striking example from Antiphon, whom you met among the Sophists. If you buried a wooden bed and it rotted and sent up a shoot, what would come up would be wood, and never a bed. Antiphon took this to show that a thing’s nature is its matter. Aristotle turns the example around. What reproduces itself is the form: a human being comes from a human being, and a bed never comes from a bed. So form has the stronger claim to be a thing’s nature, and the nature of an oak is to become a fully grown oak.",
+        {
+          "k": "passage",
+          "x": "As an indication of this Antiphon points out that if you planted a bed and the rotting wood acquired the power of sending up a shoot, it would not be a bed that would come up, but wood-which shows that the arrangement in accordance with the rules of the art is merely an incidental attribute, whereas the real nature is the other, which, further, persists continuously through the process of making.",
+          "cite": "Aristotle, Physics II.1, 193a, trans. R. P. Hardie and R. K. Gaye",
+          "book": "classic-aristotle-physics",
+          "sec": 2,
+          "anchor": "As an indication of this Antiphon points out"
+        },
         "In living things, the four causes tend to collapse into fewer. The form of an oak, what it is, is also the goal it grows toward, the final cause; and the efficient cause is a parent of the same form, since oaks come from oaks. Only the material cause stays separate. Explanation in biology, for Aristotle, is mostly explanation by form and function."
       ],
       [
         "A capacity and its exercise",
         "Aristotle also gave a new answer to Parmenides. Parmenides had argued that change is impossible, because anything that comes to be would have to come from what is not. Aristotle replied with a distinction between being something potentially and being it actually.",
+        {
+          "k": "steps",
+          "t": "The argument Aristotle had to answer",
+          "x": [
+            "Whatever comes to be must come either from what is or from what is not.",
+            "It cannot come from what is, since that already is.",
+            "It cannot come from what is not, since nothing comes from nothing."
+          ],
+          "c": "So nothing comes to be."
+        },
         "An acorn is potentially an oak, and being potentially an oak is a long way from being nothing. A trained musician asleep is a musician potentially; playing, she is one actually. Change is the passage from potentiality to actuality: what is potentially an oak becomes an actual oak. Nothing comes from sheer nothing. Each change starts from something that already had the capacity for it.",
+        {
+          "k": "think",
+          "q": "How does the distinction between potential and actual answer this argument?",
+          "a": "It shows that ‘what is’ and ‘what is not’ are ambiguous. The acorn is an oak potentially and an acorn actually, and it is something real. So the oak comes from what is, in one sense, and from what is not, in another, and neither horn of the argument holds. Aristotle mentions this reply in Physics I.8, beside his main answer there, and works it out in the Metaphysics."
+        },
         "The same pair of ideas explains matter and form. Bronze is potentially a statue; the statue is the bronze actually shaped. Matter is the capacity; form is its realization. Aristotle held that actuality comes first in definition, since a capacity is defined by what it is a capacity for. You understand what an acorn is only when you know what an oak is."
       ],
       [
         "Does a purpose require a planner?",
         "Final causes are the most controversial of the four. Aristotle considers an objection in Physics II.8. Rain does not fall in order to make crops grow, someone might say; it falls because water vapour cools. If rain happens to help the crops, that is a coincidence. Perhaps animal parts are like that too. Front teeth turned out sharp and back teeth flat by accident, and animals built that way survived while others died out.",
+        {
+          "k": "passage",
+          "x": "A difficulty presents itself: why should not nature work, not for the sake of something, nor because it is better so, but just as the sky rains, not in order to make the corn grow, but of necessity? What is drawn up must cool, and what has been cooled must become water and descend, the result of this being that the corn grows. Similarly if a man’s crop is spoiled on the threshing-floor, the rain did not fall for the sake of this-in order that the crop might be spoiled-but that result just followed. Why then should it not be the same with the parts in nature, e.g. that our teeth should come up of necessity-the front teeth sharp, fitted for tearing, the molars broad and useful for grinding down the food-since they did not arise for this end, but it was merely a coincident result; and so with all other parts in which we suppose that there is purpose? Wherever then all the parts came about just what they would have been if they had come be for an end, such things survived, being organized spontaneously in a fitting way; whereas those which grew otherwise perished and continue to perish, as Empedocles says his ‘man-faced ox-progeny’ did.",
+          "cite": "Aristotle, Physics II.8, 198b, trans. R. P. Hardie and R. K. Gaye",
+          "book": "classic-aristotle-physics",
+          "sec": 2,
+          "anchor": "A difficulty presents itself: why should not nature work"
+        },
         "Aristotle rejects this. Chance, he says, explains what happens rarely. Teeth come out suited to their work always or for the most part, and that regularity calls for an explanation of its own. Nature acts for the sake of something, much as craft does. A purpose in nature needs no designer who deliberates. Craft itself does not deliberate once it is learned, and if the art of shipbuilding were in the wood, Aristotle says, ships would grow by nature.",
-        "Two thousand years later, Darwin offered a version of the explanation Aristotle rejected. Natural selection accounts for how organs come to suit their work without any purpose behind them. Philosophers of biology still disagree about what that leaves of Aristotle’s view. Biologists say freely that the heart is for pumping blood, and the Stanford Encyclopedia’s entry on teleology in biology surveys attempts to explain what such statements mean. Aristotle’s question about why a thing has the structure it has is still being asked. The next module follows him from explaining nature to explaining a good human life."
+        {
+          "k": "passage",
+          "x": "… Yet it is impossible that this should be the true view. For teeth and all other natural things either invariably or normally come about in a given way; but of not one of the results of chance or spontaneity is this true. We do not ascribe to chance or mere coincidence the frequency of rain in winter, but frequent rain in summer we do; nor heat in the dog-days, but only if we have it in winter. If then, it is agreed that things are either the result of coincidence or for an end, and these cannot be the result of coincidence or spontaneity, it follows that they must be for an end; and that such things are all due to nature even the champions of the theory which is before us would agree. Therefore action for an end is present in things which come to be and are by nature.",
+          "cite": "Aristotle, Physics II.8, 198b–199a, trans. R. P. Hardie and R. K. Gaye",
+          "book": "classic-aristotle-physics",
+          "sec": 2,
+          "anchor": "Such are the arguments (and others of the kind)"
+        },
+        {
+          "k": "passage",
+          "x": "It is absurd to suppose that purpose is not present because we do not observe the agent deliberating. Art does not deliberate. If the ship-building art were in the wood, it would produce the same results by nature. If, therefore, purpose is present in art, it is present also in nature. The best illustration is a doctor doctoring himself: nature is like that.",
+          "cite": "Aristotle, Physics II.8, 199b, trans. R. P. Hardie and R. K. Gaye",
+          "book": "classic-aristotle-physics",
+          "sec": 2,
+          "anchor": "It is absurd to suppose that purpose is not present because we do not observe the agent deliberating."
+        },
+        "Two thousand years later, Darwin offered a version of the explanation Aristotle rejected. Natural selection accounts for how organs come to suit their work without any purpose behind them. Philosophers of biology still disagree about what that leaves of Aristotle’s view. Biologists say freely that the heart is for pumping blood, and the Stanford Encyclopedia’s entry on teleology in biology surveys attempts to explain what such statements mean. Aristotle’s question about why a thing has the structure it has is still being asked. The next module follows him from explaining nature to explaining a good human life.",
+        {
+          "k": "think",
+          "q": "Aristotle says chance explains only what happens rarely, while teeth come out suited to their work regularly. How does natural selection answer him?",
+          "a": "Selection combines chance with a regular filter. Variations arise by chance, but which ones survive depends on how well they suit the animal’s way of life, generation after generation, and that produces regular results. Aristotle considered a version of this, Empedocles’ story in which combinations of parts that happened to fit survived while misfits such as his man-faced ox-progeny perished, and rejected it because he thought survival by luck could not explain the regularity."
+        }
       ]
     ],
     "refs": [
@@ -3141,33 +3214,112 @@ const COURSE = [
       [
         "What everyone wants",
         "Aristotle’s Nicomachean Ethics opens with an observation. Every craft, every inquiry and every action seems to aim at some good. Medicine aims at health, shipbuilding at ships, strategy at victory. Many of these goods are pursued for the sake of others: you want money for what it buys and health so you can live your life. Follow the chain and you reach something wanted for its own sake, with everything else wanted for the sake of it. That is the highest human good.",
+        {
+          "k": "passage",
+          "x": "Every art and every kind of inquiry, and likewise every act and purpose, seems to aim at some good: and so it has been well said that the good is that at which everything aims.",
+          "cite": "Aristotle, Nicomachean Ethics I.1, 1094a, trans. F. H. Peters",
+          "book": "classic-aristotle-ethics",
+          "sec": 2,
+          "anchor": "Every art and every kind of inquiry, and likewise every act and purpose"
+        },
         "Nearly everyone, Aristotle says, agrees on its name. The Greek word is eudaimonia, usually translated as happiness, though flourishing or living well comes closer. A happy feeling comes and goes. Eudaimonia describes how a whole life goes.",
         "The name is the easy part. People disagree sharply about what living well consists in. Ordinary people tend to say pleasure; ambitious people say honour; others chase wealth. Aristotle argues that each answer falls short. A life of pleasure alone is fit for grazing animals. Honour depends on other people’s opinions, and we want to be honoured for being good, so goodness must be the deeper aim. Wealth is only ever a means."
       ],
       [
         "The function argument",
         "To find out what living well really is, Aristotle asks what human beings are for. A flute player has a function, playing the flute, and a good flute player is one who performs that function well. The eye has a function, and so does the hand. It would be strange, he says, if a human being as such had none.",
+        {
+          "k": "passage",
+          "x": "This will best be gained, I think, by asking, What is the function of man? For as the goodness and the excellence of a piper or a sculptor, or the practiser of any art, and generally of those who have any function or business to do, lies in that function, so man’s good would seem to lie in his function, if he has one.\n\n…\n\nLife evidently he has in common even with the plants, but we want that which is peculiar to him. We must exclude, therefore, the life of mere nutrition and growth.\n\nNext to this comes the life of sense; but this too he plainly shares with horses and cattle and all kinds of animals.\n\nThere remains then the life whereby he acts—the life of his rational nature, with its two sides or divisions, one rational as obeying reason, the other rational as having and exercising reason.",
+          "cite": "Aristotle, Nicomachean Ethics I.7, 1097b–1098a, trans. F. H. Peters",
+          "book": "classic-aristotle-ethics",
+          "sec": 2,
+          "anchor": "This will best be gained, I think, by asking, What is the function of man?"
+        },
         "Plants share our capacity for nutrition and growth, and animals share our capacity for perception. What is distinctive of human beings is the capacity to live by reason. So the human good, Aristotle concludes, is activity of the soul in accordance with reason, done well, which is to say in accordance with virtue. The Greek word for virtue, aretē, means excellence of any kind; a sharp knife has the aretē of a knife.",
-        "He adds a condition: over a complete life. One swallow does not make a spring, he says (the English proverb says summer), and one good day does not make a person happy. Living well also needs some external goods. Friends, a decent income and reasonable health give virtue room to act, and Aristotle grants that terrible misfortune, like the disasters that fell on old King Priam of Troy, can ruin a good person’s happiness."
+        {
+          "k": "steps",
+          "t": "The function argument",
+          "x": [
+            "The good of anything with a function lies in performing that function well, as a harper’s good lies in harping well.",
+            "The function of a human being is activity of the soul in accordance with reason, the capacity that sets us apart from plants and animals.",
+            "A function is performed well when it is performed with its proper excellence, or virtue."
+          ],
+          "c": "So the human good is activity of the soul in accordance with virtue."
+        },
+        {
+          "k": "think",
+          "q": "Where would you push back on this argument?",
+          "a": "Critics press on the first two steps. Is being human like being a harper, a role with a job attached? And why should the capacity that is distinctive of us be the one whose exercise makes our lives go well, when cruelty and lying are distinctively human too? Defenders answer that Aristotle means a characteristic activity that shapes a whole life, practical reason at work, and that the argument says what living well consists in for a being like us."
+        },
+        "He adds a condition: over a complete life. One swallow does not make a spring, he says (the English proverb says summer), and one good day does not make a person happy. Living well also needs some external goods. Friends, a decent income and reasonable health give virtue room to act, and Aristotle grants that terrible misfortune, like the disasters that fell on old King Priam of Troy, can ruin a good person’s happiness.",
+        {
+          "k": "passage",
+          "x": "But there must also be a full term of years for this exercise; for one swallow or one fine day does not make a spring, nor does one day or any small space of time make a blessed or happy man.",
+          "cite": "Aristotle, Nicomachean Ethics I.7, 1098a, trans. F. H. Peters",
+          "book": "classic-aristotle-ethics",
+          "sec": 2,
+          "anchor": "But there must also be a full term of years for this exercise"
+        }
       ],
       [
         "Becoming good by practice",
         "Book II asks how virtue of character is acquired, and the answer is habit. Aristotle notes that the Greek words for character and for habit are almost the same. The virtues do not come to us by nature. A stone naturally falls, and you could throw it up ten thousand times without teaching it to rise. Nor are the virtues against nature. We are born able to acquire them, and practice completes them.",
         "Here he draws a contrast with the senses. We had sight before we ever used it; we did not get it by looking. Virtues work the other way round, like crafts. People become builders by building and lyre players by playing the lyre. In the same way, we become just by doing just acts, moderate by acting moderately, and brave by doing brave things.",
+        {
+          "k": "passage",
+          "x": "The virtues, then, come neither by nature nor against nature, but nature gives the capacity for acquiring them, and this is developed by training.\n\nAgain, where we do things by nature we get the power first, and put this power forth in act afterwards: as we plainly see in the case of the senses; for it is not by constantly seeing and hearing that we acquire those faculties, but, on the contrary, we had the power first and then used it, instead of acquiring the power by the use. But the virtues we acquire by doing the acts, as is the case with the arts too. We learn an art by doing that which we wish to do when we have learned it; we become builders by building, and harpers by harping. And so by doing just acts we become just, and by doing acts of temperance and courage we become temperate and courageous.",
+          "cite": "Aristotle, Nicomachean Ethics II.1, 1103a–b, trans. F. H. Peters",
+          "book": "classic-aristotle-ethics",
+          "sec": 3,
+          "anchor": "then, come neither by nature nor against nature"
+        },
         "That has an uncomfortable consequence. If building makes builders, building badly makes bad builders, and if there were no such risk, nobody would need a teacher. Character works the same way. Someone who keeps giving in to fear becomes a coward. Someone who keeps losing their temper becomes irritable. So it matters a great deal how people are brought up. It makes, Aristotle says, all the difference.",
+        {
+          "k": "passage",
+          "x": "Again, both the moral virtues and the corresponding vices result from and are formed by the same acts; and this is the case with the arts also. It is by harping that good harpers and bad harpers alike are produced: and so with builders and the rest; by building well they will become good builders, and bad builders by building badly. Indeed, if it were not so, they would not want anybody to teach them, but would all be born either good or bad at their trades. …",
+          "cite": "Aristotle, Nicomachean Ethics II.1, 1103b, trans. F. H. Peters",
+          "book": "classic-aristotle-ethics",
+          "sec": 3,
+          "anchor": "Again, both the moral virtues and the corresponding vices"
+        },
         "How can you tell when a habit has taken hold? By what you enjoy. Someone who gives up an excessive pleasure and is glad to do so is moderate; someone who gives it up and resents it is, Aristotle says, self-indulgent. A fully virtuous person wants to act well and finds it pleasant."
       ],
       [
         "The mean relative to us",
         "Aristotle’s best-known idea is that each virtue is a mean between two vices, one of excess and one of deficiency. Courage lies between cowardice, too much fear, and rashness, too much confidence. Generosity lies between stinginess and extravagance. Good temper lies between irascibility and a slavish inability to get angry at anything.",
         "The mean is relative to us, and it is easy to misread. It is no instruction to be moderate in everything. Aristotle’s example comes from athletic training. If ten pounds of food is too much for a given person and two pounds too little, the trainer will not simply prescribe six. Milo the wrestler, a famous strongman, needs more; a beginner needs less. The right amount depends on the person and the situation.",
+        {
+          "k": "passage",
+          "x": "By the mean relatively to us I understand that which is neither too much nor too little for us; and this is not one and the same for all.\n\nFor instance, if ten be larger [or too large] and two be smaller [or too small], if we take six we take the mean relatively to the thing itself [or the arithmetical mean]; for it exceeds one extreme by the same amount by which it is exceeded by the other extreme: and this is the mean in arithmetical proportion.\n\nBut the mean relatively to us cannot be found in this way. If ten pounds of food is too much for a given man to eat, and two pounds too little, it does not follow that the trainer will order him six pounds: for that also may perhaps be too much for the man in question, or too little; too little for Milo, too much for the beginner. The same holds true in running and wrestling.",
+          "cite": "Aristotle, Nicomachean Ethics II.6, 1106a–b, trans. F. H. Peters",
+          "book": "classic-aristotle-ethics",
+          "sec": 3,
+          "anchor": "By the mean relatively to us I understand that which is neither too much nor too little"
+        },
         "Virtue, Aristotle says, means feeling and acting at the right times, about the right things, toward the right people, for the right reason and in the right way. Sometimes the right response is great anger, or great fear. And some actions have no mean at all. There is no right amount of murder or theft, no right time for adultery. Those are wrong in themselves."
       ],
       [
         "When rules run out",
         "If the right action depends on so many particulars, no rulebook can say what to do in every case. Aristotle accepts this. Ethics, he warns at the start of the book, cannot be as precise as mathematics, and an educated person looks for only as much precision as the subject allows.",
+        {
+          "k": "passage",
+          "x": "We must be content if we can attain to so much precision in our statement as the subject before us admits of; for the same degree of accuracy is no more to be expected in all kinds of reasoning than in all kinds of handicraft.",
+          "cite": "Aristotle, Nicomachean Ethics I.3, 1094b, trans. F. H. Peters",
+          "book": "classic-aristotle-ethics",
+          "sec": 2,
+          "anchor": "We must be content if we can attain to so much precision"
+        },
         "What fills the gap is practical wisdom, in Greek phronēsis: the ability to see what a particular situation calls for and to act on it. The person of practical wisdom is Aristotle’s final standard. The mean is defined as what such a person would choose. Practical wisdom comes from experience, which is why, Aristotle observes, the young can be brilliant at mathematics while lacking good judgment about how to live.",
-        "Practical wisdom and good character need each other. Without good habits, cleverness serves whatever ends you happen to have, and Aristotle calls it mere cunning. Without practical wisdom, good habits can misfire in situations they were never trained for. This picture of ethics, centred on character, habit and judgment, is the ancestor of what philosophers now call virtue ethics. The next module goes back to China, where a short, strange book, the Daodejing, answered Confucius. After it come the schools that took up Aristotle’s question of how to live well, beginning with Epicurus."
+        {
+          "k": "passage",
+          "x": "… But it is hardly possible to determine by reasoning how far or to what extent a man must err in order to incur blame; and indeed matters that fall within the scope of perception never can be so determined. Such matters lie within the region of particulars, and can only be determined by perception.",
+          "cite": "Aristotle, Nicomachean Ethics II.9, 1109b, trans. F. H. Peters",
+          "book": "classic-aristotle-ethics",
+          "sec": 3,
+          "anchor": "In fact, a slight error, whether on the side of excess or deficiency"
+        },
+        "Practical wisdom and good character need each other. Without good habits, cleverness serves whatever ends you happen to have, and Aristotle calls it mere cunning. Without practical wisdom, good habits can misfire in situations they were never trained for. This picture of ethics, centred on character, habit and judgment, is the ancestor of what philosophers now call virtue ethics. The next module goes to China, where Mencius, a follower of Confucius and a near contemporary of Aristotle, asked whether goodness grows from something already in us."
       ]
     ],
     "refs": [
@@ -3216,17 +3368,233 @@ const COURSE = [
     ]
   },
   {
+    "id": "mencius",
+    "title": "Mencius: is human nature good?",
+    "tags": [
+      "Chinese",
+      "Ethics",
+      "Human nature",
+      "Politics"
+    ],
+    "period": "Ancient",
+    "book": "course-mencius",
+    "sec": 2,
+    "anchor": "I cannot bear its frightened appearance",
+    "citation": "Mencius 1A7 · James Legge’s translation",
+    "read": "Read the conversation about the bull and the sheep in Legge’s translation, from the king’s question ‘Is such an one as poor I competent to love and protect the people?’ to the T’ae mountain. Notice what Mencius finds in the king’s small act, and what he says the king fails to do with it.",
+    "terms": [],
+    "sources": [
+      [
+        "Stanford Encyclopedia of Philosophy · Bryan Van Norden, Mencius",
+        "https://plato.stanford.edu/entries/mencius/"
+      ],
+      [
+        "Stanford Encyclopedia of Philosophy · Chinese Ethics",
+        "https://plato.stanford.edu/entries/ethics-chinese/"
+      ],
+      [
+        "Stanford Encyclopedia of Philosophy · Xunzi",
+        "https://plato.stanford.edu/entries/xunzi/"
+      ],
+      [
+        "The Works of Mencius, trans. James Legge (sacred-texts.com)",
+        "https://sacred-texts.com/cfu/menc/index.htm"
+      ],
+      [
+        "Chinese Literature, ed. Epiphanius Wilson (1900), with Legge’s Mencius (Project Gutenberg)",
+        "https://www.gutenberg.org/ebooks/10056"
+      ]
+    ],
+    "sections": [
+      [
+        "A Confucian at the courts of kings",
+        "About a century after Confucius died, China was split among warring states whose rulers wanted advisers who could make them rich and strong. Mencius, in Chinese Mengzi, Master Meng, was born around 372 BCE in Zou, a small state next to Confucius’ home of Lu. Tradition says he studied with students of Confucius’ grandson. He spent years travelling from court to court, offering kings Confucian advice that few of them took.",
+        "His conversations and sayings were collected in a book of seven parts, the Mencius. In the first of them he visits King Hui of Liang, who has been losing wars and hopes the famous teacher has brought a plan.",
+        {
+          "k": "passage",
+          "x": "Mencius went to see King Hwuy of Leang. The king said, \"Venerable Sir, since you have not counted it far to come here a distance of a thousand li, may I presume that you are likewise provided with counsels to profit my kingdom?\" Mencius replied, \"Why must your Majesty use that word 'profit'? What I am likewise provided with are counsels to benevolence and righteousness; and these are my only topics.\n\n\"If your Majesty say, 'What is to be done to profit my kingdom?' the great officers will say, 'What is to be done to profit our families?' and the inferior officers and the common people will say, 'What is to be done to profit our persons?' Superiors and inferiors will try to take the profit the one from the other, and the kingdom will be endangered. In the kingdom of ten thousand chariots, the murderer of his ruler will be the chief of a family of a thousand chariots. In the State of a thousand chariots, the murderer of his ruler will be the chief of a family of a hundred chariots. To have a thousand in ten thousand, and a hundred in a thousand, cannot be regarded as not a large allowance; but if righteousness be put last and profit first, they will not be satisfied without snatching all.\n\n\"There never was a man trained to benevolence who neglected his parents. There never was a man trained to righteousness who made his ruler an after consideration. Let your Majesty likewise make benevolence and righteousness your only themes--Why must you speak of profit?\"",
+          "cite": "Mencius 1A1, trans. James Legge",
+          "book": "course-mencius",
+          "sec": 1,
+          "anchor": "Mencius went to see King Hwuy of Leang."
+        },
+        "Legge spells the names as they were romanised in his day: King Hwuy of Leang is King Hui of Liang. The argument is practical as well as moral. If the king asks only what profits him, his ministers will ask what profits them, and in the end someone will kill him for his throne. Benevolence (ren) and righteousness (yi) hold a kingdom together; profit pulls it apart.",
+        "Other schools pulled in other directions. The followers of Yang Zhu taught care for oneself above all, and the Mohists judged every policy by whether it benefits the people and taught equal care for everyone. Mencius argued against both."
+      ],
+      [
+        "A child at the edge of a well",
+        "Mencius’ best-known claim is that human nature is good. He argued for it with a thought experiment. Suppose anyone suddenly saw a small child about to fall into a well. They would feel alarm and distress at once. They would feel it before any thought of winning the parents’ friendship, earning praise from neighbours, or disliking the child’s cries.",
+        {
+          "k": "steps",
+          "t": "The child at the well (Mencius 2A6)",
+          "x": [
+            "Anyone who suddenly saw a child about to fall into a well would feel alarm and distress.",
+            "The feeling comes at once, before any thought of reward, reputation or annoyance.",
+            "Self-interest and calculation cannot explain a feeling that comes before any such thought."
+          ],
+          "c": "So every human being has a beginning of compassion, the sprout of benevolence."
+        },
+        "From this he generalised. A person without a heart of compassion would hardly be human, and the same goes for three other feelings. Mencius calls them four sprouts, or beginnings: compassion, the sprout of benevolence; shame and disdain, the sprout of righteousness; deference, the sprout of ritual propriety; and the sense of approving and disapproving, the sprout of wisdom.",
+        "Notice how little the argument claims. A passer-by might feel the alarm and still do nothing. The claim is only that the beginnings of virtue are part of every human being, the way four limbs are.",
+        {
+          "k": "think",
+          "q": "Mencius chose a sudden case, with no time to think. Why does the suddenness matter to his argument?",
+          "a": "It rules out the explanation that the feeling comes from calculating what you will gain. If the response comes before any thought of reward or reputation, it looks like part of us. Critics reply that even a quick response could be the product of training, a view in the spirit of Xunzi, who comes up below."
+        }
+      ],
+      [
+        "The king who spared a bull",
+        "Mencius’ most famous conversation shows the sprouts at work in an unlikely person. King Xuan of Qi, whom Legge calls the king of Ts’e, asks whether someone like him could ever care for his people. Mencius reminds him of something he once did.",
+        {
+          "k": "passage",
+          "x": "The king said, \"Is such an one as poor I competent to love and protect the people?\" \"Yes,\" was the reply. \"From what do you know that I am competent to that?\" \"I have heard,\" said Mencius, \"from Hoo Heih the following incident:--'The king,' said he, 'was sitting aloft in the hall, when some people appeared leading a bull past below it. The king saw it, and asked where the bull was going, and being answered that they were going to consecrate a bell with its blood, he said, \"Let it go, I cannot bear its frightened appearance--as if it were an innocent person going to the place of death.\" They asked in reply whether, if they did so, they should omit the consecration of the bell, but the king said, \"How can that be omitted? Change it for a sheep.\"' I do not know whether this incident occurred.\"\n\n\"It did,\" said the king, and Mencius replied, \"The heart seen in this is sufficient to carry you to the Royal sway. The people all supposed that your Majesty grudged the animal, but your servant knows surely that it was your Majesty's not being able to bear the sight of the creature's distress which made you do as you did.\"\n\n…\n\nMencius said, \"There is no harm in their saying so. It was an artifice of benevolence. You saw the bull, and had not seen the sheep. So is the superior man affected towards animals, that, having seen them alive, he cannot bear to see them die, and, having heard their dying cries, he cannot bear to eat their flesh. On this account he keeps away from his stalls and kitchen.\"",
+          "cite": "Mencius 1A7, trans. James Legge",
+          "book": "course-mencius",
+          "sec": 2,
+          "anchor": "The king said, \"Is such an one as poor I competent"
+        },
+        "The king could not bear the bull’s frightened look, as if it were an innocent person going to its death. His pity for one frightened animal is the sprout of benevolence. He did not feel it for the sheep because he did not see the sheep. Mencius’ point is that the king already has what he needs. The task is to extend it, from the bull he saw to the people he rules but never sees.",
+        {
+          "k": "passage",
+          "x": "… Now here is kindness sufficient to reach to animals, and yet no benefits are extended from it to the people--how is this? is an exception to be made here? The truth is, the feather's not being lifted is because the strength was not used; the wagon-load of firewood's not being seen is because the eyesight was not used; and the people's not being loved and protected is because the kindness is not used. Therefore your Majesty's not attaining to the Royal sway is because you do not do it, and not because you are not able to do it.\"",
+          "cite": "Mencius 1A7, trans. James Legge",
+          "book": "course-mencius",
+          "sec": 2,
+          "anchor": "Mencius said, \"Suppose a man were to make this statement"
+        },
+        "The distinction between being unable and being unwilling is the core of Mencius’ moral teaching. Nobody can carry a mountain over the sea. Anyone can break off a branch from a tree when told to. Caring for the people is like the branch.",
+        {
+          "k": "think",
+          "q": "The king saves the bull and lets the sheep die. Is that inconsistent?",
+          "a": "As a rule about animals, yes: the sheep is just as innocent. Mencius takes the inconsistency as evidence of a real feeling, triggered by what the king saw. The moral work lies in extending the feeling by reflection to cases that do not trigger it on their own. Philosophers today discuss the same pattern: people respond strongly to one identifiable victim and weakly to many unseen ones."
+        }
+      ],
+      [
+        "Willows, water and a bare mountain",
+        "Not everyone agreed that human nature is good. A rival called Gaozi argued that human nature is like willow wood, and righteousness is like cups and bowls made from it. Goodness has to be carved into us. Mencius replied that a carver who makes cups from a willow must cut and bend it; would Gaozi say that people must be cut and bent to become good? That, he warned, would teach people that goodness harms them.",
+        "Gaozi tried another image. Human nature is like water swirling in a pool: open a channel to the east and it flows east, to the west and it flows west. Nature has no direction of its own. Mencius turned the image around. Water is indifferent between east and west. Between up and down it has a direction: it always flows downward, and human nature tends toward goodness the same way. You can splash water above your head, but then force is acting on it, against its nature.",
+        "If human nature is good, why do people do evil? Mencius answered with the story of Ox Mountain. Its slopes were once covered in trees, but it lay near a large city and people kept cutting them. Sprouts kept growing back, and cattle and sheep grazed them. Now the mountain is bare, and people think it never had trees. A person who has become cruel is like that mountain: the sprouts were there and were destroyed.",
+        "A generation or two later, the Confucian Xunzi argued the opposite: human nature is bad, and goodness is the product of deliberate effort, as a craftsman straightens warped wood with steam and a press. Both men were Confucians and both prized ritual and learning. They disagreed about what the learning works on, and their debate ran through Chinese philosophy for two thousand years."
+      ],
+      [
+        "Do not pull the sprouts",
+        "If the sprouts are already there, why do people need teachers and effort at all? Mencius told a story about a farmer from Song who was worried that his grain was growing too slowly. He went out and pulled on every shoot to help it along, came home exhausted, and told his family he had helped the grain grow. His son ran out to look and found every plant withered.",
+        "Most people, Mencius said, make the farmer’s mistake and try to force their growth. Others neglect the sprouts, like a farmer who never weeds. Moral growth needs steady attention, and it cannot be forced. The image is agricultural, and it fits his claim: the potential is in the seed, and the gardener supplies the conditions.",
+        "Scholars such as Bryan Van Norden have set Mencius beside Aristotle. Both think virtue develops from capacities human beings start with, and both think it needs long practice. Aristotle said the virtues come neither by nature nor against nature. Mencius goes further: the sprouts are already moral feelings, and cultivation is growth from within, with training in a supporting role. Whether that difference is real or a matter of emphasis is a live question.",
+        {
+          "k": "think",
+          "q": "Aristotle says a builder becomes good by building. Mencius says a farmer must neither pull the shoots nor neglect them. What does each picture suggest about how a teacher should treat a pupil?",
+          "a": "Aristotle’s suggests drill and correction, since the habit is formed by repeated acts. Mencius’ suggests patience and protection, since the growth comes from within. In practice both men combine them: Aristotle insists on enjoying the right things, and Mencius on study and ritual."
+        }
+      ],
+      [
+        "The people first",
+        "Mencius’ politics follows from his view of human nature. A ruler who cares for the people, as he would for a child, will win them over without war. One who oppresses them loses what Chinese tradition called the mandate of Heaven, the right to rule. Mencius said that the people are the most important element in a state and the ruler the least.",
+        "He went further than most Confucians dared. Asked whether it was right for a minister to kill his king, as the founders of earlier dynasties had overthrown the last bad kings, he answered that a ruler who wrecks benevolence and righteousness is a mere fellow, and that he had heard of the punishment of a fellow, never of the killing of a king.",
+        "Mencius also attacked the two rival schools of his day: the followers of Yang Zhu, who taught care for oneself above all, and the Mohists, who taught equal care for everyone. The first, he said, leaves no place for a ruler, the second no place for a father. Care for others should start at home and extend outward.",
+        "The next module turns to a book that answered the Confucians: the Daodejing, which says benevolence and righteousness come into vogue only once the great way is lost."
+      ]
+    ],
+    "refs": [
+      [
+        [
+          "Stanford Encyclopedia of Philosophy · Bryan Van Norden, Mencius",
+          "https://plato.stanford.edu/entries/mencius/"
+        ],
+        [
+          "Chinese Literature, ed. Epiphanius Wilson (1900), with Legge’s Mencius (Project Gutenberg)",
+          "https://www.gutenberg.org/ebooks/10056"
+        ]
+      ],
+      [
+        [
+          "Stanford Encyclopedia of Philosophy · Bryan Van Norden, Mencius",
+          "https://plato.stanford.edu/entries/mencius/"
+        ],
+        [
+          "The Works of Mencius, trans. James Legge (sacred-texts.com)",
+          "https://sacred-texts.com/cfu/menc/index.htm"
+        ],
+        [
+          "Stanford Encyclopedia of Philosophy · Chinese Ethics",
+          "https://plato.stanford.edu/entries/ethics-chinese/"
+        ]
+      ],
+      [
+        [
+          "Stanford Encyclopedia of Philosophy · Bryan Van Norden, Mencius",
+          "https://plato.stanford.edu/entries/mencius/"
+        ],
+        [
+          "Chinese Literature, ed. Epiphanius Wilson (1900), with Legge’s Mencius (Project Gutenberg)",
+          "https://www.gutenberg.org/ebooks/10056"
+        ]
+      ],
+      [
+        [
+          "Stanford Encyclopedia of Philosophy · Bryan Van Norden, Mencius",
+          "https://plato.stanford.edu/entries/mencius/"
+        ],
+        [
+          "The Works of Mencius, trans. James Legge (sacred-texts.com)",
+          "https://sacred-texts.com/cfu/menc/index.htm"
+        ],
+        [
+          "Stanford Encyclopedia of Philosophy · Xunzi",
+          "https://plato.stanford.edu/entries/xunzi/"
+        ]
+      ],
+      [
+        [
+          "Stanford Encyclopedia of Philosophy · Bryan Van Norden, Mencius",
+          "https://plato.stanford.edu/entries/mencius/"
+        ],
+        [
+          "The Works of Mencius, trans. James Legge (sacred-texts.com)",
+          "https://sacred-texts.com/cfu/menc/index.htm"
+        ]
+      ],
+      [
+        [
+          "Stanford Encyclopedia of Philosophy · Bryan Van Norden, Mencius",
+          "https://plato.stanford.edu/entries/mencius/"
+        ],
+        [
+          "The Works of Mencius, trans. James Legge (sacred-texts.com)",
+          "https://sacred-texts.com/cfu/menc/index.htm"
+        ],
+        [
+          "Stanford Encyclopedia of Philosophy · Chinese Ethics",
+          "https://plato.stanford.edu/entries/ethics-chinese/"
+        ]
+      ]
+    ],
+    "unit": "aristotle",
+    "short": "Mencius",
+    "era": "c. 372–289 BCE",
+    "year": -320,
+    "region": "China",
+    "place": "Zou, in what is now Shandong, and the courts of the warring states",
+    "people": [
+      [
+        "Mencius (Mengzi)",
+        "c. 372–289 BCE"
+      ]
+    ]
+  },
+  {
     "id": "way",
-    "title": "Confucius and Laozi: how should a ruler act?",
+    "title": "The Daodejing: the way that cannot be told",
     "tags": [
       "Chinese",
       "Ethics",
       "Politics",
+      "Metaphysics",
       "Language"
     ],
     "period": "Ancient",
     "book": "course-laozi",
-    "sec": 1,
+    "sec": 6,
     "anchor": "In the highest antiquity",
     "citation": "Daodejing XVII · James Legge’s translation",
     "read": "Read chapter XVII of the Daodejing in Legge’s translation. It ranks four kinds of ruler from best to worst. Notice who gets the credit for the good outcome in its last sentence.",
@@ -3236,96 +3604,252 @@ const COURSE = [
     ],
     "sources": [
       [
+        "Stanford Encyclopedia of Philosophy · Alan Chan, Laozi",
+        "https://plato.stanford.edu/entries/laozi/"
+      ],
+      [
+        "Stanford Encyclopedia of Philosophy · Chinese Ethics",
+        "https://plato.stanford.edu/entries/ethics-chinese/"
+      ],
+      [
         "Stanford Encyclopedia of Philosophy · Confucius",
         "https://plato.stanford.edu/entries/confucius/"
       ],
       [
-        "Stanford Encyclopedia of Philosophy · Laozi",
-        "https://plato.stanford.edu/entries/laozi/"
-      ],
-      [
-        "Stanford Encyclopedia of Philosophy · Ethics Chinese",
-        "https://plato.stanford.edu/entries/ethics-chinese/"
+        "The Tao Te Ching, trans. James Legge (Standard Ebooks)",
+        "https://standardebooks.org/ebooks/laozi/tao-te-ching/james-legge"
       ]
     ],
     "sections": [
       [
-        "Wind and grass",
-        "You met Confucius in the first unit. This module sets him beside a second Chinese classic, one that is often read as a reply to him, and it starts from a saying of his you have already met. A powerful minister of Lu, Ji Kangzi, asked whether he should simply execute people who had no principles, to help those who did. Confucius answered with a question: why use killing to govern at all? If you desire good, the people will be good. The virtue of a ruler is like the wind, and the virtue of the common people like grass. When the wind blows over the grass, the grass bends.",
-        "In the centuries after Confucius, China was divided among warring states, and rival schools offered rulers advice on how to govern. The Confucians were among the best known, and several rival schools, the Mohists among them, defined their teaching partly against them.",
-        "You also met Confucius’ case against government by force. Lead the people with regulations and keep them in line with punishments, and they will stay out of trouble but have no sense of shame. Lead them with virtue and keep them in line with ritual, and they will have a sense of shame and will correct themselves. Punishment teaches people how to avoid being caught. Example and custom change what they want to do. Keep both sayings in mind. The Daodejing agrees that force fails, and disagrees about what should replace it."
-      ],
-      [
-        "Becoming fully human",
-        "Recall the two ideas at the centre of Confucius’ teaching. The first is ren, often translated as humaneness or benevolence: the full development of a person’s capacity to care for others. Asked what ren is, Confucius once answered simply: love people. Asked for a single rule to live by, he offered one that resembles the golden rule: do not impose on others what you would not want for yourself.",
-        "The second is li, ritual propriety. Li covers everything from sacrifices to the ancestors to the right way to greet a guest, mourn a parent or address a superior. Confucius thought these forms are how humaneness takes shape in a life. Practising them, attentively and sincerely, trains a person’s feelings, as practice trains a musician. Empty ritual, performed without care, is worthless, and Confucius said so sharply.",
-        "The person who has developed both is a junzi, an exemplary person. The word once meant the son of a ruler, a matter of birth. Confucius made it a matter of character, open to anyone who learns. Learning, for him, meant study of the old texts combined with constant self-examination. Order in the state, he thought, starts with people who know how to fill their roles well, as son, parent, friend, minister or ruler.",
-        "These are the ideas the Daodejing questions. For Confucius, humaneness and ritual are how a person becomes fully human. The Daodejing treats talk of them as a sign that the way has already been lost."
-      ],
-      [
-        "A father who stole a sheep",
-        "Recall the passage about the stolen sheep, a sharp test case. The Duke of She boasts to Confucius that in his country there is a man so upright that when his father stole a sheep, he testified against him. Confucius replies that uprightness in his own community is different. Fathers cover for their sons, and sons cover for their fathers. Uprightness, he says, is found in this.",
-        "Compare Euthyphro, prosecuting his own father in Athens. Socrates’ question was what piety is, and the dialogue left Euthyphro’s confidence in ruins. Confucius has no doubt that something has gone wrong when a son turns on his father. In the Analects, his disciple Youzi calls the bond between parent and child, xiao or filial piety, the root of humaneness. A person who will betray their own father for the sake of an abstract rule has cut the root.",
-        "Readers ever since have argued about this passage. Does Confucius think theft should go unpunished? Many interpreters say no: the passage concerns what a son owes his father, and leaves the state with its own work to do. But it shows clearly how Confucian ethics differs from an ethics of impartial rules. Your duties depend on who you are to the other person. That is a serious position, and philosophers in many traditions have defended versions of it."
-      ],
-      [
-        "The Daodejing and doing nothing",
+        "An old master and a gatekeeper",
         "The Daodejing, the classic of the way and its power, is traditionally credited to Laozi, the old master. An ancient biography written around 100 BCE says he was an archivist at the Zhou court, an older contemporary of Confucius, who wrote the book at the request of a gatekeeper as he left China for the west and was never seen again. Modern scholars doubt most of this. The text looks like a collection that grew over time, and bamboo manuscripts buried around 300 BCE, found at Guodian in 1993, contain early versions of parts of it.",
-        "Its central word is dao, the way: the source and pattern of everything, which the book’s famous opening says cannot be captured in words. The person who follows the way practises wuwei, often translated as non-action. It means acting without forcing: the effortless, unforced action of water, which yields to everything and still wears away rock. Govern a large state, one chapter advises, as you would cook a small fish, which falls apart if you keep stirring it.",
-        "The Daodejing is often read as a reply to the Confucians. When the great way is abandoned, one chapter says, then benevolence and righteousness appear. On this view, talk of humaneness and ritual is a symptom of a world that has already lost its way, and more moral rules only make people more calculating."
+        "The book is short, about five thousand Chinese characters in eighty-one brief chapters, many of them rhymed. It may be the most translated Chinese book in the world, partly because almost every line can be read more than one way. Its first chapter warns the reader at once.",
+        {
+          "k": "passage",
+          "x": "The Tao that can be trodden is not the enduring and unchanging Tao. The name that can be named is not the enduring and unchanging name.\n\n(Conceived of as) having no name, it is the Originator of heaven and earth; (conceived of as) having a name, it is the Mother of all things.",
+          "cite": "Daodejing I, trans. James Legge",
+          "book": "course-laozi",
+          "sec": 1,
+          "anchor": "The Tao that can be trodden is not the enduring and unchanging Tao."
+        },
+        "Legge spells the central word Tao; modern spelling writes dao. It means a way or path, and also a way of doing things, a method, and the act of speaking. The book plays on all of these. The first line can be read: a way that can be spoken of is not the constant way. Whatever lies at the root of everything cannot be captured by any name we give it, because names pick out one thing in contrast to others.",
+        "Legge’s round brackets mark words he added to make the compressed Chinese read as English. Other translators fill the gaps differently, which is one reason translations of the Daodejing disagree so much."
       ],
       [
-        "Two kinds of quiet influence",
-        "Chapter XVII, the one you will read, ranks rulers. The best are those the people barely know exist. Next come rulers the people love and praise. After them come rulers the people fear, and worst are rulers the people despise. When the best ruler’s work is done, the people all say that it happened of itself, by their own doing.",
-        "Set this beside the wind and the grass. Both traditions reject rule by force and punishment. Both imagine a ruler whose influence works without commands. But they disagree about how. The Confucian ruler is visible: an example everyone can see, whose virtue spreads through ritual and imitation, and the people may well love and praise him, the Daodejing’s second rank. The Daoist ruler withdraws. His success is measured by how little anyone notices him.",
-        "Each position has a cost. The Confucian must explain why ritual carries real moral weight and how the ruler’s example reaches people who never see him. The Daoist must explain how a state can run with so little action, and what to do when a neighbour invades. The two traditions argued with each other for two thousand years and shaped Chinese political thought between them. The next unit returns to Athens, where Epicurus opened a school in a garden and taught that a good life needs very little."
+        "Beauty and ugliness arise together",
+        "The second chapter makes a claim about names and opposites.",
+        {
+          "k": "passage",
+          "x": "All in the world know the beauty of the beautiful, and in doing this they have (the idea of) what ugliness is; they all know the skill of the skilful, and in doing this they have (the idea of) what the want of skill is.\n\nSo it is that existence and nonexistence give birth the one to (the idea of) the other; that difficulty and ease produce the one (the idea of) the other; that length and shortness fashion out the one the figure of the other; that (the ideas of) height and lowness arise from the contrast of the one with the other; that the musical notes and tones become harmonious through the relation of one with another; and that being before and behind give the idea of one following another.\n\nTherefore the sage manages affairs without doing anything, and conveys his instructions without the use of speech.",
+          "cite": "Daodejing II, trans. James Legge",
+          "book": "course-laozi",
+          "sec": 2,
+          "anchor": "All in the world know the beauty of the beautiful"
+        },
+        "To call something beautiful is to divide the world into the beautiful and the ugly. To call something difficult is to make other things easy. Each name brings its opposite with it. The Daodejing suggests that the more sharply people draw such lines, praising some things and condemning others, the more they produce the very contrasts they dislike. The sage avoids drawing the lines in the first place.",
+        "You met a related idea in Heraclitus, for whom opposites are bound together, such as day and night or the road up and the road down. There is no evidence of contact between Greece and China at this time; the likeness is a parallel, and the two use it differently. Heraclitus wants you to grasp the unity behind the opposites. The Daodejing wants you to stop pushing toward one side.",
+        {
+          "k": "passage",
+          "x": "There was something undefined and complete, coming into existence before Heaven and Earth. How still it was and formless, standing alone, and undergoing no change, reaching everywhere and in no danger (of being exhausted)! It may be regarded as the Mother of all things.\n\nI do not know its name, and I give it the designation of the Tao (the Way or Course). Making an effort (further) to give it a name I call it The Great.",
+          "cite": "Daodejing XXV, trans. James Legge",
+          "book": "course-laozi",
+          "sec": 9,
+          "anchor": "There was something undefined and complete"
+        },
+        "The speaker of chapter XXV says he does not know its name, and that ‘Tao’ is only a designation.",
+        {
+          "k": "think",
+          "q": "The book says the way cannot be named, then names it ‘the Tao’ and ‘the Great’. Is that a contradiction?",
+          "a": "Chapter XXV handles it carefully: ‘I do not know its name’, and ‘dao’ is only a designation, a label used for convenience. The point is that no name captures what it labels. A reader can still complain that the book says a great deal about what it calls unsayable, a complaint later Daoists and Buddhists also discussed."
+        }
+      ],
+      [
+        "Water, and the use of empty space",
+        "The Daodejing’s favourite image is water.",
+        {
+          "k": "passage",
+          "x": "The highest excellence is like (that of) water. The excellence of water appears in its benefiting all things, and in its occupying, without striving (to the contrary), the low place which all men dislike. Hence (its way) is near to (that of) the Tao.",
+          "cite": "Daodejing VIII, trans. James Legge",
+          "book": "course-laozi",
+          "sec": 3,
+          "anchor": "The highest excellence is like (that of) water."
+        },
+        "Water yields to everything, takes the shape of whatever holds it and settles in the lowest place, which people avoid. Yet over time it wears away stone. A later chapter says nothing is softer or weaker than water, and nothing is better at overcoming what is hard and strong. Living things are soft and supple; dead things are stiff. The Daodejing turns the usual ranking upside down: softness, flexibility and the low position are strengths.",
+        "A second image is emptiness.",
+        {
+          "k": "passage",
+          "x": "The thirty spokes unite in the one nave; but it is on the empty space (for the axle), that the use of the wheel depends. Clay is fashioned into vessels; but it is on their empty hollowness, that their use depends. The door and windows are cut out (from the walls) to form an apartment; but it is on the empty space (within), that its use depends. Therefore, what has a (positive) existence serves for profitable adaptation, and what has not that for (actual) usefulness.",
+          "cite": "Daodejing XI, trans. James Legge",
+          "book": "course-laozi",
+          "sec": 4,
+          "anchor": "The thirty spokes unite in the one nave"
+        },
+        "A wheel turns because of the empty hole at its hub. A bowl holds water because of its hollow. A room is useful because of the space inside the walls. What is not there does as much work as what is. Readers have taken this as a lesson about rule and about life: leave room, and things can work.",
+        {
+          "k": "think",
+          "q": "Can you think of something in your own life whose usefulness depends on empty space or on something left undone?",
+          "a": "Gaps in a schedule, silence in a conversation that lets the other person speak, an unplanned afternoon. The Daodejing would add a ruler who leaves the people room to manage their own affairs, which is where the next section goes."
+        }
+      ],
+      [
+        "Doing nothing, and nothing left undone",
+        "The person who follows the way practises wuwei, often translated as non-action. It means acting without forcing: the effortless, unforced action of water, which yields to everything and still wears away rock. Govern a large state, one chapter advises, as you would cook a small fish, which falls apart if you keep stirring it.",
+        {
+          "k": "passage",
+          "x": "The Tao in its regular course does nothing (for the sake of doing it), and so there is nothing which it does not do.",
+          "cite": "Daodejing XXXVII, trans. James Legge",
+          "book": "course-laozi",
+          "sec": 10,
+          "anchor": "The Tao in its regular course does nothing"
+        },
+        {
+          "k": "passage",
+          "x": "He who devotes himself to learning (seeks) from day to day to increase (his knowledge); he who devotes himself to the Tao (seeks) from day to day to diminish (his doing).\n\nHe diminishes it and again diminishes it, till he arrives at doing nothing (on purpose). Having arrived at this point of non-action, there is nothing which he does not do.",
+          "cite": "Daodejing XLVIII, trans. James Legge",
+          "book": "course-laozi",
+          "sec": 12,
+          "anchor": "He who devotes himself to learning (seeks) from day to day"
+        },
+        "Learning adds something every day; following the way takes something away every day, until nothing is done on purpose. Wuwei is a way of acting: the way water flows, along the grain of things, without straining or imposing. The chapters on government say what happens when rulers strain and impose.",
+        {
+          "k": "passage",
+          "x": "… In the kingdom the multiplication of prohibitive enactments increases the poverty of the people; the more implements to add to their profit that the people have, the greater disorder is there in the state and clan; the more acts of crafty dexterity that men possess, the more do strange contrivances appear; the more display there is of legislation, the more thieves and robbers there are.\n\nTherefore a sage has said, “I will do nothing (of purpose), and the people will be transformed of themselves; I will be fond of keeping still, and the people will of themselves become correct. I will take no trouble about it, and the people will of themselves become rich; I will manifest no ambition, and the people will of themselves attain to the primitive simplicity.”",
+          "cite": "Daodejing LVII, trans. James Legge",
+          "book": "course-laozi",
+          "sec": 13,
+          "anchor": "How do I know that it is so? By these facts:"
+        },
+        "More prohibitions make the people poorer, and more display of laws makes more thieves.",
+        {
+          "k": "steps",
+          "t": "The case against heavy-handed rule (chapter LVII)",
+          "x": [
+            "More prohibitions make the people poorer.",
+            "More display of laws produces more thieves and robbers.",
+            "When the sage does nothing on purpose, the people transform themselves."
+          ],
+          "c": "So the ruler who does least governs best."
+        }
+      ],
+      [
+        "When the great way is abandoned",
+        "The Daodejing is often read as a reply to the Confucians. When the great way is abandoned, one chapter says, then benevolence and righteousness appear. On this view, talk of humaneness and ritual is a symptom of a world that has already lost its way, and more moral rules only make people more calculating.",
+        {
+          "k": "passage",
+          "x": "When the Great Tao (Way or Method) ceased to be observed, benevolence and righteousness came into vogue. (Then) appeared wisdom and shrewdness, and there ensued great hypocrisy.\n\nWhen harmony no longer prevailed throughout the six kinships, filial sons found their manifestation; when the states and clans fell into disorder, loyal ministers appeared.",
+          "cite": "Daodejing XVIII, trans. James Legge",
+          "book": "course-laozi",
+          "sec": 7,
+          "anchor": "When the Great Tao (Way or Method) ceased to be observed"
+        },
+        "You met the virtues named here in the modules on Confucius and Mencius: benevolence (ren), righteousness (yi) and filial piety. The Daodejing’s complaint is that people start praising them when the real thing is missing. Nobody praises filial sons in a family where everyone gets along.",
+        {
+          "k": "passage",
+          "x": "If we could renounce our sageness and discard our wisdom, it would be better for the people a hundredfold. If we could renounce our benevolence and discard our righteousness, the people would again become filial and kindly. If we could renounce our artful contrivances and discard our (scheming for) gain, there would be no thieves nor robbers.",
+          "cite": "Daodejing XIX, trans. James Legge",
+          "book": "course-laozi",
+          "sec": 8,
+          "anchor": "If we could renounce our sageness and discard our wisdom"
+        },
+        "The oldest manuscripts, from Guodian, word chapter XIX differently and do not attack benevolence and righteousness by name, which suggests the sharpest anti-Confucian lines were added later. Mencius thought goodness grows from sprouts that need tending. The Daodejing worries that the tending itself, with its rules, rituals and praise, turns natural kindness into a performance. The chapter on ritual, XXXVIII, puts propriety at the bottom of its ranking: it appears when even righteousness has been lost, and it is the beginning of disorder.",
+        {
+          "k": "think",
+          "q": "The Daodejing says praising a virtue is a sign that it is missing. Can you think of a case where that seems true, and one where it seems false?",
+          "a": "True: a workplace that keeps putting up posters about honesty may have a problem with dishonesty. False: praising a child for sharing can help the child learn to share, as Mencius and Aristotle would both insist. The disagreement is about whether goodness is taught or recovered."
+        }
+      ],
+      [
+        "The ruler nobody notices",
+        "Chapter XVII, the one you will read, ranks rulers. The best are those the people barely know exist. Next come rulers the people love and praise. After them come rulers the people fear, and worst are rulers the people despise. When the best ruler’s work is done, the people all say that it happened of itself, by their own doing. Legge reads the chapter as a sequence of ages in history; many modern translators read it as a ranking of rulers, the reading followed here, and some versions of the text say the people only knew the best rulers existed.",
+        {
+          "k": "passage",
+          "x": "In the highest antiquity, (the people) did not know that there were (their rulers). In the next age they loved them and praised them. In the next they feared them; in the next they despised them. Thus it was that when faith (in the Tao) was deficient (in the rulers) a want of faith in them ensued (in the people).\n\nHow irresolute did those (earliest rulers) appear, showing (by their reticence) the importance which they set upon their words! Their work was done and their undertakings were successful, while the people all said, “We are as we are, of ourselves!”",
+          "cite": "Daodejing XVII, trans. James Legge",
+          "book": "course-laozi",
+          "sec": 6,
+          "anchor": "In the highest antiquity"
+        },
+        "Set this beside Confucius’ image of the wind and the grass. Both traditions reject rule by force and punishment. Both imagine a ruler whose influence works without commands. But they disagree about how. The Confucian ruler is visible: an example everyone can see, whose virtue spreads through ritual and imitation, and the people may well love and praise him, the Daodejing’s second rank. The Daoist ruler withdraws. His success is measured by how little anyone notices him.",
+        "Near its end the book sketches its ideal: a small state with few people, where boats and carriages go unused, weapons are never brought out, the people enjoy their plain food and clothes, and neighbouring states are close enough to hear each other’s dogs and chickens, yet nobody bothers to visit.",
+        "Each position has a cost. The Confucian must explain why ritual carries real moral weight and how the ruler’s example reaches people who never see him. The Daoist must explain how a state can run with so little action, and what to do when a neighbour invades. The two traditions argued with each other for two thousand years and shaped Chinese political thought between them. The next module meets the second great Daoist book, the Zhuangzi, which tells its philosophy in stories."
       ]
     ],
     "refs": [
       [
         [
-          "Stanford Encyclopedia of Philosophy · Confucius",
-          "https://plato.stanford.edu/entries/confucius/"
-        ],
-        [
-          "Stanford Encyclopedia of Philosophy · Chinese Ethics",
-          "https://plato.stanford.edu/entries/ethics-chinese/"
-        ]
-      ],
-      [
-        [
-          "Stanford Encyclopedia of Philosophy · Confucius",
-          "https://plato.stanford.edu/entries/confucius/"
-        ]
-      ],
-      [
-        [
-          "Stanford Encyclopedia of Philosophy · Confucius",
-          "https://plato.stanford.edu/entries/confucius/"
-        ],
-        [
-          "Stanford Encyclopedia of Philosophy · Chinese Ethics",
-          "https://plato.stanford.edu/entries/ethics-chinese/"
-        ]
-      ],
-      [
-        [
-          "Stanford Encyclopedia of Philosophy · Laozi",
-          "https://plato.stanford.edu/entries/laozi/"
-        ]
-      ],
-      [
-        [
-          "Stanford Encyclopedia of Philosophy · Laozi",
+          "Stanford Encyclopedia of Philosophy · Alan Chan, Laozi",
           "https://plato.stanford.edu/entries/laozi/"
         ],
         [
+          "The Tao Te Ching, trans. James Legge (Standard Ebooks)",
+          "https://standardebooks.org/ebooks/laozi/tao-te-ching/james-legge"
+        ]
+      ],
+      [
+        [
+          "Stanford Encyclopedia of Philosophy · Alan Chan, Laozi",
+          "https://plato.stanford.edu/entries/laozi/"
+        ],
+        [
+          "The Tao Te Ching, trans. James Legge (Standard Ebooks)",
+          "https://standardebooks.org/ebooks/laozi/tao-te-ching/james-legge"
+        ]
+      ],
+      [
+        [
+          "Stanford Encyclopedia of Philosophy · Alan Chan, Laozi",
+          "https://plato.stanford.edu/entries/laozi/"
+        ],
+        [
+          "The Tao Te Ching, trans. James Legge (Standard Ebooks)",
+          "https://standardebooks.org/ebooks/laozi/tao-te-ching/james-legge"
+        ]
+      ],
+      [
+        [
+          "Stanford Encyclopedia of Philosophy · Alan Chan, Laozi",
+          "https://plato.stanford.edu/entries/laozi/"
+        ],
+        [
+          "Stanford Encyclopedia of Philosophy · Chinese Ethics",
+          "https://plato.stanford.edu/entries/ethics-chinese/"
+        ],
+        [
+          "The Tao Te Ching, trans. James Legge (Standard Ebooks)",
+          "https://standardebooks.org/ebooks/laozi/tao-te-ching/james-legge"
+        ]
+      ],
+      [
+        [
+          "Stanford Encyclopedia of Philosophy · Alan Chan, Laozi",
+          "https://plato.stanford.edu/entries/laozi/"
+        ],
+        [
           "Stanford Encyclopedia of Philosophy · Confucius",
           "https://plato.stanford.edu/entries/confucius/"
         ],
         [
           "Stanford Encyclopedia of Philosophy · Chinese Ethics",
           "https://plato.stanford.edu/entries/ethics-chinese/"
+        ],
+        [
+          "The Tao Te Ching, trans. James Legge (Standard Ebooks)",
+          "https://standardebooks.org/ebooks/laozi/tao-te-ching/james-legge"
+        ]
+      ],
+      [
+        [
+          "Stanford Encyclopedia of Philosophy · Alan Chan, Laozi",
+          "https://plato.stanford.edu/entries/laozi/"
+        ],
+        [
+          "Stanford Encyclopedia of Philosophy · Confucius",
+          "https://plato.stanford.edu/entries/confucius/"
+        ],
+        [
+          "The Tao Te Ching, trans. James Legge (Standard Ebooks)",
+          "https://standardebooks.org/ebooks/laozi/tao-te-ching/james-legge"
         ]
       ]
     ],
@@ -3339,6 +3863,252 @@ const COURSE = [
       [
         "Laozi, traditional author",
         "dates unknown"
+      ]
+    ]
+  },
+  {
+    "id": "zhuangzi",
+    "title": "Zhuangzi: the butterfly, the cook and the fishes",
+    "tags": [
+      "Chinese",
+      "Epistemology",
+      "Metaphysics",
+      "Ethics",
+      "Language"
+    ],
+    "period": "Ancient",
+    "book": "course-zhuangzi",
+    "sec": 3,
+    "anchor": "Prince Hui's cook was cutting up a bullock",
+    "citation": "Zhuangzi, chapter III · Herbert A. Giles’s translation",
+    "read": "Read the story of the cook in Giles’s translation. Notice how the cook describes the stages of his skill, from the first year to the nineteenth, and what changes in how he sees the ox.",
+    "terms": [],
+    "sources": [
+      [
+        "Stanford Encyclopedia of Philosophy · Zhuangzi",
+        "https://plato.stanford.edu/entries/zhuangzi/"
+      ],
+      [
+        "Internet Encyclopedia of Philosophy · Zhuangzi",
+        "https://iep.utm.edu/zhuangzi/"
+      ],
+      [
+        "Stanford Encyclopedia of Philosophy · School of Names",
+        "https://plato.stanford.edu/entries/school-names/"
+      ],
+      [
+        "Chuang Tzŭ, trans. Herbert A. Giles (1889), Project Gutenberg",
+        "https://www.gutenberg.org/ebooks/59709"
+      ]
+    ],
+    "sections": [
+      [
+        "A book of stories",
+        "Zhuangzi, Master Zhuang, whose personal name was Zhuang Zhou, lived in the state of Song in the late fourth century BCE, a near contemporary of Mencius and of Aristotle. An ancient historian says he held a minor post at a lacquer orchard and turned down an offer to become a king’s chief minister. Almost everything else we know of him comes from the book named after him.",
+        "The Zhuangzi is unlike any other book in this course. It argues through stories, jokes, dialogues with talking animals, and conversations between Confucius and characters who make fun of him. Of its thirty-three chapters, the first seven, the Inner Chapters, are usually credited to Zhuangzi himself. The rest were added by followers and others over the next century or two. Three of the passages in this module, the frog, the fishes and the wife’s death, come from those later chapters.",
+        "Many of the stories feature Hui Shi, in Giles’s spelling Hui Tzŭ, whom the book presents as Zhuangzi’s friend: a thinker famous for paradoxes and clever arguments about names and things. The two disagree about almost everything and obviously enjoy it. In the very first chapter, Hui Shi complains that Zhuangzi’s words are like a big, gnarled tree that no carpenter can use.",
+        {
+          "k": "passage",
+          "x": "Hui Tzŭ said to Chuang Tzŭ, \"Sir, I have a large tree, of a worthless kind. Its trunk is so irregular and knotty that it cannot be measured out for planks; while its branches are so twisted as to admit of no geometrical subdivision whatever. It stands by the roadside, but no carpenter will look at it. And your words, sir, are like that tree;--big and useless, not wanted by anybody.\"\n\n\"Sir,\" rejoined Chuang Tzŭ, \"have you never seen a wild cat, crouching down in wait for its prey? Right and left it springs from bough to bough, high and low alike,--until perchance it gets caught in a trap or dies in a snare. On the other hand, there is the yak with its great huge body. It is big enough in all conscience, but it cannot catch mice.\n\n\"Now if you have a big tree and are at a loss what to do with it, why not plant it in the domain of non-existence, whither you might betake yourself to inaction by its side, to blissful repose beneath its shade?\n\nThere it would be safe from the axe and from all other injury; for being of no use to others, itself would be free from harm.\"",
+          "cite": "Zhuangzi, chapter I, trans. Herbert A. Giles",
+          "book": "course-zhuangzi",
+          "sec": 1,
+          "anchor": "Hui Tzŭ said to Chuang Tzŭ, \"Sir, I have a large tree"
+        },
+        "The useless tree is one of the book’s favourite figures. Things that are useful get used up: the good timber is cut, the clever wildcat is trapped. Something that serves nobody’s purposes is left to grow old in peace. The book’s question is whose idea of usefulness we have been living by."
+      ],
+      [
+        "The frog in the well",
+        "In Zhuangzi’s time, Confucians and Mohists argued constantly about what is right. Each called right what the other called wrong. Zhuangzi’s second chapter asks how anyone could settle such a dispute. If you and I argue and you win, does that make you right? Should we ask a third person? If he agrees with one of us, he cannot judge fairly; if he disagrees with both of us, he cannot judge either.",
+        "Behind the problem is the thought that every judgment is made from somewhere. What counts as this or that, right or wrong, depends on where the speaker stands. A later chapter makes the point with a story about a frog that has never left its well. In it, Prince Mou of Wei (Giles’s Kung Tzŭ Mou) answers the logician Gongsun Long, who has out-argued every school but cannot follow Zhuangzi and asks for his secret.",
+        {
+          "k": "passage",
+          "x": "Kung Tzŭ Mou leant over the table and sighed. Then he looked up to heaven, and smiling replied, saying, \"Have you never heard of the frog in the old well?--The frog said to the turtle of the eastern sea, 'Happy indeed am I! I hop on to the rail around the well. I rest in the hollow of some broken brick. Swimming, I gather the water under my arms and shut my mouth. I plunge into the mud, burying my feet and toes; and not one of the cockles, crabs, or tadpoles I see around me are my match. … Why do you not come, Sir, and pay me a visit?'\n\n\"Now the turtle of the eastern sea had not got its left leg down ere its right had already stuck fast, so it shrank back and begged to be excused. It then described the sea, saying, 'A thousand li would not measure its breadth, nor a thousand fathoms its depth. In the days of the Great Yü, there were nine years of flood out of ten; but this did not add to its bulk. In the days of T'ang, there were seven years out of eight of drought; but this did not narrow its span. Not to be affected by duration of time, not to be affected by volume of water,--such is the great happiness of the eastern sea.'",
+          "cite": "Zhuangzi, chapter XVII, trans. Herbert A. Giles",
+          "book": "course-zhuangzi",
+          "sec": 4,
+          "anchor": "Kung Tzŭ Mou leant over the table and sighed."
+        },
+        "The turtle describes the sea, which neither flood nor drought can change, and the frog is left speechless. The frog is perfectly happy, and its happiness is real. What it cannot imagine is that there is anything beyond the well. The Zhuangzi suggests that our certainties about right and wrong are like the frog’s certainty about the world.",
+        {
+          "k": "think",
+          "q": "If every judgment is made from a standpoint, is the Zhuangzi saying that no view is better than any other?",
+          "a": "Scholars disagree. On a sceptical reading, the book doubts that any standpoint can be shown correct. On a perspectival reading, some standpoints are wider than others, as the sea is wider than the well, and the sage moves easily among them without getting stuck in one. The frog story fits the second reading better: the turtle really does know more."
+        }
+      ],
+      [
+        "The butterfly",
+        "The most famous passage in the book is a single short paragraph at the end of the second chapter.",
+        {
+          "k": "passage",
+          "x": "Once upon a time, I, Chuang Tzŭ, dreamt I was a butterfly, fluttering hither and thither, to all intents and purposes a butterfly. I was conscious only of following my fancies as a butterfly, and was unconscious of my individuality as a man. Suddenly, I awaked, and there I lay, myself again. Now I do not know whether I was then a man dreaming I was a butterfly, or whether I am now a butterfly dreaming I am a man. Between a man and a butterfly there is necessarily a barrier. The transition is called Metempsychosis.",
+          "cite": "Zhuangzi, chapter II, trans. Herbert A. Giles",
+          "book": "course-zhuangzi",
+          "sec": 2,
+          "anchor": "Once upon a time, I, Chuang Tzŭ, dreamt I was a butterfly"
+        },
+        "Giles translates the last words as metempsychosis, the passing of a soul from one body into another. Most modern translators render the Chinese, wu hua, as the transformation of things. On that reading the story is about change: Zhuangzi and the butterfly are two passing forms in a world that never stops turning one thing into another.",
+        "The passage also raises a question that Western philosophy would make famous much later. How do I know I am not dreaming now? Zhuangzi leaves the question open. He reports that he does not know, and moves on without distress.",
+        {
+          "k": "think",
+          "q": "Zhuangzi says that between a man and a butterfly there is necessarily a barrier, a difference. Why add that, after saying he cannot tell which he is?",
+          "a": "Without it, the story would say that Zhuangzi and the butterfly are simply the same. With it, they remain distinct, and the puzzle is about knowing which one is dreaming. Read with ‘the transformation of things’, the distinction is what makes change possible: one thing becomes another."
+        }
+      ],
+      [
+        "The cook",
+        "The third chapter tells of a cook who cuts up an ox for a ruler. Giles’s ‘Prince Hui’ is Lord Wenhui; the cook is often called Cook Ding.",
+        {
+          "k": "passage",
+          "x": "Prince Hui's cook was cutting up a bullock. Every blow of his hand, every heave of his shoulders, every tread of his foot, every thrust of his knee, every whshh of rent flesh, every chhk of the chopper, was in perfect harmony,--rhythmical like the dance of the Mulberry Grove, simultaneous like the chords of the Ching Shou.\n\n\"Well done!\" cried the Prince. \"Yours is skill indeed.\"\n\n\"Sire,\" replied the cook; \"I have always devoted myself to TAO. It is better than skill. When I first began to cut up bullocks, I saw before me simply whole bullocks. After three years' practice, I saw no more whole animals.\n\nAnd now I work with my mind and not with my eye. When my senses bid me stop, but my mind urges me on, I fall back upon eternal principles. I follow such openings or cavities as there may be, according to the natural constitution of the animal. I do not attempt to cut through joints: still less through large bones.\n\n\"A good cook changes his chopper once a year,--because he cuts. An ordinary cook, once a month,--because he hacks. But I have had this chopper nineteen years, and although I have cut up many thousand bullocks, its edge is as if fresh from the whetstone. For at the joints there are always interstices, and the edge of a chopper being without thickness, it remains only to insert that which is without thickness into such an interstice.",
+          "cite": "Zhuangzi, chapter III, trans. Herbert A. Giles",
+          "book": "course-zhuangzi",
+          "sec": 3,
+          "anchor": "Prince Hui's cook was cutting up a bullock."
+        },
+        "After three years he no longer saw whole oxen, only their parts and the spaces between them. He has learned the ox so well that he follows its natural joints and spaces, and the blade never dulls. This is the Daoist ideal of acting without forcing, wuwei, shown as a skill. It looks effortless because the effort has gone into years of practice, and the practice has made him responsive to the thing in front of him.",
+        "Even so, he stays alert. When he comes to a difficult place, he slows down, focuses and moves his blade with great care. The ruler draws the moral: from the cook he has learned how to nourish life.",
+        {
+          "k": "think",
+          "q": "Aristotle said that in the end what to do in a particular case is a matter for perception, trained by practice. Is the cook an Aristotelian?",
+          "a": "There is a real likeness: both prize trained responsiveness to particulars over rules. The differences are in the aim. Aristotle’s practical wisdom serves living well in a city, among friends and fellow citizens; the cook’s skill is a model for moving through the world without strain, and the ruler takes from it a lesson about preserving his life."
+        }
+      ],
+      [
+        "The pleasure of fishes",
+        "In one of the later chapters, Zhuangzi and Hui Shi stroll onto a bridge over the river Hao.",
+        {
+          "k": "passage",
+          "x": "Chuang Tzŭ and Hui Tzŭ had strolled on to the bridge over the Hao, when the former observed, \"See how the minnows are darting about! That is the pleasure of fishes.\"\n\n\"You not being a fish yourself,\" said Hui Tzŭ, \"how can you possibly know in what consists the pleasure of fishes?\"\n\n\"And you not being I,\" retorted Chuang Tzŭ, \"how can you know that I do not know?\"\n\n\"If I, not being you, cannot know what you know,\" urged Hui Tzŭ, \"it follows that you, not being a fish, cannot know in what consists the pleasure of fishes.\"\n\n\"Let us go back,\" said Chuang Tzŭ, \"to your original question. You asked me how I knew in what consists the pleasure of fishes. Your very question shows that you knew I knew. I knew it from my own feelings on this bridge.\"",
+          "cite": "Zhuangzi, chapter XVII, trans. Herbert A. Giles",
+          "book": "course-zhuangzi",
+          "sec": 4,
+          "anchor": "Chuang Tzŭ and Hui Tzŭ had strolled on to the bridge over the Hao"
+        },
+        "Hui Shi’s objection is that Zhuangzi, not being a fish, cannot know what fish enjoy.",
+        {
+          "k": "steps",
+          "t": "Hui Shi’s argument",
+          "x": [
+            "If I cannot know your mind because I am not you, the same principle applies to you and the fish.",
+            "You are not a fish.",
+            "Not being a fish, you stand to the fish as I stand to you."
+          ],
+          "c": "So you do not know that the fish are enjoying themselves."
+        },
+        "Zhuangzi’s last reply is slippery on purpose. Hui Shi asked ‘how do you know’, and the Chinese can also mean ‘from where do you know’. Zhuangzi answers the second question: he knew it here, standing on the bridge. Some readers take this as a trick with words. Others see a serious point: knowledge happens from a place, in a living encounter, and Hui Shi’s demand for knowledge from nowhere would make knowing anything impossible, including Hui Shi’s own claim about what Zhuangzi knows."
+      ],
+      [
+        "Drumming on a bowl",
+        "Hui Shi appears once more, when Zhuangzi’s wife has died. He finds his friend sitting on the ground, drumming on a bowl and singing.",
+        {
+          "k": "passage",
+          "x": "When Chuang Tzŭ's wife died, Hui Tzŭ went to condole. He found the widower sitting on the ground, singing, with his legs spread out at a right angle, and beating time on a bowl.\n\n\"To live with your wife,\" exclaimed Hui Tzŭ, \"and see your eldest son grow up to be a man, and then not to shed a tear over her corpse,--this would be bad enough. But to drum on a bowl, and sing; surely this is going too far.\"\n\n\"Not at all,\" replied Chuang Tzŭ. \"When she died, I could not help being affected by her death. Soon, however, I remembered that she had already existed in a previous state before birth, without form, or even substance; that while in that unconditioned condition, substance was added to spirit; that this substance then assumed form; and that the next stage was birth. And now, by virtue of a further change, she is dead, passing from one phase to another like the sequence of spring, summer, autumn, and winter. And while she is thus lying asleep in Eternity, for me to go about weeping and wailing would be to proclaim myself ignorant of these natural laws. Therefore I refrain.\"",
+          "cite": "Zhuangzi, chapter XVIII, trans. Herbert A. Giles",
+          "book": "course-zhuangzi",
+          "sec": 5,
+          "anchor": "When Chuang Tzŭ's wife died, Hui Tzŭ went to condole."
+        },
+        "Zhuangzi admits he grieved at first. Then he thought it through. His wife came from the same endless process of change that produced everything else, and she has returned to it, as spring turns to summer. Weeping as if something unnatural had happened would mean misunderstanding the world.",
+        "The next unit returns to Athens, where Epicurus taught that death is nothing to us for a different reason: when death is, we are not. Set the two side by side and you see two of the oldest attempts to take the fear out of dying."
+      ]
+    ],
+    "refs": [
+      [
+        [
+          "Stanford Encyclopedia of Philosophy · Zhuangzi",
+          "https://plato.stanford.edu/entries/zhuangzi/"
+        ],
+        [
+          "Internet Encyclopedia of Philosophy · Zhuangzi",
+          "https://iep.utm.edu/zhuangzi/"
+        ],
+        [
+          "Chuang Tzŭ, trans. Herbert A. Giles (1889), Project Gutenberg",
+          "https://www.gutenberg.org/ebooks/59709"
+        ]
+      ],
+      [
+        [
+          "Stanford Encyclopedia of Philosophy · Zhuangzi",
+          "https://plato.stanford.edu/entries/zhuangzi/"
+        ],
+        [
+          "Internet Encyclopedia of Philosophy · Zhuangzi",
+          "https://iep.utm.edu/zhuangzi/"
+        ],
+        [
+          "Stanford Encyclopedia of Philosophy · School of Names",
+          "https://plato.stanford.edu/entries/school-names/"
+        ],
+        [
+          "Chuang Tzŭ, trans. Herbert A. Giles (1889), Project Gutenberg",
+          "https://www.gutenberg.org/ebooks/59709"
+        ]
+      ],
+      [
+        [
+          "Stanford Encyclopedia of Philosophy · Zhuangzi",
+          "https://plato.stanford.edu/entries/zhuangzi/"
+        ],
+        [
+          "Internet Encyclopedia of Philosophy · Zhuangzi",
+          "https://iep.utm.edu/zhuangzi/"
+        ],
+        [
+          "Chuang Tzŭ, trans. Herbert A. Giles (1889), Project Gutenberg",
+          "https://www.gutenberg.org/ebooks/59709"
+        ]
+      ],
+      [
+        [
+          "Stanford Encyclopedia of Philosophy · Zhuangzi",
+          "https://plato.stanford.edu/entries/zhuangzi/"
+        ],
+        [
+          "Chuang Tzŭ, trans. Herbert A. Giles (1889), Project Gutenberg",
+          "https://www.gutenberg.org/ebooks/59709"
+        ]
+      ],
+      [
+        [
+          "Stanford Encyclopedia of Philosophy · Zhuangzi",
+          "https://plato.stanford.edu/entries/zhuangzi/"
+        ],
+        [
+          "Stanford Encyclopedia of Philosophy · School of Names",
+          "https://plato.stanford.edu/entries/school-names/"
+        ],
+        [
+          "Chuang Tzŭ, trans. Herbert A. Giles (1889), Project Gutenberg",
+          "https://www.gutenberg.org/ebooks/59709"
+        ]
+      ],
+      [
+        [
+          "Stanford Encyclopedia of Philosophy · Zhuangzi",
+          "https://plato.stanford.edu/entries/zhuangzi/"
+        ],
+        [
+          "Chuang Tzŭ, trans. Herbert A. Giles (1889), Project Gutenberg",
+          "https://www.gutenberg.org/ebooks/59709"
+        ]
+      ]
+    ],
+    "unit": "aristotle",
+    "short": "Zhuangzi",
+    "era": "fl. late 4th century BCE",
+    "year": -300,
+    "region": "China",
+    "place": "Meng, in the state of Song",
+    "people": [
+      [
+        "Zhuangzi (Zhuang Zhou)",
+        "fl. late 4th century BCE"
+      ],
+      [
+        "Hui Shi, whom the book presents as his friend",
+        "4th century BCE"
       ]
     ]
   },
@@ -7240,185 +8010,367 @@ const COURSE_BANK = {
       "target": "Aristotle calls it mere cunning"
     }
   ],
-  "way": [
+  "mencius": [
     {
       "s": 0,
-      "q": "In Confucius’ image, what is the ruler’s virtue like?",
+      "q": "What did the rulers of Mencius’ time mostly want from advisers?",
       "options": [
-        "The wind, which the grass bends under",
-        "A sword that cuts down the wicked",
-        "A father who punishes a disobedient son",
-        "Water that wears away the hardest rock"
+        "Plans to make their states rich and strong",
+        "Advice on how to become humble scholars",
+        "Help writing poetry for court festivals",
+        "Instruction in rituals for their ancestors"
       ],
-      "e": "The people respond to the ruler’s example as grass bends in the wind.",
-      "target": "The virtue of a ruler is like the wind, and the virtue of the common people like grass."
-    },
-    {
-      "s": 0,
-      "q": "How did Confucius reply to the idea of executing people without principles?",
-      "options": [
-        "If the ruler desires good, the people will be good.",
-        "He agreed, if the law allowed it.",
-        "He said to exile them instead.",
-        "He said to punish them so that others would learn."
-      ],
-      "e": "Confucius rejects killing as a method of government and points to the ruler’s example.",
-      "target": "If you desire good, the people will be good."
+      "e": "Mencius offered Confucian advice that few of them took.",
+      "target": "rulers wanted advisers who could make them rich and strong"
     },
     {
       "s": 0,
-      "q": "What do Confucius and the Daodejing agree about, according to this lesson?",
+      "q": "What does Mencius tell King Hui instead of offering profit?",
       "options": [
-        "Government by force and punishment fails.",
-        "Ritual is the root of good government.",
-        "The best ruler is loved and praised by the people.",
-        "Laws should be written down and published for all."
+        "Speak only of benevolence and righteousness.",
+        "Seek profit for the people before the state.",
+        "Make an alliance with the strongest state.",
+        "Rely on laws and harsh punishments."
       ],
-      "e": "Both reject rule by force; they disagree about what should replace it.",
-      "target": "The Daodejing agrees that force fails"
+      "e": "If the king seeks profit, everyone below him will too, and the kingdom will be endangered.",
+      "target": "Benevolence (ren) and righteousness (yi) hold a kingdom together; profit pulls it apart."
     },
     {
       "s": 0,
-      "q": "What happens when people are led by regulations and punishments, according to Confucius?",
+      "q": "Why is asking about profit dangerous, according to Mencius?",
       "options": [
-        "They stay out of trouble but have no sense of shame.",
-        "They become virtuous.",
-        "They come to feel shame and correct themselves.",
-        "They learn to love the laws that guide them."
+        "Everyone below will seek their own profit, at the king’s cost.",
+        "Heaven forbids rulers to speak of profit at court or in council.",
+        "Merchants will use the talk to take control of the court.",
+        "The people will stop working unless they are paid more."
       ],
-      "e": "Punishment teaches avoidance, while virtue and ritual change what people want.",
-      "target": "they will stay out of trouble but have no sense of shame"
+      "e": "In the end someone will kill the king for his throne.",
+      "target": "If the king asks only what profits him, his ministers will ask what profits them"
+    },
+    {
+      "s": 0,
+      "q": "Which two rival schools did Mencius argue against?",
+      "options": [
+        "The followers of Yang Zhu, and the Mohists",
+        "The Buddhists, and the followers of Laozi",
+        "The Legalists, and the School of Names",
+        "The Sophists, and the Greek atomists"
+      ],
+      "e": "One taught care for oneself above all, the other equal care for everyone.",
+      "target": "The followers of Yang Zhu taught care for oneself above all"
     },
     {
       "s": 1,
-      "q": "How did Confucius once define ren?",
+      "q": "What happens in Mencius’ thought experiment about the well?",
       "options": [
-        "Love people.",
-        "Obey the ruler.",
-        "Perform every ritual.",
-        "Know yourself."
+        "Anyone seeing a child about to fall in would feel alarm.",
+        "Anyone seeing the child would run for help to win praise.",
+        "Only trained Confucians would feel anything at the sight.",
+        "People would feel alarm only if the child were their own."
       ],
-      "e": "Ren is humaneness, the full development of care for others.",
-      "target": "Asked what ren is, Confucius once answered simply: love people."
+      "e": "The feeling comes before any thought of reward or reputation.",
+      "target": "They would feel alarm and distress at once."
     },
     {
       "s": 1,
-      "q": "Which rule did Confucius offer as one to live by?",
+      "q": "Why does Mencius say the feeling comes before any thought of reward?",
       "options": [
-        "Do not impose on others what you would not want for yourself.",
-        "Always repay harm with harm, so that others learn not to wrong you.",
-        "Follow your desires.",
-        "Repay harm with kindness."
+        "To show the feeling belongs to us, before any calculation",
+        "To show that people are naturally selfish creatures",
+        "To show that children should be kept away from wells",
+        "To show that feelings are unreliable guides to action"
       ],
-      "e": "This rule resembles the golden rule.",
-      "target": "do not impose on others what you would not want for yourself"
+      "e": "If it comes before such thoughts, self-interest cannot explain it.",
+      "target": "They would feel it before any thought of winning the parents’ friendship"
     },
     {
       "s": 1,
-      "q": "What is li?",
+      "q": "Which sprout belongs to which virtue?",
       "options": [
-        "Ritual propriety, the forms through which humaneness takes shape",
-        "Humaneness, the care a person feels for others",
-        "The respect a child owes its parents",
-        "Effortless action that follows the way without forcing anything"
+        "Compassion is the sprout of benevolence.",
+        "Shame is the sprout of wisdom.",
+        "Deference is the sprout of righteousness.",
+        "Approving is the sprout of ritual."
       ],
-      "e": "Li covers sacrifices, greetings, mourning and manners.",
-      "target": "The second is li, ritual propriety."
+      "e": "Shame is the sprout of righteousness, deference of ritual, approving and disapproving of wisdom.",
+      "target": "compassion, the sprout of benevolence"
     },
     {
       "s": 1,
-      "q": "What did Confucius think of ritual performed without care?",
+      "q": "Does Mencius claim that everyone acts well?",
       "options": [
-        "It is worthless.",
-        "It is still fully virtuous.",
-        "It is the highest form of li.",
-        "It is better than none, since the form still trains the body."
+        "No: all have the beginnings of virtue, which may not win.",
+        "Yes: every person always acts with perfect compassion.",
+        "Yes: only those taught by Confucians ever act badly.",
+        "No: most people have no moral feelings of any kind."
       ],
-      "e": "Ritual matters because it trains feeling; done emptily, it does nothing.",
-      "target": "Empty ritual, performed without care, is worthless"
-    },
-    {
-      "s": 1,
-      "q": "For Confucius, what are humaneness and ritual?",
-      "options": [
-        "How a person becomes fully human",
-        "Signs that the way has already been lost",
-        "Duties owed only by rulers",
-        "Rules imposed on the people by force"
-      ],
-      "e": "The Daodejing treats talk of them as a symptom of loss; for Confucius they are the path to full humanity.",
-      "target": "For Confucius, humaneness and ritual are how a person becomes fully human."
+      "e": "A passer-by might feel the alarm and still do nothing.",
+      "target": "The claim is only that the beginnings of virtue are part of every human being"
     },
     {
       "s": 2,
-      "q": "Which dialogue does this lesson set beside the stolen-sheep passage?",
+      "q": "Why did the king spare the bull?",
       "options": [
-        "Plato’s Euthyphro, in which a son prosecutes his own father",
-        "Plato’s Republic, on the guardians’ shared families",
-        "The Chandogya Upanishad, on Svetaketu and his father",
-        "Plato’s Apology, in which Socrates answers his accusers"
+        "He could not bear its frightened look, like an innocent’s.",
+        "Bulls were far too valuable to waste on a ceremony.",
+        "A priest had told him that the bull was sacred to Heaven.",
+        "The people in the hall begged him to save the animal."
       ],
-      "e": "Euthyphro prosecutes his father; Confucius holds that father and son cover for each other.",
-      "target": "Compare Euthyphro, prosecuting his own father in Athens."
+      "e": "He ordered a sheep in its place.",
+      "target": "The king could not bear the bull’s frightened look, as if it were an innocent person going to its death."
     },
     {
       "s": 2,
-      "q": "What is xiao?",
+      "q": "What does Mencius find in the king’s small act?",
       "options": [
-        "Filial piety, the bond between parent and child",
-        "Non-action",
-        "The way",
-        "Ritual propriety, the forms of greeting, mourning and sacrifice"
+        "The sprout of benevolence, to be extended to his people",
+        "Proof that the king is stingy about his own animals",
+        "Evidence that the king is unfit to rule over anyone",
+        "A sign that animals matter more to him than people"
       ],
-      "e": "In the Analects, the disciple Youzi calls filial piety the root of humaneness.",
-      "target": "xiao or filial piety, the root of humaneness"
+      "e": "The task is to extend it from the bull he saw to the people he never sees.",
+      "target": "His pity for one frightened animal is the sprout of benevolence."
     },
     {
       "s": 2,
-      "q": "How do many interpreters read the passage about the stolen sheep?",
+      "q": "Why did the king not feel the same for the sheep?",
       "options": [
-        "It concerns what a son owes his father, leaving punishment to the state.",
-        "Sons should help their fathers escape justice in every case.",
-        "A son owes his father nothing once the father breaks the law.",
-        "The state should never interfere in family matters, even when a crime has been committed."
+        "He did not see the sheep.",
+        "Sheep were cheaper than bulls.",
+        "The sheep was not afraid.",
+        "He disliked sheep."
       ],
-      "e": "The passage is about family duty and leaves the state its own work.",
-      "target": "the passage concerns what a son owes his father, and leaves the state with its own work to do"
+      "e": "The feeling was triggered by what he saw.",
+      "target": "He did not feel it for the sheep because he did not see the sheep."
     },
     {
       "s": 2,
-      "q": "What does the stolen-sheep passage show about Confucian ethics?",
+      "q": "What is the difference between being unable and being unwilling, for Mencius?",
       "options": [
-        "Duties depend on who you are to the other person.",
-        "All duties are the same for everyone.",
-        "Duties to the state always come before duties to the family.",
-        "Telling the truth outranks every other duty."
+        "Carrying a mountain is being unable; caring for people is being unwilling.",
+        "Being unable is a grave fault; being unwilling is only a small weakness.",
+        "There is no real difference between the two in matters of ethics.",
+        "Kings are unable to care for the people; their ministers are unwilling."
       ],
-      "e": "Confucian ethics is role-based, which sets it apart from impartial rules.",
-      "target": "Your duties depend on who you are to the other person."
+      "e": "Caring for the people is like breaking off a branch when told to.",
+      "target": "Caring for the people is like the branch."
     },
     {
       "s": 3,
+      "q": "What was Gaozi’s willow image?",
+      "options": [
+        "Nature is like willow wood; goodness like cups carved from it.",
+        "Human nature is like a willow that grows straight on its own.",
+        "Goodness is like willow branches bending in the wind.",
+        "People are like willows planted beside running water."
+      ],
+      "e": "Goodness, on this view, has to be carved into us.",
+      "target": "human nature is like willow wood, and righteousness is like cups and bowls made from it"
+    },
+    {
+      "s": 3,
+      "q": "How did Mencius turn Gaozi’s water image around?",
+      "options": [
+        "Water always flows downward, however it is channelled.",
+        "Water flows wherever a channel happens to be dug for it.",
+        "Water stays perfectly still until the wind moves it.",
+        "Water rises toward the sky as mist and then falls again."
+      ],
+      "e": "Human nature tends toward goodness as water tends downward.",
+      "target": "it always flows downward"
+    },
+    {
+      "s": 3,
+      "q": "What does the story of Ox Mountain explain?",
+      "options": [
+        "How people with good natures can end up cruel",
+        "Why mountains near cities have no trees",
+        "Why cattle should be kept away from forests",
+        "How Heaven punishes those who cut trees"
+      ],
+      "e": "The sprouts were there and were destroyed.",
+      "target": "A person who has become cruel is like that mountain"
+    },
+    {
+      "s": 3,
+      "q": "What did Xunzi argue against Mencius?",
+      "options": [
+        "Human nature is bad; goodness comes from deliberate effort.",
+        "Human nature is good, and needs no effort to stay good.",
+        "There is no such thing as a human nature to speak of.",
+        "Ritual is useless, and learning makes people worse."
+      ],
+      "e": "Both were Confucians who prized ritual and learning.",
+      "target": "human nature is bad, and goodness is the product of deliberate effort"
+    },
+    {
+      "s": 4,
+      "q": "What went wrong for the farmer from Song?",
+      "options": [
+        "He pulled on his shoots to help them grow, and they withered.",
+        "He never weeded his field, and the weeds won.",
+        "He planted too late, and the frost killed the grain.",
+        "He gave his grain to the king, and his family went hungry."
+      ],
+      "e": "Moral growth needs steady attention and cannot be forced.",
+      "target": "His son ran out to look and found every plant withered."
+    },
+    {
+      "s": 4,
+      "q": "How does Mencius differ from Aristotle, according to the lesson?",
+      "options": [
+        "For Mencius the starting points are already moral feelings.",
+        "Mencius thinks that virtue needs no practice at all.",
+        "Aristotle thinks that virtue is fully present at birth.",
+        "Aristotle thinks that people are naturally bad at heart."
+      ],
+      "e": "Aristotle says the virtues come neither by nature nor against nature.",
+      "target": "Mencius goes further: the sprouts are already moral feelings"
+    },
+    {
+      "s": 5,
+      "q": "Which element of a state did Mencius call the most important?",
+      "options": [
+        "The people",
+        "The ruler",
+        "The army",
+        "The ancestors"
+      ],
+      "e": "He called the ruler the least important.",
+      "target": "Mencius said that the people are the most important element in a state and the ruler the least."
+    },
+    {
+      "s": 5,
+      "q": "Why did Mencius reject the Mohists’ equal care for everyone?",
+      "options": [
+        "It leaves no place for a father; care should start at home.",
+        "It is too selfish a teaching to be called a virtue.",
+        "It requires more rituals than a family can practise.",
+        "It was a teaching borrowed from the Daodejing’s authors."
+      ],
+      "e": "Care for others should start at home and extend outward.",
+      "target": "the second no place for a father"
+    }
+  ],
+  "way": [
+    {
+      "s": 0,
       "q": "Why do modern scholars doubt the traditional story of Laozi?",
       "options": [
         "The Daodejing looks like a collection that grew over time.",
-        "The ancient biography was written by Laozi himself.",
-        "Nobody in China read the Daodejing until modern times.",
-        "No early Chinese text mentions Laozi or his book at all."
+        "The Daodejing was written long after the year 1000 CE.",
+        "Laozi’s own letters deny that he wrote the book.",
+        "Confucius wrote that he had never heard of Laozi."
       ],
-      "e": "The Guodian manuscripts show early versions of parts of the text.",
+      "e": "Bamboo manuscripts from about 300 BCE contain early versions of parts of it.",
       "target": "The text looks like a collection that grew over time"
+    },
+    {
+      "s": 0,
+      "q": "What does the first chapter say about the way?",
+      "options": [
+        "The way that can be spoken of is not the constant way.",
+        "The way is written down in the laws of the state.",
+        "The way can be learned by studying rituals closely.",
+        "The way is the path walked by the ancient kings."
+      ],
+      "e": "No name captures what lies at the root of everything.",
+      "target": "The first line can be read: a way that can be spoken of is not the constant way."
+    },
+    {
+      "s": 0,
+      "q": "What do Legge’s round brackets mark?",
+      "options": [
+        "Words he added to make the Chinese read as English",
+        "Lines that later scholars think are forgeries",
+        "Passages found only in the Guodian manuscripts",
+        "Places where the original text is damaged"
+      ],
+      "e": "Other translators fill the gaps differently.",
+      "target": "Legge’s round brackets mark words he added"
+    },
+    {
+      "s": 1,
+      "q": "What does the second chapter say happens when people know the beautiful as beautiful?",
+      "options": [
+        "They also have the idea of the ugly.",
+        "They stop caring about anything else.",
+        "They become sages without effort.",
+        "They agree on everything at once."
+      ],
+      "e": "Each name brings its opposite with it.",
+      "target": "Each name brings its opposite with it."
+    },
+    {
+      "s": 1,
+      "q": "How does the Daodejing’s use of opposites differ from Heraclitus’?",
+      "options": [
+        "Heraclitus wants the unity grasped; the Daodejing, no pushing.",
+        "Heraclitus denies that opposites exist; the Daodejing affirms them.",
+        "Heraclitus borrowed the idea from China; the Daodejing from Greece.",
+        "There is no difference; the two say the same thing in the same way."
+      ],
+      "e": "There is no evidence of contact; the likeness is a parallel.",
+      "target": "Heraclitus wants you to grasp the unity behind the opposites."
+    },
+    {
+      "s": 1,
+      "q": "How does chapter XXV handle naming the way?",
+      "options": [
+        "‘Tao’ is only a designation; he does not know its name.",
+        "It reveals the way’s true and secret name to the reader.",
+        "It says the way has many names, all of them equally true.",
+        "It says the way should be mentioned only by sages."
+      ],
+      "e": "No name captures what it labels.",
+      "target": "‘Tao’ is only a designation"
+    },
+    {
+      "s": 2,
+      "q": "Why is water the model of excellence in chapter VIII?",
+      "options": [
+        "It benefits all things and takes the low place.",
+        "It is the most valuable of all the elements in nature.",
+        "It can be shaped into anything a craftsman wants.",
+        "It flows upward toward heaven like the smoke of offerings."
+      ],
+      "e": "Its way is near to that of the Tao.",
+      "target": "Water yields to everything"
+    },
+    {
+      "s": 2,
+      "q": "What does chapter XI say makes a wheel useful?",
+      "options": [
+        "The empty space at its hub",
+        "The strength of its spokes",
+        "The iron rim around it",
+        "The skill of its maker"
+      ],
+      "e": "A bowl and a room work the same way.",
+      "target": "A wheel turns because of the empty hole at its hub."
+    },
+    {
+      "s": 2,
+      "q": "How does the Daodejing rank softness and hardness?",
+      "options": [
+        "Softness and flexibility are strengths; stiffness is death’s.",
+        "Hardness overcomes softness, as stone overcomes water.",
+        "Both are equally useful, depending only on the situation.",
+        "Softness is a weakness that should be trained away early."
+      ],
+      "e": "Living things are soft and supple; dead things are stiff.",
+      "target": "softness, flexibility and the low position are strengths"
     },
     {
       "s": 3,
       "q": "What does wuwei mean?",
       "options": [
         "Acting without forcing",
-        "Doing nothing at all, ever",
-        "Following ritual exactly",
-        "Ruling through fear of punishment"
+        "Refusing to act at all",
+        "Acting only by ritual",
+        "Acting for profit alone"
       ],
-      "e": "Wuwei is effortless action, like water wearing away rock.",
+      "e": "It is the unforced action of water.",
       "target": "It means acting without forcing"
     },
     {
@@ -7426,60 +8378,362 @@ const COURSE_BANK = {
       "q": "Why compare governing a large state to cooking a small fish?",
       "options": [
         "Too much stirring makes it fall apart.",
-        "A large state, like a fish, needs constant attention to come out right.",
-        "Small matters deserve as much care as large ones.",
-        "Both must be done quickly before they spoil."
+        "Both need a great deal of salt.",
+        "Both should be done very quickly.",
+        "Fish were a gift to the ancient kings."
       ],
-      "e": "Constant intervention ruins what it means to help.",
+      "e": "Too much interference ruins what it means to help.",
       "target": "which falls apart if you keep stirring it"
     },
     {
       "s": 3,
+      "q": "What does chapter XLVIII contrast?",
+      "options": [
+        "Adding to learning each day; diminishing one’s doing each day",
+        "Studying the classics, and then practising the rituals daily",
+        "Ruling a large state, and ruling a small state in peace",
+        "Living in the city, and retiring to live in the country"
+      ],
+      "e": "The follower of the way arrives at doing nothing on purpose.",
+      "target": "Learning adds something every day; following the way takes something away every day"
+    },
+    {
+      "s": 3,
+      "q": "What does chapter LVII say more prohibitions and laws produce?",
+      "options": [
+        "Poorer people, and more thieves and robbers",
+        "A richer state with fewer crimes",
+        "A people who love and praise their ruler",
+        "A state that wins all its wars"
+      ],
+      "e": "The more display of legislation, the more thieves.",
+      "target": "More prohibitions make the people poorer, and more display of laws makes more thieves."
+    },
+    {
+      "s": 4,
       "q": "According to the Daodejing, when do benevolence and righteousness appear?",
       "options": [
         "When the great way is abandoned",
-        "When a sage becomes ruler",
-        "When the people learn to read the classics",
-        "When rituals are performed with care"
+        "When a wise king takes the throne",
+        "When children are taught the rituals",
+        "When the harvest is especially good"
       ],
-      "e": "Moral rules are a symptom of a world that has lost its way.",
+      "e": "Talk of virtue is a symptom of loss.",
       "target": "When the great way is abandoned, one chapter says, then benevolence and righteousness appear."
     },
     {
       "s": 4,
+      "q": "Why would nobody praise filial sons in a harmonious family?",
+      "options": [
+        "Praise of a virtue starts when the real thing is missing.",
+        "Filial piety is not counted as a virtue in the Daodejing.",
+        "Harmonious families have no sons for anyone to praise.",
+        "Praising sons is forbidden by the rules of family ritual."
+      ],
+      "e": "Its complaint is about praising virtue.",
+      "target": "Nobody praises filial sons in a family where everyone gets along."
+    },
+    {
+      "s": 4,
+      "q": "What does the Daodejing worry the Confucian tending of virtue does?",
+      "options": [
+        "Turns natural kindness into a performance",
+        "Makes people too generous with strangers",
+        "Takes too long to show any results",
+        "Gives too much power to the common people"
+      ],
+      "e": "Rules, rituals and praise are its target.",
+      "target": "turns natural kindness into a performance"
+    },
+    {
+      "s": 5,
       "q": "In Daodejing XVII, what is the best kind of ruler?",
       "options": [
         "One the people barely know exists",
         "One the people love and praise",
-        "One the people fear",
-        "One who leads by a visible example"
+        "One the people fear and obey",
+        "One who writes the wisest laws"
       ],
-      "e": "The ranking runs from the barely noticed, through loved, feared and despised.",
+      "e": "Love and praise come second; fear third; contempt last.",
       "target": "The best are those the people barely know exist."
     },
     {
-      "s": 4,
+      "s": 5,
       "q": "When the best ruler’s work is done, what do the people say?",
       "options": [
         "That it happened of itself, by their own doing",
-        "That the ruler saved them",
-        "That they had obeyed the laws well",
-        "That the ruler’s example showed them the way"
+        "That the ruler deserves all the credit for it",
+        "That Heaven sent them a good harvest that year",
+        "That the new laws finally worked as planned"
       ],
-      "e": "The best ruler leaves the people feeling they did it themselves.",
+      "e": "Who gets the credit is the point of the chapter.",
       "target": "the people all say that it happened of itself, by their own doing"
     },
     {
-      "s": 4,
+      "s": 5,
       "q": "How does the Confucian ruler differ from the Daoist ruler?",
       "options": [
         "The Confucian is a visible example; the Daoist withdraws.",
-        "The Confucian rules by force; the Daoist by ritual.",
-        "Both rule mainly through clear laws and punishments.",
-        "The Daoist is a visible example; the Confucian withdraws."
+        "The Confucian rules by fear; the Daoist rules by love.",
+        "The Confucian writes laws; the Daoist burns them all.",
+        "The Confucian is elected; the Daoist inherits power."
       ],
-      "e": "Both reject force, but one leads by example and the other by not being noticed.",
+      "e": "The Daoist’s success is measured by how little anyone notices him.",
       "target": "The Confucian ruler is visible"
+    },
+    {
+      "s": 5,
+      "q": "What does the small state at the end of the book look like?",
+      "options": [
+        "Few people, unused boats and weapons, plain food enjoyed",
+        "A large empire with good roads and a strong standing army",
+        "A city of scholars debating the classics day and night",
+        "A trading port full of ships, merchants and markets"
+      ],
+      "e": "Neighbouring states can hear each other’s dogs and chickens, yet nobody visits.",
+      "target": "the book sketches its ideal: a small state with few people"
+    }
+  ],
+  "zhuangzi": [
+    {
+      "s": 0,
+      "q": "Which chapters of the Zhuangzi are usually credited to Zhuangzi himself?",
+      "options": [
+        "The first seven, the Inner Chapters",
+        "All thirty-three, written in one sitting",
+        "Only the last chapter, a summary of the rest",
+        "None; the book was written by Hui Shi"
+      ],
+      "e": "The rest were added by followers and others over the next century or two.",
+      "target": "the first seven, the Inner Chapters, are usually credited to Zhuangzi himself"
+    },
+    {
+      "s": 0,
+      "q": "How does the Zhuangzi make its points?",
+      "options": [
+        "Through stories, jokes and dialogues",
+        "Through numbered definitions and proofs",
+        "Through laws for rulers to follow",
+        "Through hymns to the gods of heaven"
+      ],
+      "e": "It argues through stories, jokes and talking animals.",
+      "target": "It argues through stories, jokes, dialogues with talking animals"
+    },
+    {
+      "s": 0,
+      "q": "Who was Hui Shi?",
+      "options": [
+        "Zhuangzi’s friend and rival, famous for paradoxes",
+        "The ruler who employed Zhuangzi as a minister",
+        "Zhuangzi’s teacher, a follower of Confucius",
+        "A Mohist who wrote the Inner Chapters"
+      ],
+      "e": "The two disagree about almost everything and enjoy it.",
+      "target": "a thinker famous for paradoxes and clever arguments about names and things"
+    },
+    {
+      "s": 0,
+      "q": "Why is the useless tree safe?",
+      "options": [
+        "It serves nobody’s purposes, so nobody cuts it.",
+        "It grows in a sacred grove guarded by priests.",
+        "Its wood is poisonous to the carpenters.",
+        "It is too young to be worth cutting yet."
+      ],
+      "e": "Things that are useful get used up.",
+      "target": "Something that serves nobody’s purposes is left to grow old in peace."
+    },
+    {
+      "s": 1,
+      "q": "Why can’t a third person settle a dispute between you and me, in Zhuangzi’s second chapter?",
+      "options": [
+        "One who agrees with either of us is no judge; one who agrees with neither can’t judge.",
+        "A third person would know less about the matter in dispute than the two people arguing it.",
+        "Disputes about right and wrong are for the ruler of the state to settle, by decree.",
+        "A third person would charge a fee, and whichever of us paid more would win the dispute."
+      ],
+      "e": "Every judge stands somewhere.",
+      "target": "If he agrees with one of us, he cannot judge fairly"
+    },
+    {
+      "s": 1,
+      "q": "What can the frog in the well not imagine?",
+      "options": [
+        "That there is anything beyond its well",
+        "That other frogs could be happy too",
+        "That the turtle could swim at all",
+        "That the well might one day dry up"
+      ],
+      "e": "Its happiness is real; its view is narrow.",
+      "target": "What it cannot imagine is that there is anything beyond the well."
+    },
+    {
+      "s": 1,
+      "q": "What does the frog story suggest about our certainties?",
+      "options": [
+        "They may be as narrow as the frog’s view of the world.",
+        "They are always correct, if we feel them strongly.",
+        "They come from the gods and cannot be questioned.",
+        "They should be decided by majority vote."
+      ],
+      "e": "The sea is wider than the well.",
+      "target": "our certainties about right and wrong are like the frog’s certainty about the world"
+    },
+    {
+      "s": 1,
+      "q": "What does the turtle describe to the frog?",
+      "options": [
+        "The sea, which neither flood nor drought can change",
+        "A deeper well with cleaner water than the frog’s",
+        "A river where the fishing is good all year round",
+        "A mountain lake that freezes over every winter"
+      ],
+      "e": "The frog is left speechless.",
+      "target": "The turtle describes the sea, which neither flood nor drought can change"
+    },
+    {
+      "s": 2,
+      "q": "What does Zhuangzi not know when he wakes?",
+      "options": [
+        "Whether he was a man dreaming, or is a butterfly dreaming",
+        "Whether butterflies can dream at all, in the way people can",
+        "How long he had been asleep before he finally woke up",
+        "Why he dreamt of a butterfly and not of a bird"
+      ],
+      "e": "He reports his uncertainty without distress.",
+      "target": "He reports that he does not know"
+    },
+    {
+      "s": 2,
+      "q": "How do most modern translators render the last words of the butterfly passage?",
+      "options": [
+        "The transformation of things",
+        "The passing of a soul into another body",
+        "The end of all dreaming",
+        "The return to the true self"
+      ],
+      "e": "Giles renders them as metempsychosis.",
+      "target": "Most modern translators render the Chinese, wu hua, as the transformation of things."
+    },
+    {
+      "s": 2,
+      "q": "How does Zhuangzi react to not knowing whether he is dreaming?",
+      "options": [
+        "He moves on without distress.",
+        "He sets out to prove that he is awake.",
+        "He decides that nothing exists at all.",
+        "He asks Hui Shi to settle the matter."
+      ],
+      "e": "He leaves the question open.",
+      "target": "He reports that he does not know, and moves on without distress."
+    },
+    {
+      "s": 2,
+      "q": "On the transformation reading, what is the butterfly story about?",
+      "options": [
+        "Change: one passing form turning into another",
+        "The immortality of the individual soul",
+        "The cruelty of insects to one another",
+        "The difference between rulers and subjects"
+      ],
+      "e": "Zhuangzi and the butterfly are two passing forms.",
+      "target": "On that reading the story is about change"
+    },
+    {
+      "s": 3,
+      "q": "Why has the cook’s blade stayed sharp for nineteen years?",
+      "options": [
+        "He follows the ox’s natural joints and never forces it.",
+        "He sharpens it every single morning before he starts work.",
+        "He cuts only soft meat, and never touches bone or sinew.",
+        "It was forged by a famous master from a special steel."
+      ],
+      "e": "A good cook cuts and an ordinary cook hacks; this cook slips his blade into the spaces.",
+      "target": "he follows its natural joints and spaces, and the blade never dulls"
+    },
+    {
+      "s": 3,
+      "q": "What changed after the cook’s first three years?",
+      "options": [
+        "He no longer saw whole oxen.",
+        "He bought a much better chopper.",
+        "He began to cut with his eyes shut.",
+        "He started to work faster than others."
+      ],
+      "e": "He saw the ox in its parts and spaces.",
+      "target": "After three years he no longer saw whole oxen"
+    },
+    {
+      "s": 3,
+      "q": "What does the cook do at a difficult place?",
+      "options": [
+        "He slows down and moves with great care.",
+        "He hacks through as quickly as he can.",
+        "He skips that part and moves on.",
+        "He hands the work to an apprentice."
+      ],
+      "e": "Even mastery stays alert.",
+      "target": "When he comes to a difficult place, he slows down"
+    },
+    {
+      "s": 3,
+      "q": "What does the ruler learn from the cook?",
+      "options": [
+        "How to nourish life",
+        "How to cook an ox",
+        "How to win wars",
+        "How to choose his ministers"
+      ],
+      "e": "The skill is a model for living.",
+      "target": "from the cook he has learned how to nourish life"
+    },
+    {
+      "s": 4,
+      "q": "What is Hui Shi’s objection on the bridge?",
+      "options": [
+        "Zhuangzi is not a fish, so he cannot know what fish enjoy.",
+        "Fish cannot feel pleasure, being cold-blooded creatures.",
+        "Zhuangzi misread the movement of the fish in the river.",
+        "Only a sage can know the minds of other people."
+      ],
+      "e": "He applies the same principle to himself and Zhuangzi.",
+      "target": "Hui Shi’s objection is that Zhuangzi, not being a fish, cannot know what fish enjoy."
+    },
+    {
+      "s": 4,
+      "q": "How does Zhuangzi finally answer?",
+      "options": [
+        "He knew it here, standing on the bridge.",
+        "He admits that he cannot know it at all.",
+        "He says that he was once a fish himself.",
+        "He says the fish told him what they felt."
+      ],
+      "e": "‘How do you know’ can also mean ‘from where do you know’.",
+      "target": "he knew it here, standing on the bridge"
+    },
+    {
+      "s": 5,
+      "q": "Why was Hui Shi shocked at Zhuangzi after his wife died?",
+      "options": [
+        "Zhuangzi was drumming on a bowl and singing.",
+        "Zhuangzi had refused to attend the funeral.",
+        "Zhuangzi had married again within the week.",
+        "Zhuangzi blamed Hui Shi for her death."
+      ],
+      "e": "Not shedding a tear would be bad enough, Hui Shi says.",
+      "target": "He finds his friend sitting on the ground, drumming on a bowl and singing."
+    },
+    {
+      "s": 5,
+      "q": "Why does Zhuangzi refrain from weeping?",
+      "options": [
+        "Her death is part of the same change as the seasons.",
+        "He believes she will return to life next spring.",
+        "Weeping is forbidden by the rules of ritual.",
+        "He never loved her and felt nothing at all."
+      ],
+      "e": "He grieved at first, and then he thought it through.",
+      "target": "she has returned to it, as spring turns to summer"
     }
   ],
   "garden": [
@@ -8262,7 +9516,7 @@ const COURSE_CLOZE = {
   },
   {
    "s": 3,
-   "p": 1,
+   "p": 2,
    "blanks": [
     "potentiality",
     "actuality",
@@ -8274,7 +9528,7 @@ const COURSE_CLOZE = {
  "character": [
   {
    "s": 1,
-   "p": 1,
+   "p": 2,
    "blanks": [
     "nutrition and growth",
     "perception",
@@ -8295,25 +9549,69 @@ const COURSE_CLOZE = {
    ]
   }
  ],
- "way": [
+ "mencius": [
   {
    "s": 1,
-   "p": 0,
+   "p": 2,
    "blanks": [
-    "humaneness or benevolence",
-    "care for others",
-    "love people",
-    "golden rule"
+    "four sprouts",
+    "shame and disdain",
+    "deference",
+    "wisdom"
    ]
   },
   {
-   "s": 3,
-   "p": 1,
+   "s": 2,
+   "p": 2,
    "blanks": [
-    "dao",
+    "benevolence",
+    "did not see",
+    "extend",
+    "never sees"
+   ]
+  }
+ ],
+ "way": [
+  {
+   "s": 3,
+   "p": 0,
+   "blanks": [
     "wuwei",
     "non-action",
-    "without forcing"
+    "without forcing",
+    "small fish"
+   ]
+  },
+  {
+   "s": 1,
+   "p": 2,
+   "blanks": [
+    "the ugly",
+    "easy",
+    "its opposite",
+    "drawing the lines"
+   ]
+  }
+ ],
+ "zhuangzi": [
+  {
+   "s": 3,
+   "p": 2,
+   "blanks": [
+    "natural joints",
+    "wuwei",
+    "effortless",
+    "years of practice"
+   ]
+  },
+  {
+   "s": 2,
+   "p": 2,
+   "blanks": [
+    "metempsychosis",
+    "wu hua",
+    "the transformation of things",
+    "two passing forms"
    ]
   }
  ],
