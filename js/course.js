@@ -115,6 +115,8 @@ const secText = sec => sec.slice(1).filter(x => typeof x === "string").join(" ")
 // a passage's paragraphs; a dialogue line's speaker ("Socrates: …") is set apart so the turns are easy to follow
 const paras = x => String(x).split(/\n\s*\n/).map(p => { const t = p.trim(), w = /^([A-Z][a-z]+): /.exec(t);
   return `<p>${w ? `<b class="lp-who">${esc(w[1])}</b> ${esc(t.slice(w[0].length))}` : esc(t)}</p>`; }).join("");
+// the conclusion's label already says "So"; a conclusion written as "So …" drops its own
+const soLess = c => { const t = String(c).replace(/^So,?\s+/, ""); return t === c ? c : t.charAt(0).toUpperCase() + t.slice(1); };
 function lessonItem(p, target) {
   if (typeof p === "string") {
     const at = target ? p.indexOf(target) : -1;
@@ -122,7 +124,7 @@ function lessonItem(p, target) {
   }
   if (p.k === "passage") return `<figure class="lp lp-passage"><blockquote>${paras(p.x)}</blockquote><figcaption>${esc(p.cite)}${p.book ? ` <button class="linkish" data-course-act="passage" data-book="${esc(p.book)}" data-sec="${esc(p.sec)}" data-anchor="${esc(p.anchor)}">Read it in your books</button>` : ""}</figcaption></figure>`;
   if (p.k === "think") return `<div class="lp lp-think"><p class="lp-label">Stop and think</p><p class="lp-q">${esc(p.q)}</p><details><summary>Then compare your answer</summary>${paras(p.a)}</details></div>`;
-  if (p.k === "steps") return `<div class="lp lp-steps"><p class="lp-label">${esc(p.t || "The argument, step by step")}</p><ol>${p.x.map(x => `<li>${esc(x)}</li>`).join("")}</ol><p class="lp-c"><span>So</span> ${esc(p.c)}</p></div>`;
+  if (p.k === "steps") return `<div class="lp lp-steps"><p class="lp-label">${esc(p.t || "The argument, step by step")}</p><ol>${p.x.map(x => `<li>${esc(x)}</li>`).join("")}</ol><p class="lp-c"><span>So</span> ${esc(soLess(p.c))}</p></div>`;
   if (p.k === "aside") return `<aside class="lp lp-aside"><p class="lp-label">${esc(p.t)}</p>${paras(p.x)}</aside>`;
   return "";
 }
@@ -142,10 +144,30 @@ function courseLesson(m, evidence) {
 // a passage of a primary text, opened in the reader: the book (bundled), its section and the paragraph holding anchor
 async function openCoursePassage(book, sec, anchor) {
   if (!S.texts.has(book) && !await putClassic(book,Date.now(),!book.startsWith("course-"))) return toast("The passage could not be downloaded. Try again when connected.");
-  const blocks = await loadContent(book), range = blocks && stepRange(blocks,[book+"-s"+sec]);
-  const at = range && blocks.findIndex((b,i) => i>=range[0] && i<range[1] && plain(b.x).includes(anchor));
-  if (at == null || at < 0) return toast("This edition does not contain the marked paragraph.");
+  const find = async () => { const blocks = await loadContent(book), range = blocks && stepRange(blocks,[book+"-s"+sec]);
+    return range ? blocks.findIndex((b,i) => i>=range[0] && i<range[1] && plain(b.x).includes(anchor)) : -1; };
+  let at = await find();
+  // a course book (the app's own short excerpts) added before its lessons grew: bring in the current one and look again
+  if (at < 0 && book.startsWith("course-") && await refreshCourseBook(book)) at = await find();
+  if (at < 0) return toast("This edition does not contain the marked paragraph.");
   return go({screen:"reader",textId:book,at,flash:true});
+}
+async function refreshCourseBook(id) {
+  if (!String(id).startsWith("course-")) return false; // only the app's own lesson excerpts, never a book from the owner's library
+  try {
+    const r = await fetch(`data/books/${id}.json`); if (!r.ok) return false;
+    const book = await r.json(), old = S.texts.get(id);
+    if (!old || !VALID.texts(book.text) || !VALID.content(book.content)) return false;
+    // sections the owner had marked done stay marked
+    if (!Array.isArray(book.text.sections)) return false;
+    // a done mark carries over only to the same section under the same name (ids were reused when a book grew)
+    const key = (x) => x.id + "\u0000" + x.label, done = new Set((old.sections || []).filter((x) => x.done).map(key));
+    const sections = book.text.sections.map((x) => ({ ...x, done: done.has(key(x)) || !!x.done }));
+    const rec = { ...old, ...book.text, sections, total: book.content.length, pos: Math.min(old.pos || 0, book.content.length - 1), updatedAt: Date.now() };
+    await idbTx(["content", "texts"], (st) => { st("content").put(book.content, id); st("texts").put(rec, id); });
+    S.texts.set(id, rec); S.content.delete(id);
+    return true;
+  } catch { return false; }
 }
 /* Lesson notes: an outline of the lesson, one section a heading, each with a prompt for your own words and the multiple-choice
    questions on that section (the second of each pair in COURSE_BANK). A right answer goes into the notes under its heading; a
