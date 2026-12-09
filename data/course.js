@@ -25,9 +25,9 @@ const COURSE_UNITS = [
   {
     "id": "hellenistic",
     "period": "Ancient",
-    "title": "Schools for living, after Alexander",
-    "when": "c. 307 BCE – 180 CE",
-    "intro": "Epicureans and Stoics, first in Athens and then in Rome, offer whole ways of life, each built on a theory of nature."
+    "title": "Schools for living: Cynics, Epicureans, Stoics and Sceptics",
+    "when": "c. 400 BCE – 210 CE",
+    "intro": "In the age of Alexander and after it, Greek philosophy turns to the question of how to live. Diogenes the Cynic lives by nature against custom, Epicurus teaches the pleasures of a simple life, the Stoics teach that only virtue is good, and the Sceptics find calm by suspending judgment."
   }
 ];
 const COURSE = [
@@ -4010,7 +4010,7 @@ const COURSE = [
           "anchor": "When Chuang Tzŭ's wife died, Hui Tzŭ went to condole."
         },
         "Zhuangzi admits he grieved at first. Then he thought it through. His wife came from the same endless process of change that produced everything else, and she has returned to it, as spring turns to summer. Weeping as if something unnatural had happened would mean misunderstanding the world.",
-        "The next unit returns to Athens, where Epicurus taught that death is nothing to us for a different reason: when death is, we are not. Set the two side by side and you see two of the oldest attempts to take the fear out of dying."
+        "The next unit returns to Greece, where, in the decades around Alexander’s conquests, Diogenes the Cynic and the schools after him offered whole ways of life. One of them, Epicurus’ Garden, taught that death is nothing to us for a different reason: when death is, we are not. Set the two side by side and you see two of the oldest attempts to take the fear out of dying."
       ]
     ],
     "refs": [
@@ -4113,6 +4113,253 @@ const COURSE = [
     ]
   },
   {
+    "id": "cynics",
+    "title": "Diogenes the Cynic: living like a dog",
+    "tags": [
+      "Greek",
+      "Ethics",
+      "Politics"
+    ],
+    "period": "Ancient",
+    "book": "course-schools",
+    "sec": 1,
+    "anchor": "Once, while he was sitting in the sun in the Craneum",
+    "citation": "Diogenes Laertius, Lives VI · C. D. Yonge’s translation",
+    "read": "Read the anecdotes about Diogenes in Diogenes Laertius, Book VI, in Yonge’s translation. Pick two of them and say, for each, which belief of his audience Diogenes was trying to upset.",
+    "terms": [],
+    "sources": [
+      [
+        "Internet Encyclopedia of Philosophy · Cynics",
+        "https://iep.utm.edu/cynics/"
+      ],
+      [
+        "Internet Encyclopedia of Philosophy · Diogenes of Sinope",
+        "https://iep.utm.edu/diogenes-of-sinope/"
+      ],
+      [
+        "Stanford Encyclopedia of Philosophy · Stoicism",
+        "https://plato.stanford.edu/entries/stoicism/"
+      ],
+      [
+        "Diogenes Laertius, The Lives and Opinions of Eminent Philosophers, trans. C. D. Yonge (Standard Ebooks)",
+        "https://standardebooks.org/ebooks/diogenes-laertius/the-lives-and-opinions-of-eminent-philosophers/c-d-yonge"
+      ]
+    ],
+    "sections": [
+      [
+        "A philosopher in a jar",
+        "Diogenes came from Sinope, a Greek city on the southern coast of the Black Sea, and lived from about 404 to 323 BCE, dying in Corinth in the same year as Alexander the Great. He spent much of his life in Athens and Corinth, owned almost nothing and slept in a large storage jar in the open. He wrote little or nothing that survives. What we have are stories, most of them collected centuries later by Diogenes Laertius, whose book also preserves Epicurus’ letters, which you will meet in the next module.",
+        "Even the story of how he left home is uncertain, and Diogenes Laertius gives several versions.",
+        {
+          "k": "passage",
+          "x": "Diogenes was a native of Sinope, the son of Hicesius, a money-changer. And Diocles says that he was forced to flee from his native city, as his father kept the public bank there, and had adulterated the coinage. But Eubulides, in his essay on Diogenes, says that it was Diogenes himself who did this, and that he was banished with his father. And indeed he himself, in his Pordalus, says of himself that he had adulterated the public money. Others say that he was one of the curators, and was persuaded by the artisans employed, and that he went to Delphi, or else to the oracle at Delos, and there consulted Apollo as to whether he should do what people were trying to persuade him to do; and that, as the God gave him permission to do so, Diogenes, not comprehending that the God meant that he might change the political customs of his country if he could, adulterated the coinage; …",
+          "cite": "Diogenes Laertius, The Lives and Opinions of Eminent Philosophers VI, 20, trans. C. D. Yonge",
+          "book": "course-schools",
+          "sec": 1,
+          "anchor": "Diogenes was a native of Sinope"
+        },
+        "Coins from Sinope show that its money really was tampered with at about this time, so the scandal is one of the few facts about Diogenes that historians accept. In one version, the oracle told him to alter the political currency, and he first took the command literally. The Greek word for currency, nomisma, comes from nomos, custom or law. Defacing the currency became a picture of what Diogenes did for the rest of his life: he took the customs everyone accepted and showed them to be counterfeit.",
+        "Ancient writers named Antisthenes, a follower of Socrates, as the first Cynic and Diogenes as his student. Modern scholars treat that line of descent with suspicion. Antisthenes probably died around the time Diogenes reached Athens, and Plato and Xenophon, who knew Antisthenes, never call him a dog. Cynicism probably grew up as a way of life around Diogenes’ example."
+      ],
+      [
+        "Living like a dog",
+        "The name Cynic comes from the Greek kynikos, dog-like. Ancient writers gave several explanations of the name, and the one that stuck is Diogenes’ behaviour: he ate, slept and relieved himself in public, without shame, as dogs do. He took the insult as a badge. Asked why he was called a dog, he said that he fawned on those who gave him something, barked at those who did not, and bit the wicked.",
+        "Behind the behaviour was a serious claim. Most of what people think they need, they need only because of custom. Nature needs very little. Diogenes Laertius tells how Diogenes learned this.",
+        {
+          "k": "passage",
+          "x": "And when, as Theophrastus tells us in his Megaric Philosopher, he saw a mouse running about and not seeking for a bed, nor taking care to keep in the dark, nor looking for any of those things which appear enjoyable to such an animal, he found a remedy for his own poverty. …\n\nOn one occasion he saw a child drinking out of its hands, and so he threw away the cup which belonged to his wallet, saying: “That child has beaten me in simplicity.” He also threw away his spoon after seeing a boy, when he had broken his vessel, take up his lentils with a crust of bread. …",
+          "cite": "Diogenes Laertius, The Lives and Opinions of Eminent Philosophers VI, 22, 37, trans. C. D. Yonge",
+          "book": "course-schools",
+          "sec": 1,
+          "anchor": "And when, as Theophrastus tells us in his Megaric Philosopher"
+        },
+        "You met the contrast between nature and convention, phusis and nomos, in the module on the Sophists. Callicles used it to argue that the strong should take more. Diogenes used it the other way: if convention is arbitrary, then wealth, rank and reputation are worth nothing, and a person who needs nothing is free.",
+        {
+          "k": "passage",
+          "x": "They also teach that men ought to live simply, using only plain food in moderate quantities, wearing nothing but a cloak, and despising riches and glory and nobleness of birth; accordingly some of them feed upon nothing beyond herbs and cold water, living in any shelter that they can find, or in tubs as Diogenes did; for he used to say that it was the peculiar property of the Gods to want nothing, and that, therefore, when a man wished for nothing he was like the Gods.",
+          "cite": "Diogenes Laertius, The Lives and Opinions of Eminent Philosophers VI, 104, trans. C. D. Yonge",
+          "book": "course-schools",
+          "sec": 1,
+          "anchor": "They also teach that men ought to live simply"
+        },
+        {
+          "k": "think",
+          "q": "Diogenes threw away his cup when he saw a child drink from its hands. Where would you draw the line between what you need and what you only think you need?",
+          "a": "Diogenes would push the line further than almost anyone: food, water, a cloak and somewhere to sleep. Epicurus, in the next module, draws it in a similar place with a different reason, pleasure, and keeps friendship on the list. The exercise is to notice how many of your needs come from what other people around you have."
+        }
+      ],
+      [
+        "Philosophy as performance",
+        "Diogenes argued mostly by doing things. His targets included Plato, whose definitions he mocked in public.",
+        {
+          "k": "passage",
+          "x": "Plato defined man thus: “Man is a two-footed, featherless animal,” and was much praised for the definition; so Diogenes plucked a cock and brought it into his school and said: “This is Plato’s man.” On which account this addition was made to the definition: “With broad flat nails.” …\n\nWhen Plato was discoursing about his “ideas,” and using the nouns “tableness” and “cupness;”⁠—“I, O Plato!” interrupted Diogenes, “see a table and a cup, but I see no tableness or cupness.” Plato made answer: “That is natural enough, for you have eyes by which a cup and a table are contemplated; but you have not intellect by which tableness and cupness are seen.”",
+          "cite": "Diogenes Laertius, The Lives and Opinions of Eminent Philosophers VI, 40, 53, trans. C. D. Yonge",
+          "book": "course-schools",
+          "sec": 1,
+          "anchor": "Plato defined man thus"
+        },
+        "The plucked chicken is a joke with a point. A definition that a chicken can satisfy is a bad definition, and Diogenes made the point more vividly than any written objection could. The exchange about tableness goes deeper. You met Plato’s theory of Forms in the module on the cave. Diogenes stands for the plain view that only individual things exist, and Plato answers that he lacks the intelligence to see more.",
+        "In another story, Diogenes lit a lamp in the daytime and walked around with it, saying that he was looking for a human being, probably meaning that the Athenians around him were not yet fully human.",
+        {
+          "k": "think",
+          "q": "Is a stunt like the plucked chicken a philosophical argument?",
+          "a": "It has the shape of one: it offers a counterexample to a definition, and it spread because it was funny. A joke can make a view look silly without showing it false. This one did more: the counterexample was real, and the definition had to be repaired with broad flat nails."
+        }
+      ],
+      [
+        "The dog and the king",
+        "The most famous stories put Diogenes beside the most powerful man of his age.",
+        {
+          "k": "passage",
+          "x": "… Once, while he was sitting in the sun in the Craneum, Alexander was standing by, and said to him: “Ask any favor you choose of me.” And he replied: “Cease to shade me from the sun.” …\n\nOnce Alexander the Great came and stood by him, and said: “I am Alexander, the great king.”⁠—“And I,” said he, “am Diogenes the dog.” …",
+          "cite": "Diogenes Laertius, The Lives and Opinions of Eminent Philosophers VI, 38, 60, trans. C. D. Yonge",
+          "book": "course-schools",
+          "sec": 1,
+          "anchor": "Once, while he was sitting in the sun in the Craneum"
+        },
+        "These meetings are probably legends, like many stories about Diogenes. They were told and retold because they capture something the Cynics valued: freedom of speech, parrhēsia, the willingness to say exactly what you think to anyone, including a king. Diogenes called it the most beautiful thing in the world. A man who needs nothing from Alexander has no reason to flatter him. Diogenes Laertius adds that Alexander said that if he were not Alexander, he would like to be Diogenes.",
+        {
+          "k": "steps",
+          "t": "Why the Cynic is free",
+          "x": [
+            "Whoever needs something from another person can be controlled by them.",
+            "The Cynic has trained himself to need nothing that others can give or take away.",
+            "Nobody can control a person who needs nothing from them."
+          ],
+          "c": "So the Cynic is free, even in front of a king."
+        }
+      ],
+      [
+        "A citizen of the world",
+        "Asked where he came from, Diogenes gave an answer that would outlast every city in Greece.",
+        {
+          "k": "passage",
+          "x": "… The question was put to him what countryman he was, and he replied: “A Citizen of the world.” …",
+          "cite": "Diogenes Laertius, The Lives and Opinions of Eminent Philosophers VI, 63, trans. C. D. Yonge",
+          "book": "course-schools",
+          "sec": 1,
+          "anchor": "When he was asked what advantage he had derived from philosophy"
+        },
+        "The Greek word is kosmopolitēs, the source of cosmopolitan. For a Greek, your city was your identity: its laws, its gods, its citizens. Diogenes rejected all of that. Scholars disagree about what he put in its place. On one reading the word is purely negative, a refusal to belong to any city, and gained positive content only when the Stoics took it up. John Moles argued that it already meant something positive for the Cynics: membership of the cosmos, with nature as its only law.",
+        "Diogenes’ best-known follower was Crates of Thebes, who gave away a large fortune to live as a Cynic. Hipparchia, the first woman Cynic philosopher we know of, turned down richer suitors, insisted on marrying Crates against her parents’ wishes, and lived the same life beside him, going to dinners and arguing in public, which almost no Greek woman of her time did."
+      ],
+      [
+        "From the jar to the porch",
+        "Late in the fourth century BCE, a merchant from Cyprus named Zeno was shipwrecked near Athens. Diogenes Laertius gives his age as about thirty, and cites another source that says twenty-two. He tells what happened next.",
+        {
+          "k": "passage",
+          "x": "… Having purchased a quantity of purple from Phoenicia, he was shipwrecked close to the Piraeus; and when he had made his way from the coast as far as Athens, he sat down by a bookseller’s stall, being now about thirty years of age. And as he took up the second book of Xenophon’s Memorabilia and began to read it, he was delighted with it, and asked where such men as were described in that book lived; and as Crates happened very seasonably to pass at the moment, the bookseller pointed him out and said: “Follow that man.” From that time forth he became a pupil of Crates; …",
+          "cite": "Diogenes Laertius, The Lives and Opinions of Eminent Philosophers VII, 2–3, trans. C. D. Yonge",
+          "book": "course-schools",
+          "sec": 2,
+          "anchor": "He was a pupil, as has been already stated, of Crates."
+        },
+        "Zeno went on to found the Stoic school, and Cynic ideas run through it: virtue is enough for happiness, wealth and reputation do not matter, and a wise person is a citizen of the world. Zeno’s early Republic was close enough to Cynicism that some joked he had written it upon the tail of the dog. Later Stoics softened the shamelessness or dropped it, and some, such as Epictetus, held Diogenes up as a model.",
+        "Not everyone admired the Cynics. Critics saw them as beggars who mistook rudeness for wisdom, and many later Cynics gave them grounds. The question Diogenes raised remains: how much of what you want comes from nature, and how much from the people around you?",
+        "The next module goes to Epicurus, who opened his school in Athens about sixteen years after Diogenes died and gave his own answer to that question: very little is needed for happiness, and what is needed is easy to get."
+      ]
+    ],
+    "refs": [
+      [
+        [
+          "Internet Encyclopedia of Philosophy · Diogenes of Sinope",
+          "https://iep.utm.edu/diogenes-of-sinope/"
+        ],
+        [
+          "Diogenes Laertius, The Lives and Opinions of Eminent Philosophers, trans. C. D. Yonge (Standard Ebooks)",
+          "https://standardebooks.org/ebooks/diogenes-laertius/the-lives-and-opinions-of-eminent-philosophers/c-d-yonge"
+        ]
+      ],
+      [
+        [
+          "Internet Encyclopedia of Philosophy · Diogenes of Sinope",
+          "https://iep.utm.edu/diogenes-of-sinope/"
+        ],
+        [
+          "Internet Encyclopedia of Philosophy · Cynics",
+          "https://iep.utm.edu/cynics/"
+        ],
+        [
+          "Diogenes Laertius, The Lives and Opinions of Eminent Philosophers, trans. C. D. Yonge (Standard Ebooks)",
+          "https://standardebooks.org/ebooks/diogenes-laertius/the-lives-and-opinions-of-eminent-philosophers/c-d-yonge"
+        ]
+      ],
+      [
+        [
+          "Internet Encyclopedia of Philosophy · Diogenes of Sinope",
+          "https://iep.utm.edu/diogenes-of-sinope/"
+        ],
+        [
+          "Diogenes Laertius, The Lives and Opinions of Eminent Philosophers, trans. C. D. Yonge (Standard Ebooks)",
+          "https://standardebooks.org/ebooks/diogenes-laertius/the-lives-and-opinions-of-eminent-philosophers/c-d-yonge"
+        ]
+      ],
+      [
+        [
+          "Internet Encyclopedia of Philosophy · Diogenes of Sinope",
+          "https://iep.utm.edu/diogenes-of-sinope/"
+        ],
+        [
+          "Internet Encyclopedia of Philosophy · Cynics",
+          "https://iep.utm.edu/cynics/"
+        ],
+        [
+          "Diogenes Laertius, The Lives and Opinions of Eminent Philosophers, trans. C. D. Yonge (Standard Ebooks)",
+          "https://standardebooks.org/ebooks/diogenes-laertius/the-lives-and-opinions-of-eminent-philosophers/c-d-yonge"
+        ]
+      ],
+      [
+        [
+          "Internet Encyclopedia of Philosophy · Cynics",
+          "https://iep.utm.edu/cynics/"
+        ],
+        [
+          "Internet Encyclopedia of Philosophy · Diogenes of Sinope",
+          "https://iep.utm.edu/diogenes-of-sinope/"
+        ],
+        [
+          "Diogenes Laertius, The Lives and Opinions of Eminent Philosophers, trans. C. D. Yonge (Standard Ebooks)",
+          "https://standardebooks.org/ebooks/diogenes-laertius/the-lives-and-opinions-of-eminent-philosophers/c-d-yonge"
+        ]
+      ],
+      [
+        [
+          "Internet Encyclopedia of Philosophy · Cynics",
+          "https://iep.utm.edu/cynics/"
+        ],
+        [
+          "Stanford Encyclopedia of Philosophy · Stoicism",
+          "https://plato.stanford.edu/entries/stoicism/"
+        ],
+        [
+          "Diogenes Laertius, The Lives and Opinions of Eminent Philosophers, trans. C. D. Yonge (Standard Ebooks)",
+          "https://standardebooks.org/ebooks/diogenes-laertius/the-lives-and-opinions-of-eminent-philosophers/c-d-yonge"
+        ]
+      ]
+    ],
+    "unit": "hellenistic",
+    "short": "The Cynics",
+    "era": "c. 400–300 BCE",
+    "year": -340,
+    "region": "Greece",
+    "place": "Athens and Corinth",
+    "people": [
+      [
+        "Diogenes of Sinope",
+        "c. 404–323 BCE"
+      ],
+      [
+        "Crates of Thebes",
+        "c. 365–285 BCE"
+      ],
+      [
+        "Hipparchia of Maroneia",
+        "4th century BCE"
+      ]
+    ]
+  },
+  {
     "id": "garden",
     "title": "Epicurus: how much is enough?",
     "tags": [
@@ -4146,6 +4393,14 @@ const COURSE = [
         "A school in a garden",
         "Around 307 BCE, a philosopher from the island of Samos bought a garden just outside the walls of Athens and opened a school there. Epicurus’ school became known simply as the Garden. It was unusual in several ways. Members lived together as a community of friends, and ancient sources report that women and slaves were among them, which almost no other school allowed.",
         "Epicurus taught that pleasure is the goal of life, and his enemies took that to mean feasting and orgies. The rumours followed him for centuries; the English word epicure, someone devoted to fine food, still carries them. The real Garden was famously frugal. Its members lived mostly on bread and water. In a letter quoted by Diogenes Laertius, Epicurus asks a friend to send him a little pot of cheese, so that he can have a feast whenever he likes.",
+        {
+          "k": "passage",
+          "x": "… And we think contentment a great good, not in order that we may never have but a little, but in order that if we have not much we may make use of a little, being genuinely persuaded that those men enjoy luxury most completely who are the best able to do without it; and that everything which is natural is easily provided, and what is useless is not easily procured. …",
+          "cite": "Diogenes Laertius, The Lives and Opinions of Eminent Philosophers X, 130, Letter to Menoeceus, trans. C. D. Yonge",
+          "book": "course-schools",
+          "sec": 4,
+          "anchor": "Every pleasure is therefore a good on account of its own nature"
+        },
         "That small joke contains the whole philosophy. If a pot of cheese can be a feast, then the person who has learned what really satisfies is very hard to make unhappy. Epicurus wanted to show people how much they already had."
       ],
       [
@@ -4158,19 +4413,66 @@ const COURSE = [
         "Which desires have a limit?",
         "Epicurus calls pleasure the beginning and end of the blessed life. By pleasure he means, above all, the absence of pain in the body and of disturbance in the mind. A person free of hunger, cold and anxiety is in the highest state of pleasure, and adding luxuries only varies the pleasure without increasing it. His word for an untroubled mind is ataraxia, freedom from disturbance.",
         "In the Letter to Menoeceus, Epicurus sorts desires into kinds. Some are natural and necessary, such as the desire for food and shelter. Some are natural but unnecessary, such as the desire for rich food. Some are empty: they come from false beliefs, such as the belief that you need fame, power or endless wealth to be safe and happy.",
-        "The difference that matters is that natural desires have a limit. A hungry person needs a meal, and after that the desire is satisfied. Empty desires have no limit at all. There is no amount of fame or money after which the desire for more stops, so a person driven by them can never be satisfied. That is why Epicurus thought simple living was the route to pleasure. It costs little, it is easy to secure, and it leaves you free."
+        {
+          "k": "passage",
+          "x": "“Of the desires, some are natural and necessary, some natural but not necessary, and some are neither natural nor necessary, but owe their existence to vain opinions.”\n\n(Epicurus thinks that those are natural and necessary which put an end to pains, as drink when one is thirsty; and that those are natural but not necessary which only diversify pleasure, but do not remove pain, such as expensive food; and that these are neither natural nor necessary which are such as crowns, or the erection of statues.)",
+          "cite": "Diogenes Laertius, The Lives and Opinions of Eminent Philosophers X, 149, Principal Doctrines 29, with the ancient note on it, trans. C. D. Yonge",
+          "book": "course-schools",
+          "sec": 4,
+          "anchor": "“Of the desires, some are natural and necessary"
+        },
+        "The difference that matters is that natural desires have a limit. A hungry person needs a meal, and after that the desire is satisfied. Empty desires have no limit at all. There is no amount of fame or money after which the desire for more stops, so a person driven by them can never be satisfied. That is why Epicurus thought simple living was the route to pleasure. It costs little, it is easy to secure, and it leaves you free.",
+        {
+          "k": "think",
+          "q": "Sort three things you wanted this week into Epicurus’ three kinds: natural and necessary, natural but unnecessary, empty.",
+          "a": "Lunch is natural and necessary. A particular restaurant’s lunch is natural but unnecessary: it varies the pleasure without removing more pain. Wanting more followers than a rival is empty in Epicurus’ sense: it rests on a belief about what you need to be safe and has no point at which it is satisfied."
+        },
+        {
+          "k": "passage",
+          "x": "“Of all the things which wisdom provides for the happiness of the whole life, by far the most important is the acquisition of friendship.”",
+          "cite": "Diogenes Laertius, The Lives and Opinions of Eminent Philosophers X, 148, Principal Doctrines 27, trans. C. D. Yonge",
+          "book": "course-schools",
+          "sec": 4,
+          "anchor": "“Of all the things which wisdom provides for the happiness of the whole life"
+        }
       ],
       [
         "Death is nothing to us",
         "The second great source of disturbance is fear of death, and here Epicurus offers his most famous argument. All good and bad, he says, lies in sensation. Death is the end of sensation. So death is nothing to us. When we exist, death is not present, and when death is present, we no longer exist. There is never a moment at which death and the person it supposedly harms are in the same place.",
+        {
+          "k": "passage",
+          "x": "Accustom yourself also to think death a matter with which we are not at all concerned, since all good and all evil is in sensation and since death is only the privation of sensation. On which account, the correct knowledge of the fact that death is no concern of ours makes the mortality of life pleasant to us, inasmuch as it sets forth no illimitable time, but relieves us for the longing for immortality. For there is nothing terrible in living to a man who rightly comprehends that there is nothing terrible in ceasing to live; so that he was a silly man who said that he feared death, not because it would grieve him when it was present, but because it did grieve him while it was future. For it is very absurd that that which does not distress a man when it is present, should afflict him when only expected. Therefore the most formidable of all evils, death, is nothing to us, since, when we exist, death is not present to us; and when death is present, then we have no existence. It is no concern then either of the living or of the dead; since to the one it has no existence, and the other class has no existence itself. …",
+          "cite": "Diogenes Laertius, The Lives and Opinions of Eminent Philosophers X, 124–125, Letter to Menoeceus, trans. C. D. Yonge",
+          "book": "course-schools",
+          "sec": 4,
+          "anchor": "Accustom yourself also to think death a matter with which we are not at all concerned"
+        },
+        {
+          "k": "steps",
+          "t": "Epicurus’ argument against fearing death",
+          "x": [
+            "All good and bad lie in sensation.",
+            "Death is the end of sensation.",
+            "What cannot be felt cannot be bad for us."
+          ],
+          "c": "Death is nothing to us, and fearing it is a mistake."
+        },
         "The argument depends on Epicurean physics. Following Democritus, whom you met earlier in the course, Epicurus held that everything is made of atoms moving in empty space, the mind included. When a person dies, the atoms of the mind scatter, and nothing is left to feel anything. There is no afterlife, and so nothing to fear from it either.",
-        "Lucretius adds an argument not found in Epicurus’ surviving writings, the one you will read. Think back, he says, to the years before you were born, when Carthage and Rome fought for control of the world. Did that time trouble you? Nothing at all could reach you then, because you did not yet exist. The time after your death is a mirror of the time before your birth. If one was nothing to you, so is the other. Philosophers call this the symmetry argument."
+        "Lucretius adds an argument not found in Epicurus’ surviving writings, the one you will read. Think back, he says, to the years before you were born, when Carthage and Rome fought for control of the world. Did that time trouble you? Nothing at all could reach you then, because you did not yet exist. The time after your death is a mirror of the time before your birth. If one was nothing to you, so is the other. Philosophers call this the symmetry argument.",
+        {
+          "k": "passage",
+          "x": "Therefore death to us / Is nothing, nor concerns us in the least, / Since nature of mind is mortal evermore. / And just as in the ages gone before / We felt no touch of ill, when all sides round / To battle came the Carthaginian host, / And the times, shaken by tumultuous war, / Under the aery coasts of arching heaven / Shuddered and trembled, and all humankind / Doubted to which the empery should fall / By land and sea, thus when we are no more, / When comes that sundering of our body and soul / Through which we're fashioned to a single state, / Verily naught to us, us then no more, / Can come to pass, naught move our senses then— / No, not if earth confounded were with sea, / And sea with heaven. But if indeed do feel / The nature of mind and energy of soul, / After their severance from this body of ours, / Yet nothing 'tis to us who in the bonds / And wedlock of the soul and body live, / Through which we're fashioned to a single state. / And, even if time collected after death / The matter of our frames and set it all / Again in place as now, and if again / To us the light of life were given, O yet / That process too would not concern us aught, / When once the self-succession of our sense / Has been asunder broken. And now and here, / Little enough we're busied with the selves / We were aforetime, nor, concerning them, / Suffer a sore distress. For shouldst thou gaze / Backwards across all yesterdays of time / The immeasurable, thinking how manifold / The motions of matter are, then couldst thou well / Credit this too: often these very seeds / (From which we are to-day) of old were set / In the same order as they are to-day— / Yet this we can't to consciousness recall / Through the remembering mind. For there hath been / An interposed pause of life, and wide / Have all the motions wandered everywhere / From these our senses. For if woe and ail / Perchance are toward, then the man to whom / The bane can happen must himself be there / At that same time. But death precludeth this, / Forbidding life to him on whom might crowd / Such irk and care; and granted 'tis to know: / Nothing for us there is to dread in death, / No wretchedness for him who is no more, / The same estate as if ne'er born before, / When death immortal hath ta'en the mortal life.",
+          "cite": "Lucretius, On the Nature of Things III, 830–869, trans. William Ellery Leonard",
+          "book": "classic-lucretius-nature",
+          "sec": 3,
+          "anchor": "Therefore death to us / Is nothing"
+        }
       ],
       [
         "Who would be harmed?",
         "Many readers find these arguments clever and still unconvincing. The most influential modern reply comes from Thomas Nagel, who argued in 1970 that death can be bad for a person by depriving them of the good things they would otherwise have had. A harm, on this view, does not have to be felt. If your friends mock you behind your back, it is bad for you even if you never find out. In the same way, death harms you by taking away the life you would have lived.",
-        "Defenders of Epicurus ask when exactly this harm happens. Before death, the person has lost nothing yet. After death, there is no one left to have lost anything. Critics of the symmetry argument ask a different question. Even if the time before birth and the time after death are alike, perhaps our attitudes to past and future are rightly different. Pains that are over rarely trouble us; pains still to come fill us with dread.",
-        "Notice that both arguments are about being dead. Neither addresses the process of dying, which can be painful, or grief for people we lose. Epicurus did not deny that either can be hard. His aim was narrower: to remove the dread of not existing, which he thought poisoned people’s lives. The next module turns to the Garden’s great rival, the Stoics, who thought the key to a good life lay in judgment and virtue, with pleasure no part of the good at all."
+        "Defenders of Epicurus ask when exactly this harm happens. Before death, the person has lost nothing yet. After death, there is no one left to have lost anything. Critics of the symmetry argument, Derek Parfit among them, ask a different question. Even if the time before birth and the time after death are alike, perhaps our attitudes to past and future are rightly different. Pains that are over rarely trouble us; pains still to come fill us with dread.",
+        "Notice that both arguments are about being dead. Neither addresses the process of dying, which can be painful, or grief for people we lose. Epicurus allowed that either can be hard, and aimed at something narrower: removing the dread of not existing, which he thought poisoned people’s lives. The next module turns to the Garden’s great rival, the Stoics, who thought the key to a good life lay in judgment and virtue, with pleasure no part of the good at all."
       ]
     ],
     "refs": [
@@ -4178,6 +4480,10 @@ const COURSE = [
         [
           "Stanford Encyclopedia of Philosophy · Epicurus",
           "https://plato.stanford.edu/entries/epicurus/"
+        ],
+        [
+          "Diogenes Laertius, The Lives and Opinions of Eminent Philosophers, trans. C. D. Yonge (Standard Ebooks)",
+          "https://standardebooks.org/ebooks/diogenes-laertius/the-lives-and-opinions-of-eminent-philosophers/c-d-yonge"
         ]
       ],
       [
@@ -4194,6 +4500,10 @@ const COURSE = [
         [
           "Stanford Encyclopedia of Philosophy · Epicurus",
           "https://plato.stanford.edu/entries/epicurus/"
+        ],
+        [
+          "Diogenes Laertius, The Lives and Opinions of Eminent Philosophers, trans. C. D. Yonge (Standard Ebooks)",
+          "https://standardebooks.org/ebooks/diogenes-laertius/the-lives-and-opinions-of-eminent-philosophers/c-d-yonge"
         ]
       ],
       [
@@ -4204,6 +4514,10 @@ const COURSE = [
         [
           "Stanford Encyclopedia of Philosophy · Lucretius",
           "https://plato.stanford.edu/entries/lucretius/"
+        ],
+        [
+          "Diogenes Laertius, The Lives and Opinions of Eminent Philosophers, trans. C. D. Yonge (Standard Ebooks)",
+          "https://standardebooks.org/ebooks/diogenes-laertius/the-lives-and-opinions-of-eminent-philosophers/c-d-yonge"
         ]
       ],
       [
@@ -4273,32 +4587,90 @@ const COURSE = [
         "An emperor talks to himself",
         "Around 170 CE, the most powerful man in the world was sitting in an army camp on the Danube frontier, writing notes to himself in Greek. Marcus Aurelius had been emperor of Rome for nearly a decade, much of it spent fighting Germanic tribes, managing plague and fighting a war with Parthia. The notes were never meant for publication. They survive under the title Meditations, though a better translation of their Greek title would be To Himself.",
         "Book II opens with an exercise for the morning. Today, Marcus tells himself, I will meet people who are meddling, ungrateful, arrogant, deceitful, envious and unsociable. They are like this because they do not know what is good and bad. But I do know, he goes on, and the person who does wrong is my kin, sharing in the same reason as I do. So none of them can harm me, since none of them can make me do wrong, and I cannot be angry with my own kin.",
+        {
+          "k": "passage",
+          "x": "Begin the morning by saying to thyself, I shall meet with the busybody, the ungrateful, arrogant, deceitful, envious, unsocial. All these things happen to them by reason of their ignorance of what is good and evil. But I who have seen the nature of the good that it is beautiful, and of the bad that it is ugly, and the nature of him who does wrong, that it is akin to me, not only of the same blood or seed, but that it participates in the same intelligence and the same portion of the divinity, I can neither be injured by any of them, for no one can fix on me what is ugly, nor can I be angry with my kinsman, nor hate him. For we are made for cooperation, like feet, like hands, like eyelids, like the rows of the upper and lower teeth. To act against one another then is contrary to nature; and it is acting against one another to be vexed and to turn away.",
+          "cite": "Marcus Aurelius, Meditations II.1, trans. George Long",
+          "book": "classic-aurelius-meditations",
+          "sec": 2,
+          "anchor": "Begin the morning by saying to thyself"
+        },
         "Then comes an image. We are made to work together, Marcus writes, like feet, hands, eyelids, or the upper and lower rows of teeth. To work against one another is contrary to nature, and being irritated with someone and turning away from them is a way of working against them. This is a private note by a man bracing himself to deal with difficult people, and every line of it applies a philosophy he had studied all his life: Stoicism."
       ],
       [
         "A painted porch, a slave and an emperor",
-        "The Stoic school was founded in Athens around 300 BCE by Zeno, who came from Citium on Cyprus. He taught in a public colonnade decorated with paintings, the Stoa Poikile or Painted Porch, and the school was named after it. A later head, Chrysippus, worked the system out in enormous detail, in logic, physics and ethics. Nearly all of the early Stoics’ writing is lost.",
+        "The Stoic school was founded in Athens around 300 BCE by Zeno, who came from Citium on Cyprus. Zeno had studied with the Cynic Crates, as you saw two modules ago. He taught in a public colonnade decorated with paintings, the Stoa Poikile or Painted Porch, and the school was named after it. A later head, Chrysippus, worked the system out in enormous detail, in logic, physics and ethics. Nearly all of the early Stoics’ writing is lost.",
         "What survives best is Roman Stoicism. Seneca, a statesman and playwright who advised the emperor Nero, wrote essays and letters on Stoic themes before Nero ordered his death in 65 CE. Epictetus was born a slave in the first century CE, was later freed, and taught in Greece. He wrote nothing himself. His student Arrian recorded his lectures as the Discourses and condensed them into a short Handbook.",
         "Marcus probably never met Epictetus. He had read his lectures, though, and quotes them in the Meditations. So the school’s best-known voices are a statesman, a former slave and an emperor. Stoics liked to point out that their philosophy worked equally well in any of those positions, since it located the good in the one thing nobody can take from you."
       ],
       [
         "What is up to us",
         "The Handbook of Epictetus begins with a division. Some things are up to us, and some are not. Up to us are our judgments, our intentions, our desires and aversions: in a word, whatever is our own doing. Not up to us are our bodies, our property, our reputations and our positions in society: everything that is not our own doing. The things up to us are by nature free. The rest are weak, dependent on others, and can be taken away.",
+        {
+          "k": "passage",
+          "x": "Of things some are in our power, and others are not. In our power are opinion (ὑπόληψις), movement towards a thing (ὁρμή), desire, aversion (ἔκκλισις, turning from a thing); and in a word, whatever are our own acts: not in our power are the body, property, reputation, offices (magisterial power), and in a word, whatever are not our own acts. …",
+          "cite": "Epictetus, Enchiridion 1, trans. George Long",
+          "book": "course-schools",
+          "sec": 5,
+          "anchor": "Of things some are in our power, and others are not."
+        },
         "Most unhappiness, Epictetus thinks, comes from confusing the two. If you set your heart on something outside your control, such as someone’s approval, you have handed your happiness to whoever controls it. If you set your heart only on acting well, nothing can prevent you.",
-        "His most famous claim follows from this. What upsets people, he says, are their judgments about things. Death itself is nothing terrible. Socrates did not find it terrible; the terrible thing is the judgment that death is terrible. Apply this to an insult. When someone abuses you, Epictetus says, remember that it is your own judgment that the abuse is an injury which has provoked you. The insult is a sound or a gesture. Whether it wounds you depends on what you make of it."
+        "His most famous claim follows from this. What upsets people, he says, are their judgments about things. Epictetus points to Socrates, who met death calmly: what makes death terrible is the judgment that it is terrible. Apply this to an insult. When someone abuses you, Epictetus says in chapter 20 of the Handbook, remember that it is your own judgment that the abuse is an injury which has provoked you. The insult is a sound or a gesture. Whether it wounds you depends on what you make of it.",
+        {
+          "k": "passage",
+          "x": "Men are disturbed not by the things which happen, but by the opinions about the things: for example, death is nothing terrible, for if it were, it would have seemed so to Socrates; for the opinion about death, that it is terrible, is the terrible thing. …",
+          "cite": "Epictetus, Enchiridion 5, trans. George Long",
+          "book": "course-schools",
+          "sec": 5,
+          "anchor": "Men are disturbed not by the things which happen"
+        },
+        {
+          "k": "steps",
+          "t": "Why an insult cannot harm you, on Epictetus’ view",
+          "x": [
+            "Only what is up to us can be good or bad for us.",
+            "Another person’s words are not up to us.",
+            "Our judgment about the words is up to us."
+          ],
+          "c": "What harms you is your own judgment that the words are an injury."
+        }
       ],
       [
         "Emotions, nature and reason",
         "Behind this practical advice stands a full theory. The Stoics held that the universe is a single living whole, ordered by reason, which they also called god, nature or fate. Human beings share in that reason, and the good life is a life in agreement with nature: living as a rational part of a rational whole.",
+        {
+          "k": "passage",
+          "x": "On which account Zeno was the first writer who, in his treatise on the Nature of Man, said that the chief good was confessedly to live according to nature; which is to live according to virtue, for nature leads us to this point. …",
+          "cite": "Diogenes Laertius, The Lives and Opinions of Eminent Philosophers VII, 87, trans. C. D. Yonge",
+          "book": "course-schools",
+          "sec": 2,
+          "anchor": "On which account Zeno was the first writer who"
+        },
         "From this follows the Stoics’ most demanding claim. Virtue is the only good and vice the only evil. Everything else, including health, wealth and even life itself, is indifferent: it makes no difference to whether you live well. Some indifferents are naturally preferred, like health, and it is sensible to choose them when you can. But a person who loses them loses nothing that matters to goodness.",
         "The Stoics also had a striking account of emotions. A violent emotion, such as fear, grief or rage, is a judgment: the mind’s assent to an impression that something terrible or wonderful is happening. Since these judgments rest on the mistake of treating indifferent things as good or evil, the wise person will be free of such emotions. Seneca allowed for an involuntary first jolt, a start of alarm or a flush of anger that comes before any judgment. The emotion proper begins only when the mind agrees that something bad has happened."
       ],
       [
         "Why a Stoic still owes others",
         "All this can sound cold. Epictetus tells his students that when they kiss their child, they should remind themselves that the child is mortal, so that its death will not overturn them. Many readers recoil. If everything outside our own choices is indifferent, why should a Stoic care about anyone?",
+        {
+          "k": "passage",
+          "x": "… If you are kissing your child or wife, say that it is a human being whom you are kissing, for when the wife or child dies, you will not be disturbed.",
+          "cite": "Epictetus, Enchiridion 3, trans. George Long",
+          "book": "course-schools",
+          "sec": 5,
+          "anchor": "In everything which pleases the soul"
+        },
         "The Stoics had an answer, and Marcus’s morning note shows it. Caring for others is itself part of acting well, which is up to us. Epictetus taught that each of us has roles, as a child, a parent, a citizen, a human being, and each role brings duties. The Stoics also held that every human being shares in reason, which makes all people kin and the whole world a single city. Marcus cannot be harmed by the busybody, and he still owes the busybody cooperation.",
         "Cicero, explaining Stoic ethics, used the image of an archer. The archer does everything in his power to hit the target, and that effort is his whole task; whether the arrow lands depends partly on things outside his control. A Stoic works as hard as anyone for good outcomes, and stakes his happiness only on the effort.",
-        "This is the last module of the Ancient period. You have now met the questions that the rest of philosophy keeps returning to: what lies beneath everything, how anything can change and stay the same, what a self is, what a definition is, why be just, what knowledge is, what explains a thing, how to live well, how to face death, and how to rule. Pass this test and the Ancient assignment will open, your chance to put one of these arguments into your own words."
+        {
+          "k": "passage",
+          "x": "Seek not that the things which happen should happen as you wish; but wish the things which happen to be as they are, and you will have a tranquil flow of life.",
+          "cite": "Epictetus, Enchiridion 8, trans. George Long",
+          "book": "course-schools",
+          "sec": 5,
+          "anchor": "Seek not that the things which happen should happen as you wish"
+        },
+        "Epicureans and Stoics disagreed about almost everything except one thing: both claimed to know how the world is and how to live in it. The last module of the Ancient period meets the philosophers who doubted that anyone knows either, the Sceptics."
       ]
     ],
     "refs": [
@@ -4330,6 +4702,10 @@ const COURSE = [
         [
           "Stanford Encyclopedia of Philosophy · Epictetus",
           "https://plato.stanford.edu/entries/epictetus/"
+        ],
+        [
+          "Epictetus, The Enchiridion, trans. George Long (Standard Ebooks)",
+          "https://standardebooks.org/ebooks/epictetus/short-works/george-long"
         ]
       ],
       [
@@ -4340,6 +4716,10 @@ const COURSE = [
         [
           "Stanford Encyclopedia of Philosophy · Seneca",
           "https://plato.stanford.edu/entries/seneca/"
+        ],
+        [
+          "Diogenes Laertius, The Lives and Opinions of Eminent Philosophers, trans. C. D. Yonge (Standard Ebooks)",
+          "https://standardebooks.org/ebooks/diogenes-laertius/the-lives-and-opinions-of-eminent-philosophers/c-d-yonge"
         ]
       ],
       [
@@ -4354,6 +4734,10 @@ const COURSE = [
         [
           "Stanford Encyclopedia of Philosophy · Stoicism",
           "https://plato.stanford.edu/entries/stoicism/"
+        ],
+        [
+          "Epictetus, The Enchiridion, trans. George Long (Standard Ebooks)",
+          "https://standardebooks.org/ebooks/epictetus/short-works/george-long"
         ]
       ]
     ],
@@ -4375,6 +4759,294 @@ const COURSE = [
       [
         "Marcus Aurelius",
         "121–180 CE"
+      ]
+    ]
+  },
+  {
+    "id": "skeptics",
+    "title": "Pyrrho and Sextus: suspending judgment",
+    "tags": [
+      "Greek",
+      "Epistemology",
+      "Ethics"
+    ],
+    "period": "Ancient",
+    "book": "course-schools",
+    "sec": 6,
+    "anchor": "For that which is related of Apelles the painter",
+    "citation": "Sextus Empiricus, Outlines of Pyrrhonism I · Mary Mills Patrick’s translation",
+    "read": "Read chapters I, IV, XI, XII and XIII of Sextus’ Outlines of Pyrrhonism I in Patrick’s translation. Then take one belief you hold firmly and build the strongest argument you can against it, the way Sextus does. Did the two arguments come out equal?",
+    "terms": [],
+    "sources": [
+      [
+        "Stanford Encyclopedia of Philosophy · Pyrrho (Richard Bett)",
+        "https://plato.stanford.edu/entries/pyrrho/"
+      ],
+      [
+        "Stanford Encyclopedia of Philosophy · Ancient Skepticism (Katja Vogt)",
+        "https://plato.stanford.edu/entries/skepticism-ancient/"
+      ],
+      [
+        "Internet Encyclopedia of Philosophy · Renaissance Skepticism",
+        "https://iep.utm.edu/renaissance-skepticism/"
+      ],
+      [
+        "Stanford Encyclopedia of Philosophy · Montaigne",
+        "https://plato.stanford.edu/entries/montaigne/"
+      ],
+      [
+        "Sextus Empiricus, Outlines of Pyrrhonism I, trans. Mary Mills Patrick (Project Gutenberg)",
+        "https://www.gutenberg.org/ebooks/17556"
+      ],
+      [
+        "Diogenes Laertius, The Lives and Opinions of Eminent Philosophers, trans. C. D. Yonge (Standard Ebooks)",
+        "https://standardebooks.org/ebooks/diogenes-laertius/the-lives-and-opinions-of-eminent-philosophers/c-d-yonge"
+      ]
+    ],
+    "sections": [
+      [
+        "A painter who went to India",
+        "Pyrrho came from Elis, in the western Peloponnese, and lived from about 360 to about 270 BCE. He started out as a painter. He then joined Alexander’s expedition to the east with the philosopher Anaxarchus, and in India the two are said to have met the naked wise men whom the Greeks called gymnosophists.",
+        {
+          "k": "passage",
+          "x": "And he was a pupil of Bryson, the son of Stilpon, as we are told by Alexander in his Chronicles. After that he attached himself to Anaxarchus, and attended him everywhere; so that he even went as far as the Gymnosophists, in India, and the Magi.\n\nOwing to which circumstance, he seems to have taken a noble line in philosophy, introducing the doctrine of incomprehensibility, and of the necessity of suspending one’s judgment, as we learn from Ascanius of Abdera. For he used to say that nothing was honorable, or disgraceful, or just, or unjust. And on the same principle he asserted that there was no such thing as downright truth; but that men did everything in consequence of custom and law. For that nothing was any more this than that. …",
+          "cite": "Diogenes Laertius, The Lives and Opinions of Eminent Philosophers IX, 61, trans. C. D. Yonge",
+          "book": "course-schools",
+          "sec": 3,
+          "anchor": "And he was a pupil of Bryson"
+        },
+        "Diogenes Laertius, citing one Ascanius of Abdera, says the journey shaped Pyrrho’s philosophy. Richard Bett, whose account this module follows, notes that it is not clear what basis, if any, that claim has. You met the Buddha’s teaching earlier in the course. Christopher Beckwith has argued that Pyrrho took his ideas from early Buddhism. The surviving evidence is thin, and the question remains open.",
+        "Pyrrho wrote nothing that survives. Most of what we know comes through his devoted follower Timon of Phlius, a poet, and through later writers who summarised what Timon said. Pyrrho lived to nearly ninety, and his calm was famous."
+      ],
+      [
+        "Nothing more this than that",
+        "The most important report of Pyrrho’s thought is a summary of Timon’s account by Aristocles, a Peripatetic philosopher, which survives because a later Christian writer, Eusebius, copied it out. According to it, things are adiaphora, indifferent or undifferentiated; astathmēta, unstable or unmeasurable; and anepikrita, undecidable. So our perceptions and opinions are neither true nor false, and we should hold no opinions about how things are. A person who takes this attitude reaches first aphasia, saying nothing definite, and then ataraxia, freedom from disturbance.",
+        {
+          "k": "steps",
+          "t": "Pyrrho’s road to calm, on the manuscript text",
+          "x": [
+            "Things are indifferent, unstable and undecidable.",
+            "So our perceptions and opinions are neither true nor false.",
+            "So we should hold no opinions about how things are."
+          ],
+          "c": "So we reach first aphasia and then ataraxia, freedom from disturbance."
+        },
+        "Scholars read the report in two ways. On the metaphysical reading, Pyrrho claimed that things themselves are indeterminate: there is no fixed fact about what they are. On the epistemological reading, he claimed only that we cannot find out what they are. Part of the dispute turns on one small word in the manuscripts: a change some scholars propose reverses the direction of the inference, and there is no agreement on it. Bett keeps the manuscript text and defends the metaphysical reading. On it, Pyrrho reached his calm through a firm conclusion about the nature of things, which makes him a very different figure from the later sceptics who took his name.",
+        "Diogenes Laertius sets two pictures of Pyrrho side by side.",
+        {
+          "k": "passage",
+          "x": "… And his life corresponded to his principles; for he never shunned anything, and never guarded against anything; encountering everything, even wagons for instance, and precipices, and dogs, and everything of that sort; committing nothing whatever to his senses. So that he used to be saved, as Antigonus the Carystian tells us, by his friends who accompanied him. And Aenesidemus says that he studied philosophy on the principle of suspending his judgment on all points, without however, on any occasion acting in an imprudent manner, or doing anything without due consideration. And he lived to nearly ninety years of age.\n\n… And once, when Anaxarchus had fallen into a pond, he passed by without assisting him; and when someone blamed him for this, Anaxarchus himself praised his indifference and absence of all emotion.",
+          "cite": "Diogenes Laertius, The Lives and Opinions of Eminent Philosophers IX, 62–63, trans. C. D. Yonge",
+          "book": "course-schools",
+          "sec": 3,
+          "anchor": "Owing to which circumstance"
+        },
+        "In the first picture, from the biographer Antigonus of Carystus, Pyrrho walks toward carts and cliffs and his friends pull him back. Bett suggests these stories turned a hostile criticism into anecdote, and should not be read as biography. In the second, from Aenesidemus, he suspends judgment and still acts with care. The pond story shows what Pyrrho’s admirers prized: an evenness of mind that nothing could shake.",
+        {
+          "k": "think",
+          "q": "If Pyrrho held no opinions about carts, how could he get out of the way of one?",
+          "a": "This is the oldest objection to scepticism, and this module comes back to it in the section Living without beliefs. Aenesidemus’ answer, in the passage, is that Pyrrho acted with care all the same. Sextus later explains how: the sceptic acts on how things appear, without claiming to know how they are."
+        }
+      ],
+      [
+        "Sextus and the sceptical method",
+        "About two centuries after Pyrrho, in the first century BCE, Aenesidemus left Plato’s Academy, which had itself turned sceptical, and revived a more radical scepticism under Pyrrho’s name. Our fullest account of this Pyrrhonism comes from Sextus Empiricus, a doctor who lived around 160 to 210 CE. His surname marks him as a member of the Empiricist school of medicine, which based treatment on observed experience, though he says himself that scepticism is closer to the rival Methodist school.",
+        "Sextus opens his Outlines of Pyrrhonism by sorting philosophers into three kinds.",
+        {
+          "k": "passage",
+          "x": "… Some have said, accordingly, in regard to the things sought in philosophy, that they have found the truth, while others have declared it impossible to find, and still others continue to seek it. Those who think that they have found it are those who are especially called Dogmatics, as for example, the Schools of Aristotle and Epicurus, the Stoics and some others. Those who have declared it impossible to find are Clitomachus, Carneades, with their respective followers, and other Academicians. Those who still seek it are the Sceptics. …",
+          "cite": "Sextus Empiricus, Outlines of Pyrrhonism I.2–3, trans. Mary Mills Patrick",
+          "book": "course-schools",
+          "sec": 6,
+          "anchor": "It is probable that those who seek after anything whatever"
+        },
+        "Aristotle, Epicurus and the Stoics, whom you have met in this course, all count as dogmatists: they claim to have found the truth. The Academics claim that it cannot be found, and Sextus counts that as a dogma too. The sceptic keeps looking, which is what the Greek skeptikos, inquirer, means. Then Sextus defines his method.",
+        {
+          "k": "passage",
+          "x": "The dynamis of the Sceptical School is to place the phenomenal in opposition to the intellectual \"in any way whatever,\" and thus through the equilibrium of the reasons and things (isostheneia ton logon) opposed to each other, to reach, first the state of suspension of judgment, epoche and afterwards that of imperturbability, ataraxia. …\n\n… By equilibrium, we mean equality in regard to trustworthiness and untrustworthiness, so that of the reasons that are placed in opposition to each other, one should not excel another in trustworthiness. Epoche is a holding back of the opinion, in consequence of which we neither deny nor affirm anything. Ataraxia is repose and tranquillity of soul. …",
+          "cite": "Sextus Empiricus, Outlines of Pyrrhonism I.8, 10, trans. Mary Mills Patrick",
+          "book": "course-schools",
+          "sec": 6,
+          "anchor": "The dynamis of the Sceptical School"
+        },
+        "Three Greek words carry the method. Isostheneia is equal strength: for every argument, the sceptic finds an opposing argument of the same weight. Epochē is suspension of judgment: since neither side wins, the sceptic neither affirms nor denies. Ataraxia is freedom from disturbance, the calm that follows.",
+        "Patrick keeps the Greek word dynamis and glosses it as the force of the system. By the phenomenal Sextus means what appears to the senses, and by the intellectual, what is reached by thought."
+      ],
+      [
+        "The tower and the sponge",
+        "Suspension comes from setting one appearance or argument against another. Sextus gives three examples.",
+        {
+          "k": "passage",
+          "x": "Since we have said that ataraxia follows the suspension of judgment in regard to everything, it behooves us to explain how the suspension of judgment takes place. Speaking in general it takes place through placing things in opposition to each other. We either place phenomena in opposition to phenomena, or the intellectual in opposition to the intellectual, or reciprocally. For example, we place phenomena in opposition to phenomena when we say that this tower appears round from a distance but square near by; the intellectual in opposition to the intellectual, when to the one who from the order of the heavens builds a tower of reasoning to prove that a providence exists, we oppose the fact that adversity often falls to the good and prosperity to the evil, and that therefore we draw the conclusion that there is no providence. The intellectual is placed in opposition to phenomena, as when Anaxagoras opposed the fact that snow is white, by saying that snow is frozen water, and, as water is black, snow must also be black. …",
+          "cite": "Sextus Empiricus, Outlines of Pyrrhonism I.31–33, trans. Mary Mills Patrick",
+          "book": "course-schools",
+          "sec": 6,
+          "anchor": "Since we have said that ataraxia"
+        },
+        "Each example shows one kind of opposition. Two appearances clash: the tower looks round from far off and square up close. Two arguments clash: the order of the heavens suggests a providence, and the suffering of good people suggests there is none. An argument clashes with an appearance: Anaxagoras reasoned that snow, being frozen water, must be black, though it looks white.",
+        {
+          "k": "steps",
+          "t": "How suspension happens",
+          "x": [
+            "The sceptic asks whether the tower is round or square.",
+            "From far off it looks round; up close it looks square.",
+            "Neither view has a better claim to show the tower as it really is."
+          ],
+          "c": "So the sceptic suspends judgment about its shape, and reports only how it appears from each place."
+        },
+        "Then comes the surprise in Sextus’ story. The sceptic started inquiring in order to find the truth and so be at peace. The peace arrived when he stopped trying to decide.",
+        {
+          "k": "passage",
+          "x": "… For he who is of the opinion that anything is either good or bad by nature is always troubled, and when he does not possess those things that seem to him good he thinks that he is tortured by the things which are by nature bad, and pursues those that he thinks to be good. Having acquired them, however, he falls into greater perturbation, because he is excited beyond reason and without measure from fear of a change, and he does everything in his power to retain the things that seem to him good. But he who is undecided, on the contrary, regarding things that are good and bad by nature, neither seeks nor avoids anything eagerly, and is therefore in a state of ataraxia. For that which is related of Apelles the painter happened to the Sceptic. It is said that as he was once painting a horse he wished to represent the foam of his mouth in the picture, but he could not succeed in doing so, and he gave it up and threw the sponge at the picture with which he had wiped the colors from the painting. As soon, however, as it touched the picture it produced a good copy of the foam. The Sceptics likewise hoped to gain ataraxia by forming judgments in regard to the anomaly between phenomena and the things of thought, but they were unable to do this, and so they suspended their judgment; and while their judgment was in suspension ataraxia followed, as if by chance, as the shadow follows a body. …",
+          "cite": "Sextus Empiricus, Outlines of Pyrrhonism I.27–29, trans. Mary Mills Patrick",
+          "book": "course-schools",
+          "sec": 6,
+          "anchor": "It follows naturally in order"
+        },
+        "Sextus adds at once that the sceptic is still troubled by cold, thirst and the like. His aim is calm in matters of opinion, and moderate feeling in what cannot be avoided.",
+        {
+          "k": "think",
+          "q": "Sextus says the person who thinks things are good or bad by nature is always troubled. Is he right?",
+          "a": "His argument: if you believe wealth is good by nature, you suffer without it and fear losing it once you have it. Suspend that belief and both troubles shrink. The Stoics in the previous module reached a similar calm with a different tool: they judged wealth indifferent, while Sextus declines to judge. Epicurus would say the trouble comes from empty desires."
+        }
+      ],
+      [
+        "Living without beliefs",
+        "The objection is as old as the stories about carts. If the sceptic believes nothing, how can he act? Critics called this the charge of inaction, apraxia. Sextus answers it in his chapter on the criterion, the standard by which we choose what to do.",
+        {
+          "k": "passage",
+          "x": "It is evident that we pay careful attention to phenomena from what we say about the criterion of the Sceptical School. The word criterion is used in two ways. First, it is understood as a proof of existence or non-existence, in regard to which we shall speak in the opposing argument. Secondly, when it refers to action, meaning the criterion to which we give heed in life, in doing some things and refraining from doing others, and it is about this that we shall now speak. We say, consequently, that the criterion of the Sceptical School is the phenomenon, and in calling it so, we mean the idea of it. It cannot be doubted, as it is based upon susceptibility and involuntary feeling. Hence no one doubts, perhaps, that an object appears so and so, but one questions if it is as it appears. Therefore, as we cannot be entirely inactive as regards the observances of daily life, we live by giving heed to phenomena, and in an unprejudiced way. But this observance of what pertains to the daily life, appears to be of four different kinds. Sometimes it is directed by the guidance of nature, sometimes by the necessity of the feelings, sometimes by the tradition of laws and of customs, and sometimes by the teaching of the arts. It is directed by the guidance of nature, for by nature we are capable of sensation and thought; by the necessity of the feelings, for hunger leads us to food, and thirst to drink; by the traditions of laws and customs, for according to them we consider piety a good in daily life, and impiety an evil; by the teaching of the arts, for we are not inactive in the arts we undertake. We say all these things, however, without expressing a decided opinion.",
+          "cite": "Sextus Empiricus, Outlines of Pyrrhonism I.21–24, trans. Mary Mills Patrick",
+          "book": "course-schools",
+          "sec": 6,
+          "anchor": "It is evident that we pay careful attention to phenomena"
+        },
+        "The sceptic acts on appearances. Hungry, he eats. At the temple, he follows the custom of his city. As a doctor, he practises his craft. What he holds back is a further claim: that food is good by nature, that piety is good in itself, that his medicine works for the reasons the theorists give. He lives as other people live, without their theories.",
+        "Whether this is coherent is the most argued question about ancient scepticism of the past forty years. Michael Frede argued that a life guided by appearances could look quite ordinary. Myles Burnyeat and Jonathan Barnes pressed the question of whether anyone can live without beliefs at all.",
+        {
+          "k": "think",
+          "q": "Try a small case. You reach for a glass of water. What, exactly, do you need to believe?",
+          "a": "You need the glass to look like water, and you need to be thirsty. Sextus says that is enough. A critic will reply that reaching for it shows you believe it is water. The debate turns on whether going along with an appearance already counts as a belief."
+        }
+      ],
+      [
+        "Ten modes, five modes and a long afterlife",
+        "Sextus collects the standard arguments for suspension, which he calls modes or tropes. The ten older modes are usually credited to Aenesidemus. They show how appearances vary.",
+        {
+          "k": "passage",
+          "x": "Certain Tropes were commonly handed down by the older Sceptics, by means of which epoche seems to take place. They are ten in number, and are called synonymously logoi and tropoi. They are these: The first is based upon the differences in animals; the second upon the differences in men; the third upon the difference in the constitution of the organs of sense; the fourth upon circumstances; the fifth upon position, distance, and place; the sixth upon mixtures; the seventh upon the quantity and constitution of objects; the eighth upon relation; the ninth upon frequency or rarity of occurences; the tenth upon systems, customs, laws, mythical beliefs, and dogmatic opinions. We make this order ourselves. …",
+          "cite": "Sextus Empiricus, Outlines of Pyrrhonism I.36–38, trans. Mary Mills Patrick",
+          "book": "course-schools",
+          "sec": 6,
+          "anchor": "Certain Tropes were commonly handed down"
+        },
+        "The tenth mode reaches back to the Sophists and to Diogenes: customs and laws differ from people to people, so custom cannot tell us what is right by nature. The sceptic draws a different lesson from the Cynic. Diogenes rejected custom. The sceptic follows it, as the chapter on the criterion says, and suspends judgment about whether it is right by nature.",
+        "Five later modes, which Diogenes Laertius credits to Agrippa, are sharper. Any claim meets disagreement. To settle the disagreement you need a proof. That proof needs its own proof, and so on forever; or you stop at an assumption nobody has proved; or the proof circles back to what it was meant to prove.",
+        {
+          "k": "passage",
+          "x": "The later Sceptics, however, teach the following five Tropes of epoche: first, the one based upon contradiction; second, the regressus in infinitum; third, relation; fourth, the hypothetical; fifth, the circulus in probando. The one based upon contradiction is the one from which we find, that in reference to the thing put before us for investigation, a position has been developed which is impossible to be judged, either practically, or theoretically, and therefore, as we are not able to either accept or reject anything, we end in suspending the judgment. The one based upon the regressus in infinitum is that in which we say that the proof brought forward for the thing set before us calls for another proof, and that one another, and so on to infinity, so that, not having anything from which to begin the reasoning, the suspension of judgment follows. The one based upon relation, as we have said before, is that one in which the object appears of this kind or that kind, as related to the judge and to the things regarded together with it, but we suspend our judgment as to what it is in reality. The one based upon hypothesis is illustrated by the Dogmatics, when in the regressus in infinitum they begin from something that they do not found on reason, but which they simply take for granted without proof. The Trope, circulus in probando, arises when the thing which ought to prove the thing sought for, needs to be sustained by the thing sought for, and as we are unable to take the one for the proof of the other, we suspend our judgment in regard to both. …",
+          "cite": "Sextus Empiricus, Outlines of Pyrrhonism I.164–169, trans. Mary Mills Patrick",
+          "book": "course-schools",
+          "sec": 6,
+          "anchor": "The later Sceptics, however, teach the following five Tropes"
+        },
+        {
+          "k": "aside",
+          "t": "Agrippa’s trilemma",
+          "x": "Modern philosophers call three of these modes, the regress, the hypothesis and the circle, Agrippa’s trilemma: a chain of reasons runs on forever, stops at an assumption, or goes in a circle. How a chain of reasons can properly end is still argued over in the theory of knowledge."
+        },
+        "Sextus’ works were hard to find in western Europe until 1562, when the printer and scholar Henri Estienne published a Latin translation of the Outlines. The arguments then spread quickly. Montaigne read it, had sayings from Sextus carved on the beams of his library, and drew on it for his longest essay, the Apology for Raymond Sebond. Descartes, in the next century, began his Meditations by calling all his beliefs into question.",
+        "This is the last module of the Ancient period. You have now met the questions that the rest of philosophy keeps returning to: what lies beneath everything, how anything can change and stay the same, what a self is, what a definition is, why be just, what knowledge is, what explains a thing, how to live well, how to face death, how to rule, and whether we can know any of it. Pass this test and the Ancient assignment will open, your chance to put one of these arguments into your own words."
+      ]
+    ],
+    "refs": [
+      [
+        [
+          "Stanford Encyclopedia of Philosophy · Pyrrho (Richard Bett)",
+          "https://plato.stanford.edu/entries/pyrrho/"
+        ],
+        [
+          "Diogenes Laertius, The Lives and Opinions of Eminent Philosophers, trans. C. D. Yonge (Standard Ebooks)",
+          "https://standardebooks.org/ebooks/diogenes-laertius/the-lives-and-opinions-of-eminent-philosophers/c-d-yonge"
+        ]
+      ],
+      [
+        [
+          "Stanford Encyclopedia of Philosophy · Pyrrho (Richard Bett)",
+          "https://plato.stanford.edu/entries/pyrrho/"
+        ],
+        [
+          "Diogenes Laertius, The Lives and Opinions of Eminent Philosophers, trans. C. D. Yonge (Standard Ebooks)",
+          "https://standardebooks.org/ebooks/diogenes-laertius/the-lives-and-opinions-of-eminent-philosophers/c-d-yonge"
+        ]
+      ],
+      [
+        [
+          "Stanford Encyclopedia of Philosophy · Ancient Skepticism (Katja Vogt)",
+          "https://plato.stanford.edu/entries/skepticism-ancient/"
+        ],
+        [
+          "Sextus Empiricus, Outlines of Pyrrhonism I, trans. Mary Mills Patrick (Project Gutenberg)",
+          "https://www.gutenberg.org/ebooks/17556"
+        ]
+      ],
+      [
+        [
+          "Stanford Encyclopedia of Philosophy · Ancient Skepticism (Katja Vogt)",
+          "https://plato.stanford.edu/entries/skepticism-ancient/"
+        ],
+        [
+          "Sextus Empiricus, Outlines of Pyrrhonism I, trans. Mary Mills Patrick (Project Gutenberg)",
+          "https://www.gutenberg.org/ebooks/17556"
+        ]
+      ],
+      [
+        [
+          "Stanford Encyclopedia of Philosophy · Ancient Skepticism (Katja Vogt)",
+          "https://plato.stanford.edu/entries/skepticism-ancient/"
+        ],
+        [
+          "Sextus Empiricus, Outlines of Pyrrhonism I, trans. Mary Mills Patrick (Project Gutenberg)",
+          "https://www.gutenberg.org/ebooks/17556"
+        ]
+      ],
+      [
+        [
+          "Stanford Encyclopedia of Philosophy · Ancient Skepticism (Katja Vogt)",
+          "https://plato.stanford.edu/entries/skepticism-ancient/"
+        ],
+        [
+          "Sextus Empiricus, Outlines of Pyrrhonism I, trans. Mary Mills Patrick (Project Gutenberg)",
+          "https://www.gutenberg.org/ebooks/17556"
+        ],
+        [
+          "Internet Encyclopedia of Philosophy · Renaissance Skepticism",
+          "https://iep.utm.edu/renaissance-skepticism/"
+        ],
+        [
+          "Stanford Encyclopedia of Philosophy · Montaigne",
+          "https://plato.stanford.edu/entries/montaigne/"
+        ]
+      ]
+    ],
+    "unit": "hellenistic",
+    "short": "The Sceptics",
+    "era": "c. 360 BCE – 210 CE",
+    "year": -320,
+    "region": "Greece",
+    "place": "Elis, and the Roman Empire",
+    "people": [
+      [
+        "Pyrrho of Elis",
+        "c. 360–270 BCE"
+      ],
+      [
+        "Aenesidemus",
+        "1st century BCE"
+      ],
+      [
+        "Sextus Empiricus",
+        "c. 160–210 CE"
       ]
     ]
   }
@@ -8736,6 +9408,248 @@ const COURSE_BANK = {
       "target": "she has returned to it, as spring turns to summer"
     }
   ],
+  "cynics": [
+    {
+      "s": 0,
+      "q": "Where did Diogenes sleep, according to the stories?",
+      "options": [
+        "In a large storage jar in the open",
+        "In a cave on the hills outside Athens",
+        "In the house of a wealthy patron",
+        "In the temple of Apollo at Delphi"
+      ],
+      "e": "He owned almost nothing.",
+      "target": "slept in a large storage jar in the open"
+    },
+    {
+      "s": 0,
+      "q": "Why did Diogenes leave Sinope, on one account?",
+      "options": [
+        "The coinage was defaced, by his father or by him.",
+        "He was sent away to study with Plato in Athens.",
+        "The city was destroyed in a war with Persia.",
+        "He was chosen to found a colony overseas."
+      ],
+      "e": "Diogenes Laertius gives several versions.",
+      "target": "Even the story of how he left home is uncertain"
+    },
+    {
+      "s": 0,
+      "q": "What did ‘defacing the currency’ come to stand for?",
+      "options": [
+        "Showing accepted customs to be counterfeit",
+        "Stealing from the city’s public treasury",
+        "Refusing to pay taxes to the king",
+        "Inventing a new kind of money for Athens"
+      ],
+      "e": "Nomisma, currency, comes from nomos, custom.",
+      "target": "he took the customs everyone accepted and showed them to be counterfeit"
+    },
+    {
+      "s": 0,
+      "q": "Why do modern scholars doubt that Diogenes studied with Antisthenes?",
+      "options": [
+        "Antisthenes probably died about when Diogenes arrived.",
+        "Antisthenes lived in Sparta and never visited Athens.",
+        "Diogenes wrote that he had never had any teacher.",
+        "Antisthenes was born long after Diogenes had died."
+      ],
+      "e": "Plato and Xenophon also never call Antisthenes a dog.",
+      "target": "Modern scholars treat that line of descent with suspicion."
+    },
+    {
+      "s": 1,
+      "q": "Where does the name Cynic come from?",
+      "options": [
+        "The Greek kynikos, dog-like",
+        "The Greek kosmos, the world",
+        "A district of Athens called Cynia",
+        "The name of Diogenes’ first teacher"
+      ],
+      "e": "He ate and slept in public without shame, as dogs do.",
+      "target": "The name Cynic comes from the Greek kynikos, dog-like."
+    },
+    {
+      "s": 1,
+      "q": "What did Diogenes learn from the mouse?",
+      "options": [
+        "It needed none of the comforts people think necessary.",
+        "It could survive on almost any kind of food at all.",
+        "It was afraid of the dark, and of open spaces.",
+        "It lived in the same storage jar he later used."
+      ],
+      "e": "It sought no bed and did not keep to the dark.",
+      "target": "Diogenes Laertius tells how Diogenes learned this."
+    },
+    {
+      "s": 1,
+      "q": "How did Diogenes use the contrast between nature and convention?",
+      "options": [
+        "Convention is arbitrary, so wealth and rank are worthless.",
+        "Nature is cruel, so we need strong laws to protect us.",
+        "The strong should take more, as Callicles had argued.",
+        "Customs come from the gods and should all be obeyed."
+      ],
+      "e": "Callicles used the same contrast the other way.",
+      "target": "Diogenes used it the other way"
+    },
+    {
+      "s": 1,
+      "q": "Why did Diogenes say wanting nothing makes a person like the gods?",
+      "options": [
+        "It is a property of the gods to want nothing.",
+        "The gods live in jars, as he did himself.",
+        "The gods give everything away to mortals.",
+        "Only the gods could live as he lived."
+      ],
+      "e": "So a person who wants nothing is godlike.",
+      "target": "Nature needs very little."
+    },
+    {
+      "s": 2,
+      "q": "Why did Diogenes bring a plucked chicken to Plato’s school?",
+      "options": [
+        "It met Plato’s definition of a human being.",
+        "He wanted to sell it to pay for his lessons.",
+        "Plato had asked for an animal to dissect.",
+        "He meant to sacrifice it to the gods there."
+      ],
+      "e": "A two-footed, featherless animal.",
+      "target": "A definition that a chicken can satisfy is a bad definition"
+    },
+    {
+      "s": 2,
+      "q": "What does Diogenes say about tableness and cupness?",
+      "options": [
+        "He sees a table and a cup, but no tableness.",
+        "He sees tableness more clearly than tables.",
+        "He thinks tableness is a kind of cup.",
+        "He says only Plato can see the Forms."
+      ],
+      "e": "Diogenes stands for the view that only individual things exist.",
+      "target": "Diogenes stands for the plain view that only individual things exist"
+    },
+    {
+      "s": 2,
+      "q": "Why did Diogenes carry a lamp in daylight?",
+      "options": [
+        "He was looking for a human being.",
+        "He was afraid of the dark streets.",
+        "He wanted to read in the agora.",
+        "He was lighting a sacrifice."
+      ],
+      "e": "He probably meant that the people around him were not yet fully human.",
+      "target": "he was looking for a human being"
+    },
+    {
+      "s": 2,
+      "q": "How does Plato answer Diogenes about tableness?",
+      "options": [
+        "Diogenes has eyes for tables but lacks the intellect for tableness.",
+        "Tableness is only a word, so Diogenes is right not to see it.",
+        "Tables and cups are themselves Forms, so Diogenes sees them.",
+        "Diogenes should look harder at tables until tableness appears."
+      ],
+      "e": "Plato says Diogenes lacks the intelligence to see more.",
+      "target": "Diogenes stands for the plain view that only individual things exist"
+    },
+    {
+      "s": 3,
+      "q": "What did Diogenes ask of Alexander, in the best-known story?",
+      "options": [
+        "To stop blocking his sun",
+        "To give him a new cloak",
+        "To take him to India",
+        "To free all the slaves"
+      ],
+      "e": "Alexander had offered any favour he chose.",
+      "target": "The most famous stories put Diogenes beside the most powerful man of his age."
+    },
+    {
+      "s": 3,
+      "q": "What is parrhēsia?",
+      "options": [
+        "Freedom of speech, saying what you think to anyone",
+        "Freedom from all pain, in body and in mind",
+        "Freedom to travel between cities without papers",
+        "Freedom from the duty to serve in the army"
+      ],
+      "e": "A man who needs nothing has no reason to flatter.",
+      "target": "freedom of speech, parrhēsia"
+    },
+    {
+      "s": 3,
+      "q": "Why is the Cynic free, according to the argument in the lesson?",
+      "options": [
+        "He needs nothing that others can give or take away.",
+        "He has enough money to live however he pleases.",
+        "The laws of Athens protect philosophers from kings.",
+        "Alexander had promised never to do him any harm."
+      ],
+      "e": "Nobody can control a person who needs nothing from them.",
+      "target": "A man who needs nothing from Alexander has no reason to flatter him."
+    },
+    {
+      "s": 4,
+      "q": "What did Diogenes answer when asked where he came from?",
+      "options": [
+        "A citizen of the world",
+        "A citizen of Sinope",
+        "A citizen of Athens",
+        "A citizen of Corinth"
+      ],
+      "e": "The Greek word is kosmopolitēs.",
+      "target": "The Greek word is kosmopolitēs, the source of cosmopolitan."
+    },
+    {
+      "s": 4,
+      "q": "Who was Hipparchia?",
+      "options": [
+        "A woman who married Crates and lived as a Cynic",
+        "Diogenes’ sister, who ran the family bank in Sinope",
+        "A priestess who gave Diogenes his oracle at Delphi",
+        "Alexander’s mother, who admired Diogenes greatly"
+      ],
+      "e": "She argued in public, as almost no Greek woman of her time did.",
+      "target": "Hipparchia, the first woman Cynic philosopher we know of, turned down richer suitors, insisted on marrying Crates"
+    },
+    {
+      "s": 5,
+      "q": "How did Zeno of Citium come to study with Crates?",
+      "options": [
+        "After a shipwreck, a bookseller pointed Crates out to him.",
+        "His father sent him to Athens with letters for the Cynics.",
+        "He heard Crates lecture at the Olympic games one summer.",
+        "He was captured by pirates and sold to Crates as a slave."
+      ],
+      "e": "He had been trading in purple dye.",
+      "target": "He tells what happened next."
+    },
+    {
+      "s": 5,
+      "q": "What did the Stoics keep from the Cynics, and what did they drop?",
+      "options": [
+        "Kept: virtue is enough for happiness. Later dropped: shamelessness.",
+        "Kept: the shamelessness. Dropped: virtue as the only good.",
+        "Kept: living in a jar. Dropped: citizenship of the world.",
+        "Kept: everything. Added: pleasure as the goal of life."
+      ],
+      "e": "Later Stoics held Diogenes up as a model.",
+      "target": "Later Stoics softened the shamelessness or dropped it"
+    },
+    {
+      "s": 5,
+      "q": "What criticism did people make of the Cynics?",
+      "options": [
+        "They were beggars who mistook rudeness for wisdom.",
+        "They were too rich to understand ordinary life.",
+        "They spent all their time on abstract logic.",
+        "They refused to talk to anyone in public."
+      ],
+      "e": "Many later Cynics gave them grounds.",
+      "target": "Critics saw them as beggars who mistook rudeness for wisdom"
+    }
+  ],
   "garden": [
     {
       "s": 0,
@@ -8777,10 +9691,10 @@ const COURSE_BANK = {
       "s": 1,
       "q": "Where does most of what we read by Epicurus today come from?",
       "options": [
-        "Diogenes Laertius, who copied three letters and the Principal Doctrines",
-        "The complete On Nature in thirty-seven books",
+        "Diogenes Laertius, who copied his letters and maxims",
+        "The complete On Nature, in thirty-seven books",
         "Plato’s dialogues, in which Epicurus appears",
-        "Lucretius’ Latin poem, which quotes all of Epicurus’ letters word for word"
+        "Lucretius’ Latin poem, which quotes his letters"
       ],
       "e": "Nearly all of Epicurus’ writing is lost; Diogenes Laertius preserved key texts.",
       "target": "Most of what we read today comes from one ancient biographer, Diogenes Laertius"
@@ -9031,7 +9945,7 @@ const COURSE_BANK = {
       "s": 1,
       "q": "Where does the name Stoic come from?",
       "options": [
-        "The Painted Porch in Athens where Zeno of Citium taught",
+        "The Painted Porch where Zeno taught",
         "A Greek word meaning endurance of pain",
         "The founder’s family name",
         "The island where the school began"
@@ -9092,8 +10006,8 @@ const COURSE_BANK = {
       "q": "What, according to Epictetus, upsets people?",
       "options": [
         "Their judgments about things",
-        "Things themselves",
-        "The gods",
+        "The things that happen to them",
+        "The anger of the gods",
         "Other people’s actions"
       ],
       "e": "Death is nothing terrible; the judgment that it is terrible is what upsets us.",
@@ -9109,7 +10023,7 @@ const COURSE_BANK = {
         "Socrates had proved in his last conversation that the soul survives death and is rewarded."
       ],
       "e": "If death were terrible in itself, Socrates would have found it so.",
-      "target": "Socrates did not find it terrible"
+      "target": "Epictetus points to Socrates, who met death calmly"
     },
     {
       "s": 2,
@@ -9129,8 +10043,8 @@ const COURSE_BANK = {
       "options": [
         "Living as a rational part of a rational whole",
         "Living as other animals do, by instinct",
-        "Following every natural impulse",
-        "Living without luxury or comfort of any kind"
+        "Following your natural impulses",
+        "Living without luxury or comfort"
       ],
       "e": "The universe is ordered by reason, which humans share.",
       "target": "living as a rational part of a rational whole"
@@ -9218,6 +10132,248 @@ const COURSE_BANK = {
       ],
       "e": "The archer’s task is the effort; where the arrow lands depends partly on things outside his control.",
       "target": "The archer does everything in his power to hit the target, and that effort is his whole task"
+    }
+  ],
+  "skeptics": [
+    {
+      "s": 0,
+      "q": "What was Pyrrho’s first trade?",
+      "options": [
+        "Painter",
+        "Doctor",
+        "Soldier",
+        "Banker"
+      ],
+      "e": "Diogenes Laertius also mentions a picture of his in the gymnasium at Elis.",
+      "target": "He started out as a painter."
+    },
+    {
+      "s": 0,
+      "q": "Whom did Pyrrho travel with to India?",
+      "options": [
+        "The philosopher Anaxarchus, on Alexander’s expedition",
+        "The historian Herodotus, on a merchant’s trading voyage",
+        "His teacher Socrates, on a mission for the Athenians",
+        "The Stoic Zeno, on a journey to buy books in the east"
+      ],
+      "e": "In India they are said to have met the gymnosophists.",
+      "target": "He then joined Alexander’s expedition to the east with the philosopher Anaxarchus"
+    },
+    {
+      "s": 0,
+      "q": "What does Bett say about the claim that India shaped Pyrrho’s thought?",
+      "options": [
+        "It is unclear what basis, if any, the claim has.",
+        "It was invented by Sextus centuries later.",
+        "Pyrrho states it himself in his surviving book.",
+        "It is confirmed by Indian records of the visit."
+      ],
+      "e": "Christopher Beckwith argues for Buddhist influence; the question remains open.",
+      "target": "Richard Bett, whose account this module follows"
+    },
+    {
+      "s": 0,
+      "q": "Through whom does most of our knowledge of Pyrrho come?",
+      "options": [
+        "His follower Timon of Phlius",
+        "His own collected letters",
+        "His student Epicurus of Samos",
+        "The historian Thucydides"
+      ],
+      "e": "Pyrrho wrote nothing that survives.",
+      "target": "Pyrrho wrote nothing that survives."
+    },
+    {
+      "s": 1,
+      "q": "What three words does Aristocles’ report apply to things?",
+      "options": [
+        "Indifferent, unstable and undecidable",
+        "Eternal, unchanging and indivisible",
+        "Hot, cold, wet and dry, in turn",
+        "Made of atoms moving in the void"
+      ],
+      "e": "Adiaphora, astathmēta, anepikrita.",
+      "target": "According to it, things are adiaphora"
+    },
+    {
+      "s": 1,
+      "q": "What comes first for the person who takes Pyrrho’s attitude, before ataraxia?",
+      "options": [
+        "Aphasia, saying nothing definite",
+        "Phronēsis, practical wisdom",
+        "Anamnesis, recollecting the Forms",
+        "Eudaimonia, living a happy life"
+      ],
+      "e": "Then comes freedom from disturbance.",
+      "target": "A person who takes this attitude reaches first aphasia"
+    },
+    {
+      "s": 1,
+      "q": "On the metaphysical reading, what did Pyrrho claim?",
+      "options": [
+        "Things themselves are indeterminate.",
+        "We cannot find out what things are.",
+        "Only atoms and void really exist.",
+        "The senses are always reliable."
+      ],
+      "e": "Bett defends this reading.",
+      "target": "On the metaphysical reading, Pyrrho claimed that things themselves are indeterminate"
+    },
+    {
+      "s": 1,
+      "q": "What did Pyrrho do when Anaxarchus fell into a pond?",
+      "options": [
+        "He walked past, and Anaxarchus praised him for it.",
+        "He pulled him out and then lectured him on care.",
+        "He jumped in after him and nearly drowned too.",
+        "He called for help, and their friends came running."
+      ],
+      "e": "Anaxarchus praised his indifference.",
+      "target": "The pond story shows what Pyrrho’s admirers prized"
+    },
+    {
+      "s": 2,
+      "q": "Who revived Pyrrhonism in the first century BCE?",
+      "options": [
+        "Aenesidemus",
+        "Carneades",
+        "Chrysippus",
+        "Arcesilaus"
+      ],
+      "e": "He left Plato’s Academy to do it.",
+      "target": "Aenesidemus left Plato’s Academy"
+    },
+    {
+      "s": 2,
+      "q": "What does Sextus’ surname, Empiricus, mark him as?",
+      "options": [
+        "A member of the Empiricist school of medicine",
+        "A citizen of a city called Empiria in Egypt",
+        "A follower of the philosopher Empedocles",
+        "A writer of handbooks on farming methods"
+      ],
+      "e": "He was a doctor.",
+      "target": "His surname marks him as a member of the Empiricist school of medicine"
+    },
+    {
+      "s": 2,
+      "q": "How does Sextus sort philosophers?",
+      "options": [
+        "Those who found the truth, those who say it can’t be found, those still looking",
+        "Those who write books, those who teach aloud, those who live their teaching",
+        "Those who follow Plato, those who follow Aristotle, those who follow Zeno",
+        "Those who trust the senses, those who trust reason, those who trust gods"
+      ],
+      "e": "Dogmatists, Academics and Sceptics.",
+      "target": "Sextus opens his Outlines of Pyrrhonism by sorting philosophers into three kinds."
+    },
+    {
+      "s": 2,
+      "q": "What is isostheneia?",
+      "options": [
+        "Equal strength between opposing arguments",
+        "Suspension of judgment about everything",
+        "Freedom from disturbance of the mind",
+        "Agreement among all the philosophers"
+      ],
+      "e": "For every argument, an opposing one of the same weight.",
+      "target": "Isostheneia is equal strength"
+    },
+    {
+      "s": 3,
+      "q": "Which example does Sextus give of two appearances in opposition?",
+      "options": [
+        "A tower that looks round far off and square close up",
+        "The order of the heavens against the suffering of the good",
+        "Anaxagoras’ argument that snow must really be black",
+        "An argument that has not yet been refuted"
+      ],
+      "e": "The others oppose argument to argument, or argument to appearance.",
+      "target": "Two appearances clash"
+    },
+    {
+      "s": 3,
+      "q": "What happened when Apelles threw his sponge at the painting?",
+      "options": [
+        "It made the foam on the horse’s mouth he had failed to paint.",
+        "It ruined the painting, and he had to start the whole thing again.",
+        "It knocked the easel over and broke his favourite brushes.",
+        "It hit his teacher, who then refused to teach him any more."
+      ],
+      "e": "Ataraxia came the same way, by chance, once the sceptic stopped trying.",
+      "target": "The peace arrived when he stopped trying to decide."
+    },
+    {
+      "s": 3,
+      "q": "Why is the person who thinks things are good or bad by nature always troubled, according to Sextus?",
+      "options": [
+        "He suffers without the goods and fears losing them once he has them.",
+        "He has never found a teacher who could explain what goodness is.",
+        "He spends all his time arguing with people who disagree with him.",
+        "He must obey every law, even laws that contradict each other."
+      ],
+      "e": "Suspend the belief and both troubles shrink.",
+      "target": "Then comes the surprise in Sextus’ story."
+    },
+    {
+      "s": 4,
+      "q": "What is the charge of apraxia?",
+      "options": [
+        "Someone who believes nothing cannot act.",
+        "Someone who doubts everything cannot speak.",
+        "Someone who follows custom cannot think.",
+        "Someone who seeks calm cannot feel joy."
+      ],
+      "e": "Sextus answers it in his chapter on the criterion.",
+      "target": "Critics called this the charge of inaction, apraxia."
+    },
+    {
+      "s": 4,
+      "q": "Which of these is one of the four ways appearances guide the sceptic’s life?",
+      "options": [
+        "The tradition of laws and customs",
+        "The commands of a philosopher-king",
+        "The predictions of the oracle",
+        "The study of the stars"
+      ],
+      "e": "The others are nature, the necessity of the feelings, and the teaching of the arts.",
+      "target": "The sceptic acts on appearances."
+    },
+    {
+      "s": 4,
+      "q": "What does the sceptic hold back, according to the lesson?",
+      "options": [
+        "Claims about what things are by nature",
+        "Food, drink and other bodily needs",
+        "Obedience to the customs of his city",
+        "The practice of his trade or craft"
+      ],
+      "e": "He eats, follows custom and practises his craft.",
+      "target": "What he holds back is a further claim"
+    },
+    {
+      "s": 5,
+      "q": "Which of these is one of Agrippa’s five modes?",
+      "options": [
+        "Infinite regress",
+        "Differences in animals",
+        "Mixtures",
+        "Frequency or rarity"
+      ],
+      "e": "The others belong to the ten older modes.",
+      "target": "Five later modes, which Diogenes Laertius credits to Agrippa, are sharper."
+    },
+    {
+      "s": 5,
+      "q": "What happened in 1562?",
+      "options": [
+        "Henri Estienne published a Latin translation of the Outlines.",
+        "Montaigne found Sextus’ lost books in a monastery library.",
+        "Descartes published his Meditations on First Philosophy.",
+        "Pyrrho’s lost poems were found in a library at Elis."
+      ],
+      "e": "Montaigne read it and carved Sextus’ sayings on his library beams.",
+      "target": "when the printer and scholar Henri Estienne published a Latin translation of the Outlines"
     }
   ]
 };
@@ -9615,6 +10771,28 @@ const COURSE_CLOZE = {
    ]
   }
  ],
+ "cynics": [
+  {
+   "s": 0,
+   "p": 3,
+   "blanks": [
+    "political currency",
+    "nomisma",
+    "nomos",
+    "counterfeit"
+   ]
+  },
+  {
+   "s": 4,
+   "p": 2,
+   "blanks": [
+    "kosmopolitēs",
+    "cosmopolitan",
+    "the cosmos",
+    "nature"
+   ]
+  }
+ ],
  "garden": [
   {
    "s": 2,
@@ -9650,12 +10828,34 @@ const COURSE_CLOZE = {
   },
   {
    "s": 3,
-   "p": 1,
+   "p": 2,
    "blanks": [
     "the only good",
     "the only evil",
     "indifferents",
     "naturally preferred"
+   ]
+  }
+ ],
+ "skeptics": [
+  {
+   "s": 2,
+   "p": 5,
+   "blanks": [
+    "Isostheneia",
+    "Epochē",
+    "Ataraxia",
+    "neither affirms nor denies"
+   ]
+  },
+  {
+   "s": 4,
+   "p": 2,
+   "blanks": [
+    "appearances",
+    "custom",
+    "craft",
+    "theories"
    ]
   }
  ]

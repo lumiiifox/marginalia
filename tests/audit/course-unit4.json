@@ -1,0 +1,46 @@
+{
+  "audit": "Learning: the fourth Ancient unit (Cynics, Epicureans, Stoics and Sceptics)",
+  "audited": "2026-12-08",
+  "scope": "This audit covers the following, all in data/course.js unless named otherwise. New modules: cynics and skeptics. Passages, think and steps blocks added to garden and stoics, with a few sentences rewritten. The hellenistic unit's title, dates and intro. The bridge at the end of zhuangzi. The Ancient closing paragraph, moved from stoics to skeptics. New passage book data/books/course-schools.json. Asked for by the owner on 2026-12-08 ('sounds good to me', in reply to the plan for the last Ancient unit).",
+  "by": {
+    "draft": "Claude (thread session, 2026-12-08)",
+    "review": "An independent reviewer (a separate Claude agent that took no part in the drafting) on 2026-12-08, followed by a second look at the fixes"
+  },
+  "checked_against": [
+    "Every passage was checked word for word against its source: the Standard Ebooks text of Diogenes Laertius in Yonge's translation (books VI, VII, IX and X); the Standard Ebooks text of Long's Enchiridion; Mary Mills Patrick's translation of Outlines of Pyrrhonism I (Project Gutenberg 17556); the bundled Lucretius (Leonard) and Marcus Aurelius (Long).",
+    "Diogenes Laertius section numbers were checked against Hicks's numbering. Sextus section numbers were checked against Patrick's marginal numbers.",
+    "SEP entries: Bett, Pyrrho; Vogt, Ancient Skepticism; Montaigne. IEP entries: Piering, Cynics; Piering, Diogenes of Sinope; Renaissance Skepticism."
+  ],
+  "texts": "Yonge died in 1891 (edition 1853), Long in 1879, Patrick in 1940 (edition 1899) and Leonard in 1944 (edition 1916). All pass both the Canada and the US tests. Patrick's section numbers are dropped and her Greek words are given in the Gutenberg text's transliteration, capitalised at the start of a sentence.",
+  "fixes": [
+    {"module": "skeptics", "where": "§5 aside", "was": "the last three of these modes", "now": "the regress, the hypothesis and the circle", "why": "the trilemma is modes 2, 4 and 5 (Vogt, SEP)"},
+    {"module": "skeptics", "where": "§2", "was": "Patrick translates dynamis and phenomena", "now": "Patrick keeps the Greek word dynamis and glosses it", "why": "Patrick's text"},
+    {"module": "skeptics", "where": "§1 think block", "was": "section four", "now": "the section Living without beliefs", "why": "the app numbers sections from 1"},
+    {"module": "garden", "where": "§3 passage", "was": "III, 830–842", "now": "III, 830–869", "why": "the passage runs to the end of the paragraph"},
+    {"module": "cynics", "where": "§0 passage", "was": "VI, 20–21, with an ellipsis between adjacent sentences", "now": "VI, 20, one cut", "why": "Hicks's numbering; Yonge's text is continuous there"},
+    {"module": "cynics", "where": "§0", "was": "the biographer who preserved Epicurus' letters (before the reader meets them)", "now": "which you will meet in the next module", "why": "forward reference"},
+    {"module": "skeptics", "where": "§0, Q2", "was": "we do not know where Diogenes Laertius got that claim", "now": "it is not clear what basis, if any, that claim has", "why": "Bett's wording; the passage names Ascanius"},
+    {"module": "cynics", "where": "§4", "was": "cosmopolitanism stated as positive, dispute uncredited", "now": "both readings, the positive one credited to John Moles", "why": "IEP Cynics"},
+    {"module": "cynics", "where": "§5", "was": "Around 312 BCE", "now": "Late in the fourth century BCE, with both ages Diogenes Laertius gives (thirty; twenty-two from Persaeus)", "why": "DL VII.2 and VII.28 disagree"},
+    {"module": "stoics", "where": "§2", "was": "Socrates did not find it terrible; the terrible thing is …", "now": "Epictetus points to Socrates, who met death calmly: what makes death terrible is …", "why": "contrastive negation"},
+    {"module": "garden", "where": "§4", "was": "Epicurus did not deny … His aim was narrower", "now": "Epicurus allowed … and aimed at something narrower", "why": "contrastive negation"},
+    {"module": "cynics", "where": "§5, Q18", "was": "The Stoics kept these ideas and dropped the shamelessness", "now": "Zeno's early Republic was close to Cynicism; later Stoics softened the shamelessness or dropped it", "why": "DL VII.4"},
+    {"module": "skeptics", "where": "§3", "was": "the passage ends at 'as the shadow follows a body'", "now": "a sentence adds that the sceptic is still troubled by cold and thirst", "why": "Outlines I.29–30"},
+    {"module": "cynics", "where": "§2, Q11", "was": "a question whose answer sat only in a think block", "now": "a question on Plato's reply about tableness", "why": "answers must rest on the lesson text"},
+    {"module": "several", "where": "questions", "was": "answer-length cues and arguable distractors (stoics Q4, Q9, Q12; garden Q3; cynics Q15 'a citizen of nowhere'; skeptics Q5 'apatheia')", "now": "rebalanced or replaced", "why": "review"}
+  ],
+  "disputes": [
+    {"module": "skeptics", "where": "§1", "claim": "the metaphysical or epistemological reading of Aristocles' report on Pyrrho, and the manuscript reading it rests on", "status": "debated; the lesson gives both readings and credits Bett for the metaphysical one"},
+    {"module": "skeptics", "where": "§0", "claim": "Indian or Buddhist influence on Pyrrho", "status": "open; Beckwith argues for it, Bett doubts Diogenes Laertius' basis"},
+    {"module": "cynics", "where": "§4", "claim": "whether Cynic cosmopolitanism had positive content", "status": "debated; Moles's positive reading and the negative reading are both given"},
+    {"module": "skeptics", "where": "§4", "claim": "whether the Pyrrhonist can live without beliefs", "status": "debated; Frede, Burnyeat and Barnes named (Vogt)"},
+    {"module": "cynics", "where": "§3", "claim": "the meetings with Alexander", "status": "probably legend; the lesson says so"}
+  ],
+  "unread": [
+    {"part": "SEP Epicurus and SEP Stoicism", "why": "the reviewer did not fetch them this time", "terms": "garden and stoics prose written in earlier units", "effect": "the unit 4 additions there are passages, checked against their texts, plus two rewritten sentences"}
+  ],
+  "review": {
+    "verdict": "PASS once the ten must-fix items were fixed; the second look passed after its two further points were applied",
+    "checked": "Every passage matches its source; every question target and cloze blank occurs in its section; the bridges follow the new order (zhuangzi, cynics, garden, stoics, skeptics); no modern quotation reaches 15 words."
+  }
+}
