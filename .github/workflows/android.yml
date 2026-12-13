@@ -110,9 +110,19 @@ jobs:
           target: google_apis
           arch: x86_64
           profile: pixel_6
+          ram-size: 4096M
+          disk-size: 6000M
           disable-animations: true
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -no-snapshot-save
+          # Vulkan off: the emulator's software Vulkan has crashed the whole emulator while a WebView was drawing
+          emulator-options: -no-window -gpu swiftshader_indirect -feature -Vulkan -noaudio -no-boot-anim -camera-back none -no-snapshot-save
           script: python android/ci/smoke.py apk/Marginalia-test.apk emulator-check
+      - name: If it failed, what the runner itself saw (memory, the emulator's crash records)
+        if: failure()
+        run: |
+          free -m || true
+          sudo dmesg | tail -40 || true
+          ls -la /tmp/android-runner 2>/dev/null || true
+          find /tmp/android-runner -type f -newer apk/Marginalia-test.apk 2>/dev/null | head -20 || true
       - name: Keep the screenshots and the log
         if: always()
         uses: actions/upload-artifact@v4
