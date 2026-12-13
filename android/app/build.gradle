@@ -1,0 +1,87 @@
+plugins {
+    id "com.android.application"
+}
+
+def env = System.getenv()
+
+// Every build gets a higher number than the one before (minutes since 2026-01-01), so a new copy always installs over the old one.
+// GitHub's build sets both from the date and the commit; a build made anywhere else counts the same way.
+def buildMinutes = (int) ((System.currentTimeMillis().intdiv(1000L) - 1767225600L).intdiv(60L))
+def versionCodeNow = (env.MARGINALIA_VERSION_CODE ?: "${buildMinutes}") as int
+def versionNameNow = env.MARGINALIA_VERSION_NAME ?: "local"
+def signed = env.MARGINALIA_KEYSTORE != null && new File(env.MARGINALIA_KEYSTORE).exists()
+
+// The app's own files: the website's files, copied in at build time, so the web code stays the one source.
+def webRoot = rootProject.projectDir.parentFile
+def webOut = layout.buildDirectory.dir("generated/webapp").get().asFile
+def copyWebApp = tasks.register("copyWebApp", Sync) {
+    from(webRoot) {
+        include "index.html", "manifest.webmanifest", "*.png", "css/**", "js/**", "data/**"
+    }
+    into new File(webOut, "www")
+}
+
+android {
+    namespace "io.github.lumiiifox.marginalia"
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "io.github.lumiiifox.marginalia"
+        minSdk 29
+        // 34 keeps Android drawing the status and navigation bars outside the page (35 would draw the page under them).
+        targetSdk 34
+        versionCode versionCodeNow
+        versionName versionNameNow
+    }
+
+    signingConfigs {
+        release {
+            if (signed) {
+                storeFile file(env.MARGINALIA_KEYSTORE)
+                storePassword env.MARGINALIA_KEY_PASSWORD
+                keyAlias "marginalia"
+                keyPassword env.MARGINALIA_KEY_PASSWORD
+                storeType "PKCS12"
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signed ? signingConfigs.release : null
+        }
+        debug {
+            // the test copy installs beside the real app and never touches its library
+            applicationIdSuffix ".debug"
+            versionNameSuffix "-test"
+        }
+    }
+
+    sourceSets {
+        main {
+            assets.srcDirs += webOut
+        }
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+}
+
+tasks.named("preBuild").configure { dependsOn copyWebApp }
+
+dependencies {
+    implementation "androidx.appcompat:appcompat:1.7.0"
+    implementation "androidx.webkit:webkit:1.12.1"
+}

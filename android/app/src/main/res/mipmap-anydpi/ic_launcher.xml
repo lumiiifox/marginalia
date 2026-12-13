@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- the website's maskable icon (the leaf on wood) fills the whole shape; the phone crops it to its own icon outline -->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@mipmap/ic_launcher_wood" />
+    <foreground android:drawable="@android:color/transparent" />
+</adaptive-icon>

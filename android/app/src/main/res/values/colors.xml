@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- the page's own colours (index.html's theme-color), so the app opens on the same paper -->
+    <color name="paper">#E4D8C4</color>
+    <color name="ink">#3B2A1C</color>
+</resources>
