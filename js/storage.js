@@ -318,6 +318,7 @@ const VALID = {
   paths: (v) => validCustomPath(v),
   texts: (v) => isObj(v) && isS(v.title) && (v.openingVersion === undefined || v.openingVersion === 1) && (v.openingPlain === undefined || typeof v.openingPlain === "boolean") && optStr(v.author) && optStr(v.edition) && optStr(v.lang) && optStr(v.next) && (v.rank === undefined || Number.isFinite(v.rank)) && optArr(v.pdfLabels, isS) && optArr(v.sections, (x) => isObj(x) && isS(x.id) && isS(x.label))
     && optArr(v.bookmarks, (x) => isObj(x) && Number.isInteger(x.at)) && (v.summaries === undefined || isObj(v.summaries)) && (v.pos === undefined || Number.isInteger(v.pos))
+    && (v.verdicts === undefined || (isObj(v.verdicts) && Object.values(v.verdicts).every((l) => Array.isArray(l) && l.every(goodVerdict))))
     && (v.source === undefined || v.source === null || (isObj(v.source) && optStr(v.source.name) && optStr(v.source.kind) && optNum(v.source.pages)))
     && (v.pair === undefined || (typeof v.pair === "string" && v.pair.length > 0 && v.pair.length < 200))
     && optArr(v.termMarks, (x) => isObj(x) && isS(x.id) && goodId(x.id) && isS(x.passage) && x.passage.length > 0 && x.passage.length <= 2000 && Number.isInteger(x.at) && x.at >= 0 && optNum(x.createdAt)
@@ -368,8 +369,22 @@ function withTermMarks(base, other) {
   const key = (m) => [m.id, m.at, m.passage].join("\u0006"), seen = new Set(a.map(key)), add = b.filter((m) => !seen.has(key(m)));
   return add.length ? { ...base, termMarks: [...a, ...add] } : base;
 }
+// Verdicts on a chapter (t.verdicts, js/library.js) are only ever added to or removed on purpose, so whichever copy of the book wins,
+// verdicts only the other copy has are kept too, each chapter's in date order.
+const goodVerdict = (c) => isObj(c) && goodId(c.id) && Number.isFinite(c.at) && isS(c.x) && c.x.length <= 100000 && optStr(c.by);
+function withVerdicts(base, other) {
+  if (!other || !isObj(other.verdicts)) return base;
+  let out = null;
+  for (const [sec, list] of Object.entries(other.verdicts)) {
+    const mine = ((out || base.verdicts || {})[sec]) || [], have = new Set(mine.map((c) => c.id)), add = list.filter((c) => !have.has(c.id));
+    if (!add.length) continue;
+    out = out || { ...(base.verdicts || {}) };
+    out[sec] = [...mine, ...add].sort((a, b) => a.at - b.at);
+  }
+  return out ? { ...base, verdicts: out } : base;
+}
 function withReading(base, other) {
-  base = withTermMarks(withDays(base, other), other);
+  base = withVerdicts(withTermMarks(withDays(base, other), other), other);
   if (!other || (other.readAt || 0) <= (base.readAt || 0)) return base;
   if (base.total && other.total && base.total !== other.total) return base;
   const out = { ...base };

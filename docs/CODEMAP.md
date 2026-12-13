@@ -335,8 +335,15 @@ Each entry below names its functions; `grep -n` over `js/` finds them.
   `data-tid`, `data-from`): on each section of Notes and summaries, under your summary in Where you left off, and on a reading-path
   step. One block for a chat: the chapters and their pages, your summary written from memory, the arguments you set out, every passage
   you marked there numbered [E1]… and checked by `evidenceLines` (shared with For critique), and your open questions; the ask is one
-  inference in your answer, the passage that bears on it, and one sentence to revise or defend. Nothing stored or sent.
-  Tested by `teaching` in `tests/study_tools.py`.
+  inference in your answer, the passage that bears on it, and one sentence to revise or defend. Verdicts kept on those chapters come last,
+  oldest first and quoted line by line (4. Earlier verdicts). Nothing stored or sent. Tested by `teaching` in `tests/study_tools.py`.
+- Verdicts on a chapter (`chapterVerdictSheet`, `chapterVerdictHTML`, `removeChapterVerdict`, `verdictsOf`, library.js; `data-addverdict`
+  with the section id): Claude's reply to Copy for Claude, pasted back with Keep Claude's verdict (Paste from the clipboard, From set to
+  Claude), kept on the book as `t.verdicts = { sectionId: [{ id, at, by, x }] }`, oldest first, up to `CRIT_MAX` characters each, drawn by
+  `critiqueText` (bold, quoted lines; an [E…] stays text). Where you left off shows the newest on the chapter whose summary it shows;
+  Notes and summaries shows them all, the newest open, each with Remove (two taps; the last one removed drops the field). The notes
+  export has them under the chapter's summary. Checked by `VALID.texts` (`goodVerdict`); a restore keeps both copies' verdicts
+  (`withVerdicts`, in `withReading`); the study backup carries them with the book's record. Tested by `tests/verdicts.py`.
 - Critiques you received (a draft's More → Add a critique you received, `critiqueSheet`; `d.critiques = [{ id, at, by, x }]`, up to `CRIT_MAX`
   characters each): kept with the draft, apart from its text, under it as `critiquesHTML`; a critique's [E1], [E2] … open the items the export
   numbers as evidence (`critiqueEvidence`, `jumpToItem`), an [E…] with no passage stays text. The next export For critique quotes them as
@@ -471,9 +478,11 @@ Each entry below names its functions; `grep -n` over `js/` finds them.
   Cached per content array (`DENSITY_CACHE`). Nothing stored. Tested by `tests/density.py`.
 - Notes and summaries (`bookNotesPanel`, the book page's `#booknotes` button): every section with a summary or notes, in the book's
   order: the whole summary (`data-editsum` opens `summarySheet`, or offers to write one), then its notes (`data-editnote`), an Argument
-  note set out as premises and conclusion; notes outside any section last. Nothing stored. Tested by `tests/navigate.py` (7).
+  note set out as premises and conclusion, then its verdicts (above); notes outside any section last. Nothing stored here. Tested by
+  `tests/navigate.py` (7) and `tests/verdicts.py`.
 - Where you left off (`briefHTML`, `placeIn`, on a book's page under Continue reading): page and chapter at `t.pos`, your summary of that
-  chapter or the last one summarized, the book's open questions and latest notes. Nothing stored; it loads the book's text once for the chapter.
+  chapter or the last one summarized with the newest verdict on it, Copy for Claude and Keep Claude's verdict, the book's open questions and
+  latest notes. Nothing stored here; it loads the book's text once for the chapter.
 - The pinned passage (`PIN`, `drawPin`, `pinGo`): one passage or note kept at the foot of the reader, from Pin on a selection or a note's
   sheet. Stored in `localStorage` as `mg-pin`, outside the library; backups carry it as `pin` (`goodPin` checks it on restore); the pages are cut above it (`PINH` in `layoutPages`),
   and the reader's bottom buttons and toasts sit above it (`--pin-h`).
