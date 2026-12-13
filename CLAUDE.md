@@ -87,6 +87,22 @@ Keep private books, cover images, interior artwork and backups on the owner’s 
   finds it irritating, and it usually hides a claim that should be stated directly.
 - Copyrighted sources: quotations under 15 words, recorded with their source. The repository is public.
 
+## The Android app
+
+Marginalia is also an Android app (owner's decision, 2026-12-13: "Marginalia is ready to become a full fledged app"), built from these
+same files by `.github/workflows/android.yml` and published as a Release from `main`. `android/README.md` says how; `docs/CODEMAP.md`
+(The Android app) maps the code.
+
+- One page, two homes. Every change ships to both. In the app `NATIVE` is set (`js/native.js`), there is no service worker, saved
+  files go to the phone's Documents › Marginalia, and the clipboard, sharing, wake lock, speech and vibration go through the phone.
+  A new browser feature the page relies on needs checking in the app: `tests/native.py` for the page's side, the Android workflow's
+  emulator check for the real WebView (look at its screenshots when the change is visual).
+- Pushes to `main` that touch the app's files publish a new Release once the emulator check passes. The owner updates when they
+  choose; the library is kept.
+- Never change `applicationId` (`io.github.lumiiifox.marginalia`) or the signing key: the installed app would refuse the update.
+  The key lives only in the `MARGINALIA_SIGNING_KEY` secret and the owner's own copy. Never commit a keystore or its password.
+- Android code changes (`android/`) go through a pull request, like storage: a broken shell can stop the app opening the library.
+
 ## Save points
 
 - A known-good version is kept as a branch `saved/working-YYYY-MM-DD`, pointing at a commit on `main` whose tests all passed.
@@ -111,10 +127,11 @@ Keep private books, cover images, interior artwork and backups on the owner’s 
 - Nothing personal about the owner goes in the repository beyond what this file says.
 - Changing the stored shape of a record: bump `indexedDB.open("marginalia", N)` only when a store is added or needs migration,
   keep old records readable, and update `VALID` so old backups still restore.
-- Keep the app a single static site with no build step. Libraries load from cdnjs; fonts from Google Fonts (the service worker
-  caches only those hosts). Every library file carries its SHA-384 in `LIB_SRI` (js/core.js), so a changed copy on the CDN never runs;
+- Keep the app a single static site with no build step (the Android app copies the same files as they are). Libraries load from
+  cdnjs; fonts from Google Fonts (the service worker caches only those hosts; in the Android app `OfflineCopies` keeps them). Every library file carries its SHA-384 in `LIB_SRI` (js/core.js), so a changed copy on the CDN never runs;
   a new library or version needs its hash there (`tests/integrity.py` checks).
-- **Deployment constraint: the shared origin** (owner's decision, 2026-11-08). The app is served from lumiiifox.github.io, an origin every
+- **Deployment constraint: the shared origin** (owner's decision, 2026-11-08; the Android app has an origin of its own, and keeps the
+  token in its own storage). The app is served from lumiiifox.github.io, an origin every
   GitHub Pages project of that account shares, and the automatic backup's GitHub token sits in that origin's `localStorage`. Any page
   published under lumiiifox.github.io can read it. Until the app moves to an origin of its own (a custom domain, or an account that
   hosts nothing else), which is the eventual fix, don't publish other Pages projects on that account, keep the token fine-grained and

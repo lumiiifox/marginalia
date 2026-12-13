@@ -1,0 +1,156 @@
+name: Android app
+
+# Builds Marginalia's Android app from the same files as the website, tries the test copy on an Android emulator, and (on main,
+# once the signing key is set) publishes the app as a Release. The newest is always at
+# https://github.com/lumiiifox/marginalia/releases/latest/download/Marginalia.apk  (see android/README.md)
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['tests/**', 'docs/**', '**/*.md', 'tools/**', '.github/workflows/tests.yml']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write # publishing the Release
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build the app
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      code: ${{ steps.version.outputs.code }}
+      name: ${{ steps.version.outputs.name }}
+      signed: ${{ steps.key.outputs.signed }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+      - name: Version number (minutes since 2026, so each build installs over the last) and name (date and commit)
+        id: version
+        run: |
+          code=$(( ($(date -u +%s) - 1767225600) / 60 ))
+          name="$(date -u +%Y.%m.%d)-$(git rev-parse --short=7 HEAD)"
+          echo "MARGINALIA_VERSION_CODE=$code" >> "$GITHUB_ENV"
+          echo "MARGINALIA_VERSION_NAME=$name" >> "$GITHUB_ENV"
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+      - name: Signing key (the secret MARGINALIA_SIGNING_KEY, "password:base64 of the keystore")
+        id: key
+        env:
+          SIGNING_KEY: ${{ secrets.MARGINALIA_SIGNING_KEY }}
+        run: |
+          if [ -z "$SIGNING_KEY" ]; then
+            echo "signed=false" >> "$GITHUB_OUTPUT"
+            echo "::warning title=No signing key::The MARGINALIA_SIGNING_KEY secret isn't set, so this run builds only the test copy and publishes nothing (android/README.md)."
+            exit 0
+          fi
+          key=$(printf '%s' "$SIGNING_KEY" | tr -d ' \r\n\t')
+          pw="${key%%:*}"
+          echo "::add-mask::$pw"
+          printf '%s' "${key#*:}" | base64 -d > "$RUNNER_TEMP/marginalia.p12"
+          echo "MARGINALIA_KEYSTORE=$RUNNER_TEMP/marginalia.p12" >> "$GITHUB_ENV"
+          echo "MARGINALIA_KEY_PASSWORD=$pw" >> "$GITHUB_ENV"
+          echo "signed=true" >> "$GITHUB_OUTPUT"
+      - name: Build
+        working-directory: android
+        run: ./gradlew --no-daemon --stacktrace assembleDebug ${{ steps.key.outputs.signed == 'true' && 'assembleRelease' || '' }}
+      - name: Name the files
+        run: |
+          mkdir -p out
+          cp android/app/build/outputs/apk/debug/app-debug.apk out/Marginalia-test.apk
+          if [ -f android/app/build/outputs/apk/release/app-release.apk ]; then cp android/app/build/outputs/apk/release/app-release.apk out/Marginalia.apk; fi
+          ls -la out
+      - name: Keep the files
+        uses: actions/upload-artifact@v4
+        with:
+          name: apk
+          path: out/
+          retention-days: 14
+
+  emulator:
+    name: Try it on an Android phone (emulator)
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Fetch the app
+        uses: actions/download-artifact@v4
+        with:
+          name: apk
+          path: apk
+      - name: Let the emulator use the processor's virtualization
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install the DevTools client and Pillow (small screenshots in the log)
+        run: python -m pip install websocket-client pillow
+      - name: Open the app and use it
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          ram-size: 4096M
+          disk-size: 6000M
+          disable-animations: true
+          # Vulkan off: the emulator's software Vulkan has crashed the whole emulator while a WebView was drawing
+          emulator-options: -no-window -gpu swiftshader_indirect -feature -Vulkan -noaudio -no-boot-anim -camera-back none -no-snapshot-save
+          script: python android/ci/smoke.py apk/Marginalia-test.apk emulator-check
+      - name: If it failed, what the runner itself saw (memory, the emulator's crash records)
+        if: failure()
+        run: |
+          free -m || true
+          sudo dmesg | tail -40 || true
+          ls -la /tmp/android-runner 2>/dev/null || true
+          find /tmp/android-runner -type f -newer apk/Marginalia-test.apk 2>/dev/null | head -20 || true
+      - name: Keep the screenshots and the log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: emulator-check
+          path: emulator-check/
+          retention-days: 14
+
+  release:
+    name: Publish the app
+    needs: [build, emulator]
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && needs.build.outputs.signed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Fetch the app
+        uses: actions/download-artifact@v4
+        with:
+          name: apk
+          path: apk
+      - name: Publish it as a Release, and keep the ten newest
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CODE: ${{ needs.build.outputs.code }}
+          NAME: ${{ needs.build.outputs.name }}
+        run: |
+          notes="To install or update: on your phone, download Marginalia.apk below and open it. Your library stays as it is. Built from ${GITHUB_SHA::7}."
+          gh release create "app-$CODE" apk/Marginalia.apk --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Marginalia $NAME" --notes "$notes" --latest
+          gh release list --repo "$GITHUB_REPOSITORY" --limit 100 --json tagName,createdAt \
+            --jq '[.[] | select(.tagName | startswith("app-"))] | sort_by(.createdAt) | reverse | .[10:] | .[].tagName' |
+          while read -r tag; do gh release delete "$tag" --repo "$GITHUB_REPOSITORY" --yes --cleanup-tag; done

@@ -378,7 +378,8 @@ function resurfHTML() {
 const APPVER = { text: "" };
 async function appVersion() {
   let text = "";
-  try {
+  if (NATIVE) text = `App version ${NATIVE.version}.`; // the Android app: updates come as a new copy of the app
+  else try {
     const ns = (await caches.keys()).map((k) => /^marginalia-v(\d+)$/.exec(k)).filter(Boolean).map((m) => +m[1]);
     const reg = "serviceWorker" in navigator ? await navigator.serviceWorker.getRegistration() : null;
     if (ns.length) text = `App version ${Math.min(...ns)}.`;
@@ -400,6 +401,7 @@ function backupView() {
       <button class="btn" id="exportbtn">Export</button>
     </div>
     ${cloudBackupStatusHTML()}
+    ${NATIVE ? `<p class="hint" id="autobackup">${esc(NATIVE.autoLine())}</p>` : ""}
     <p class="hint appver" id="appver">${esc(APPVER.text)}</p>
     ${S.trash.size ? `<button class="btn ghost" id="opentrash" style="padding-left:0">Recently deleted (${S.trash.size})</button>` : ""}
   </footer>`;
