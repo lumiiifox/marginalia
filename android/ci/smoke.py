@@ -269,7 +269,9 @@ def main():
     # 6 the reader keeps the screen on; Back closes it
     page.js("go({ screen: 'reader', textId: 't-smoke' })", gesture=True)
     page.wait("S.screen === 'reader'", 20)
-    time.sleep(2)
+    shown = page.wait("document.getElementById('book').textContent.includes('Invented paragraph 1:')", 40)
+    check(shown, "the reader shows the book's text")
+    time.sleep(1)
     shot("2-reader")
     awake = "KEEP_SCREEN_ON" in sh("dumpsys window windows", check_rc=False)
     check(awake, "the screen stays on while the reader is open")
