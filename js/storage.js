@@ -232,6 +232,10 @@ const stamp = () => new Date().toISOString().slice(0, 10);
 const slug = (s) => String(s || "notes").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-+|-+$/g, "").slice(0, 60) || "notes";
 async function saveFile(name, text, type) {
   const blob = text instanceof Blob ? text : new Blob([text], { type });
+  if (NATIVE) { // the Android app: straight into the phone's Documents › Marginalia folder (js/native.js)
+    try { const r = await NATIVE.save(name, blob, type); toast(`Saved to Documents › Marginalia as ${r.name || name}.`); return true; }
+    catch (e) { toast(`Couldn't save the file: ${(e && e.message) || e}`); return false; }
+  }
   const touch = window.matchMedia && matchMedia("(pointer: coarse)").matches;
   if (touch && navigator.canShare) {
     try {

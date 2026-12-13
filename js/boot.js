@@ -365,8 +365,9 @@ const bootSlow = setTimeout(() => {
   addClassics().then(() => refreshClassicCovers()).catch(() => {});
   try { USED_SEEN = usedNow(); } catch {} // what your notes already use, so only new uses are celebrated
   startCloudBackups();
+  if (NATIVE) NATIVE.start();
   try { if (navigator.storage && navigator.storage.persist) S.persisted = await navigator.storage.persist(); } catch {}
 })();
-if ("serviceWorker" in navigator && location.protocol === "https:") {
+if (!NATIVE && "serviceWorker" in navigator && location.protocol === "https:") {
   window.addEventListener("load", () => { navigator.serviceWorker.register("sw.js").catch(() => {}); });
 }
