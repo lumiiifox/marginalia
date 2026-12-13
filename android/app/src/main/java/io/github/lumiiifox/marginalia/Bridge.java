@@ -59,8 +59,11 @@ final class Bridge {
         }
     }
 
-    Bridge(MainActivity app) {
+    private final boolean underTest;
+
+    Bridge(MainActivity app, boolean underTest) {
         this.app = app;
+        this.underTest = underTest;
     }
 
     @JavascriptInterface
@@ -71,6 +74,7 @@ final class Bridge {
                     .put("build", BuildConfig.VERSION_CODE)
                     .put("folder", Documents.FOLDER)
                     .put("android", Build.VERSION.RELEASE)
+                    .put("test", underTest)
                     .toString();
         } catch (JSONException e) {
             return "{}";

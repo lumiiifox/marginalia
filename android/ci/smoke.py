@@ -79,7 +79,7 @@ def front():
 
 
 def launch():
-    sh(f"am start -W -n {ACTIVITY}")
+    sh(f"am start -W -n {ACTIVITY} --ez marginalia.test true")
 
 
 def diag(why):
@@ -244,9 +244,6 @@ def main():
     page.js("location.reload()")
     time.sleep(2)
     check(page.wait(READY), "it opens again after a reload")
-    t0 = time.time()
-    done = page.wait("typeof classicsBusy !== 'undefined' && !classicsBusy && S.texts.size > 0", 240)
-    note(f"the bundled classics were in the library after {time.time() - t0:.0f}s ({page.js('S.texts.size')} books; finished: {done})")
     time.sleep(3)
     errs = page.errors()
     check(not errs, "no script errors while opening" + (f": {errs[:3]}" if errs else ""))
@@ -380,6 +377,22 @@ def main():
     fonts = page.js("document.fonts.check('16px Alegreya')")
     kept = sh(f"run-as {PKG} ls files/offline", check_rc=False).split()
     note(f"fonts ready: {fonts}; kept for offline use: {len([k for k in kept if not k.endswith('.type')])} files")
+
+    # last, as a new copy of the app does on its first opening: the bundled classics go into the library, then the shelf draws
+    # every cover. First on a screen with no pictures, then on the shelf, so a failure says which part it was.
+    launch()
+    time.sleep(2)
+    page.js("document.querySelector('.tab[data-tab=\"reference\"]').click()", gesture=True)
+    t0 = time.time()
+    page.js("addClassics(true).then((a) => { window.__added = a.length; })")
+    done = page.wait("typeof classicsBusy !== 'undefined' && !classicsBusy && window.__added !== undefined", 300)
+    n = page.js("[window.__added, S.texts.size, CLASSICS.length]")
+    check(done and n[0] == n[2], f"the bundled classics go into the library ({n[0]} of {n[2]} in {time.time() - t0:.0f}s)")
+    page.js("document.querySelector('.tab[data-tab=\"shelf\"]').click()", gesture=True)
+    time.sleep(8)
+    shot("6-shelf")
+    alive = page.js("S.mode") == "ready"
+    check(alive, "the library with every classic's cover draws")
     page.close()
 
 

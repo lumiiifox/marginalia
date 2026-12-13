@@ -9,6 +9,8 @@ const NATIVE = (() => {
   if (!B) return null;
   let info = {};
   try { info = JSON.parse(B.info()) || {}; } catch {}
+  // The test copy on the emulator check: the app behaves as it does under the website's automated tests (the classics wait to be asked for).
+  if (info.test) try { Object.defineProperty(navigator, "webdriver", { value: true, configurable: true }); } catch {}
   const waiting = new Map(); // id -> { res, rej } for files being saved
 
   // A Blob's bytes as base64, a piece at a time, so a large backup never sits in memory twice over.

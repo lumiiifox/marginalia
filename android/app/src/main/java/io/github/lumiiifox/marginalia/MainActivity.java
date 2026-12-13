@@ -72,7 +72,8 @@ public class MainActivity extends AppCompatActivity {
                 .addPathHandler("/", path -> path.contains("..") ? null : assets.handle("www/" + (path.isEmpty() ? "index.html" : path)))
                 .build();
         offline = new OfflineCopies(this);
-        bridge = new Bridge(this);
+        // the test copy, started by the emulator check with marginalia.test, runs as the website's tests do (no classics at first)
+        bridge = new Bridge(this, BuildConfig.DEBUG && getIntent().getBooleanExtra("marginalia.test", false));
 
         // Back steps back through the app's own screens and sheets; on the first screen it puts the app away, as Android apps do.
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
