@@ -1,7 +1,9 @@
 # Working on Marginalia
 
-Personal, single-user reading app (Lumiii's). Hosted on GitHub Pages from `main`: whatever lands on `main` is live on the owner's
-phone within about a minute. The map of the code (every feature, its functions and its stored fields) is `docs/CODEMAP.md`; read
+Personal, single-user reading app (Lumiii's). The owner reads in the installed Android app (since 2026-12-13; see "The Android
+app" below), whose library lives in the app's own storage. A push to `main` that touches the app's files publishes a new release
+once the emulator check passes, and the owner installs it when they choose. The same files are the website on GitHub Pages, live
+from `main` within about a minute: a backup way in, with a library of its own in that browser. The map of the code (every feature, its functions and its stored fields) is `docs/CODEMAP.md`; read
 the part you're changing before you change it, and update it in the same commit.
 
 ## Who decides
