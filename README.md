@@ -8,6 +8,8 @@ Everything (book text, notes, reading positions) is stored in the browser's own 
 
 Use **Save backup** on the library screen now and then. The backup file is also how you move your library to another device (**Restore from backup**).
 
+On Android, Marginalia is also an app of its own: download **[Marginalia.apk](https://github.com/lumiiifox/marginalia/releases/latest/download/Marginalia.apk)** on the phone and open it. Its library lives in the app's own storage, Save backup and exports go to Documents › Marginalia, and it writes an automatic backup there once a day (`android/README.md`).
+
 On iPhone, add the app to the Home Screen (Share → Add to Home Screen). Safari deletes a website's storage after 7 days without a visit; Home Screen apps are exempt.
 
 ## Files
@@ -18,6 +20,7 @@ On iPhone, add the app to the Home Screen (Share → Add to Home Screen). Safari
 - `sw.js`: service worker for offline use
 - `data/`: the glossary, thinkers and branches; `data/books/`: the classics that come with the app (Standard Ebooks editions, public domain), built by `tools/build_classics.py`
 - `manifest.webmanifest`, `icon-*.png`, `apple-touch-icon.png`: Home Screen install
+- `android/`: the Android app, a small native shell around these same files, built and published by `.github/workflows/android.yml`; `js/native.js` is the page's side of it
 - `tests/`: browser tests (`python3 tests/run.py`) and `tests/audit/`, the audit records of the reference content
 - `tools/`: scripts that build the bundled classics and the icons
 
