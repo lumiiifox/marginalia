@@ -154,6 +154,7 @@ final class Bridge {
     public boolean copyText(String text) {
         return onMain(() -> {
             clipboard().setPrimaryClip(ClipData.newPlainText("Marginalia", text == null ? "" : text));
+            if (BuildConfig.DEBUG) Log.d(MainActivity.TAG, "clipboard: copied " + (text == null ? 0 : text.length()) + " characters");
             return true;
         }, false);
     }
@@ -171,6 +172,7 @@ final class Bridge {
     public String readClipboard() {
         return onMain(() -> {
             ClipData c = clipboard().getPrimaryClip();
+            if (BuildConfig.DEBUG) Log.d(MainActivity.TAG, "clipboard: read " + (c == null ? "nothing (has a clip: " + clipboard().hasPrimaryClip() + ", window focused: " + app.hasWindowFocus() + ")" : c.getItemCount() + " item(s)"));
             if (c == null || c.getItemCount() == 0) return "";
             CharSequence t = c.getItemAt(0).coerceToText(app);
             return t == null ? "" : t.toString();
