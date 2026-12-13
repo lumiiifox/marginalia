@@ -77,8 +77,15 @@ async def main():
         check("once a day" in first[3] and "Documents › Marginalia" in first[3], f"before the first automatic backup, the backup screen says where and how often it will run ({first[3]})")
 
         # 3 the automatic backup: nothing of yours yet, nothing to keep
-        none = await page.evaluate("(async () => [await NATIVE.autoBackup(true), Object.keys(MarginaliaNative.files).length])()")
-        check(none == [None, 0], f"a library with nothing of yours in it isn't backed up automatically ({none})")
+        none = await page.evaluate("""(async () => {
+          await put("daily", "dq-shown", { first: Date.now(), seen: [Date.now()] }); // a question only shown on the home screen
+          return [await NATIVE.autoBackup(true), Object.keys(MarginaliaNative.files).length]; })()""")
+        check(none == [None, 0], f"a library with nothing of yours in it (questions only shown, never answered) isn't backed up automatically ({none})")
+        same = await page.evaluate("""(async () => {
+          const d = await backupData(), t = await NATIVE.backupBlob(d).text();
+          const odd = { app: "x", u: undefined, pin: { at: 3, gone: undefined }, list: [1, undefined], when: new Date(0), store: { a: { b: [1, "é…"] }, skip: undefined } };
+          return [t === JSON.stringify(d), await NATIVE.backupBlob(odd).text() === JSON.stringify(odd)]; })()""")
+        check(same == [True, True], f"the automatic backup is written piece by piece as exactly the same text as Save backup's ({same})")
         await page.evaluate("""(async () => {
           const now = Date.now();
           await put("texts", "t1", { title: "An Invented Treatise", author: "Nobody, A.", status: "reading", pos: 3, createdAt: now, updatedAt: now, sections: [] });

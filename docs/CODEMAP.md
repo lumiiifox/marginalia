@@ -50,9 +50,11 @@ stays the one source. GitHub builds it on every push (`.github/workflows/android
 - The page's side (`js/native.js`, `NATIVE`, null on the website): `NATIVE.save(name, blob, type, kind)` sends a file in base64 pieces
   (`begin`, `append`, `finish`) and resolves when the phone calls `NATIVE._done`; `saveFile` uses it, so Save backup and every export
   land in Documents/Marginalia. `NATIVE.autoBackup(force)` writes `backupData()` as marginalia-auto-backup.json at most once in 20
-  hours (`mg-native-auto` in localStorage), never for a library that is only the untouched classics (`worthKeeping`); the phone keeps
-  the one before as marginalia-auto-backup-previous.json (`Documents.saveAutoBackup`). It runs 15 seconds after opening, hourly, and
-  when the app is put away (`NATIVE.start`, called by boot.js). `navigator.clipboard`, `share`, `canShare`, `vibrate`, `wakeLock`,
+  hours (`mg-native-auto` in localStorage), never for a library that is only the untouched classics and questions shown but never
+  answered (`worthKeeping`); the JSON is written into a Blob a few megabytes at a time (`backupBlob`, the same text as
+  `JSON.stringify`), and the phone keeps the one before as marginalia-auto-backup-previous.json (`Documents.saveAutoBackup`). It runs
+  when the app is put away, or after a minute without a touch while it's open (checked every five minutes; `NATIVE.start`, called
+  by boot.js). `navigator.clipboard`, `share`, `canShare`, `vibrate`, `wakeLock`,
   `speechSynthesis` and `SpeechSynthesisUtterance` are replaced by the phone's own; the status bar takes the theme-color for the
   theme in use (`barColor`). In the app, boot.js registers no service worker, the backup footer shows the app's version and the last
   automatic backup (`#autobackup`), and the automatic GitHub backup setup says the token stays in the app's own storage.

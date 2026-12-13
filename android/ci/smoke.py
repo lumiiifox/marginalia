@@ -12,7 +12,7 @@ Made-up records only. Checks that:
   6. the screen stays on while the reader is open; the page knows when the app is put away.
 Writes screenshots, the page's own messages (logcat) and results.txt to the out folder for a person to look at.
 """
-import json, os, re, subprocess, sys, time, urllib.request
+import json, os, re, subprocess, sys, threading, time, urllib.request
 
 import websocket  # pip install websocket-client
 
@@ -82,6 +82,28 @@ def launch():
     sh(f"am start -W -n {ACTIVITY}")
 
 
+def diag(why):
+    """What Android said lately about the app: crashes, a stopped page, memory, the page's own messages."""
+    log = subprocess.run(["adb", "logcat", "-d", "-t", "1500"], capture_output=True, text=True, timeout=60).stdout
+    keys = ("AndroidRuntime", "FATAL", "has died", "Process " + PKG, PKG, "Marginalia", "lowmemorykiller", "OutOfMemory", "Render process",
+            "renderer", "crashed", "Killing", "chromium", "cr_", "DEBUG", "tombstone", "WebView")
+    hits = [l for l in log.splitlines() if any(k in l for k in keys)]
+    print(f"=== DIAG ({why}): {len(hits)} lines ===")
+    print("\n".join(hits[-150:]))
+    print("=== END DIAG ===", flush=True)
+
+
+def watchdog():
+    say("FAIL the check ran too long (25 minutes) and was stopped")
+    try:
+        diag("too long")
+        shot("too-long")
+    except Exception:
+        pass
+    open(os.path.join(OUT, "results.txt"), "w").write("\n".join(lines) + "\n")
+    os._exit(1)
+
+
 class Page:
     """The app's page, through the WebView's DevTools socket. Reconnects when the connection drops (the page is opened again)."""
 
@@ -91,7 +113,7 @@ class Page:
         self.events = []
         self.connect()
 
-    def connect(self, tries=12):
+    def connect(self, tries=5):
         last = None
         for attempt in range(tries):
             try:
@@ -107,13 +129,13 @@ class Page:
 
     def _connect_once(self):
         pid = ""
-        for _ in range(60):
+        for _ in range(30):
             pid = sh(f"pidof {PKG}", check_rc=False).strip().split(" ")[0]
             if pid:
                 break
             time.sleep(1)
         sock = None
-        for _ in range(90):
+        for _ in range(30):
             m = re.search(rf"@(webview_devtools_remote_{pid})\b", sh("cat /proc/net/unix", check_rc=False))
             if m:
                 sock = m.group(1)
@@ -124,7 +146,7 @@ class Page:
         adb("forward", "--remove-all", check_rc=False)
         adb("forward", "tcp:9222", f"localabstract:{sock}")
         tab = None
-        for _ in range(60):
+        for _ in range(30):
             try:
                 tabs = json.load(urllib.request.urlopen("http://127.0.0.1:9222/json", timeout=5))
                 tab = next((t for t in tabs if t.get("url", "").startswith("https://appassets.androidplatform.net")), None)
@@ -159,9 +181,13 @@ class Page:
     def js(self, expr, gesture=False):
         try:
             return self.js_once(expr, gesture)
-        except (websocket.WebSocketException, ConnectionError, OSError):
-            say("note the connection to the page dropped; reconnecting")
+        except (websocket.WebSocketException, ConnectionError, OSError) as e:
+            alive = bool(sh(f"pidof {PKG}", check_rc=False).strip())
+            check(False, f"the page kept running while it was asked: {str(expr)[:60]!r} ({type(e).__name__}; the app {'still running' if alive else 'stopped'})")
+            diag("connection dropped")
             self.close()
+            if not alive:
+                launch()
             self.connect()
             return self.js_once(expr, gesture)
 
@@ -354,6 +380,7 @@ def main():
     page.close()
 
 
+threading.Timer(25 * 60, watchdog).start()
 try:
     main()
 except Exception as e:  # anything unexpected is a failure, with what there is to see
@@ -373,4 +400,5 @@ finally:
         pass
     say(f"\n{len(failures)} failed" if failures else "\nall passed")
     open(os.path.join(OUT, "results.txt"), "w").write("\n".join(lines) + "\n")
-sys.exit(1 if failures else 0)
+sys.stdout.flush()
+os._exit(1 if failures else 0)

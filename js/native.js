@@ -36,14 +36,38 @@ const NATIVE = (() => {
   }
 
   /* ---------- the automatic backup: once a day, to Documents › Marginalia, the one before it kept too ---------- */
-  const AUTO_KEY = "mg-native-auto", EVERY = 20 * 3600 * 1000;
-  let autoBusy = false;
+  const AUTO_KEY = "mg-native-auto", EVERY = 20 * 3600 * 1000, IDLE = 60 * 1000;
+  let autoBusy = false, lastTouch = Date.now();
   const autoLast = () => { try { return +localStorage.getItem(AUTO_KEY) || 0; } catch { return 0; } };
-  // A library that is only what a new copy of the app starts with (the bundled classics, unread) has nothing to keep.
+  // A library that is only what a new copy of the app starts with (the bundled classics, unread; questions only shown) has
+  // nothing to keep.
   function worthKeeping() {
-    if (["notes", "drafts", "terms", "compares", "paths", "wishlist", "mastery", "daily"].some((k) => S[k] && S[k].size)) return true;
+    if (["notes", "drafts", "terms", "compares", "paths", "wishlist", "mastery"].some((k) => S[k] && S[k].size)) return true;
+    for (const r of (S.daily || new Map()).values()) if (r && (r.answer || r.kept || (r.followups && r.followups.length))) return true;
     for (const [id, t] of S.texts) if (!String(id).startsWith("classic-") || (t && (t.pos > 0 || (t.status && t.status !== "queued")))) return true;
     return false;
+  }
+  // The backup as JSON, written into a Blob a few megabytes at a time, so a large library never becomes one huge string.
+  // The same text as JSON.stringify(data).
+  function backupBlob(data) {
+    const blobs = [], parts = []; let size = 0;
+    const add = (s) => { parts.push(s); size += s.length; if (size > 4e6) { blobs.push(new Blob(parts)); parts.length = 0; size = 0; } };
+    add("{"); let first = true;
+    for (const [k, v] of Object.entries(data)) {
+      if (v === undefined || typeof v === "function") continue;
+      add((first ? "" : ",") + JSON.stringify(k) + ":"); first = false;
+      if (v && typeof v === "object" && !Array.isArray(v) && typeof v.toJSON !== "function") {
+        add("{"); let f = true;
+        for (const [id, rec] of Object.entries(v)) {
+          const j = JSON.stringify(rec); if (j === undefined) continue;
+          add((f ? "" : ",") + JSON.stringify(id) + ":" + j); f = false;
+        }
+        add("}");
+      } else add(JSON.stringify(v));
+    }
+    add("}");
+    blobs.push(new Blob(parts));
+    return new Blob(blobs, { type: "application/json" });
   }
   async function autoBackup(force = false) {
     if (autoBusy || typeof idb === "undefined" || !idb || S.mode !== "ready") return null;
@@ -51,8 +75,7 @@ const NATIVE = (() => {
     if (!worthKeeping()) return null;
     autoBusy = true;
     try {
-      const data = await backupData();
-      const r = await save("marginalia-auto-backup.json", new Blob([JSON.stringify(data)], { type: "application/json" }), "application/json", "auto");
+      const r = await save("marginalia-auto-backup.json", backupBlob(await backupData()), "application/json", "auto");
       try { localStorage.setItem(AUTO_KEY, String(Date.now())); } catch {}
       const el = document.getElementById("autobackup"); if (el) el.textContent = autoLine();
       return r;
@@ -67,9 +90,10 @@ const NATIVE = (() => {
     const when = new Date(last).toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
     return `Automatic backup: ${when}, to Documents › Marginalia on this phone (the one before it is kept as …-previous).`;
   }
+  // It runs when the app is put away, or after a minute without a touch while it's open, so it never holds up what you're doing.
   function start() {
-    setTimeout(() => autoBackup(), 15000);
-    setInterval(() => autoBackup(), 3600 * 1000);
+    for (const ev of ["pointerdown", "keydown", "wheel", "scroll"]) document.addEventListener(ev, () => { lastTouch = Date.now(); }, { passive: true, capture: true });
+    setInterval(() => { if (Date.now() - lastTouch > IDLE) autoBackup(); }, 5 * 60 * 1000);
     document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") autoBackup(); });
   }
 
@@ -133,5 +157,5 @@ const NATIVE = (() => {
     matchMedia("(prefers-color-scheme: dark)").addEventListener("change", bars);
   });
 
-  return { version: info.version || "", build: info.build || 0, folder: info.folder || "Documents/Marginalia", save, _done, autoBackup, autoLine, start };
+  return { version: info.version || "", build: info.build || 0, folder: info.folder || "Documents/Marginalia", save, _done, autoBackup, autoLine, backupBlob, start };
 })();
