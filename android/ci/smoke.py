@@ -55,6 +55,20 @@ def shot(name):
     png = subprocess.run(["adb", "exec-out", "screencap", "-p"], capture_output=True, timeout=60).stdout
     with open(os.path.join(OUT, f"{name}.png"), "wb") as f:
         f.write(png)
+    try:  # a small copy in the log as well, for a reader who can see the log but not the run's files
+        import base64, io
+        from PIL import Image
+        im = Image.open(io.BytesIO(png)).convert("RGB")
+        im.thumbnail((360, 800))
+        buf = io.BytesIO()
+        im.save(buf, "JPEG", quality=70)
+        b = base64.b64encode(buf.getvalue()).decode()
+        print(f"=== SHOT {name} ===")
+        for i in range(0, len(b), 3000):
+            print(b[i:i + 3000])
+        print("=== END SHOT ===", flush=True)
+    except Exception as e:
+        print(f"(no small copy of {name}: {e})")
 
 
 def front():
@@ -69,9 +83,29 @@ def launch():
 
 
 class Page:
-    """The app's page, through the WebView's DevTools socket."""
+    """The app's page, through the WebView's DevTools socket. Reconnects when the connection drops (the page is opened again)."""
 
     def __init__(self):
+        self.ws = None
+        self.n = 0
+        self.events = []
+        self.connect()
+
+    def connect(self, tries=12):
+        last = None
+        for attempt in range(tries):
+            try:
+                self._connect_once()
+                self.send("Runtime.enable")
+                self.js_once("location.href")
+                return
+            except Exception as e:  # the page was still being opened: wait and try again
+                last = e
+                self.close()
+                time.sleep(3)
+        raise RuntimeError(f"couldn't reach the app's page: {last}")
+
+    def _connect_once(self):
         pid = ""
         for _ in range(60):
             pid = sh(f"pidof {PKG}", check_rc=False).strip().split(" ")[0]
@@ -86,7 +120,7 @@ class Page:
                 break
             time.sleep(1)
         if not sock:
-            raise RuntimeError("the app's page never opened its DevTools socket")
+            raise RuntimeError(f"the app's page never opened its DevTools socket (process {pid or 'not running'})")
         adb("forward", "--remove-all", check_rc=False)
         adb("forward", "tcp:9222", f"localabstract:{sock}")
         tab = None
@@ -102,9 +136,6 @@ class Page:
         if not tab:
             raise RuntimeError("the app's page isn't listed on its DevTools socket")
         self.ws = websocket.create_connection(tab["webSocketDebuggerUrl"], timeout=180, suppress_origin=True)
-        self.n = 0
-        self.events = []
-        self.send("Runtime.enable")
 
     def send(self, method, **params):
         self.n += 1
@@ -118,12 +149,21 @@ class Page:
                 return msg.get("result", {})
             self.events.append(msg)
 
-    def js(self, expr, gesture=False):
+    def js_once(self, expr, gesture=False):
         r = self.send("Runtime.evaluate", expression=expr, awaitPromise=True, returnByValue=True, userGesture=gesture)
         if r.get("exceptionDetails"):
             d = r["exceptionDetails"]
             raise RuntimeError((d.get("exception") or {}).get("description") or d.get("text") or json.dumps(d)[:400])
         return (r.get("result") or {}).get("value")
+
+    def js(self, expr, gesture=False):
+        try:
+            return self.js_once(expr, gesture)
+        except (websocket.WebSocketException, ConnectionError, OSError):
+            say("note the connection to the page dropped; reconnecting")
+            self.close()
+            self.connect()
+            return self.js_once(expr, gesture)
 
     def wait(self, expr, secs=90):
         end = time.time() + secs
@@ -146,9 +186,11 @@ class Page:
 
     def close(self):
         try:
-            self.ws.close()
+            if self.ws:
+                self.ws.close()
         except Exception:
             pass
+        self.ws = None
 
 
 def documents():
@@ -324,6 +366,9 @@ finally:
     try:
         log = subprocess.run(["adb", "logcat", "-d", "-s", "Marginalia:*", "chromium:*", "AndroidRuntime:*", "System.err:*"], capture_output=True, text=True, timeout=60).stdout
         open(os.path.join(OUT, "logcat.txt"), "w").write(log)
+        print("=== LOGCAT (last 120 lines) ===")
+        print("\n".join(log.splitlines()[-120:]))
+        print("=== END LOGCAT ===", flush=True)
     except Exception:
         pass
     say(f"\n{len(failures)} failed" if failures else "\nall passed")
