@@ -138,7 +138,7 @@ function moreMenu() {
 }
 function exportNotes() {
   const t = S.texts.get(S.textId);
-  if (!notesFor(S.textId).length && !Object.keys((t && t.summaries) || {}).length) return toast("This text has no notes to export yet.");
+  if (!notesFor(S.textId).length && !Object.keys((t && t.summaries) || {}).length && !Object.keys((t && t.verdicts) || {}).length) return toast("This text has no notes to export yet.");
   saveFile(`${slug(t && t.title)}-notes.md`, notesMarkdown(S.textId), "text/markdown").catch(() => toast("Couldn't export the notes."));
 }
 // The book, its notes, its text and its cover go together or not at all. Drafts and comparisons only point at notes.

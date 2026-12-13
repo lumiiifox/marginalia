@@ -635,6 +635,49 @@ function nextSheet(tid) {
     await put("texts", tid, rec);
   });
 }
+/* ---------- verdicts: Claude's reply to Copy for Claude, kept with the chapter (t.verdicts: { sectionId: [{ id, at, by, x }] }) ----------
+   Pasted back from the chat, dated and credited, oldest first. Where you left off shows the newest on the chapter whose summary it
+   shows; Notes and summaries shows them all, each with Remove; the next Copy for Claude for that chapter includes them, and so does
+   the notes export. Kept in backups; a restore keeps both copies' verdicts (withVerdicts). */
+const verdictsOf = (t, sec) => ((t && t.verdicts) || {})[sec] || [];
+function chapterVerdictHTML(c, open, sec) {
+  return `<details class="crit verdict" data-vid="${esc(c.id)}"${open ? " open" : ""}>
+    <summary><b>${esc(c.by || "Verdict")}</b><span>${esc(fmtDate(c.at))}</span></summary>
+    <div class="critbody">${critiqueText(c.x)}</div>
+    ${sec ? `<div class="noteacts"><button class="btn ghost danger" data-keep="1" data-verdictdel="${esc(c.id)}" data-sec="${esc(sec)}">Remove</button></div>` : ""}</details>`;
+}
+function chapterVerdictSheet(tid, secId) {
+  const t = S.texts.get(tid), sec = t && (t.sections || []).find((s) => s.id === secId);
+  if (!sec) return;
+  openSheet(`<h2>Verdict on ${esc(sec.label)}</h2>
+    <p class="hint">Paste Claude's reply to Copy for Claude for this chapter. It is kept with the chapter, dated, and shown with your summary.</p>
+    <div class="field"><label for="v-x">The verdict</label><textarea id="v-x" name="x" rows="12"></textarea></div>
+    ${navigator.clipboard && navigator.clipboard.readText ? `<button type="button" class="btn ghost" id="v-paste">Paste from the clipboard</button>` : ""}
+    <div class="field"><label for="v-by">From</label><input id="v-by" name="by" value="Claude" autocomplete="off"></div>`,
+  async (fd) => {
+    const x = String(fd.get("x") || "").trim(); if (!x) return "Paste or write the verdict.";
+    if (x.length > CRIT_MAX) return `That's too long to keep with a chapter (over ${CRIT_MAX.toLocaleString()} characters).`;
+    const now = S.texts.get(tid); if (!now) return;
+    const at = Date.now(), verdicts = { ...(now.verdicts || {}) };
+    verdicts[secId] = [...verdictsOf(now, secId), { id: gid(), at, by: String(fd.get("by") || "").trim(), x }];
+    await put("texts", tid, { ...now, verdicts, updatedAt: at });
+    return () => toast("Verdict kept with the chapter.");
+  });
+  const pb = document.getElementById("v-paste");
+  if (pb) pb.onclick = async () => { try { const v = await navigator.clipboard.readText(); if (v) document.getElementById("v-x").value = v; else toast("The clipboard is empty."); } catch { toast("Couldn't read the clipboard. Paste into the box instead."); } };
+}
+function removeChapterVerdict(tid, secId, vid, btn) {
+  arm(btn, async () => {
+    const now = S.texts.get(tid); if (!now) return;
+    const verdicts = { ...(now.verdicts || {}) }, left = verdictsOf(now, secId).filter((c) => c.id !== vid);
+    if (left.length) verdicts[secId] = left; else delete verdicts[secId];
+    const rec = { ...now, verdicts, updatedAt: Date.now() };
+    if (!Object.keys(verdicts).length) delete rec.verdicts;
+    await put("texts", tid, rec);
+    toast("Verdict removed.");
+    bookNotesPanel(tid);
+  });
+}
 function briefHTML(id, t) {
   const pos = Number.isInteger(t.pos) && t.pos > 0 ? t.pos : null;
   const mine = notesFor(id), when = (n) => Math.max(n.updatedAt || 0, n.createdAt || 0);
@@ -648,11 +691,14 @@ function briefHTML(id, t) {
     else if (!BRIEF_LOADING.has(id)) { BRIEF_LOADING.add(id); loadContent(id).then((x) => { if (x && S.screen === "text" && S.textId === id) render(); }).catch(() => {}); }
   }
   const row = ([nid, n]) => `<button class="brow"${Number.isInteger(n.at) && t.hasContent ? ` data-goto-note="${n.at}" data-tid="${esc(id)}"` : ` data-editnote="${esc(nid)}"`}><span>${esc(OPENABLE.has(n.kind) && n.gloss ? noteSnippet({ gloss: n.gloss }, 110) : noteSnippet(n, 110))}</span><small>${esc([KINDS[n.kind] || "", loc(n.page)].filter(Boolean).join(", "))}</small></button>`;
-  const summary = where && where.sum ? (t.summaries || {})[where.sum] : "";
+  const summary = where && where.sum ? (t.summaries || {})[where.sum] : "", vs = summary ? verdictsOf(t, where.sum) : [];
   return `<section class="group"><div class="label">Where you left off</div><div class="paperpanel brief">
     ${pos !== null ? `<p class="bwhere">${where ? `${esc(where.page ? loc(where.page) : `${progressOf(t)}% through`)}${where.label ? ` <span>in ${esc(where.label)}</span>` : ""}` : `${progressOf(t)}% through`}${t.readAt ? ` <span>· ${esc(fmtDate(t.readAt))}</span>` : ""}</p>` : ""}
     ${t.next ? `<div class="bnext"><div class="blab">Next time</div><p class="bsum">${esc(t.next)}</p><button class="linkbtn" id="editnext">Change or clear it</button></div>` : ""}
-    ${summary ? `<div><div class="blab">${where.sum === where.sec ? "Your summary of this chapter" : `Your summary of ${esc(where.sumLabel)}`}</div><p class="bsum" id="bsum">${esc(summary)}</p><button class="linkbtn" data-copyclaude="${esc(where.sum)}" data-tid="${esc(id)}">Copy for Claude</button></div>` : ""}
+    ${summary ? `<div><div class="blab">${where.sum === where.sec ? "Your summary of this chapter" : `Your summary of ${esc(where.sumLabel)}`}</div><p class="bsum" id="bsum">${esc(summary)}</p>
+      ${vs.length ? `<div class="blab">Verdict on it</div>${chapterVerdictHTML(vs[vs.length - 1], true)}${vs.length > 1 ? `<div class="bmore">${vs.length - 1} earlier in Notes and summaries</div>` : ""}` : ""}
+      <button class="linkbtn" data-copyclaude="${esc(where.sum)}" data-tid="${esc(id)}">Copy for Claude</button>
+      <button class="linkbtn" data-addverdict="${esc(where.sum)}" data-tid="${esc(id)}">${vs.length ? "Keep a new verdict" : "Keep Claude's verdict"}</button></div>` : ""}
     ${open.length ? `<div><div class="blab">Open questions in this book</div>${open.slice(0, 3).map(row).join("")}${open.length > 3 ? `<div class="bmore">and ${open.length - 3} more</div>` : ""}</div>` : ""}
     ${recent.length ? `<div><div class="blab">Your latest notes</div>${recent.map(row).join("")}</div>` : ""}
     ${(() => { const at = where && stepAt(id, S.content.get(id), pos); return at ? `<div><div class="blab">Questions to read these chapters with</div>${readQsHTML(at.P, at.k, true, true)}<div class="bmore">From the reading path “${esc(at.P.n)}”</div></div>` : ""; })()}
@@ -663,7 +709,7 @@ function briefHTML(id, t) {
 /* ---------- Notes and summaries: everything you've written on a book, chapter by chapter, in one place ---------- */
 // From the book's page (#booknotes). Each section with a summary or notes, in the book's order: the summary in full (tap to edit, or
 // write one where there are notes but no summary), then its notes, an Argument note set out as premises and conclusion. Notes outside
-// any section come last. Nothing stored.
+// any section come last; a section's verdicts follow its notes, the newest open. Nothing stored here.
 function bookNotesPanel(id) {
   const t = S.texts.get(id); if (!t) return;
   const sums = t.summaries || {}, notes = sortNotes(notesFor(id), t), bySec = new Map();
@@ -672,12 +718,14 @@ function bookNotesPanel(id) {
     const arg = n.kind === "argument" && (n.premises || []).length;
     return `<button class="brow" data-editnote="${esc(nid)}">${arg ? `<span class="nsarg"><ol class="arg">${n.premises.map((x) => `<li>${esc(x)}</li>`).join("")}</ol><span class="argc">∴ ${esc(n.conclusion || "")}</span></span>` : `<span>${esc(noteSnippet(n, 160))}</span>`}<small>${esc([KINDS[n.kind] || "", loc(n.page)].filter(Boolean).join(", "))}</small></button>`;
   };
-  const groups = (t.sections || []).filter((s) => String(sums[s.id] || "").trim() || bySec.has(s.id)).map((s) => `<section class="nsec">
+  const groups = (t.sections || []).filter((s) => String(sums[s.id] || "").trim() || bySec.has(s.id) || verdictsOf(t, s.id).length).map((s) => `<section class="nsec">
       <h3>${esc(s.label)}</h3>
       ${String(sums[s.id] || "").trim() ? `<div class="blab">Your summary</div><p class="bsum">${esc(sums[s.id])}</p><button class="linkbtn" data-editsum="${esc(s.id)}">Edit summary</button>`
         : `<button class="linkbtn" data-editsum="${esc(s.id)}">Write a summary of this section</button>`}
       ${bySec.has(s.id) ? `<div class="blab">Notes</div>${bySec.get(s.id).map(noteRow).join("")}` : ""}
+      ${(() => { const vs = verdictsOf(t, s.id); return vs.length ? `<div class="blab">${vs.length === 1 ? "Verdict" : "Verdicts, oldest first"}</div><div class="crits">${vs.map((c, k) => chapterVerdictHTML(c, k === vs.length - 1, s.id)).join("")}</div>` : ""; })()}
       <button class="linkbtn" data-copyclaude="${esc(s.id)}">Copy for Claude</button>
+      <button class="linkbtn" data-addverdict="${esc(s.id)}">Keep Claude's verdict</button>
     </section>`);
   if (bySec.has("")) groups.push(`<section class="nsec"><h3>${(t.sections || []).length ? "Not in a section" : "Notes"}</h3>${bySec.get("").map(noteRow).join("")}</section>`);
   const nSum = Object.values(sums).filter((x) => String(x).trim()).length;
@@ -688,6 +736,8 @@ function bookNotesPanel(id) {
     if (b.dataset.editsum) return summarySheet(id, b.dataset.editsum);
     if (b.dataset.editnote) return noteSheet(b.dataset.editnote);
     if (b.dataset.copyclaude) return copyForClaude(id, [b.dataset.copyclaude]);
+    if (b.dataset.addverdict) return chapterVerdictSheet(id, b.dataset.addverdict);
+    if (b.dataset.verdictdel) return removeChapterVerdict(id, b.dataset.sec, b.dataset.verdictdel, b);
   });
 }
 

@@ -222,9 +222,11 @@ function notesMarkdown(tid) {
   list.forEach(([id, n]) => { const k = secName.has(n.sectionId) ? n.sectionId : ""; if (!groups.has(k)) groups.set(k, []); groups.get(k).push([id, n]); });
   for (const sec of t.sections || []) {
     const notes = groups.get(sec.id) || [];
-    if (!notes.length && !sums[sec.id]) continue;
+    const vs = verdictsOf(t, sec.id);
+    if (!notes.length && !sums[sec.id] && !vs.length) continue;
     out.push(`## ${sec.label}`, "");
     if (sums[sec.id]) out.push(`*Summary.* ${sums[sec.id]}`, "");
+    for (const c of vs) out.push(`*Verdict, ${c.by || "kept"}, ${fmtDate(c.at)}.*`, "", ...c.x.trim().split("\n").map((l) => `> ${l}`.trimEnd()), "");
     notes.forEach(([, n]) => out.push(...noteMarkdown(n, t, false)));
   }
   const loose = groups.get("") || [];

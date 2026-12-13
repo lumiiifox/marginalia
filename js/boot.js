@@ -23,6 +23,7 @@ document.addEventListener("click", (e) => {
   if (labClick(b)) return; // the Logic Lab's own buttons (js/logic.js)
   if (b.id === "openlogic") return go({ screen: "logic" });
   if (b.dataset.copyclaude) return copyForClaude(b.dataset.tid || S.textId, b.dataset.copyclaude === "*" ? [] : b.dataset.copyclaude.split(","), b.dataset.from || "");
+  if (b.dataset.addverdict) return chapterVerdictSheet(b.dataset.tid || S.textId, b.dataset.addverdict);
   if (b.id === "addtext") return textSheet(null);
   if (b.id === "back") return back();
   if (b.dataset.open) return go({ screen: "text", textId: b.dataset.open });

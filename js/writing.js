@@ -65,7 +65,7 @@ function draftView() {
 // The draft's items that the export numbers as evidence, in order: notes with a passage, guide lines left out.
 const critiqueEvidence = (d) => (d.items || []).map((it, k) => [it, k]).filter(([it]) => it.t === "note" && S.notes.has(it.id) && S.notes.get(it.id).passage).map(([, k]) => k);
 function critiqueText(x, d) {
-  const ev = critiqueEvidence(d);
+  const ev = d ? critiqueEvidence(d) : []; // a chapter's verdict (js/library.js) has no draft: its [E1] … stay as written
   const inline = (s) => esc(s).replace(/\[E(\d+)\]/g, (m, n) => (ev[+n - 1] !== undefined ? `<button type="button" class="branch-inline-link" data-ejump="${ev[+n - 1]}">[E${n}]</button>` : m))
     .replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
   return String(x).replace(/\r/g, "").split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean).map((p) => {
@@ -398,7 +398,8 @@ async function exportCritique(id, copy) {
 /* ---------- Copy for Claude: one chapter's (or a reading-path step's) work, packaged for a chat ----------
    The passages, your summary written from memory, the arguments you set out, your open questions, and the passages you marked,
    each numbered [E1]… and checked against the book as For critique checks them (evidenceLines). The ask is narrow: one inference in
-   your answer, the passage that bears on it, one sentence to revise or defend. Nothing is stored; nothing is sent anywhere. */
+   your answer, the passage that bears on it, one sentence to revise or defend. Verdicts kept on these chapters come last (section 4).
+   Nothing is stored; nothing is sent anywhere. */
 async function studyMarkdown(tid, secIds, from) {
   const t = S.texts.get(tid); if (!t) return "";
   let B = null; if (t.hasContent) { try { B = await loadContent(tid); } catch {} }
@@ -434,6 +435,10 @@ async function studyMarkdown(tid, secIds, from) {
     "## 1. My answer", "", ...(answer.length ? answer : ["I haven't written a summary or set out an argument for this yet. Ask me for a summary from memory before anything else.", ""]),
     "## 2. The evidence", "", ...(evidence.length ? evidence : ["I marked no passages here.", ""]),
     "## 3. My open questions", "", ...(qs.length ? qs.map((n) => `- ${(n.gloss || n.passage || "").trim()}${n.page ? ` (${loc(n.page)})` : ""}${eOf.has(n) ? ` [${eOf.get(n)}]` : ""}`) : ["None open."]), ""];
+  // verdicts kept on these chapters, oldest first, quoted so their own headings stay inside them
+  const earlier = secs.flatMap((x) => verdictsOf(t, x.id).map((c) => [x, c])).sort((a, b) => a[1].at - b[1].at);
+  if (earlier.length) out.push("## 4. Earlier verdicts", "", "Replies I kept on earlier versions of this work, oldest first. My answer may have changed since. They show what was pointed out before; keep to the one inference asked for above.", "",
+    ...earlier.flatMap(([x, c]) => [`### ${c.by || "A verdict"}, ${fmtDate(c.at)}${secs.length > 1 ? `, on ${x.label}` : ""}`, "", ...c.x.trim().split("\n").map((l) => `> ${l}`.trimEnd()), ""]));
   return out.join("\n").replace(/\n{3,}/g, "\n\n");
 }
 async function copyForClaude(tid, secIds, from) {

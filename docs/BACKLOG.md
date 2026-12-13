@@ -18,8 +18,10 @@ items below connect these into one loop: read → recall → reconstruct → fee
 2. **Copy for Claude.** *(Done 2026-11-23: asks for one inference, the passage on it, and one sentence to revise or defend; the grading standard is not built yet.)* One button on a chapter's summary, and on a reading-path step, that copies a single block: the
    passage references, your summary, your reconstruction, your open questions, and the standard to grade against (chosen once,
    e.g. "second-year undergraduate"). Built on the For critique export (`exportCritique`). Free: nothing calls an API.
-3. **Keep the verdict.** Paste Claude's grade back; it is saved with the chapter and shown in Where you left off. Touches
-   stored data: pull request.
+3. **Keep the verdict.** *(Done 2026-12-13: Keep Claude's verdict beside Copy for Claude; verdicts are kept per chapter, the newest
+   shown in Where you left off, all of them in Notes and summaries, and the next Copy for Claude quotes them. No grade field yet: Copy for
+   Claude asks for one inference and one sentence to revise, with no grading standard.)* Paste Claude's grade back; it is saved with the
+   chapter and shown in Where you left off. Touches stored data: pull request.
 4. **Error log.** Each verdict can tag the kind of mistake (misread term, missing premise, wrong attribution, summary too
    vague). A Study card lists your most frequent kinds. Pull request, together with or after item 3.
 5. **Spaced re-testing.** Chapters you summarized come back for recall at growing intervals (for example 3, 10 and 30 days),
