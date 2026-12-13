@@ -162,6 +162,11 @@ async function attachOpening(id, parsed) {
       delete next[i].openingArt;
       if (b.openingArt) next[i].openingArt = b.openingArt;
     });
+    // Paragraphs an earlier, longer opening marked go back to what they were before it.
+    for (let j = front.length; old[j]?.openingRole; j++) {
+      const { openingRole, openingKind, openingArt, ...rest } = old[j], kind = openingKind || "p";
+      next[j] = /^h[1-6]$/.test(kind) ? { ...rest, k: "h", l: +kind[1] } : { ...rest, k: kind };
+    }
     return next;
   }, true);
 }

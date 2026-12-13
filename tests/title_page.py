@@ -108,6 +108,20 @@ with sync_playwright() as pw:
       catch { const after = await backupData(); return JSON.stringify(before.content) === JSON.stringify(after.content)
         && JSON.stringify(before.texts) === JSON.stringify(after.texts); }
     }""")
+    # A corrected opening that marks fewer paragraphs returns the dropped one to plain text; the full opening marks it again.
+    shorter = html.replace('<p data-role="copyright">Test credit</p></section></section>', '</section></section><p>Test credit</p>')
+    assert page.evaluate(f"""async src => {{
+      const p = await ({parse})(src);
+      if (p.blocks[4].openingRole || p.blocks[4].x !== 'Test credit') return 'parse';
+      await attachOpening('test-edition', p);
+      let c = (await backupData()).content['test-edition'];
+      if (c[4].openingRole || c[4].openingKind || c[4].k !== 'p' || c[3].openingRole !== 'publication') return 'shorter';
+      await attachOpening('test-edition', parsed);
+      c = (await backupData()).content['test-edition'];
+      return c[4].openingRole === 'copyright' && c[2].openingArt?.src?.startsWith('data:image/') ? 'ok' : 'again';
+    }}""", shorter) == "ok"
+    page.evaluate("openReader('test-edition',0)")
+    page.locator("#book .opening-art").wait_for()
     switch_layout(page, "Use plain title page")
     page.wait_for_selector("#book p.bp[data-i='0']")
     assert page.locator("#book .opening").count() == 0
