@@ -226,7 +226,7 @@ function notesMarkdown(tid) {
     if (!notes.length && !sums[sec.id] && !vs.length) continue;
     out.push(`## ${sec.label}`, "");
     if (sums[sec.id]) out.push(`*Summary.* ${sums[sec.id]}`, "");
-    for (const c of vs) out.push(`*Verdict, ${c.by || "kept"}, ${fmtDate(c.at)}.*`, "", ...c.x.trim().split("\n").map((l) => `> ${l}`.trimEnd()), "");
+    for (const c of vs) out.push(`*Verdict, ${c.by || "kept"}, ${fmtDate(c.at)}.*${(c.k || []).length ? ` Kinds of mistake: ${c.k.map(kindName).join(", ")}.` : ""}`, "", ...c.x.trim().split("\n").map((l) => `> ${l}`.trimEnd()), "");
     notes.forEach(([, n]) => out.push(...noteMarkdown(n, t, false)));
   }
   const loose = groups.get("") || [];

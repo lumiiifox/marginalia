@@ -635,16 +635,48 @@ function nextSheet(tid) {
     await put("texts", tid, rec);
   });
 }
-/* ---------- verdicts: Claude's reply to Copy for Claude, kept with the chapter (t.verdicts: { sectionId: [{ id, at, by, x }] }) ----------
+/* ---------- verdicts: Claude's reply to Copy for Claude, kept with the chapter (t.verdicts: { sectionId: [{ id, at, by, x, k?, kAt? }] }) ----------
    Pasted back from the chat, dated and credited, oldest first. Where you left off shows the newest on the chapter whose summary it
    shows; Notes and summaries shows them all, each with Remove; the next Copy for Claude for that chapter includes them, and so does
-   the notes export. Kept in backups; a restore keeps both copies' verdicts (withVerdicts). */
+   the notes export. Kept in backups; a restore keeps both copies' verdicts (withVerdicts). k lists the kinds of mistake the verdict
+   points out (MISTAKE_KINDS, below), kAt when they were last set; the Error log on Study counts them. */
 const verdictsOf = (t, sec) => ((t && t.verdicts) || {})[sec] || [];
+// The kinds of mistake a verdict can point out (the error log, 2026-12-14). Chosen before any verdict had been kept, so expect to
+// revise them: a name or hint can change freely. The id is what each verdict stores, so to retire a kind, take it off this list:
+// verdicts keep it, the Error log shows it under its id, and backups still restore. Copy for Claude asks Claude to name them by id.
+const MISTAKE_KINDS = [
+  { id: "term", n: "Misread term", h: "A word taken in a sense the author doesn't give it in this text" },
+  { id: "premise", n: "Missing premise", h: "Your reconstruction leaves out a step the author's argument needs" },
+  { id: "overreach", n: "Claims more than the text", h: "A conclusion stronger or wider than the one the passage draws" },
+  { id: "attribution", n: "Wrong attribution", h: "A view given to the author that the text gives to an opponent, an objector or another work" },
+  { id: "evidence", n: "Passage doesn't bear it out", h: "The passage you rely on says something else, or weakens the claim" },
+  { id: "vague", n: "Too vague", h: "True as far as it goes, and too general to check against the chapter" },
+];
+const NO_MISTAKE = "none";
+const kindName = (id) => (id === NO_MISTAKE ? "No mistake pointed out" : (MISTAKE_KINDS.find((m) => m.id === id) || { n: id }).n);
+// The kinds named on the reply's last "Mistake kinds:" line (Copy for Claude asks for one), or null when it has none.
+function kindsFromReply(x) {
+  const lines = [...String(x || "").matchAll(/^[\s>*_#]*mistake kinds?[\s*_]*:(.*)$/gim)];
+  if (!lines.length) return null;
+  const words = lines[lines.length - 1][1].toLowerCase().split(/[^a-z]+/).filter(Boolean);
+  const ks = MISTAKE_KINDS.map((m) => m.id).filter((id) => words.includes(id));
+  return ks.length ? ks : words.includes(NO_MISTAKE) ? [NO_MISTAKE] : [];
+}
+// What was ticked: "none" only when nothing else is; a retired kind the verdict already had stays as ticked.
+const pickedKinds = (fd) => { const ks = [...new Set(fd.getAll("k").map(String))]; return ks.some((k) => k !== NO_MISTAKE) ? ks.filter((k) => k !== NO_MISTAKE) : ks; };
+function kindsFieldHTML(sel) {
+  const opts = [...MISTAKE_KINDS, ...sel.filter((id) => id !== NO_MISTAKE && !MISTAKE_KINDS.some((m) => m.id === id)).map((id) => ({ id, n: id, h: "No longer on the list" })), { id: NO_MISTAKE, n: kindName(NO_MISTAKE), h: "" }];
+  return `<fieldset class="tplpick vkinds"><legend>Kinds of mistake it points out</legend>
+    ${opts.map((m) => `<label class="tplopt"><input type="checkbox" name="k" value="${esc(m.id)}"${sel.includes(m.id) ? " checked" : ""}><span><b>${esc(m.n)}</b>${m.h ? `<small>${esc(m.h)}</small>` : ""}</span></label>`).join("")}
+    <span class="hint">Tick every kind the verdict names, or none yet. You can change them later in Notes and summaries.</span></fieldset>`;
+}
+const kindsLine = (c) => ((c.k || []).length ? `<div class="vkline">${c.k.map((id) => `<span class="vk${id === NO_MISTAKE ? " ok" : ""}">${esc(kindName(id))}</span>`).join("")}</div>` : "");
 function chapterVerdictHTML(c, open, sec) {
   return `<details class="crit verdict" data-vid="${esc(c.id)}"${open ? " open" : ""}>
     <summary><b>${esc(c.by || "Verdict")}</b><span>${esc(fmtDate(c.at))}</span></summary>
+    ${kindsLine(c)}
     <div class="critbody">${critiqueText(c.x)}</div>
-    ${sec ? `<div class="noteacts"><button class="btn ghost danger" data-keep="1" data-verdictdel="${esc(c.id)}" data-sec="${esc(sec)}">Remove</button></div>` : ""}</details>`;
+    ${sec ? `<div class="noteacts"><button class="btn ghost" data-verdictkinds="${esc(c.id)}" data-sec="${esc(sec)}">Kinds of mistake</button><button class="btn ghost danger" data-keep="1" data-verdictdel="${esc(c.id)}" data-sec="${esc(sec)}">Remove</button></div>` : ""}</details>`;
 }
 function chapterVerdictSheet(tid, secId) {
   const t = S.texts.get(tid), sec = t && (t.sections || []).find((s) => s.id === secId);
@@ -653,18 +685,47 @@ function chapterVerdictSheet(tid, secId) {
     <p class="hint">Paste Claude's reply to Copy for Claude for this chapter. It is kept with the chapter, dated, and shown with your summary.</p>
     <div class="field"><label for="v-x">The verdict</label><textarea id="v-x" name="x" rows="12"></textarea></div>
     ${navigator.clipboard && navigator.clipboard.readText ? `<button type="button" class="btn ghost" id="v-paste">Paste from the clipboard</button>` : ""}
-    <div class="field"><label for="v-by">From</label><input id="v-by" name="by" value="Claude" autocomplete="off"></div>`,
+    <div class="field"><label for="v-by">From</label><input id="v-by" name="by" value="Claude" autocomplete="off"></div>
+    ${kindsFieldHTML([])}
+    <p class="hint" id="v-kfrom" hidden>Ticked from the reply's "Mistake kinds" line. Check them against what it says.</p>`,
   async (fd) => {
     const x = String(fd.get("x") || "").trim(); if (!x) return "Paste or write the verdict.";
     if (x.length > CRIT_MAX) return `That's too long to keep with a chapter (over ${CRIT_MAX.toLocaleString()} characters).`;
     const now = S.texts.get(tid); if (!now) return;
-    const at = Date.now(), verdicts = { ...(now.verdicts || {}) };
-    verdicts[secId] = [...verdictsOf(now, secId), { id: gid(), at, by: String(fd.get("by") || "").trim(), x }];
+    const at = Date.now(), verdicts = { ...(now.verdicts || {}) }, k = pickedKinds(fd);
+    verdicts[secId] = [...verdictsOf(now, secId), { id: gid(), at, by: String(fd.get("by") || "").trim(), x, ...(k.length ? { k, kAt: at } : {}) }];
     await put("texts", tid, { ...now, verdicts, updatedAt: at });
     return () => toast("Verdict kept with the chapter.");
   });
+  const box = document.getElementById("v-x");
+  // the reply's own "Mistake kinds:" line ticks the boxes, until you tick one yourself
+  let mine = false;
+  document.querySelectorAll(".vkinds input").forEach((i) => i.addEventListener("change", () => { mine = true; }));
+  const fromReply = () => {
+    if (mine) return;
+    const ks = kindsFromReply(box.value);
+    document.querySelectorAll(".vkinds input").forEach((i) => { i.checked = !!ks && ks.includes(i.value); });
+    document.getElementById("v-kfrom").hidden = !(ks && ks.length);
+  };
+  box.addEventListener("input", fromReply);
   const pb = document.getElementById("v-paste");
-  if (pb) pb.onclick = async () => { try { const v = await navigator.clipboard.readText(); if (v) document.getElementById("v-x").value = v; else toast("The clipboard is empty."); } catch { toast("Couldn't read the clipboard. Paste into the box instead."); } };
+  if (pb) pb.onclick = async () => { try { const v = await navigator.clipboard.readText(); if (v) { box.value = v; fromReply(); } else toast("The clipboard is empty."); } catch { toast("Couldn't read the clipboard. Paste into the box instead."); } };
+}
+// Change the kinds of mistake on a kept verdict; back reopens where you came from (Notes and summaries, or the Error log).
+function verdictKindsSheet(tid, secId, vid, back) {
+  const t = S.texts.get(tid), sec = t && (t.sections || []).find((s) => s.id === secId), c = verdictsOf(t, secId).find((v) => v.id === vid);
+  if (!c) return;
+  openSheet(`<h2>Kinds of mistake</h2>
+    <p class="hint">${esc(c.by || "Verdict")}, ${esc(fmtDate(c.at))}, on ${esc(sec ? sec.label : "a chapter")} of ${esc(t.title)}</p>
+    <div class="critbody vkx">${critiqueText(c.x)}</div>
+    ${kindsFieldHTML(c.k || [])}`,
+  async (fd) => {
+    const now = S.texts.get(tid); if (!now) return;
+    const k = pickedKinds(fd), at = Date.now();
+    const list = verdictsOf(now, secId).map((v) => { if (v.id !== vid) return v; const o = { ...v, kAt: at }; if (k.length) o.k = k; else delete o.k; return o; });
+    await put("texts", tid, { ...now, verdicts: { ...now.verdicts, [secId]: list }, updatedAt: at });
+    return () => { toast(k.length ? "Kinds saved." : "Kinds cleared."); if (back) back(); };
+  }, () => {});
 }
 function removeChapterVerdict(tid, secId, vid, btn) {
   arm(btn, async () => {
@@ -676,6 +737,42 @@ function removeChapterVerdict(tid, secId, vid, btn) {
     await put("texts", tid, rec);
     toast("Verdict removed.");
     bookNotesPanel(tid);
+  });
+}
+/* ---------- the Error log (Study): the kinds of mistake your kept verdicts point out, most frequent first ----------
+   Read from t.verdicts on every book; nothing stored here. A verdict can name more than one kind, and counts once for each. */
+function errorLog() {
+  const rows = [];
+  for (const [tid, t] of S.texts) for (const [sec, list] of Object.entries(t.verdicts || {})) {
+    const s = (t.sections || []).find((x) => x.id === sec);
+    for (const c of list) rows.push({ tid, t, sec, label: s ? s.label : "", c });
+  }
+  const by = new Map();
+  for (const r of rows) for (const id of r.c.k || []) { if (!by.has(id)) by.set(id, []); by.get(id).push(r); }
+  const last = (rs) => Math.max(...rs.map((r) => r.c.at));
+  const kinds = [...by.entries()].filter(([id]) => id !== NO_MISTAKE).sort((a, b) => b[1].length - a[1].length || last(b[1]) - last(a[1]));
+  return { rows, kinds, last, none: by.get(NO_MISTAKE) || [], untagged: rows.filter((r) => !(r.c.k || []).length) };
+}
+function errorLogSub() {
+  const L = errorLog(), n = L.rows.length;
+  if (!n) return "Tag Claude's verdicts by the kind of mistake they point out, and your most frequent kinds show here";
+  if (!L.kinds.length) return `${n} ${n === 1 ? "verdict" : "verdicts"} kept, ${L.untagged.length ? `${L.untagged.length} not tagged yet` : "no mistakes named"}`;
+  return `Most frequent: ${L.kinds.slice(0, 2).map(([id, rs]) => `${kindName(id)} (${rs.length})`).join(", ")}${L.untagged.length ? `; ${L.untagged.length} not tagged yet` : ""}`;
+}
+function errorLogPanel() {
+  const L = errorLog(), n = L.rows.length;
+  const first = (x) => { const l = String(x).split("\n").map((y) => y.replace(/^[\s>#*_-]+/, "").trim()).find(Boolean) || ""; return l.length > 110 ? l.slice(0, 109) + "…" : l; };
+  const row = (r, tag) => `<button class="brow" ${tag ? `data-vktag="${esc(r.c.id)}" data-sec="${esc(r.sec)}" data-tid="${esc(r.tid)}"` : `data-elbook="${esc(r.tid)}"`}><span>${esc(first(r.c.x))}</span><small>${esc([r.label, r.t.title, fmtDate(r.c.at)].filter(Boolean).join(", "))}</small></button>`;
+  const newest = (rs) => [...rs].sort((a, b) => b.c.at - a.c.at);
+  const kind = ([id, rs]) => { const m = MISTAKE_KINDS.find((x) => x.id === id); return `<details class="elkind" data-kind="${esc(id)}"><summary><b>${esc(kindName(id))}</b><span class="cnt">${rs.length}</span><small>${esc(m ? m.h : "No longer on the list")}. Last named ${esc(fmtDate(L.last(rs)))}.</small></summary>${newest(rs).map((r) => row(r)).join("")}</details>`; };
+  openPanel(`<h2>Error log</h2>
+    <p class="hint">${n ? `The kinds of mistake named in the ${n} ${n === 1 ? "verdict" : "verdicts"} you kept, most frequent first. A verdict can name more than one. Tap one to open its book's notes.` : "Nothing yet. After Copy for Claude, keep Claude's reply with Keep Claude's verdict and tick the kinds of mistake it points out."}</p>
+    <div class="brief ellog">${L.kinds.length ? `<div class="elkinds">${L.kinds.map(kind).join("")}</div>` : ""}
+    ${L.none.length ? `<p class="hint">${L.none.length} ${L.none.length === 1 ? "verdict named" : "verdicts named"} no mistake.</p>` : ""}
+    ${L.untagged.length ? `<div class="blab">Not tagged yet</div>${newest(L.untagged).map((r) => row(r, true)).join("")}` : ""}</div>`,
+  (b) => {
+    if (b.dataset.vktag) return verdictKindsSheet(b.dataset.tid, b.dataset.sec, b.dataset.vktag, errorLogPanel);
+    if (b.dataset.elbook) return bookNotesPanel(b.dataset.elbook);
   });
 }
 function briefHTML(id, t) {
@@ -738,6 +835,7 @@ function bookNotesPanel(id) {
     if (b.dataset.copyclaude) return copyForClaude(id, [b.dataset.copyclaude]);
     if (b.dataset.addverdict) return chapterVerdictSheet(id, b.dataset.addverdict);
     if (b.dataset.verdictdel) return removeChapterVerdict(id, b.dataset.sec, b.dataset.verdictdel, b);
+    if (b.dataset.verdictkinds) return verdictKindsSheet(id, b.dataset.sec, b.dataset.verdictkinds, () => bookNotesPanel(id));
   });
 }
 
