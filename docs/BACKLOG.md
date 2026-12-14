@@ -23,7 +23,7 @@ items below connect these into one loop: read → recall → reconstruct → fee
    Claude asks for one inference and one sentence to revise, with no grading standard.)* Paste Claude's grade back; it is saved with the
    chapter and shown in Where you left off. Touches stored data: pull request.
 4. **Error log.** *(Done 2026-12-14: six kinds plus No mistake, ticked when the verdict is kept, from Claude's own `Mistake kinds:` line
-   when the reply has one; the Error log card on Study. The kinds are a first guess, to revise once real verdicts show which fit.)* Each verdict can tag the kind of mistake (misread term, missing premise, wrong attribution, summary too
+   when the reply has one; the Error log card on Study. The kinds are a first guess, to revise once real verdicts show which fit. Doesn't follow added 2026-12-13 as the seventh, before the first verdicts: a failed step is a fault of logic, kept apart from overstating the text.)* Each verdict can tag the kind of mistake (misread term, missing premise, wrong attribution, summary too
    vague). A Study card lists your most frequent kinds. Pull request, together with or after item 3.
 5. **Spaced re-testing.** Chapters you summarized come back for recall at growing intervals (for example 3, 10 and 30 days),
    alongside From your margins. Recall is checked against your own saved summary and the verdict.

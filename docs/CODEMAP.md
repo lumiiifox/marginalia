@@ -346,7 +346,8 @@ Each entry below names its functions; `grep -n` over `js/` finds them.
   (`withVerdicts`, in `withReading`); the study backup carries them with the book's record. Tested by `tests/verdicts.py`.
 - Kinds of mistake on a verdict (the error log; `MISTAKE_KINDS`, `NO_MISTAKE`, `kindName`, `kindsFromReply`, `kindsFieldHTML`, `pickedKinds`,
   `verdictKindsSheet`, library.js): a verdict may carry `k: [kind id, …]` and `kAt` (when they were last set). The kinds are a list in code,
-  chosen 2026-12-14 before any verdict was kept, and meant to be revised: names and hints change freely; ids are stored, so a kind taken off
+  chosen 2026-12-14 before any verdict was kept (Doesn't follow, `inference`, added after; it and Missing premise split on whether something
+  the author plainly accepts closes the gap), and meant to be revised: names and hints change freely; ids are stored, so a kind taken off
   the list stays on its verdicts and shows under its id. `none` (No mistake pointed out) only alone. Copy for Claude asks Claude to end with
   `Mistake kinds: id, id`; the keep sheet ticks those (`#v-kfrom` says so) until you tick a box yourself. Shown as chips (`.vkline`) on a
   verdict; Notes and summaries has Kinds of mistake on each. The notes export names them. `goodKinds` (in `goodVerdict`) takes any short

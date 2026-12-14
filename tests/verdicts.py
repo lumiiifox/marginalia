@@ -147,7 +147,7 @@ async def main():
             summaries: { s1: 'One.', s2: 'Two.' }, verdicts: { s2: [{ id: 'v-old', at: now - 5 * DAY, by: 'Claude', x: 'An untagged reply.' }] }, createdAt: now - 9 * DAY, updatedAt: now - 9 * DAY }); })()""", DAY)
         await page.evaluate("chapterVerdictSheet('b2', 's1')"); await page.wait_for_selector("#v-x")
         kinds = await page.locator(".vkinds input").evaluate_all("els => els.map((e) => e.value)")
-        check(kinds == ["term", "premise", "overreach", "attribution", "evidence", "vague", "none"], f"the keep sheet offers every kind and No mistake ({kinds})")
+        check(kinds == ["term", "premise", "inference", "overreach", "attribution", "evidence", "vague", "none"], f"the keep sheet offers every kind and No mistake ({kinds})")
         await page.evaluate("navigator.clipboard.writeText('The second premise is assumed.\\n\\nMistake kinds: premise, evidence')")
         await page.click("#v-paste"); await page.wait_for_timeout(200)
         ticked = await page.locator(".vkinds input:checked").evaluate_all("els => els.map((e) => e.value)")

@@ -642,11 +642,14 @@ function nextSheet(tid) {
    points out (MISTAKE_KINDS, below), kAt when they were last set; the Error log on Study counts them. */
 const verdictsOf = (t, sec) => ((t && t.verdicts) || {})[sec] || [];
 // The kinds of mistake a verdict can point out (the error log, 2026-12-14). Chosen before any verdict had been kept, so expect to
-// revise them: a name or hint can change freely. The id is what each verdict stores, so to retire a kind, take it off this list:
+// revise them: a name or hint can change freely. Doesn't follow added 2026-12-13, with the owner: Copy for Claude asks for a judgment
+// on one inference, and a step that fails is a fault of logic, kept apart from Overstates the text (a misreading). It and Missing
+// premise split on whether something the author plainly accepts closes the gap. The id is what each verdict stores, so to retire a kind, take it off this list:
 // verdicts keep it, the Error log shows it under its id, and backups still restore. Copy for Claude asks Claude to name them by id.
 const MISTAKE_KINDS = [
   { id: "term", n: "Misread term", h: "A word taken in a sense the author doesn't give it in this text" },
-  { id: "premise", n: "Missing premise", h: "Your reconstruction leaves out a step the author's argument needs" },
+  { id: "premise", n: "Missing premise", h: "Your reconstruction or your own step leaves unstated a premise the author plainly accepts" },
+  { id: "inference", n: "Doesn't follow", h: "Your step fails even granting your reasons, and nothing the author holds would close the gap" },
   { id: "overreach", n: "Overstates the text", h: "A conclusion stronger or wider than the one the passage draws" },
   { id: "attribution", n: "Wrong attribution", h: "A view given to the author that the text gives to an opponent, an objector or another work" },
   { id: "evidence", n: "Passage doesn't bear it out", h: "The passage you rely on says something else, or weakens the claim" },
