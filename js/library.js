@@ -647,7 +647,7 @@ const verdictsOf = (t, sec) => ((t && t.verdicts) || {})[sec] || [];
 const MISTAKE_KINDS = [
   { id: "term", n: "Misread term", h: "A word taken in a sense the author doesn't give it in this text" },
   { id: "premise", n: "Missing premise", h: "Your reconstruction leaves out a step the author's argument needs" },
-  { id: "overreach", n: "Claims more than the text", h: "A conclusion stronger or wider than the one the passage draws" },
+  { id: "overreach", n: "Overstates the text", h: "A conclusion stronger or wider than the one the passage draws" },
   { id: "attribution", n: "Wrong attribution", h: "A view given to the author that the text gives to an opponent, an objector or another work" },
   { id: "evidence", n: "Passage doesn't bear it out", h: "The passage you rely on says something else, or weakens the claim" },
   { id: "vague", n: "Too vague", h: "True as far as it goes, and too general to check against the chapter" },
