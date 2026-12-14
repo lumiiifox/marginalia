@@ -186,6 +186,15 @@ document.addEventListener("click", (e) => {
   if (b.id === "trash-empty") return arm(b, () => purgeTrash([...S.trash.keys()]).catch((e) => toast(failMsg(e))));
   if (b.id === "newdraft") return draftTitleSheet(null);
   if (b.dataset.draft) return go({ screen: "draft", draftId: b.dataset.draft });
+  // writing (Study → Writing)
+  if (b.id === "openwriting") return go({ screen: "writing" });
+  if (b.id === "newessay") return newEssay();
+  if (b.dataset.write) return go({ screen: "write", draftId: b.dataset.write });
+  if (b.id === "w-title") { writeFlush(); return draftTitleSheet(S.draftId); }
+  if (b.id === "w-export") return essayExportMenu(S.draftId);
+  if (b.id === "w-addnotes") return writeAddNotes(S.draftId);
+  if (b.id === "w-arrange") { writeFlush(); return go({ screen: "draft", draftId: S.draftId }); }
+  if (b.id === "d-write") return go({ screen: "write", draftId: S.draftId });
   if (b.id === "d-addnotes") { const d = S.drafts.get(S.draftId); if (!d) return; const have = new Set((d.items || []).filter((x) => x.t === "note").map((x) => x.id)); const id = S.draftId; return notePickerPanel("Add notes", have, (ids) => addNotesToDraft(id, ids).then((n) => toast(`Added ${n} note${n === 1 ? "" : "s"}.`))); }
   if (b.id === "d-addh") return draftTextSheet(S.draftId, null, "h");
   if (b.id === "d-addp") return draftTextSheet(S.draftId, null, "p");

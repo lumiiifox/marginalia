@@ -522,8 +522,8 @@ function todHTML() {
 function studyView() {
   const card = (id, title, sub) => `<button class="refcard pathcard" id="${id}"><span class="rc-t">${title}</span><span class="rc-s">${sub}</span><span class="rc-go" aria-hidden="true">›</span></button>`;
   const plates = S.notes.size ? bookplates().count : 0;
-  return `<header class="gl-head"><div><h1>Study</h1><div class="sub">Practice on checked material, and what you've earned</div></div></header>
-    <div class="studycards">${courseCard()}</div><section class="studygroup"><h2>Practice</h2><div class="studycards">${card("opennotes", "Lesson notes", lessonNotesSub())}
+  return `<header class="gl-head"><div><h1>Study</h1><div class="sub">Lessons, your own writing, and practice on checked material</div></div></header>
+    <div class="studycards">${courseCard()}</div><section class="studygroup"><h2>Writing</h2><div class="studycards">${card("openwriting", "Your essays", writingSub())}${card("newessay", "New essay", "A blank page, or a template: argue for a thesis, reconstruct an argument, compare two views, read a passage closely")}</div></section><section class="studygroup"><h2>Practice</h2><div class="studycards">${card("opennotes", "Lesson notes", lessonNotesSub())}
     ${masteryCardHTML()}
     ${typeof PATHS !== "undefined" && PATHS.length ? card("openpaths", "Reading paths", `${PATHS.length} routes through the classics on your shelf, chapter by chapter`) : ""}
     ${typeof DAILY_QUESTIONS !== "undefined" && DAILY_QUESTIONS.length ? card("opendaily", "Daily questions", (() => { const n = S.daily.size, a = [...S.daily.values()].filter((r) => r.answer).length; return n ? `${n} seen, ${a} answered. Each one you have seen on the home screen, dated` : "The question on your home screen each day, dated, answered or not"; })()) : ""}

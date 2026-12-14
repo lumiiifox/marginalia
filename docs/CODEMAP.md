@@ -16,7 +16,7 @@ can break that order: keep new code in the file of its area, and check with a te
 | `js/cite.js` | citations, tags, the Markdown export of notes |
 | `js/import.js` | parsing PDF (and highlights from a PDF), EPUB, Word, HTML, plain text and Markdown |
 | `js/library.js` | Home and Library (the shelf, your writing, the library's tools) and a book's page, with what's drawn on them (bookplates, from your margins, notes through the book, reading pace, where you left off), tags and open questions |
-| `js/writing.js` | drafts, comparisons, the concordance, search across books, exports and Anki |
+| `js/writing.js` | Writing (Study's essays page), drafts, comparisons, the concordance, search across books, exports and Anki |
 | `js/study.js` | the glossary and Quiz yourself, guess the thinker, puzzles, the reconstruction guide, quiz sets, truth tables |
 | `js/reference.js` | Look up, thinkers and branches, reading paths, disputations |
 | `js/sheets.js` | navigation, the back button and the tab bar, and the sheets (forms) |
@@ -186,7 +186,7 @@ Each entry below names its functions; `grep -n` over `js/` finds them.
 - Library (`shelfView`, the `shelf` screen): the shelves (`shelvesHTML`, `shelfRowsHTML`, `shelfBookHTML`), Add text, Wishlist and
   Reading recommendations as text links, Your writing (`writingHTML`: Drafts, Comparisons, Open questions, Search inside all books,
   tags), then the library's tools (`backupView`: backup, automatic backups, restore, export, Recently deleted).
-- Study (`studyView`, the `study` screen): Lesson notes, Mastery (with its meter), Reading paths, Disputations, the Error log (below), Logic Lab,
+- Study (`studyView`, the `study` screen): Learning (the course card), then Writing (Your essays, New essay; below), then Practice: Lesson notes, Mastery (with its meter), Reading paths, Disputations, the Error log (below), Logic Lab,
   Puzzles, Quiz yourself and Bookplates, each opening as before. `.noteacts.boxed` sets a row of bordered buttons on the text's edge. Tested in
   `tests/smoke.py` (Home's contents, the tabs and Back, every way out of Library, each Study entry opening).
 - Tap areas (end of css/app.css): button chips, text links (`button.src`), the toast's button, the recommendations' source links and the
@@ -360,6 +360,17 @@ Each entry below names its functions; `grep -n` over `js/` finds them.
   numbers as evidence (`critiqueEvidence`, `jumpToItem`), an [E…] with no passage stays text. The next export For critique quotes them as
   Earlier critiques. Checked by `VALID.drafts`; a restore keeps both copies' critiques (`withCritiques`, in `applyRestore`). Tested by
   `tests/study_tools.py` (`critique_import`) and the round trip in `tests/smoke.py`.
+- Writing (writing.js; Study → Writing, screens `writing` and `write`, both under the Study tab): `writingView` lists the essays, newest
+  first (`essaysList`: every draft except lesson notes `course-notes-*` and course responses `learning-*`, `isEssay`); New essay
+  (`newEssay`) is New draft (`draftTitleSheet`, templates included) opening the writing page. `writeView` shows a draft as boxes of
+  text (`textarea[data-wrun]`) with its notes as cards between (`writeRuns`); a box's text is its headings and paragraphs (`runText`:
+  a heading as a line starting with #, paragraphs split by a blank line; `runItems` reads it back). Typing saves 500 ms after the
+  last key without redrawing (`writeInput`, `writeSave`: the draft's ordinary items, so no new record shape), and at once when the
+  screen changes (`writeFlush` in `showView`), the app is put away, or anything redraws (`render` saves first and puts the cursor
+  back). Word count `essayWords` leaves out headings and template guide lines. Export (`essayExportMenu`, `essayExport`): a text file
+  (`essayPlain`, quotations indented with their citation), Markdown (`draftMarkdown`), the phone's share sheet, copy, or For critique;
+  saved files go to Documents › Marginalia in the Android app. Arrange opens the draft screen, whose Write button comes back.
+  Tested by `tests/writing.py`.
 - Essay templates (`ESSAY_TEMPLATES`, in New draft, `draftTitleSheet`): headings, each followed by a paragraph starting with `GUIDE`, drawn
   muted (`.dguide`); ordinary draft items, so backups need nothing new.
 - Puzzles (Thinkers → Puzzles, `puzzlesMenu`): Guess the thinker, Connect two thinkers and Order of birth. Connect (`connectPanel`, state in `CN`):

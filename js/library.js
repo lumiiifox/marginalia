@@ -19,6 +19,10 @@ function render(keep) {
   if ((S.screen === "text" || S.screen === "reader") && !S.texts.has(S.textId)) { S.screen = "library"; resetReader(); }
   buildBacklinks();
   if (S.screen === "draft" && !S.drafts.has(S.draftId)) S.screen = "drafts";
+  if (S.screen === "write" && !S.drafts.has(S.draftId)) S.screen = "writing";
+  // the essay being written survives a redraw (a save elsewhere, a backup): words typed are kept, and the cursor put back
+  const wbox = S.screen === "write" && typing && typing.matches && typing.matches("textarea[data-wrun]") ? [+typing.dataset.wrun, typing.selectionStart, typing.selectionEnd, window.scrollY] : null;
+  if (S.screen === "write" && writeTimer) writeSave(S.draftId).catch((e) => toast(failMsg(e))); // its in-memory copy is updated before this returns
   if (S.screen === "compare" && !S.compares.has(S.cmpId)) S.screen = "compares";
   document.body.classList.toggle("path-mode", S.screen === "paths");
   document.body.classList.toggle("discovery-mode", ["wishlist", "recommendations"].includes(S.screen));
@@ -29,8 +33,13 @@ function render(keep) {
   if (reading) { refreshMarks(); return; }
   wakeOff();
   $("#selbar").hidden = true;
-  const views = { wishlist: wishlistView, recommendations: recommendationsView, text: textView, glossary: glossaryView, branches: branchesView, thinkers: thinkersView, reference: referenceView, tag: tagView, questions: questionsView, drafts: draftsView, draft: draftView, trash: trashView, paths: pathsView, plates: platesView, mastery: masteryView, shelf: shelfView, study: studyView, course: courseView, check: checkView, checks: checksView, lessonnotes: lessonNotesView, learning: learningView, daily: dailyView, disputes: disputesView, concord: concordView, compares: comparesView, compare: compareView, logic: logicView, lab: labView };
+  const views = { wishlist: wishlistView, recommendations: recommendationsView, text: textView, glossary: glossaryView, branches: branchesView, thinkers: thinkersView, reference: referenceView, tag: tagView, questions: questionsView, drafts: draftsView, draft: draftView, trash: trashView, paths: pathsView, plates: platesView, mastery: masteryView, shelf: shelfView, study: studyView, course: courseView, check: checkView, checks: checksView, lessonnotes: lessonNotesView, writing: writingView, write: writeView, learning: learningView, daily: dailyView, disputes: disputesView, concord: concordView, compares: comparesView, compare: compareView, logic: logicView, lab: labView };
   drawMain((views[S.screen] || libraryView)(), keep);
+  if (S.screen === "write") {
+    writeGrowAll();
+    const box = wbox && document.querySelector(`textarea[data-wrun="${wbox[0]}"]`);
+    if (box) { box.focus({ preventScroll: true }); try { box.setSelectionRange(wbox[1], wbox[2]); } catch {} window.scrollTo(0, wbox[3]); }
+  }
 }
 /* Draws the screen. With `keep`, the search box being typed in, everything around the box is replaced and the box itself stays the
    same element, so the cursor, a selection and a word the keyboard is still composing (Android's suggestions) are untouched. When

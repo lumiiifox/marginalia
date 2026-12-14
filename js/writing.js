@@ -16,6 +16,167 @@ function draftsView() {
     ${list.length ? `<div class="gl-list">${list.map(([id, d]) => { const st = draftStats(d); return `<button class="thinkrow" data-draft="${esc(id)}"><b>${esc(d.title || "Untitled draft")}</b><span class="ty">${esc(fmtDate(d.updatedAt))}</span><span class="td">${st.notes} note${st.notes === 1 ? "" : "s"}${st.texts ? ` from ${st.texts} text${st.texts === 1 ? "" : "s"}` : ""}${st.paras ? `, ${st.paras} paragraph${st.paras === 1 ? "" : "s"} of your own` : ""}</span></button>`; }).join("")}</div>`
       : `<p class="empty"><b>No drafts yet.</b> Start one here, or use “Add to draft” on any note.</p>`}`;
 }
+/* ---------- Writing (Study → Writing): your essays, written as one continuous page ----------
+   An essay is an ordinary draft, so it is in Drafts, backups and Recently deleted like any other, with no new kind of record.
+   The writing page shows the draft's headings and paragraphs as plain text to type into: a line starting with # is a heading,
+   a blank line starts a new paragraph. Notes added to the draft stay where they are, as cards between stretches of text (each
+   stretch its own box). Typing saves quietly half a second after the last key, and before the screen changes or the app is put
+   away (writeFlush). Lesson notes and the course's responses are drafts too, but they are kept with the course, not listed here. */
+const isEssay = (id) => !/^(course-notes-|learning-)/.test(id);
+const essaysList = () => draftsList().filter(([id]) => isEssay(id));
+const essayWords = (d) => (d.items || []).filter((it) => it.t === "p" && !String(it.x || "").startsWith(GUIDE))
+  .reduce((n, it) => n + (String(it.x).match(/[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu) || []).length, 0);
+const wordsLine = (n) => `${n.toLocaleString()} word${n === 1 ? "" : "s"}`;
+function writingSub() {
+  const list = essaysList(); if (!list.length) return "Write your own essays, from a blank page or a template, and save them to your phone";
+  const w = list.reduce((n, [, d]) => n + essayWords(d), 0);
+  return `${list.length} essay${list.length === 1 ? "" : "s"}, ${wordsLine(w)} in all. Last written ${fmtDate(list[0][1].updatedAt)}`;
+}
+function writingView() {
+  const list = essaysList();
+  return `<header class="gl-head"><div><h1>Writing</h1><div class="sub">${list.length ? `${list.length} essay${list.length === 1 ? "" : "s"}` : "No essays yet"}</div></div><button class="btn primary" id="newessay">New essay</button></header>
+    <p class="hint">Write as on a sheet of paper. A line starting with # becomes a heading. Everything saves as you type, and Export saves the essay to your phone or shares it to another app.</p>
+    ${list.length ? `<div class="gl-list">${list.map(([id, d]) => { const st = draftStats(d); return `<button class="thinkrow" data-write="${esc(id)}"><b>${esc(d.title || "Untitled essay")}</b><span class="ty">${esc(fmtDate(d.updatedAt))}</span><span class="td">${wordsLine(essayWords(d))}${st.notes ? `, ${st.notes} note${st.notes === 1 ? "" : "s"} from your reading` : ""}</span></button>`; }).join("")}</div>`
+      : `<p class="empty"><b>Nothing written yet.</b> Start a new essay: a blank page, or a template for a philosophy essay with a line of guidance under each heading.</p>`}`;
+}
+// A stretch of headings and paragraphs as the text you type, and back. Only a single line starting with # is a heading.
+const runText = (items) => items.map((it) => (it.t === "h" ? "# " + it.x : it.x)).join("\n\n");
+function runItems(text) {
+  const out = [];
+  for (const block of String(text).replace(/\r/g, "").split(/\n[ \t]*\n/)) {
+    const lines = block.split("\n"); while (lines.length && !lines[0].trim()) lines.shift(); while (lines.length && !lines[lines.length - 1].trim()) lines.pop();
+    if (!lines.length) continue;
+    const h = lines[0].match(/^#+\s*(.*)$/);
+    if (h) { if (h[1].trim()) out.push({ t: "h", x: h[1].trim() }); lines.shift(); }
+    const p = lines.map((l) => l.replace(/\s+$/, "")).join("\n").trim();
+    if (p) out.push({ t: "p", x: p });
+  }
+  return out;
+}
+// The draft as boxes of text with its notes between: [{ text }, { note }, { text }, …], always starting and ending with text.
+function writeRuns(d) {
+  const runs = [{ items: [] }];
+  for (const it of d.items || []) {
+    if (it.t === "note") runs.push({ note: it }, { items: [] });
+    else runs[runs.length - 1].items.push(it);
+  }
+  return runs;
+}
+function writeNoteHTML(it) {
+  const n = S.notes.get(it.id);
+  if (!n) return `<div class="ditem dmissing wnote"><p class="hint">A note that was deleted. Remove it in Arrange.</p></div>`;
+  return `<div class="ditem dnote wnote k-${esc(n.kind)}${hlClass(n)}"><div class="meta"><button class="src" data-jump="${esc(it.id)}">${esc(noteWhere(n, false))}</button><span class="chip k-${esc(n.kind)}">${esc(KINDS[n.kind] || "Note")}</span></div>
+    ${n.passage ? `<p class="passage"><span>${esc(n.passage)}</span></p>` : ""}${n.gloss ? `<p class="gloss">${esc(n.gloss)}</p>` : ""}</div>`;
+}
+function writeView() {
+  const id = S.draftId, d = S.drafts.get(id); if (!d) return writingView();
+  const runs = writeRuns(d), texts = runs.filter((r) => r.items).length, guides = (d.items || []).some((it) => it.t === "p" && String(it.x || "").startsWith(GUIDE));
+  let k = -1;
+  return `<header class="head essayhead">
+      <h1><button class="src essaytitle" id="w-title" aria-label="Rename “${esc(d.title || "Untitled essay")}”">${esc(d.title || "Untitled essay")}</button></h1>
+      <div class="srcline"><span id="w-count">${wordsLine(essayWords(d))}</span> · <span id="w-saved" role="status">Saved</span></div>
+      <div class="actions">
+        <button class="btn primary" id="w-export">Export</button>
+        <button class="btn" id="w-addnotes">Add notes</button>
+        <button class="btn" id="w-arrange">Arrange</button>
+      </div>
+    </header>
+    ${guides ? `<p class="hint">Lines starting “${esc(GUIDE.trim())}” are the template's advice: write over them or delete them. They are left out when you export.</p>` : ""}
+    <section class="essay">${runs.map((r) => {
+      if (r.note) return writeNoteHTML(r.note);
+      k++;
+      const last = k === texts - 1, empty = !r.items.length;
+      return `<textarea class="wrun" data-wrun="${k}" aria-label="Your essay${texts > 1 ? `, part ${k + 1} of ${texts}` : ""}" rows="2"${last ? ` data-wlast="1"` : ""} ${last && !(d.items || []).length ? `placeholder="Start writing. A line starting with # is a heading; leave a blank line between paragraphs."` : ""} autocapitalize="sentences" spellcheck="true">${esc(runText(r.items))}</textarea>`;
+    }).join("")}</section>`;
+}
+// What's in the boxes on screen, as the draft's items (notes kept where they were). Null when the screen isn't showing this essay.
+function writeTyped(id) {
+  const boxes = [...document.querySelectorAll("textarea[data-wrun]")], d = S.drafts.get(id);
+  if (!d || !boxes.length || S.screen !== "write" || S.draftId !== id) return null;
+  const notes = writeRuns(d).filter((r) => r.note).map((r) => r.note);
+  if (boxes.length !== notes.length + 1) return null; // the screen is from before a change to the notes: leave the draft as saved
+  const items = [];
+  boxes.forEach((b, k) => { items.push(...runItems(b.value)); if (notes[k]) items.push(notes[k]); });
+  return items;
+}
+let writeTimer = 0, writeFor = "";
+async function writeSave(id) {
+  clearTimeout(writeTimer); writeTimer = 0;
+  const items = writeTyped(id), d = S.drafts.get(id); if (!items || !d) return;
+  if (JSON.stringify(items) === JSON.stringify(d.items || [])) { const s = $("#w-saved"); if (s) s.textContent = "Saved"; return; }
+  const rec = { ...d, items, updatedAt: Date.now() };
+  // written without redrawing, so the box keeps the cursor and the keyboard stays up
+  S.drafts.set(id, rec);
+  if (idb) try { await idbDo("drafts", (st) => st.put(rec, id)); } catch (e) { const s = $("#w-saved"); if (s) s.textContent = "Not saved"; toast(failMsg(e)); return; }
+  const s = $("#w-saved"); if (s && S.draftId === id) s.textContent = "Saved";
+}
+function writeInput(box) {
+  const id = S.draftId; writeFor = id;
+  const s = $("#w-saved"); if (s) s.textContent = "Saving…";
+  const c = $("#w-count"), items = writeTyped(id); if (c && items) c.textContent = wordsLine(essayWords({ items }));
+  writeGrow(box);
+  clearTimeout(writeTimer); writeTimer = setTimeout(() => writeSave(id).catch((e) => toast(failMsg(e))), 500);
+}
+// anything typed and not yet saved is saved now (leaving the screen, the app put away, a redraw)
+function writeFlush() { if (writeTimer && writeFor) writeSave(writeFor).catch((e) => toast(failMsg(e))); }
+const writeGrow = (box) => { box.style.height = "auto"; box.style.height = box.scrollHeight + 2 + "px"; };
+function writeGrowAll() { document.querySelectorAll("textarea[data-wrun]").forEach(writeGrow); }
+document.addEventListener("input", (e) => { if (e.target.matches && e.target.matches("textarea[data-wrun]") && S.screen === "write") writeInput(e.target); });
+document.addEventListener("visibilitychange", () => { if (document.hidden) writeFlush(); });
+window.addEventListener("pagehide", writeFlush);
+function newEssay() { draftTitleSheet(null, (nid) => go({ screen: "write", draftId: nid })); }
+function writeAddNotes(id) {
+  const d = S.drafts.get(id); if (!d) return;
+  const have = new Set((d.items || []).filter((x) => x.t === "note").map((x) => x.id));
+  writeFlush();
+  notePickerPanel("Add notes to the essay", have, (ids) => addNotesToDraft(id, ids).then((n) => { toast(`Added ${n} note${n === 1 ? "" : "s"} at the end.`); requestAnimationFrame(writeGrowAll); }));
+}
+/* The essay as plain text, for any app on the phone: title, headings, paragraphs, quoted passages with their citation, then the
+   notes and the works cited in the chosen citation style. Template guide lines left out (draftDoc). */
+function essayPlain(id, style) {
+  const d = S.drafts.get(id); if (!d) return "";
+  const { blocks, notes, tids } = draftDoc(d, style), title = d.title || "Untitled essay";
+  const mark = (c) => (c && c.fn ? `[${c.fn}]` : c && c.inline ? c.inline : "");
+  const out = [title, "", ""];
+  for (const b of blocks) {
+    if (b.k === "h") out.push(b.x, "");
+    else if (b.k === "q") { out.push(...(b.x + mark(b.c)).split(/\n+/).map((l) => "    " + l)); if (b.orig) out.push(...b.orig.split(/\n+/).map((l) => "    " + l)); out.push(""); }
+    else if (b.k === "arg") { b.prem.forEach((p, k) => out.push(`${k + 1}. ${p}`)); out.push(`Therefore: ${b.conc}`, ""); }
+    else out.push(b.x + mark(b.c), "");
+  }
+  if (notes.length) out.push("Notes", "", ...notes.map((f, k) => `${k + 1}. ${citeAt(f.t, f.page, "note", "plain", f.short)}`), "");
+  const bib = bibliography(tids, style, "plain");
+  if (bib.length) out.push(BIB_HEAD[style], "", ...bib.flatMap((x) => [x, ""]));
+  return out.join("\n").replace(/\n{3,}/g, "\n\n").trim() + "\n";
+}
+async function essayExport(id, how) {
+  await writeSave(id);
+  const d = S.drafts.get(id); if (!d) return;
+  if (!(d.items || []).some((it) => it.t === "note" || !String(it.x || "").startsWith(GUIDE))) return toast("Nothing written yet.");
+  const name = slug(d.title || "essay");
+  if (how === "txt") return saveFile(`${name}.txt`, essayPlain(id, citeStyle), "text/plain").catch(() => toast("Couldn't save the essay."));
+  if (how === "md") return saveFile(`${name}.md`, draftMarkdown(id, citeStyle), "text/markdown").catch(() => toast("Couldn't save the essay."));
+  if (how === "share") {
+    if (!navigator.share) return toast("Sharing isn't available here. Save it as a file instead.");
+    try { await navigator.share({ title: d.title || "Essay", text: essayPlain(id, citeStyle) }); } catch (e) { if (!(e && e.name === "AbortError")) toast("Couldn't share the essay."); }
+    return;
+  }
+  if (how === "copy") return copyDraft(id);
+}
+function essayExportMenu(id) {
+  writeFlush();
+  openPanel(`<h2>Export the essay</h2><div class="menu">
+    <button class="menuitem" id="ex-txt">Save to your phone as a text file (.txt)</button>
+    <button class="menuitem" id="ex-md">Save to your phone as Markdown (.md)</button>
+    ${navigator.share ? `<button class="menuitem" id="ex-share">Share to another app</button>` : ""}
+    <button class="menuitem" id="ex-copy">Copy, to paste into a document</button>
+    <button class="menuitem" id="ex-crit">For critique, with its evidence (Markdown)</button>
+  </div><p class="hint">${NATIVE ? "Saved files go to Documents › Marginalia on your phone." : "Saved files go to your downloads, or to the share sheet on a phone."} Share sends the essay as text to Google Docs, Keep, email and the like. Quotations from your notes carry their citations (${esc(CITE_STYLES[citeStyle])}).</p>`, (b) => {
+    const how = { "ex-txt": "txt", "ex-md": "md", "ex-share": "share", "ex-copy": "copy" }[b.id];
+    if (how) essayExport(id, how).catch((e) => toast(failMsg(e)));
+    else if (b.id === "ex-crit") writeSave(id).then(() => exportCritique(id, false));
+  });
+}
 function draftItemHTML(it, k, last) {
   const ctl = `<div class="dctl">
       <button class="btn ghost ricon" data-dmove="${k}:-1" aria-label="Move up"${k === 0 ? " disabled" : ""}>↑</button>
@@ -48,7 +209,8 @@ function draftView() {
       ${src ? `<button class="src fromcmp" data-cmp="${esc(d.from)}">Made from the comparison “${esc(src.title || "Untitled comparison")}”</button>` : ""}
       <div class="srcline">${st.notes} note${st.notes === 1 ? "" : "s"}${st.texts ? ` from ${st.texts} text${st.texts === 1 ? "" : "s"}` : ""}, ${st.paras} paragraph${st.paras === 1 ? "" : "s"} of your own. Citations: ${esc(CITE_STYLES[citeStyle])}.</div>
       <div class="actions">
-        <button class="btn primary" id="d-addnotes">Add notes</button>
+        <button class="btn primary" id="d-write">Write</button>
+        <button class="btn" id="d-addnotes">Add notes</button>
         <button class="btn" id="d-addh">Heading</button>
         <button class="btn" id="d-addp">Paragraph</button>
         <button class="btn" id="d-export">Export</button>
@@ -145,7 +307,7 @@ const templateItems = (tp) => tp.s.flatMap(([h, g]) => [{ t: "h", x: h }, { t: "
 function draftTitleSheet(id, then) {
   const d = id ? S.drafts.get(id) : null;
   const pick = d ? "" : `<fieldset class="field tplpick"><legend>Start from</legend>
-      <label class="tplopt"><input type="radio" name="tpl" value="" checked><span><b>A blank draft</b></span></label>
+      <label class="tplopt"><input type="radio" name="tpl" value="" checked><span><b>No template</b><small>A blank page to write on as you like</small></span></label>
       ${ESSAY_TEMPLATES.map((tp) => `<label class="tplopt"><input type="radio" name="tpl" value="${tp.id}"><span><b>${esc(tp.n)}</b><small>${esc(tp.d)}</small><small class="tplsecs">${tp.s.map(([h]) => esc(h)).join(" · ")}</small></span></label>`).join("")}
       <span class="hint">A template gives you its headings, each with a line of guidance to write over or remove. The structure follows common advice on philosophy essays, such as Jim Pryor's Guidelines on Writing a Philosophy Paper.</span></fieldset>`;
   openSheet(`<h2>${d ? "Rename draft" : "New draft"}</h2>
