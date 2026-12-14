@@ -186,8 +186,8 @@ Each entry below names its functions; `grep -n` over `js/` finds them.
 - Library (`shelfView`, the `shelf` screen): the shelves (`shelvesHTML`, `shelfRowsHTML`, `shelfBookHTML`), Add text, Wishlist and
   Reading recommendations as text links, Your writing (`writingHTML`: Drafts, Comparisons, Open questions, Search inside all books,
   tags), then the library's tools (`backupView`: backup, automatic backups, restore, export, Recently deleted).
-- Study (`studyView`, the `study` screen): Lesson notes, Mastery (with its meter), Reading paths, Disputations, Puzzles, Quiz yourself and
-  Bookplates, each opening as before. `.noteacts.boxed` sets a row of bordered buttons on the text's edge. Tested in
+- Study (`studyView`, the `study` screen): Lesson notes, Mastery (with its meter), Reading paths, Disputations, the Error log (below), Logic Lab,
+  Puzzles, Quiz yourself and Bookplates, each opening as before. `.noteacts.boxed` sets a row of bordered buttons on the text's edge. Tested in
   `tests/smoke.py` (Home's contents, the tabs and Back, every way out of Library, each Study entry opening).
 - Tap areas (end of css/app.css): button chips, text links (`button.src`), the toast's button, the recommendations' source links and the
   small summaries get an invisible `::after` layer reaching past what's drawn, so a tap reaches 32px or more with nothing on screen moving;
@@ -344,6 +344,16 @@ Each entry below names its functions; `grep -n` over `js/` finds them.
   Notes and summaries shows them all, the newest open, each with Remove (two taps; the last one removed drops the field). The notes
   export has them under the chapter's summary. Checked by `VALID.texts` (`goodVerdict`); a restore keeps both copies' verdicts
   (`withVerdicts`, in `withReading`); the study backup carries them with the book's record. Tested by `tests/verdicts.py`.
+- Kinds of mistake on a verdict (the error log; `MISTAKE_KINDS`, `NO_MISTAKE`, `kindName`, `kindsFromReply`, `kindsFieldHTML`, `pickedKinds`,
+  `verdictKindsSheet`, library.js): a verdict may carry `k: [kind id, …]` and `kAt` (when they were last set). The kinds are a list in code,
+  chosen 2026-12-14 before any verdict was kept, and meant to be revised: names and hints change freely; ids are stored, so a kind taken off
+  the list stays on its verdicts and shows under its id. `none` (No mistake pointed out) only alone. Copy for Claude asks Claude to end with
+  `Mistake kinds: id, id`; the keep sheet ticks those (`#v-kfrom` says so) until you tick a box yourself. Shown as chips (`.vkline`) on a
+  verdict; Notes and summaries has Kinds of mistake on each. The notes export names them. `goodKinds` (in `goodVerdict`) takes any short
+  lower-case id; `withVerdicts` gives a verdict both copies have the kinds whose `kAt` is later. Tested by `tests/verdicts.py` (6).
+- Error log (`errorLog`, `errorLogSub`, `errorLogPanel`, library.js; Study's `#openerrors` card): every kept verdict on every book, counted by
+  kind, most frequent first (ties: named most recently), each kind opening its verdicts, newest first (a tap opens the book's Notes and
+  summaries); then how many named no mistake, and the verdicts not tagged yet, each opening `verdictKindsSheet`. Nothing stored here.
 - Critiques you received (a draft's More → Add a critique you received, `critiqueSheet`; `d.critiques = [{ id, at, by, x }]`, up to `CRIT_MAX`
   characters each): kept with the draft, apart from its text, under it as `critiquesHTML`; a critique's [E1], [E2] … open the items the export
   numbers as evidence (`critiqueEvidence`, `jumpToItem`), an [E…] with no passage stays text. The next export For critique quotes them as

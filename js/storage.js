@@ -370,16 +370,22 @@ function withTermMarks(base, other) {
   return add.length ? { ...base, termMarks: [...a, ...add] } : base;
 }
 // Verdicts on a chapter (t.verdicts, js/library.js) are only ever added to or removed on purpose, so whichever copy of the book wins,
-// verdicts only the other copy has are kept too, each chapter's in date order.
-const goodVerdict = (c) => isObj(c) && goodId(c.id) && Number.isFinite(c.at) && isS(c.x) && c.x.length <= 100000 && optStr(c.by);
+// verdicts only the other copy has are kept too, each chapter's in date order. A verdict both copies have takes its kinds of mistake
+// (k) from the copy that set them last (kAt). A kind is any short id, so one taken off MISTAKE_KINDS still restores.
+const goodKinds = (c) => (c.k === undefined || (Array.isArray(c.k) && c.k.length <= 20 && c.k.every((k) => isS(k) && /^[a-z][a-z0-9-]{0,31}$/.test(k))))
+  && (c.kAt === undefined || Number.isFinite(c.kAt));
+const goodVerdict = (c) => isObj(c) && goodId(c.id) && Number.isFinite(c.at) && isS(c.x) && c.x.length <= 100000 && optStr(c.by) && goodKinds(c);
 function withVerdicts(base, other) {
   if (!other || !isObj(other.verdicts)) return base;
   let out = null;
   for (const [sec, list] of Object.entries(other.verdicts)) {
-    const mine = ((out || base.verdicts || {})[sec]) || [], have = new Set(mine.map((c) => c.id)), add = list.filter((c) => !have.has(c.id));
-    if (!add.length) continue;
+    const mine = ((out || base.verdicts || {})[sec]) || [], theirs = new Map(list.map((c) => [c.id, c])), have = new Set(mine.map((c) => c.id));
+    const add = list.filter((c) => !have.has(c.id));
+    const later = (c) => { const o = theirs.get(c.id); return o && (o.kAt || 0) > (c.kAt || 0); };
+    if (!add.length && !mine.some(later)) continue;
+    const kept = mine.map((c) => { if (!later(c)) return c; const o = theirs.get(c.id), r = { ...c, kAt: o.kAt }; if (o.k) r.k = o.k; else delete r.k; return r; });
     out = out || { ...(base.verdicts || {}) };
-    out[sec] = [...mine, ...add].sort((a, b) => a.at - b.at);
+    out[sec] = [...kept, ...add].sort((a, b) => a.at - b.at);
   }
   return out ? { ...base, verdicts: out } : base;
 }

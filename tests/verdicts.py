@@ -10,7 +10,11 @@ Made-up book only, phone-sized touch screen. Checks that:
   4. Copy for Claude adds the chapter's earlier verdicts as a last, quoted section, oldest first, and has none without them;
      the notes export has them under the chapter's summary;
   5. restore keeps both copies' verdicts, whichever copy of the book wins; a backup with a malformed verdict is refused;
-     the study backup (cloud) carries them.
+     the study backup (cloud) carries them;
+  6. kinds of mistake: the keep sheet ticks the kinds named on the reply's "Mistake kinds:" line and saves them with the verdict;
+     Notes and summaries shows them and changes them; Copy for Claude asks for the line; the notes export names them; the Error log
+     on Study counts them, most frequent first, and tags an untagged verdict; a restore takes the kinds set last, keeps a kind no
+     longer on the list, and refuses a malformed one.
 Needs: pip install playwright && playwright install chromium
 """
 import os
@@ -135,6 +139,58 @@ async def main():
         await page.click("#booknotes"); await page.wait_for_selector("#sheetroot [data-verdictdel]")
         await page.click("#sheetroot [data-verdictdel]"); await page.click("#sheetroot [data-verdictdel]"); await page.wait_for_timeout(400)
         check("verdicts" not in await book(), "removing the last verdict leaves no empty field on the book")
+        # 6 kinds of mistake
+        check(await page.evaluate("[kindsFromReply('a\\n**Mistake kinds:** term, premise'), kindsFromReply('Mistake kinds: none'), kindsFromReply('nothing'), kindsFromReply('Mistake kinds: premise\\n> Mistake kinds: vague')]")
+              == [["term", "premise"], ["none"], None, ["vague"]], "the reply's last Mistake kinds line is read, by id")
+        await page.evaluate("""(DAY) => (async () => { const now = Date.now();
+          await put('texts', 'b2', { title: 'Another made-up book', author: 'Nobody', hasContent: false, sections: [{ id: 's1', label: 'Part One' }, { id: 's2', label: 'Part Two' }],
+            summaries: { s1: 'One.', s2: 'Two.' }, verdicts: { s2: [{ id: 'v-old', at: now - 5 * DAY, by: 'Claude', x: 'An untagged reply.' }] }, createdAt: now - 9 * DAY, updatedAt: now - 9 * DAY }); })()""", DAY)
+        await page.evaluate("chapterVerdictSheet('b2', 's1')"); await page.wait_for_selector("#v-x")
+        kinds = await page.locator(".vkinds input").evaluate_all("els => els.map((e) => e.value)")
+        check(kinds == ["term", "premise", "overreach", "attribution", "evidence", "vague", "none"], f"the keep sheet offers every kind and No mistake ({kinds})")
+        await page.evaluate("navigator.clipboard.writeText('The second premise is assumed.\\n\\nMistake kinds: premise, evidence')")
+        await page.click("#v-paste"); await page.wait_for_timeout(200)
+        ticked = await page.locator(".vkinds input:checked").evaluate_all("els => els.map((e) => e.value)")
+        check(ticked == ["premise", "evidence"] and await page.is_visible("#v-kfrom"), f"pasting ticks the kinds the reply names ({ticked})")
+        await page.click("button[type=submit]"); await page.wait_for_timeout(400)
+        v = (await page.evaluate("S.texts.get('b2').verdicts.s1"))[0]
+        check(v["k"] == ["premise", "evidence"] and isinstance(v.get("kAt"), (int, float)), f"the verdict keeps its kinds ({v.get('k')})")
+        await page.evaluate("bookNotesPanel('b2')"); await page.wait_for_selector("#sheetroot .nsec")
+        check("Missing premise" in await page.inner_text("#sheetroot .nsec >> nth=0"), "Notes and summaries shows the kinds on the verdict")
+        await page.locator("#sheetroot [data-verdictkinds]").first.click(); await page.wait_for_selector(".vkinds")
+        await page.uncheck(".vkinds input[value=evidence]"); await page.check(".vkinds input[value=none]")
+        await page.click("button[type=submit]"); await page.wait_for_selector("#sheetroot .nsec")
+        check((await page.evaluate("S.texts.get('b2').verdicts.s1[0].k")) == ["premise"], "changing them saves the ticked kinds, and No mistake only alone")
+        await page.click("#pclose"); await page.wait_for_timeout(200)
+        md = await page.evaluate("studyMarkdown('b2', ['s1'])")
+        check("Mistake kinds: premise, evidence" in md and "- `overreach`:" in md and "`none`" in md, "Copy for Claude asks for the Mistake kinds line and lists the ids")
+        check("Kinds of mistake: Missing premise." in await page.evaluate("notesMarkdown('b2')"), "the notes export names the kinds")
+        await page.evaluate("(async () => { const t = S.texts.get('b1'); await put('texts', 'b1', { ...t, verdicts: { c1: [{ id: 'v-b1', at: Date.now() - 86400000, by: 'Claude', x: 'Tagged reply.', k: ['premise', 'term'], kAt: 5 }] } }); })()")
+        await page.evaluate("go({ screen: 'study' })"); await page.wait_for_selector("#openerrors")
+        sub = await page.inner_text("#openerrors")
+        check("Most frequent: Missing premise (2), Misread term (1)" in sub and "1 not tagged yet" in sub, f"the Study card names the most frequent kinds ({sub!r})")
+        await page.click("#openerrors"); await page.wait_for_selector("#sheetroot .elkind")
+        order = await page.locator("#sheetroot .elkind").evaluate_all("els => els.map((e) => [e.dataset.kind, e.querySelector('.cnt').textContent])")
+        check(order == [["premise", "2"], ["term", "1"]], f"the Error log lists the kinds, most frequent first ({order})")
+        await page.locator("#sheetroot [data-vktag='v-old']").click(); await page.wait_for_selector(".vkinds")
+        check("An untagged reply" in await page.inner_text(".vkx"), "tagging from the Error log shows the verdict")
+        await page.check(".vkinds input[value=vague]"); await page.click("button[type=submit]"); await page.wait_for_selector("#sheetroot .elkind")
+        check(await page.locator("#sheetroot [data-vktag]").count() == 0 and await page.locator("#sheetroot .elkind[data-kind=vague]").count() == 1,
+              "...and the Error log comes back with it counted")
+        await page.click("#pclose"); await page.wait_for_timeout(200)
+        data = await page.evaluate("backupData()")
+        data["texts"]["b2"]["verdicts"]["s1"][0].update({"k": ["oldkind"], "kAt": 9e12}); data["texts"]["b2"]["verdicts"]["s2"][0].update({"k": ["term"], "kAt": 1})
+        data["texts"]["b2"]["updatedAt"] = 1
+        await page.evaluate("(d) => applyRestore(planRestore(d), false)", data); await page.wait_for_timeout(300)
+        b2 = await page.evaluate("S.texts.get('b2').verdicts")
+        check(b2["s1"][0]["k"] == ["oldkind"] and b2["s2"][0]["k"] == ["vague"], f"a restore takes the kinds set last, from either copy ({b2['s1'][0]['k']}, {b2['s2'][0]['k']})")
+        await page.evaluate("errorLogPanel()"); await page.wait_for_selector("#sheetroot .elkind")
+        check("No longer on the list" in await page.inner_text("#sheetroot .elkind[data-kind=oldkind]"), "a kind taken off the list still shows, under its id")
+        await page.click("#pclose"); await page.wait_for_timeout(200)
+        for badk in (["Term"], "term", [1]):
+            bad = {"app": "marginalia", "version": 7, "texts": {"z": {"title": "Bad", "verdicts": {"c1": [{"id": "q", "at": 1, "x": "x", "k": badk}]}}}}
+            check(await page.evaluate("(d) => planRestore(d).skipped", bad) == 1, f"a backup with malformed kinds ({badk!r}) is refused")
+
         check(not errs, "no script errors" + (f": {errs}" if errs else ""))
         await browser.close()
 
